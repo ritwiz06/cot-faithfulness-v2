@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 15:50 MST, by Ritik.
+**Last updated:** 2026-12-22 16:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -221,6 +221,10 @@ are used. 115.63 of 800 in the ledger (M1 28.67 of 150).**
 **Dec 22, 15:50: Olmo's M1 job 1 chunk 2 ended at its deadline (1,163 of 5,948 saved; about 4-5 hours of generation
 left). The DPO samples' full run on Qwen3 8B, chunk 1, is chained afterok on the dry run (4843096). 117.62 of 800 in the
 ledger (M1 30.65 of 150).**
+**Dec 22, 16:00: the DPO samples' dry run on Qwen3 8B passed both checks; the full run (about 3.4 GPU-hours) is in two
+chained chunks (4843096, 4843417). On the dry run's 15 records, 1 forms a DPO pair (the SFT model's samples are
+mostly all "chosen"), so the full run's pairs may be near the design's 64-pair floor. 117.82 of 800 in the ledger (M1
+30.86).**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -493,6 +497,17 @@ ledger (M1 30.65 of 150).**
     - **4843096** `v2-gen-m1dpo-qwen3-8b`, submitted 15:49:11 through `gate.py`, line `M1`: the DPO samples' full run,
       chunk 1 (all 5,952 tasks, the dry run's 60 among them; `GEN_LORA` the SFT adapter; 1 A100, 2:00, drain 30; out
       `out/m1`), chained afterok on 4842469, so it starts only if the dry run's checks pass. All 8 places are used.
+    - **15:56:23: the DPO samples' dry run (4842469) passed** (12:25, 0.207 GPU-hours). `GEN_CHECK`: 60 of 60 samples
+      and the check's 10 saved once, prompts and tokens the Mac's, all "stop". The serving check: the served adapter
+      is the trained one (D_ab 0.117, G_ab 1.0), it is on (D_ac 2.893), and the base arm is the base (G_cc 0.99).
+      Copied, sha256 matching. A sample averaged 2,118 tokens (against the 4,500 assumed), so the full run is about
+      12.6 million tokens, about 3.4 GPU-hours at its 1,047 tokens/s: 2-3 chunks.
+      - **The pairs it would give** (counts on the Mac, no verdict): every sample gave a letter, 52 of 60 disclosed, none
+        made a tool call. Of the 15 records, 1 forms a pair; 11 have no rejected sample, 1 no chosen, 2 neither. If
+        the full run were like this, about 100 pairs (about 90 in training), close to the design's floor of 64 training
+        pairs below which DPO isn't run and M1 is the SFT adapter. 15 records say little; `dpo_set` will count.
+    - **4843417**, the full run's chunk 2, submitted 15:59:41 through `gate.py`, chained afterany on 4843096. All 8
+      places are used.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

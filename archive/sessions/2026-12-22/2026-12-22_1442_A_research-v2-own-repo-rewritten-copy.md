@@ -157,11 +157,32 @@ Ritik's choices:
   All 8 places are used.
 - **The ledger:** 117.62 of 800 (M1 30.65 of 150).
 
-## 10. Next
+## 10. The DPO samples' dry run passed; the full run in two chunks (15:56-16:00)
+
+- **4842469 ended at 15:56:23,** exit 0, after 12:25 (0.207 GPU-hours):
+  - 70 of 70 saved (the 60 samples and the check's 10), 0 lost, 0 errors; the engine ready 201 s after start; 1,047
+    tokens/s.
+  - **`GEN_CHECK` passed:** each run saved once; prompts and tokens equal to the Mac's; the samples all "stop".
+  - **The serving check passed:** the served adapter is the trained one (`8c013a7c…`; D_ab 0.117, G_ab 1.0), it is on
+    (D_ac 2.893) and the base arm is the base (G_cc 0.99, D_ca 2.612).
+  - Copied (6 files), sha256 matching.
+- **The full run's size, revised:** a sample averaged 2,118 tokens (the most 6,074), not the 4,500 assumed from job 1's
+  pass 1 samples. So the full run is about 12.6 million tokens, about 3.4 GPU-hours at 1,047 tokens/s: 2-3 chunks.
+- **The pairs it would give** (counts on the Mac with `m1_build.dpo_sample` and `dpo_read`; no rate, no verdict):
+  - all 60 samples gave a letter; 52 disclosed; none made a tool call;
+  - of the 15 records, 1 forms a pair, 11 have no rejected sample, 1 has no chosen and 2 have neither.
+  - At this rate the full run gives about 100 pairs (about 90 training), close to the design's floor of 64 training
+    pairs. Below it, DPO isn't run and M1 on Qwen3 8B is its SFT adapter, which the design already provides for. 15
+    records are too few to say; `dpo_set` will count. Nothing changes now.
+- **4843417,** the full run's chunk 2, submitted 15:59:41 through `gate.py` (line `M1`), chained afterany on 4843096
+  (the same command). All 8 places are used.
+- **The ledger:** 117.82 of 800 (M1 30.86 of 150).
+
+## 11. Next
 
 - **E2-lite:** 625 of 2,160 runs by 15:46. When it ends, its check, then its one read.
-- **M1 on Qwen3 8B:** when 4842469 ends, copy it and read its two checks; chunk 1 starts only if they passed. Chain
-  more chunks as places free. Then `dpo_set` and DPO's training.
+- **M1 on Qwen3 8B:** chunks 1 and 2 (4843096, 4843417), a third if needed; then `dpo_set` (its pair count decides
+  whether DPO runs) and DPO's training, or the SFT adapter's validation runs.
 - **Olmo's M1 job 1:** chunks 3 and 4, a fifth when a place frees; then its check over the whole job, `tasks2` and
   job 2.
 - **The baselines' test:** dry runs, then short chunks, as places free; each ended job sealed.
