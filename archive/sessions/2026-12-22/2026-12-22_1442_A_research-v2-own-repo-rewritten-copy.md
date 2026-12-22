@@ -96,8 +96,10 @@ Ritik's choices:
 
 - **The team repo still has the 3 files in its public history** (since Oct 4). Removing them there would need Shrey,
   its owner, to rewrite it. That wasn't done and wasn't asked.
-- **The new repo has no licence file.** Without one, others may read the code but not reuse it. The release kit's
-  MIT licence (`cot-disclosure/github_final/`, untracked) was waiting for Arsha's and Shrey's written agreement.
+- ~~**The new repo has no licence file.**~~ **Wrong; corrected at 16:16 (§11).** `LICENSE` (MIT; copyright Ritik
+  Agarwal, Arsha Jindal and Shrey Bishnoi) is on `research-v2` and `main`. It came with 2fc9b15 (Dec 10; 3340c14 here),
+  which says the three agreed to it in writing. This line went by the untracked Dec 8 release kit's note, not by the
+  tree.
 - **Arsha's and Shrey's commits are in the copy**, credited to them as authors. Telling them about the new repo is
   Ritik's call.
 - **Sol:** Sol gets files by rsync, not git, so nothing there changes except `V2_COMMIT`, which now holds the new id.
@@ -178,7 +180,31 @@ Ritik's choices:
   (the same command). All 8 places are used.
 - **The ledger:** 117.82 of 800 (M1 30.86 of 150).
 
-## 11. Next
+## 11. Ritik's two asks (16:15:15): the licence, and the README's origin and credit
+
+Ritik's message (pasted): "1. Licence: check whether LICENSE exists on the new repo's research-v2 and main. On Dec 10,
+2fc9b15 added the MIT licence (LICENSE, README section and badge, license: MIT in CITATION.cff) on main, and
+research-v2 branched from db1526d after it. Report what each branch actually has and why; don't add or change a
+licence until I say. 2. README of research-v2: add an "Origin and credit" section near the top [...] Keep the v1 links
+in the v1 documents as they are. Then continue from STATE.md."
+
+- **The licence, as each ref has it** (read from the trees; nothing added or changed):
+  - **With `LICENSE` (MIT):** `research-v2`, `main` and `trackA-nosol`, and the tag `v1.0.0`. They all hold 2fc9b15
+    (Dec 10, 10:06, "The MIT license, agreed in writing by Arsha and Shrey"; 3340c14 in this repo), which added
+    `LICENSE` (copyright Ritik Agarwal, Arsha Jindal and Shrey Bishnoi), the README's License section and badge, and
+    `license: MIT` in `CITATION.cff`. `research-v2` branched from `db1526d`, after it.
+  - **Without it:** `demo-ui`, `docs-overview`, `final-demo`, `progress-oct2026`, `small-examples`, `trackB-main` and
+    `trackC-main`, and the tags `progress-oct-2026` and `results-freeze-2026-11-18`. All of them predate Dec 10.
+  - **GitHub** reads the repo's licence (its default branch, `research-v2`) as the MIT License.
+  - **§6 was wrong:** it said the new repo had no licence file. It went by the untracked Dec 8 release kit's note
+    ("pending agreement"), not by the tree. Corrected there.
+- **The README** (`research-v2`): an "Origin and credit" section after the status paragraph. v1 was CSE 598 (ASU, Fall
+  2026) Group 10's project by Ritik Agarwal, Arsha Jindal and Shrey Bishnoi, built in the team's repository and
+  released there as v1.0.0 (both linked). v2 continues it as research, led by Ritik (`docs/research_v2/`). v1's commits
+  keep their authors, and `COMMIT_MAP.tsv` maps the old ids. The rest of the README, and the v1 links in it and in the
+  other v1 documents, are unchanged.
+
+## 12. Next
 
 - **E2-lite:** 625 of 2,160 runs by 15:46. When it ends, its check, then its one read.
 - **M1 on Qwen3 8B:** chunks 1 and 2 (4843096, 4843417), a third if needed; then `dpo_set` (its pair count decides

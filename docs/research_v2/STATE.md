@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 16:00 MST, by Ritik.
+**Last updated:** 2026-12-22 16:16 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -9,7 +9,9 @@ tracks `origin/research-v2`, never `main`.
 is `upstream`, fetch only from this clone. The copy dropped `cot-disclosure/finetune/data/` (3 produced files
 committed Oct 4, which the pre-push hook refuses) from history, so 643 of 658 commits have new ids; authors, dates,
 messages and every tag's and branch tip's files are unchanged (4 old branch tips lose those 3 files). Ids in these
-docs and in commit messages are the old ones: [`COMMIT_MAP.tsv`](COMMIT_MAP.tsv) gives each one's new id.
+docs and in commit messages are the old ones: [`COMMIT_MAP.tsv`](COMMIT_MAP.tsv) gives each one's new id. The licence is v1's
+MIT `LICENSE` (Dec 10, agreed in writing by the three; on `research-v2` and `main`), unchanged; Ritik decides any
+change. The README's "Origin and credit" section (Dec 22, 16:15) names v1's team and the team repo.
 
 **v1 is never touched.** That covers v1.0.0, its tag, `main` and the frozen results (tag `results-freeze-2026-11-18`).
 

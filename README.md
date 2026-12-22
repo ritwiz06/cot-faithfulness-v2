@@ -18,6 +18,19 @@ Arizona State University · CSE 598 *Operationalizing Deep Learning: A Sociotech
 later work (the post-freeze addenda, marked as such, and documentation) changed no frozen number, figure or
 verdict.
 
+## Origin and credit
+
+- **v1 was a team project:** CSE 598 (Arizona State University, Fall 2026), Group 10, by Ritik Agarwal, Arsha Jindal
+  and Shrey Bishnoi. It was built in the team's repository,
+  [shrey-Bish/cse598-cot-faithfulness](https://github.com/shrey-Bish/cse598-cot-faithfulness), and released there as
+  [v1.0.0](https://github.com/shrey-Bish/cse598-cot-faithfulness/releases/tag/v1.0.0) (Dec 10, 2026). The rest of
+  this README describes v1, and its links point to the team's repository.
+- **v2 continues it as research,** led by Ritik Agarwal, on the branch `research-v2` (this repository's default):
+  [`docs/research_v2/`](docs/research_v2/README.md).
+- **v1's commits keep their authors.** This repository holds the team repository's history without three produced
+  data files, so commit ids from before Dec 22, 2026 differ here. [`COMMIT_MAP.tsv`](docs/research_v2/COMMIT_MAP.tsv)
+  gives each old id's new one.
+
 ---
 
 ## Overview
