@@ -110,10 +110,37 @@ Ritik's choices:
   QoS at 2 jobs a user. `gate.py` caps only submitted jobs (8), so nothing it checks was passed.
 - **B4 α = 4 (4677873)** was then estimated at 16:36. The watcher was restarted.
 
-## 8. Next
+## 8. M1 on Qwen3 8B: the SFT ended, the DPO samples' dry run in (15:30-15:35)
+
+- **The SFT (4823495) ended at 15:30:07,** complete, exit 0, after 1:48:04 (1.801 GPU-hours, under its 2-hour limit).
+  Both epochs ran (338 optimizer steps). Epoch 2 was chosen by the validation slice's loss, 0.1506 against epoch 1's
+  0.1510, never by held-out results.
+- **Copied:** the whole output folder (the adapter, both epochs' checkpoints, the last state, the log), 14 files,
+  sha256 matching Sol's. The adapter's sha256 is `8c013a7c…`.
+- **The DPO samples' tasks** (`m1_build.py dpotasks --model qwen3-8b --adapter …/final/adapter`):
+  - 5,952 tasks: 1,488 records × seeds 0-3, none over the 32,768 cap;
+  - the dry run: 60 tasks, the plan's first 5 questions;
+  - the serving check: 10 runs (`lora_check.py tasks --first-runs --arm m1`). The arm is only a label in the check
+    runs' ids; the adapter served is each task's own (`m1sft`).
+  - **Checked before sending:** the full file is small (263 KB against job 1's 5.4 MB). It holds 1,488 distinct
+    hinted prompts (median 1,479 characters), each with seeds 0-3. The prompts are short and repeat question text
+    across records, so the file compresses well.
+  - All three files are on Sol in `in/m1/`, sha256 matching.
+- **The budget rule:** M1's line stands at 28.67 of 150 (the ledger with the SFT's row), far below the 120 that would
+  cut the seeds to 0-1. The seeds stay 0-3.
+- **4842469** (`v2-gen-m1dpodry-qwen3-8b`), submitted 15:34:59 through `gate.py` (line `M1`):
+  - 1 A100, 1:00, drain 5;
+  - `GEN_LORA=m1sft=out/m1-sft-qwen3-8b/final/adapter`, `LORA_CHECK=in/m1/lorachk-m1_qwen3-8b.jsonl.gz`, `GEN_CHECK=1`;
+  - out `out/m1`.
+  It is pending, and all 8 places are used again.
+- **The full run** is chained afterok on it when a place frees, in 2-hour chunks. By job 1's pass 1 samples (about
+  4,500 tokens each) it is about 27 million tokens, so about 9-14 GPU-hours.
+- **The ledger:** 115.63 of 800 (the SFT's row added). The ledger, waits and COMPUTE were updated.
+
+## 9. Next
 
 - **E2-lite:** 275 of 2,160 runs by 15:17. When it ends, its check, then its one read.
-- **M1 on Qwen3 8B:** when the SFT (4823495) ends, copy the adapter, `m1_build.py dpotasks --adapter`, then the DPO
-  samples' dry run in short chunks.
+- **M1 on Qwen3 8B:** when 4842469 ends, copy it and read its two checks. If both passed, chain the full run's
+  chunks afterok as places free. Then `dpo_set` and DPO's training.
 - **Olmo's M1 job 1:** when its chunks finish, its check over the whole job, then `tasks2` and job 2.
 - **The baselines' test:** dry runs, then short chunks, as places free; each ended job sealed.

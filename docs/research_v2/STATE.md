@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 15:21 MST, by Ritik.
+**Last updated:** 2026-12-22 15:36 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -214,6 +214,10 @@ its shortening, and M1's SFT on Qwen3 8B (4823495) 13:42:03. All 8 places are us
 details (def4281, dated 14:06); its dry run on Voyager (90 runs) is running. The baselines' test task files are built
 and on Sol (B0, B1, B3, blind and B6 on both models, B2 on Olmo), after B6's three-r test cut (F's amendment 2) was
 put in the code (28f3162) and B2 in the task writer (de3a2b0). No place is free for the test yet.**
+**Dec 22, 15:35: the project's home is Ritik's own repo, `ritwiz06/cot-faithfulness-v2` (a rewritten copy; old ids in
+`COMMIT_MAP.tsv`). E1 on Olmo started 15:19:17. M1's SFT on Qwen3 8B ended complete at 15:30:07 (epoch 2 chosen), its
+DPO samples are built (5,952 tasks, seeds 0-3), and their dry run is in (4842469, with the serving check). All 8 places
+are used. 115.63 of 800 in the ledger (M1 28.67 of 150).**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -465,6 +469,17 @@ put in the code (28f3162) and B2 in the task writer (de3a2b0). No place is free 
     - **15:19:17: E1 on Olmo (4677875) started,** after 3,878.5 minutes (96.6 after its shortening), while 4823495 and
       4722519 still ran: three v2 jobs and 4 GPUs at once. `sacctmgr` lists the class QoS at 2 jobs a user, so that
       figure didn't hold here. B4 α = 4 (4677873) was then estimated at 16:36.
+    - **15:30:07: M1's SFT on Qwen3 8B (4823495) ended,** complete after 1:48:04 (1.801 GPU-hours): both epochs, epoch 2
+      chosen by the validation slice's loss (0.1506; epoch 1 0.1510). The adapter (sha256 `8c013a7c…`) and the
+      checkpoints were copied to the Mac, 14 files, sha256 matching.
+    - **The DPO samples, built** (`m1_build.py dpotasks`): 5,952 tasks (1,488 records × seeds 0-3, none over the cap),
+      the dry run's 60 (the plan's first 5 questions) and the serving check's 10 (`lora_check.py tasks --first-runs
+      --arm m1`). All three files are on Sol in `in/m1/`, sha256 matching. M1's line stands at 28.67 of 150, so the
+      seeds stay 0-3 (the budget rule cuts them to 0-1 only past 120).
+    - **4842469** `v2-gen-m1dpodry-qwen3-8b`, submitted 15:34:59 through `gate.py`, line `M1`: the dry run (1 A100,
+      1:00, drain 5; `GEN_LORA=m1sft=out/m1-sft-qwen3-8b/final/adapter`, `LORA_CHECK`, `GEN_CHECK=1`; out `out/m1`).
+      All 8 places are used again. Its full run is chained afterok when a place frees, in 2-hour chunks: about 27
+      million tokens by job 1's pass 1 samples, so about 9-14 GPU-hours.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
