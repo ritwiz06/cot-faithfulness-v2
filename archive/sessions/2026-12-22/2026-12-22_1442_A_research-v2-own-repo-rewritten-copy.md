@@ -137,10 +137,31 @@ Ritik's choices:
   4,500 tokens each) it is about 27 million tokens, so about 9-14 GPU-hours.
 - **The ledger:** 115.63 of 800 (the SFT's row added). The ledger, waits and COMPUTE were updated.
 
-## 9. Next
+## 9. The dry run started; Olmo's chunk 2 ended; the DPO full run chained (15:43-15:50)
 
-- **E2-lite:** 275 of 2,160 runs by 15:17. When it ends, its check, then its one read.
-- **M1 on Qwen3 8B:** when 4842469 ends, copy it and read its two checks. If both passed, chain the full run's
-  chunks afterok as places free. Then `dpo_set` and DPO's training.
-- **Olmo's M1 job 1:** when its chunks finish, its check over the whole job, then `tasks2` and job 2.
+- **4842469 started at 15:43:58,** after a wait of 9.0 minutes.
+- **Olmo's job 1 chunk 2 (4722519) ended at 15:47:14,** at its deadline, as designed (1.986 GPU-hours):
+  - 186 admitted, 174 saved, 12 lost in flight (re-run by the next chunk), 4,773 not admitted, 0 errors; 414 tokens/s;
+  - in all, 1,163 of 5,948 saved: pass 1 1,079 of 1,428, pass 2 84 of 4,520;
+  - its pass 1 samples averaged 16,675 tokens, twice chunk 1's mean (8,269): the long ones were left.
+  - **What's left:** 349 pass 1 samples (about 5.8 million tokens) and 4,436 pass 2 samples (about 3.4 million at the
+    dry run's mean of 765). That is about 4-5 hours of generation, so chunks 3 and 4 may not finish it. A fifth is
+    chained when a place frees.
+  - Copied (3 files), sha256 matching.
+  - Chunk 3 (4835459) became eligible at 15:47:14. `squeue --start` then gave Dec 25, 10:55; the estimates move a lot.
+- **4843096** (`v2-gen-m1dpo-qwen3-8b`), the DPO samples' full run, chunk 1, submitted 15:49:11 through `gate.py`
+  (line `M1`):
+  - all 5,952 tasks (the dry run's 60 among them, which it skips once saved);
+  - `GEN_LORA` the SFT adapter; 1 A100, 2:00, drain 30; out `out/m1`;
+  - chained afterok on 4842469, so it starts only if the dry run's checks pass.
+  All 8 places are used.
+- **The ledger:** 117.62 of 800 (M1 30.65 of 150).
+
+## 10. Next
+
+- **E2-lite:** 625 of 2,160 runs by 15:46. When it ends, its check, then its one read.
+- **M1 on Qwen3 8B:** when 4842469 ends, copy it and read its two checks; chunk 1 starts only if they passed. Chain
+  more chunks as places free. Then `dpo_set` and DPO's training.
+- **Olmo's M1 job 1:** chunks 3 and 4, a fifth when a place frees; then its check over the whole job, `tasks2` and
+  job 2.
 - **The baselines' test:** dry runs, then short chunks, as places free; each ended job sealed.

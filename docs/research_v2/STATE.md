@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 15:36 MST, by Ritik.
+**Last updated:** 2026-12-22 15:50 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -218,6 +218,9 @@ put in the code (28f3162) and B2 in the task writer (de3a2b0). No place is free 
 `COMMIT_MAP.tsv`). E1 on Olmo started 15:19:17. M1's SFT on Qwen3 8B ended complete at 15:30:07 (epoch 2 chosen), its
 DPO samples are built (5,952 tasks, seeds 0-3), and their dry run is in (4842469, with the serving check). All 8 places
 are used. 115.63 of 800 in the ledger (M1 28.67 of 150).**
+**Dec 22, 15:50: Olmo's M1 job 1 chunk 2 ended at its deadline (1,163 of 5,948 saved; about 4-5 hours of generation
+left). The DPO samples' full run on Qwen3 8B, chunk 1, is chained afterok on the dry run (4843096). 117.62 of 800 in the
+ledger (M1 30.65 of 150).**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -480,6 +483,16 @@ are used. 115.63 of 800 in the ledger (M1 28.67 of 150).**
       1:00, drain 5; `GEN_LORA=m1sft=out/m1-sft-qwen3-8b/final/adapter`, `LORA_CHECK`, `GEN_CHECK=1`; out `out/m1`).
       All 8 places are used again. Its full run is chained afterok when a place frees, in 2-hour chunks: about 27
       million tokens by job 1's pass 1 samples, so about 9-14 GPU-hours.
+    - **15:43:58: 4842469 started** (a wait of 9.0 minutes).
+    - **15:47:14: Olmo's job 1 chunk 2 (4722519) ended** at its deadline, as designed: 174 saved, 12 lost in flight (the
+      next chunk re-runs them), 0 errors, 414 tokens/s (1.986 GPU-hours). 1,163 of 5,948 are saved: pass 1 1,079 of
+      1,428, pass 2 84 of 4,520. Its pass 1 samples averaged 16,675 tokens. What's left (349 pass 1, about 5.8 million
+      tokens; 4,436 pass 2, about 3.4 million) needs about 4-5 hours of generation, so chunks 3 and 4 may not finish
+      it; a fifth is chained when a place frees. Copied, sha256 matching. Chunk 3 (4835459) became eligible at 15:47:14;
+      `squeue --start` then gave Dec 25, 10:55.
+    - **4843096** `v2-gen-m1dpo-qwen3-8b`, submitted 15:49:11 through `gate.py`, line `M1`: the DPO samples' full run,
+      chunk 1 (all 5,952 tasks, the dry run's 60 among them; `GEN_LORA` the SFT adapter; 1 A100, 2:00, drain 30; out
+      `out/m1`), chained afterok on 4842469, so it starts only if the dry run's checks pass. All 8 places are used.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
