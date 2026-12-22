@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 15:17 MST, by Ritik.
+**Last updated:** 2026-12-22 15:21 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -462,6 +462,9 @@ put in the code (28f3162) and B2 in the task writer (de3a2b0). No place is free 
     - **At 13:53:** 4823495 and 4722519 running (until about 15:42 and 15:48); 4677875 and 4677873 pending on
       Priority (estimates 14:40 and 14:51, which the 2-running limit makes moot); the four chunks wait on their
       dependencies. All 8 places are used. At 14:18 the estimates had moved to 21:00 and 21:20.
+    - **15:19:17: E1 on Olmo (4677875) started,** after 3,878.5 minutes (96.6 after its shortening), while 4823495 and
+      4722519 still ran: three v2 jobs and 4 GPUs at once. `sacctmgr` lists the class QoS at 2 jobs a user, so that
+      figure didn't hold here. B4 α = 4 (4677873) was then estimated at 16:36.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

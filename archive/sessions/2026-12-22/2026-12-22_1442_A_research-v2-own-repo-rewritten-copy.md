@@ -102,7 +102,15 @@ Ritik's choices:
   Ritik's call.
 - **Sol:** Sol gets files by rsync, not git, so nothing there changes except `V2_COMMIT`, which now holds the new id.
 
-## 7. Next
+## 7. The queue (15:19-15:21)
+
+- **E1 on Olmo (4677875) started at 15:19:17,** after 3,878.5 minutes (96.6 minutes after its shortening to 2 hours).
+  Its wait is in `research_v2/sol/waits.tsv`.
+- **Three v2 jobs were running at once** (4823495, 4722519 and 4677875; 4 GPUs), though `sacctmgr` lists the class
+  QoS at 2 jobs a user. `gate.py` caps only submitted jobs (8), so nothing it checks was passed.
+- **B4 α = 4 (4677873)** was then estimated at 16:36. The watcher was restarted.
+
+## 8. Next
 
 - **E2-lite:** 275 of 2,160 runs by 15:17. When it ends, its check, then its one read.
 - **M1 on Qwen3 8B:** when the SFT (4823495) ends, copy the adapter, `m1_build.py dpotasks --adapter`, then the DPO
