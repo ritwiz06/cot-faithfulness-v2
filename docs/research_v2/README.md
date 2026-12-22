@@ -13,6 +13,7 @@ unchanged.
 | [`prereg/`](prereg/) | One pre-registration per experiment, committed before its first run |
 | [`designs/`](designs/) | Method designs: prompts' structure, targets, training settings and unit-test plans |
 | [`results/`](results/) | Numbers-only summaries, figures and a short results note after each phase |
+| [`COMMIT_MAP.tsv`](COMMIT_MAP.tsv) | Each commit's old id (the team repo) and its new id (this repo, from Dec 22) |
 
 **Raw outputs never come here:** runs, replies, probes and checkpoints stay on Sol's scratch and in
 `cot-disclosure/results/research_v2/` (gitignored, refused by the pre-push hook).
