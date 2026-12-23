@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 11:30 MST, by Ritik.
+**Last updated:** 2026-12-23 11:40 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -567,6 +567,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       - **E2-lite's GSM8K exception:** the suggested reading (the model recomputes and resists) is not supported. On
         GSM8K, Thinking gives the wrong number in 68.1% of user runs and 65.0% of tool runs, though it solves 93.3%
         unhinted. Added to `results/e2lite_note.md` as description, from the same numbers.
+    - **11:38:25: DPO chunk 4 (4899240) ended** by its drain: 744 saved, 3,557 of 5,952 in all, 0 lost, 0 errors (0.675
+      GPU-hours). Its samples are longer (a mean 3,633 tokens against chunk 3's 2,270), so fewer fit. Copied.
+      **4907328,** DPO chunk 6, submitted 11:40:21, afterany on chunk 5 (4904911). 2,395 samples left, about 3 chunks.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

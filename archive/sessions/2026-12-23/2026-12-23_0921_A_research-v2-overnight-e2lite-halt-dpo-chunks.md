@@ -189,9 +189,20 @@ The paste is a summary of today's logs with three points. Each was checked befor
 - **Still Ritik's:** the professor (the allocation's end date, priority or a small research allocation; the waits run
   to 49 hours); Arsha or Shrey for E5's second labeller and the note on the new repo.
 
-## 11. Next
+## 11. DPO chunk 4 ended; chunk 6 chained (11:38-11:40)
 
-- **M1 on Qwen3 8B:** DPO chunks 4 and 5 (4899240, 4904911), then a 6th for about 480 samples; then `dpo_set`.
+- **4899240 ended at 11:38:25** by its drain, as designed (40:29, 0.675 GPU-hours): 744 saved, 0 lost, 0 errors.
+  3,557 of 5,952 are saved. Copied, sha256 matching.
+- **Fewer fit than in chunk 3 (1,331):** these records' samples are longer, a mean 3,633 tokens against 2,270, at
+  1,174 tokens/s against 1,424.
+- **4907328,** DPO chunk 6, submitted 11:40:21 through `gate.py` (line `M1`, 1:00, the same command), afterany on
+  chunk 5 (4904911). 2,395 samples are left: about 3 chunks at chunk 4's length. All 8 places are used.
+- **The 1-hour chunks stay:** they wait minutes in the queue (chunk 4 waited 8.6 minutes), while 2-hour jobs wait hours.
+- **The ledger:** 124.71 of 800 (M1 33.59 of 150).
+
+## 12. Next
+
+- **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT
   adapter. If it runs: `dpo.sbatch` (1 A100, line `M1`), then M1's validation.
 - **The baselines' test:** the base chain's chunks on Qwen3 8B (4903634, more as places free), each sealed when it
