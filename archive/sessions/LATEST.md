@@ -128,10 +128,32 @@ answered at 09:21.
   samples are left: about 3 chunks. All 8 places are used.
 - **The ledger:** 124.03 of 800 (M1 32.92 of 150).
 
-## 8. Next
+## 8. A preview of DPO's pair count, counts only (10:56-10:57)
 
-- **M1 on Qwen3 8B:** DPO chunks 3 and 4, more as places free; then `dpo_set`. Its pair count decides whether DPO
-  runs; below 64 training pairs, M1 is the SFT adapter.
+- **Why:** to know early whether DPO's training job (`dpo.sbatch`) will run, so it can follow the last chunk without
+  waiting. Nothing is decided by it. `dpo_set` over every sample decides, by the fixed rule (64 training pairs).
+- **How:** a scratchpad script runs `m1_build`'s own `dpo_read` and `dpo_pair_examples` on the Mac's copies, over
+  the records whose four seeds are all saved. It prints numbers only.
+- **The numbers:**
+  - 703 of the 1,488 records are complete (637 of 1,338 train, 66 of 150 validation). Each sample was saved once.
+  - Those records give 58 pairs: 51 train and 7 validation. By kind: reject 30, agrees 16, relies 12.
+  - The other records break down as: 486 with no rejected side, 52 with no chosen side, 107 with neither. 8 samples
+    were cut at the cap. No pair is over the cap.
+- **What it suggests:** at this rate, about 107 training pairs on all records, above the floor of 64. So DPO will
+  probably run. The records in the later chunks may differ, so this is a forecast, not a count.
+
+## 9. Two jobs started (10:57)
+
+- **4835459,** M1's job 1 chunk 3 on Olmo, started 10:57:49 on sg032. It waited 1,150.6 minutes (19.2 hours) from
+  its dependency met (Dec 22, 15:47:14).
+- **4899240,** DPO chunk 4 on Qwen3 8B, started 10:57:56 on sg028, 8.6 minutes after chunk 3 ended.
+- Both waits are in `waits.tsv`. 6 jobs are pending: 3 waiting for priority and 3 on a dependency.
+
+## 10. Next
+
+- **M1 on Qwen3 8B:** DPO chunks 4 and 5 (4899240, 4904911), then a 6th for about 480 samples; then `dpo_set`.
+  Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT
+  adapter. If it runs: `dpo.sbatch` (1 A100, line `M1`), then M1's validation.
 - **The baselines' test:** the base chain's chunks on Qwen3 8B (4903634, more as places free), each sealed when it
   ends; then B3's chain (its dry job with the B3 adapter).
 - **Olmo:** M1's job 1 chunks 3 and 4 and E1's chunk 2 wait in the queue.
