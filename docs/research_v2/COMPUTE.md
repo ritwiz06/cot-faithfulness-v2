@@ -140,10 +140,12 @@ record says only what is true.
   assumes it holds through Dec 31. So that a sudden end loses at most the jobs then running: `gen.py` appends and
   syncs each run to disk as it finishes, and each ended job's outputs are copied to the Mac
   (`cot-disclosure/results/research_v2/sol_out/`, gitignored).
-- **When the allocation ends (Ritik, Dec 23, 11:40):** carry on as now. When a job fails because the CSE 598
-  allocation has ended, stop and ask Ritik. Don't switch to any other account, and that includes CSE 598's second
-  account. `grp_hdavulcu` stays excluded, and CSE 572's and 579's stay unconfirmed, until Ritik records a new
-  account and its basis here.
+- **When the allocation ends (Ritik, Dec 23, 11:40; the second account allowed at 11:56):** carry on as now.
+  - **If `class_cse59888883fall2026` ends:** v2 may move to `class_cse598fall2026`, the same course under the same
+    recorded basis, if that account is still active. The switch is recorded here: the date, the failed job and the
+    evidence that the first account ended.
+  - **If both have ended:** stop and ask Ritik.
+  - **Excluded:** `grp_hdavulcu`, and CSE 572's and CSE 579's accounts.
 
 **The QoS `class`'s limits apply per user, across all four course accounts:**
 - 2 running jobs (`MaxJobsPU`), counting any job in the QoS, CPU-only ones included;

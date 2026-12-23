@@ -249,7 +249,22 @@ The paste gives two decisions, each with a guardrail, and a reply block to act o
 - **3. Authorship** (the paste's last point): Ritik asks Arsha and Shrey whether they want co-authorship or an
   acknowledgement, before submission. That is Ritik's to do.
 
-## 13. Next
+## 13. Ritik's corrections (11:56:44)
+
+- **1. The allocation.**
+  - **The new rule:** if `class_cse59888883fall2026` ends, v2 may move to `class_cse598fall2026` (the same course,
+    under the same recorded basis) if it is still active, and the switch is recorded in COMPUTE. If both have ended,
+    stop and ask. `grp_hdavulcu` and CSE 572/579 stay excluded.
+  - **This replaces section 12's strict reading.** It is updated in COMPUTE, `accounts.conf`'s header, STATE's
+    question 7 and the local memory.
+- **2. E5's split:** "halves" was loose wording.
+  - **Amendment 2** (11:56), before any sheet, label or run, restores §3's 40 development and 200 held-out rows, and
+    §6's ±0.08.
+  - **Everything else in amendment 1 stands.**
+  - **Updated:** PLAN's E5 row and STATE.
+- **3. Authorship:** not needed now. It is STATE's open question 31, to settle before any submission.
+
+## 14. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT

@@ -139,3 +139,13 @@ is no second human labeller.**
   - the labels (§2);
   - the sheet, its blinding and its local-only rule (§3, apart from the split);
   - the order (§7).
+
+**2. Dec 23, 11:56 MST, before any E5 sheet, label or run: the split goes back to §3's 40 development rows and 200
+held-out rows. On Ritik's correction (Dec 23, 11:56): "halves" in amendment 1 was loose wording.**
+
+- **The development rows:** §3's first 40 by seed. Ritik labels them first. The rubric and each judge's prompt may
+  change on these rows only (amendment 1's rule).
+- **The held-out rows:** the other 200. The freeze, each judge's single run and the kappas computed once are as in
+  amendment 1.
+- **Sample size:** §6 again, about ±0.08 for a kappa near 0.7 at 200 rows.
+- **Nothing else in amendment 1 changes.**
