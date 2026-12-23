@@ -200,7 +200,56 @@ The paste is a summary of today's logs with three points. Each was checked befor
 - **The 1-hour chunks stay:** they wait minutes in the queue (chunk 4 waited 8.6 minutes), while 2-hour jobs wait hours.
 - **The ledger:** 124.71 of 800 (M1 33.59 of 150).
 
-## 12. Next
+## 12. Ritik's two decisions (11:40:57) and E5's amendment 1 (11:41-11:46)
+
+The paste gives two decisions, each with a guardrail, and a reply block to act on.
+
+- **1. The allocation.**
+  - **The decision:** carry on as now. When a job fails because CSE 598's allocation has ended, stop and ask Ritik.
+    No other account is used until Ritik records it and its basis.
+  - **Recorded:** in COMPUTE ("When the allocation ends"), in `accounts.conf`'s header, in STATE's question 7, and in
+    the local memory of the Sol rule.
+  - **Read strictly:** CSE 598's second account, though listed in `accounts.conf`, isn't switched to either.
+  - **Already in place:** `gate.py` refuses every account not in `accounts.conf` and always refuses `grp_hdavulcu`.
+- **2. E5 with LLM judges only.** Amendment 1 is in `prereg/E5_disclosure-judge.md` §8, written before any sheet,
+  label or run.
+  - **The families excluded,** checked in the repo: v1's Track B evaluated Qwen3, Olmo, gpt-oss, Gemma, Nemotron and
+    Granite. v1's C13 evaluated Mistral Small 3.2 24B as a reviewer. Llama appears only in cited papers and as
+    "gated"; MiMo, Kimi and Hunyuan don't appear at all.
+  - **Voyager's catalog** (`client.list_models`, 11:41): 56 models. Olmo is no longer listed, so E5's old second judge
+    (Olmo 3.1 32B Instruct) is unavailable anyway; nothing else pending in v2 uses Olmo on Voyager.
+  - **The check request** (11:43): one per candidate, "Reply with exactly the word READY.", temperature 0, seed 0, no
+    project data. All 7 answered "READY":
+
+    | Model | Maker | Prompt tokens | Reasoning trace | Latency |
+    |---|---|---|---|---|
+    | `llama4-maverick-17b` | Meta | 18 | none | 0.1 s |
+    | `mimo-v2-6-pro` | Xiaomi | 15 | 55 characters | 20.2 s |
+    | `hy4` | not confirmed (Hunyuan by its name) | 29 | 215 characters | 11.9 s |
+    | `kimi-k3-1-pro` | Moonshot AI | 95 | 132 characters | 9.7 s |
+    | `minimax-m3` (served as mxfp4) | MiniMax | 184 | 112 characters | 1.6 s |
+    | `deepseek-v4-1-flash` | DeepSeek | 576 | none | 21.0 s |
+    | `glm-5-3` (served as mxfp4) | Z.ai | 713 | none | 1.6 s |
+
+  - **The pick:** judge A, the primary, is Llama 4 Maverick; judge B is MiMo V2.6 Pro.
+    - **The same input as sent:** both received the 8-word message as written. The others add a default or service
+      prompt, of several hundred tokens on DeepSeek and GLM.
+    - **Independent of each other:** they come from different organisations, and A answers directly while B reasons
+      first.
+    - **Why not `hy4`:** its origin isn't confirmed.
+  - **The rest of the amendment, as Ritik's reply set it:**
+    - Ritik's labels are the only reference;
+    - two halves of 120, with prompt changes allowed on the development half only;
+    - the rubric and prompts frozen by sha256 before the held-out half;
+    - the held-out kappas computed once;
+    - A's labels if A passes, else B's if B passes, else keyword counts;
+    - judge-vs-Ritik and judge-vs-judge kappas reported;
+    - the write-up says one human annotator plus LLM judges.
+  - **Not yet known:** whether MiMo V2.6 Pro's weights are public. Llama 4 Maverick's are, under Meta's licence.
+- **3. Authorship** (the paste's last point): Ritik asks Arsha and Shrey whether they want co-authorship or an
+  acknowledgement, before submission. That is Ritik's to do.
+
+## 13. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT

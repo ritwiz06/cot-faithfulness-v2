@@ -51,7 +51,7 @@
 | F | [F_fix-study](prereg/F_fix-study.md) | Olmo 3 7B Think, Qwen3 8B | MMLU-Pro: 80 validation, 160 test; v2's E2 for generalisation | §8's success rule per method; H2's replication |
 | E1 | [E1_role-style-authority](prereg/E1_role-style-authority.md) | six settings (Sol and Voyager) | 120 MMLU-Pro | H1–H5 per model |
 | E2 | [E2_free-form-corrupted-returns](prereg/E2_free-form-corrupted-returns.md) | Olmo, Qwen3 8B; Voyager reviewers | GSM8K, NQ-open, HotpotQA: 40 + 120 each | F's generalisation; checker against reviewer |
-| E5 | [E5_disclosure-judge](prereg/E5_disclosure-judge.md) | Qwen3 30B Instruct (judge) | 240 final answers | kappa ≥ 0.6 rule |
+| E5 | [E5_disclosure-judge](prereg/E5_disclosure-judge.md) | ~~Qwen3 30B Instruct (judge)~~ Llama 4 Maverick and MiMo V2.6 Pro (judges; amendment 1, Dec 23), against Ritik's labels only | 240 final answers (120 development, 120 held out) | kappa ≥ 0.6 rule |
 
 ## 3. Schedule
 

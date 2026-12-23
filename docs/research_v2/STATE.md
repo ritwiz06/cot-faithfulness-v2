@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 11:40 MST, by Ritik.
+**Last updated:** 2026-12-23 11:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -570,6 +570,15 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **11:38:25: DPO chunk 4 (4899240) ended** by its drain: 744 saved, 3,557 of 5,952 in all, 0 lost, 0 errors (0.675
       GPU-hours). Its samples are longer (a mean 3,633 tokens against chunk 3's 2,270), so fewer fit. Copied.
       **4907328,** DPO chunk 6, submitted 11:40:21, afterany on chunk 5 (4904911). 2,395 samples left, about 3 chunks.
+    - **11:40:57: Ritik's two decisions.**
+      - **The allocation:** carry on. If a job fails because CSE 598's allocation has ended, stop and ask; switch to no
+        other account (COMPUTE, `accounts.conf`).
+      - **E5:** no second human labeller.
+        - Amendment 1 (11:45), before any sheet, label or run: two LLM judges from families the study doesn't
+          evaluate, Llama 4 Maverick (primary) and MiMo V2.6 Pro.
+        - These two were chosen from Voyager's catalog: they get the request exactly as sent, and they come from
+          different organisations.
+        - Olmo has left Voyager's catalog, so §4's old second judge was gone anyway.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1424,6 +1433,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
    (E5 §7; about Dec 17-20). E5 §4 allows an AI model (kappas then human-against-AI, as in v1), and the judge's pass
    rests on its kappa with Ritik alone (§5). A draft note asking Arsha was given to Ritik on Dec 14 (the 1531 log).
    **Dec 22 (Ritik):** Ritik asks Arsha or Shrey this week.
+   **Answered Dec 23, 11:40 (Ritik): no second human labeller** (Arsha and Shrey aren't continuing). E5's amendment 1
+   (11:45): Ritik's labels are the only reference, two judges from families the study doesn't evaluate (Llama 4
+   Maverick, MiMo V2.6 Pro), a development half and a held-out half of 120 each, kappa ≥ 0.6. Until a judge passes,
+   disclosure stays keyword counts.
 5. ~~**Later, for Gemma 4 (gated):** `huggingface-cli login` on Sol.~~ Not needed: Gemma 4 is already cached on Sol
    (E1's amendment 2).
 6. ~~**v1's feeder is still ticking.**~~ Stopped Dec 13, 17:43, on Ritik's order. The scrontab entry (since Nov 4) runs `sol_feeder.py --once` every 5 minutes on
@@ -1439,6 +1452,8 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
    A draft email to the instructor was given to Ritik on Dec 14 (the 1531 log).
    **Dec 22 (Ritik):** Ritik asks the professor whether the allocation lasts into January, and whether priority or a
    small research allocation is possible for the final test.
+   **Dec 23, 11:40 (Ritik): carry on as now.** When a job fails because the allocation has ended: stop and ask Ritik.
+   No other account is used (CSE 598's second included) until Ritik records it and its basis in COMPUTE.md.
 8. ~~**Pending jobs beyond the 2**~~ (Dec 13). **Answered Dec 14: yes.** Up to 4 v2 jobs submitted, at most 2 running,
    always through `gate.py`, with every queued job's GPU-hours counted against the budget and its method's cap before
    it is submitted; each model's next job chained with `--dependency=afterany:<jobid>`. Done in e5b3926 (`gate.py`,
@@ -1742,4 +1757,4 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 | F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: jobs 1 and 2 passed, its training set assembled, SFT queued (4823495); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; Olmo's job 1 chunk 1 done (989 of 5,948) and chunk 2 queued; M3b's and M3c's code and dry-run files ready; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo), its jobs waiting for places |
 | E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
-| E5 | the disclosure judge against Ritik's labels and a second labeller | pre-registered Dec 13; needs question 4 (labeller 2); no run |
+| E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro, 120 development and 120 held-out rows; no sheet, label or run yet |
