@@ -82,11 +82,30 @@ answered at 09:21.
 - **COMPUTE:** a new line, `Btest`, for the baselines' test (counted in the 800, no 150 of its own).
 - The waits, STATE, this log, DAILY, INDEX, LATEST, TODO D23, STATUS and the Gantt.
 
-## 5. Next
+## 5. The test's first dry job passed and was sealed (10:12-10:24)
+
+- **10:12:04:** DPO chunk 3 (4899235) and the test dry job (4899252) started, after waits of 46.5 and 46.1 minutes.
+- **10:22:56: 4899252 ended,** exit 0, after 10:52 (0.181 GPU-hours):
+  - 180 of 180 saved, 0 lost, 0 errors; the engine ready 92 s after start; 1,384 tokens/s.
+  - **`GEN_CHECK` passed:** each run saved once, prompts and tokens the Mac's, all "stop", 0 model calls.
+  - Copied (7 files), sha256 matching.
+- **Sealed at once** (`f_seal.py seal --job 4899252`): the 4 `ftest-` files moved to `results/research_v2/sealed/f_test/`,
+  made read-only, and recorded in `research_v2/sol/f_test_seal.tsv` (names, bytes, sha256, job). `f_seal.py check`: 4
+  sealed, 0 problems; verdicts still missing for M1 on both models and M3b on Olmo, so the reader stays closed.
+- **Looked at:** only the job's state, its summary and its check's counts. No answer was parsed.
+- **4903634,** the base chain's chunk 1 on Qwen3 8B, submitted 10:24:23 through `gate.py` (line `Btest`):
+  - B0, B1, blind and B6's full files (5,760 runs, the dry job's 180 among them, which `gen.py` skips);
+  - 1 A100, 2:00, drain 30; out `out/ftest`;
+  - chained afterok on 4899252, which passed.
+  - At the dry job's 4,149 tokens a run, about 23 million tokens are left: about 5 GPU-hours, in 2-hour chunks.
+  All 8 places are used.
+- **The ledger:** 123.41 of 800 (`Btest` 0.181).
+
+## 6. Next
 
 - **E2-lite:** when its 1,042 runs end, `--check`, then its one read (`--read --json`).
 - **M1 on Qwen3 8B:** DPO chunks 3 and 4, more as places free; then `dpo_set`. Its pair count decides whether DPO
   runs; below 64 training pairs, M1 is the SFT adapter.
-- **The baselines' test:** when 4899252 ends, copy it, seal it, read its check's counts; then the full files in
-  2-hour chunks, afterok.
+- **The baselines' test:** the base chain's chunks on Qwen3 8B (4903634, more as places free), each sealed when it
+  ends; then B3's chain (its dry job with the B3 adapter).
 - **Olmo:** M1's job 1 chunks 3 and 4 and E1's chunk 2 wait in the queue.

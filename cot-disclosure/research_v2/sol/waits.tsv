@@ -70,3 +70,5 @@ job_id	gpus	submit	start	wait_min	note
 4842469	1	2026-12-22T15:34:59	2026-12-22T15:43:58	8.98	v2-gen-m1dpodry-qwen3-8b, limit 1 h
 4843096	1	2026-12-22T15:56:23	2026-12-22T21:45:26	349.05	v2-gen-m1dpo-qwen3-8b chunk 1, chained after 4842469 (afterok): the wait from its dependency met, not from submit (15:49:11); limit 2 h, 1 h from Dec 22 16:19:06 (started 5.4 h after that)
 4843417	1	2026-12-22T22:30:45	2026-12-23T01:09:20	158.58	v2-gen-m1dpo-qwen3-8b chunk 2, chained after 4843096 (afterany): the wait from its dependency met, not from submit (15:59:41); limit 1 h
+4899235	1	2026-12-23T09:25:37	2026-12-23T10:12:04	46.45	v2-gen-m1dpo-qwen3-8b chunk 3, limit 1 h
+4899252	1	2026-12-23T09:26:01	2026-12-23T10:12:04	46.05	v2-gen-ftest-qwen3-8b, the baselines' test dry job, limit 1 h

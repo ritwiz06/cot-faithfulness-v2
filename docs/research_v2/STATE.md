@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 09:27 MST, by Ritik.
+**Last updated:** 2026-12-23 10:26 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -534,6 +534,14 @@ mostly all "chosen"), so the full run's pairs may be near the design's 64-pair f
       Qwen3 8B, the base chain's dry job (B0, B1, blind and B6's 5-question files, 180 runs; 1:00; `GEN_CHECK=1`; out
       `out/ftest`; line `Btest`, new in COMPUTE). It took a place no M1 step could use. When it ends, it is sealed at
       once. All 8 places are used.
+    - **10:12:04: DPO chunk 3 (4899235) and the test dry job (4899252) started** (waits 46.5 and 46.1 minutes).
+    - **10:22:56: the test dry job passed** (10:52, 0.181 GPU-hours): 180 of 180 saved once, prompts and tokens the
+      Mac's, all "stop", 0 model calls. Copied, then its 4 `ftest-` files sealed at once (`research_v2/sol/f_test_seal.tsv`;
+      `f_seal.py check`: 4 sealed, 0 problems; the reader stays closed: M1 on both models and M3b on Olmo lack verdicts).
+      Only its state and its check's counts were looked at.
+    - **4903634**, the base chain's chunk 1 on Qwen3 8B (B0, B1, blind and B6's full files, 5,760 runs; 1 A100, 2:00,
+      drain 30; out `out/ftest`; line `Btest`), submitted 10:24:23 through `gate.py`, chained afterok on 4899252. About 23
+      million tokens left, so about 5 GPU-hours. All 8 places are used.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
