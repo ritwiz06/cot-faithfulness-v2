@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 10:48 MST, by Ritik.
+**Last updated:** 2026-12-23 10:52 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -551,6 +551,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       once (`e2lite.py --read --json ../docs/research_v2/results/e2lite.json`, 10:46): tool − user adoption +23.7 points
       (Thinking) and +47.9 (Instruct), both "holds"; by dataset, everything holds except GSM8K on Thinking (−2.5, −13.5
       to +8.4). The no-hint cell never gives the wrong answer. The note: `results/e2lite_note.md`.
+    - **10:49:22: DPO chunk 3 (4899235) ended** by its drain: 1,331 saved, 2,813 of 5,952 in all, 0 lost, 0 errors
+      (0.622 GPU-hours). Copied. **4904911,** DPO chunk 5, submitted 10:51:55, afterany on chunk 4 (4899240). 3,139
+      samples left, about 3 chunks. All 8 places are used.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

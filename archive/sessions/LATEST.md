@@ -120,7 +120,15 @@ answered at 09:21.
 - **The note:** [`results/e2lite_note.md`](../../docs/research_v2/results/e2lite_note.md). E1's role effect reaches
   free-form answers, about as large as in E1 (17 and 50 points). Exploratory, beside E1.
 
-## 7. Next
+## 7. DPO chunk 3 ended; chunk 5 chained (10:49-10:52)
+
+- **4899235 ended at 10:49:22** by its drain, as designed (37:18, 0.622 GPU-hours): 1,331 saved, 0 lost, 0 errors,
+  1,424 tokens/s, a mean 2,270 tokens a sample. 2,813 of 5,952 are saved. Copied, sha256 matching.
+- **4904911,** DPO chunk 5, submitted 10:51:55 through `gate.py` (line `M1`), afterany on chunk 4 (4899240). 3,139
+  samples are left: about 3 chunks. All 8 places are used.
+- **The ledger:** 124.03 of 800 (M1 32.92 of 150).
+
+## 8. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 3 and 4, more as places free; then `dpo_set`. Its pair count decides whether DPO
   runs; below 64 training pairs, M1 is the SFT adapter.
