@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-22 16:16 MST, by Ritik.
+**Last updated:** 2026-12-23 09:27 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -227,6 +227,11 @@ ledger (M1 30.65 of 150).**
 chained chunks (4843096, 4843417). On the dry run's 15 records, 1 forms a DPO pair (the SFT model's samples are
 mostly all "chosen"), so the full run's pairs may be near the design's 64-pair floor. 117.82 of 800 in the ledger (M1
 30.86).**
+**Dec 23, 09:27: overnight this Mac was asleep or offline from about 16:20. E2-lite's canary halted it at 06:13
+(Thinking complete, 1,080 runs; Instruct 38); the canary passed again at 09:24 and it resumed. E1 on Olmo's chunk 1
+"failed" only by its own `GEN_CHECK` (474 of 3,000 saved, 0 errors). The DPO samples' chunks 1 and 2 ran (1,482 of
+5,952). Submitted: DPO chunks 3 and 4 and the baselines' test dry job on Qwen3 8B (line `Btest`). 123.23 of 800 (M1
+32.30).**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -510,6 +515,25 @@ mostly all "chosen"), so the full run's pairs may be near the design's 64-pair f
         pairs below which DPO isn't run and M1 is the SFT adapter. 15 records say little; `dpo_set` will count.
     - **4843417**, the full run's chunk 2, submitted 15:59:41 through `gate.py`, chained afterany on 4843096. All 8
       places are used.
+    - **16:19:06: both DPO chunks shortened to 1:00** (`scontrol update`, age kept; question 28's 1-2 hour chunks):
+      `squeue --start` had given Dec 25 for the 2-hour ones, and the 1-hour dry run had started after 9 minutes. A DPO
+      sample is short, and `gen.py` ends a job once the drain empties it, so a 1-hour chunk wastes little: about 6
+      chunks in all, chained as places free. Olmo's chunks stay at 2:00 (its pass 1 samples average 16,675 tokens).
+  - **Dec 23 (09:21-09:27; the 0921 log):**
+    - **E2-lite halted at 06:13:21** by its canary (Voyager unreachable 30 minutes). The cause was this Mac, asleep or
+      offline from about 16:20 (the canary's tries came 45-95 minutes apart; Sol was unreachable from the Mac too).
+      Thinking is complete (1,080 of 1,080, 1,079 answered); Instruct has 38 and 1 error row. The long Instruct
+      replies (GSM8K user cell, 4,769 tokens) match the dry run's (5,811). The canary passed on both models at 09:24,
+      `logs/voyager_halted` was moved to the scratchpad, and the run resumed: 1,042 left.
+    - **E1 on Olmo, chunk 1 (4677875), exit 1** only by its own `GEN_CHECK` (set Dec 19), which a chunk with runs left
+      fails: 349 saved (474 of 3,000), 35 lost in flight, 0 errors, 0 prompt or token differences. 4835464 (E1) and
+      4835465 (B4) carry `GEN_CHECK=1` too and will "fail" the same way until one ends its run.
+    - **The DPO samples' chunks 1 and 2** (4843096, 4843417) ended by their drains: 1,482 of 5,952, 0 lost, 0 errors.
+      About 12 million tokens left.
+    - **Submitted through `gate.py`:** DPO chunks 3 and 4 (4899235, 4899240; 1:00) and 4899252, the baselines' test on
+      Qwen3 8B, the base chain's dry job (B0, B1, blind and B6's 5-question files, 180 runs; 1:00; `GEN_CHECK=1`; out
+      `out/ftest`; line `Btest`, new in COMPUTE). It took a place no M1 step could use. When it ends, it is sealed at
+      once. All 8 places are used.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

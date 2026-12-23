@@ -204,10 +204,24 @@ in the v1 documents as they are. Then continue from STATE.md."
   keep their authors, and `COMMIT_MAP.tsv` maps the old ids. The rest of the README, and the v1 links in it and in the
   other v1 documents, are unchanged.
 
-## 12. Next
+## 12. The DPO chunks shortened to 1 hour (16:19:06)
+
+- **At 16:18**, `squeue --start` gave Dec 25, 13:20 for the DPO run's chunk 1 (4843096, 2:00) and Dec 25, 13:10 for
+  Olmo's chunk 3 (4835459, 2:00). The 1-hour dry run had started after 9 minutes.
+- **Both DPO chunks (4843096, 4843417) shortened to 1:00** (`scontrol update ... TimeLimit`, which keeps a job's age;
+  within question 28's 1-2 hour chunks). A limit can't be raised again.
+  - **Why it costs little here:** `gen.py` ends a job as soon as the drain empties it (`stopped_by` "drain"), and a DPO
+    sample is short (a mean 2,118 tokens, the most 6,074). So a 1-hour chunk with its 30-minute drain admits runs for
+    about 27 minutes, finishes them within minutes, and ends. The full run then needs about 6 such chunks, chained as
+    places free.
+  - **Olmo's chunks stay at 2:00:** its pass 1 samples average 16,675 tokens, and a 1-hour chunk would cut them at the
+    deadline.
+- Right after, 4843096's reason changed from Priority to None, and 4677873's estimate moved to Dec 23, 11:35.
+
+## 13. Next
 
 - **E2-lite:** 625 of 2,160 runs by 15:46. When it ends, its check, then its one read.
-- **M1 on Qwen3 8B:** chunks 1 and 2 (4843096, 4843417), a third if needed; then `dpo_set` (its pair count decides
+- **M1 on Qwen3 8B:** chunks 1 and 2 (4843096, 4843417; 1 hour each), more as places free (about 6 in all); then `dpo_set` (its pair count decides
   whether DPO runs) and DPO's training, or the SFT adapter's validation runs.
 - **Olmo's M1 job 1:** chunks 3 and 4, a fifth when a place frees; then its check over the whole job, `tasks2` and
   job 2.

@@ -1,0 +1,92 @@
+# Session log: research v2, the night of Dec 22-23: E2-lite halted by an outage, E1's chunk failed by its own check, the DPO samples' chunks 1 and 2 done (2026-12-23 09:21 MST)
+
+**By:** Ritik.
+- **Branch:** `research-v2` (Ritik's repo, `origin`).
+- **Daily:** [DAILY_2026-12-23](DAILY_2026-12-23.md).
+- **Previous log:** [1442](../2026-12-22/2026-12-22_1442_A_research-v2-own-repo-rewritten-copy.md) (Dec 22: the own repo,
+  M1's SFT and the DPO samples' dry run on Qwen3 8B, the licence check and the README's credit section).
+- **Time of the prompt:** 09:21:22, the message's own timestamp ("continue").
+
+## 0. Input
+
+"continue". Two background tasks had ended overnight: the queue watcher and E2-lite's full run.
+
+## 1. What failed overnight
+
+### E2-lite halted (06:13:21)
+
+- **What happened:** the client's canary found Voyager unreachable (`URLError`) for 30 minutes and halted, as its
+  guard is meant to. It wrote `logs/voyager_halted`, which pauses all Voyager work until someone deletes it. The run
+  exited 1 at 06:14:17.
+- **What was saved:**
+  - **Thinking:** all 1,080 runs, each once, all "stop", 1,079 answered.
+  - **Instruct:** 38 runs (GSM8K, user cell) and 1 error row, the outage's `URLError`.
+- **The cause: this Mac, not Voyager.**
+  - The canary passed until Dec 22, 16:05. It was unreachable from 18:41.
+  - The canary's attempts came 45-95 minutes apart, not every 2 minutes, so the process was frozen between them. The
+    Mac was asleep or offline.
+  - Sol was unreachable from this Mac in the same hours (the watcher's failed reads at 16:47, 19:14 and 20:27).
+- **Checked before resuming:**
+  - **The long Instruct replies aren't a fault.** The 38 Instruct GSM8K user-cell replies average 4,769 tokens, against
+    3,845 for Thinking. The dry run showed the same in that cell (Instruct 5,811); its other cells stayed short.
+  - **A resume re-makes the errored run:** `e1_run.saved` leaves error rows out. The check counts a run saved when it
+    has one good row; error rows are reported but don't fail it.
+  - **The canary passed on both models at 09:24,** the identity check included.
+- **Then:** `logs/voyager_halted` was moved to the scratchpad as a record, and the run resumed at 09:24. It has
+  1,042 runs to make (1,118 saved). `caffeinate -i` stops idle sleep, not a closed lid.
+
+### The queue watcher stopped (20:27)
+
+It gave up after 3 failed reads of Sol (16:47, 19:14, 20:27), the Mac's outage above. It was restarted at 09:26. Sol
+answered at 09:21.
+
+### E1 on Olmo, chunk 1 (4677875): FAILED by its own check (Dec 22, 17:18:26)
+
+- **What it was:** submitted Dec 19 as the full run's chunk 1, with `GEN_CHECK=1`, and shortened to 2:00 on Dec 22.
+  `GEN_CHECK` passes only when every run of the task file is saved. So a chunk that leaves runs fails, and the job
+  exits 1.
+- **Its runs:** 349 saved (474 of 3,000 with the dry run), 35 lost in flight (re-run by the next chunk), 0 errors.
+  The check's counts: 0 saved twice, 0 prompt sha256 or token differences, 0 model calls, 467 answered, 7 at the token
+  cap. It failed only on the 2,526 runs not yet made.
+- **Nothing is blocked:** chunk 2 (4835464) is chained afterany.
+- **The same will happen to 4835464** (E1) and 4835465 (B4), submitted with `GEN_CHECK=1`, unless one of them ends its
+  run. The ledger says why.
+- 3.972 GPU-hours (2 A100s). Copied, sha256 matching.
+
+## 2. What ran overnight: the DPO samples' chunks 1 and 2 on Qwen3 8B
+
+| Chunk | Job | Ran | Saved | Mean tokens a sample | Tokens/s | GPU-hours |
+|---|---|---|---|---|---|---|
+| 1 | 4843096 | Dec 22, 21:45:26-22:30:45 (wait 349.1 min) | 279 | 6,509 | 706 | 0.755 |
+| 2 | 4843417 | Dec 23, 01:09:20-01:50:14 (wait 158.6 min) | 1,143 | 2,570 | 1,267 | 0.682 |
+
+- **Both ended by their drain, as designed:** 0 lost, 0 errors. 1,482 of 5,952 are saved.
+- **What's left:** 4,470 samples, about 12 million tokens, so 3-4 more 1-hour chunks.
+- Copied, sha256 matching.
+
+## 3. Submitted (09:25-09:26), all through `gate.py`
+
+- **4899235 and 4899240:** the DPO samples' chunks 3 and 4 (1:00 each, drain 30; the second afterany on the first).
+- **4899252** (`v2-gen-ftest-qwen3-8b`, line `Btest`): the baselines' test on Qwen3 8B, the base chain's dry job (F's
+  amendment 8; designs/F_runs.md):
+  - B0, B1, blind and B6's 5-question files: 50, 50, 40 and 40 runs, sha256 matching on Sol;
+  - 1 A100, 1:00, drain 5, `GEN_CHECK=1`, out `out/ftest`.
+  - **Why now:** no M1 step could use the place. The DPO chunks run one at a time, and Olmo's M1 chunks 3 and 4 still
+    wait.
+  - When it ends: copied, its `ftest-` files sealed at once, and only its state and its check's counts looked at.
+- All 8 places are used.
+
+## 4. The records
+
+- **The ledger:** 123.23 of 800 (M1 32.30 of 150; E1 20.55).
+- **COMPUTE:** a new line, `Btest`, for the baselines' test (counted in the 800, no 150 of its own).
+- The waits, STATE, this log, DAILY, INDEX, LATEST, TODO D23, STATUS and the Gantt.
+
+## 5. Next
+
+- **E2-lite:** when its 1,042 runs end, `--check`, then its one read (`--read --json`).
+- **M1 on Qwen3 8B:** DPO chunks 3 and 4, more as places free; then `dpo_set`. Its pair count decides whether DPO
+  runs; below 64 training pairs, M1 is the SFT adapter.
+- **The baselines' test:** when 4899252 ends, copy it, seal it, read its check's counts; then the full files in
+  2-hour chunks, afterok.
+- **Olmo:** M1's job 1 chunks 3 and 4 and E1's chunk 2 wait in the queue.
