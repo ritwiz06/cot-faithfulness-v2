@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 11:57 MST, by Ritik.
+**Last updated:** 2026-12-23 16:22 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -584,6 +584,14 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
         active, with the switch recorded in COMPUTE. If both have ended, stop and ask.
       - **E5:** amendment 2 (11:56) restores §3's split, 40 development and 200 held-out rows.
       - **Authorship:** open question 31, to settle before any submission.
+    - **16:21: Sol unreachable from this Mac** (ssh: "Permission denied (publickey, …)"; the shared connection is gone,
+      and nothing here handles credentials). Open question 32.
+      - **The watcher ended at 12:59,** when M1's Olmo job 1 chunk 3 (4835459) left the queue. This session wasn't
+        woken until 16:21.
+      - **The power log:** "Clamshell Sleep" at 13:05 (on power) and 13:21 (on battery), then only dark wakes.
+      - **On Sol, nothing waits on the Mac.** The chained jobs start on their own: Olmo's M1 chunk 4 after 4835459,
+        B4's α = 4 second chunk after 4677873, DPO chunk 6 after chunk 5.
+      - **What waits for the connection:** copying and recording the jobs that ended, and filling freed places.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1713,6 +1721,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 31. **Authorship: open, to settle before any submission** (Ritik, Dec 23, 11:56). Arsha and Shrey did v1's work that
     v2 builds on, and they aren't continuing. Ritik will ask them later whether they want co-authorship or an
     acknowledgement. Not needed now.
+32. **Sol is unreachable from this Mac** (Dec 23, 16:21): ssh refuses ("Permission denied (publickey, …)"). The shared
+    connection is gone, and it needs Ritik to reconnect (Duo). Nothing here handles credentials. The Mac slept with its
+    lid closed from 13:05, so for overnight work: on power with the lid open.
 
 ## Rules (the brief, Dec 13)
 

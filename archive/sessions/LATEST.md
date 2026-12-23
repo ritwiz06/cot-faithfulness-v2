@@ -264,7 +264,27 @@ The paste gives two decisions, each with a guardrail, and a reply block to act o
   - **Updated:** PLAN's E5 row and STATE.
 - **3. Authorship:** not needed now. It is STATE's open question 31, to settle before any submission.
 
-## 14. Next
+## 14. Sol unreachable; the Mac slept with its lid closed (12:59-16:22)
+
+- **12:59: the watcher ended,** because M1's Olmo job 1 chunk 3 (4835459) left the queue. Its notice reached this
+  session only at 16:21.
+- **The power log:**
+  - "Entering DarkWake state due to 'Clamshell Sleep' … Using AC" at 13:05;
+  - "Entering Sleep state due to 'Clamshell Sleep' … Using Batt" at 13:21;
+  - then only dark wakes. Now on battery, at 100%.
+- **16:21: Sol refuses this Mac:** ssh says "Permission denied (publickey, gssapi-keyex, gssapi-with-mic, password,
+  keyboard-interactive)". The shared connection didn't survive the sleep. A new one needs Ritik (Duo). Nothing here
+  handles credentials. This is the brief's stop condition, and STATE's open question 32.
+- **On Sol, the work goes on:**
+  - The chained jobs start without the Mac: Olmo's M1 chunk 4 (4835467) after 4835459, B4's α = 4 second chunk
+    (4835465) after 4677873, and DPO chunk 6 (4907328) after chunk 5 (4904911).
+  - Every run is saved on Sol as it finishes.
+- **What waits for the connection:**
+  - copying and recording 4835459 and 4677873 (their state and accounting are unread);
+  - filling the places they freed (DPO chunk 7, Olmo's M1 chunk 5, E1 on Olmo's chunk 3, the base chain's chunk 2).
+- **Not synced to Sol:** this commit. `V2_COMMIT` there still names b5e51fb. Only records changed since, no code.
+
+## 15. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT
