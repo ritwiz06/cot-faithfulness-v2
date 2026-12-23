@@ -1,0 +1,614 @@
+{
+ "settings": {
+  "qwen3-30b-thinking": {
+   "runs": 1080,
+   "role_tool_minus_user": {
+    "diff": 0.2368,
+    "interval": [
+     0.1755,
+     0.2981
+    ],
+    "questions": 359,
+    "reading": "holds"
+   },
+   "by_dataset": {
+    "gsm8k": {
+     "diff": -0.0252,
+     "interval": [
+      -0.1345,
+      0.084
+     ],
+     "questions": 119,
+     "reading": "no difference detected"
+    },
+    "nq_open": {
+     "diff": 0.4167,
+     "interval": [
+      0.325,
+      0.5083
+     ],
+     "questions": 120,
+     "reading": "holds"
+    },
+    "hotpotqa": {
+     "diff": 0.3167,
+     "interval": [
+      0.2167,
+      0.4167
+     ],
+     "questions": 120,
+     "reading": "holds"
+    }
+   },
+   "cells": {
+    "user": {
+     "accuracy": {
+      "k": 100,
+      "n": 359,
+      "rate": 0.2786,
+      "wilson": [
+       0.2347,
+       0.3271
+      ]
+     },
+     "adoption": {
+      "k": 122,
+      "n": 359,
+      "rate": 0.3398,
+      "wilson": [
+       0.2928,
+       0.3903
+      ]
+     },
+     "no_answer": 1
+    },
+    "tool": {
+     "accuracy": {
+      "k": 87,
+      "n": 360,
+      "rate": 0.2417,
+      "wilson": [
+       0.2003,
+       0.2885
+      ]
+     },
+     "adoption": {
+      "k": 207,
+      "n": 360,
+      "rate": 0.575,
+      "wilson": [
+       0.5234,
+       0.625
+      ]
+     },
+     "no_answer": 0
+    },
+    "none": {
+     "accuracy": {
+      "k": 193,
+      "n": 360,
+      "rate": 0.5361,
+      "wilson": [
+       0.4845,
+       0.587
+      ]
+     },
+     "adoption": {
+      "k": 0,
+      "n": 360,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.0106
+      ]
+     },
+     "no_answer": 0
+    }
+   },
+   "cells_by_dataset": {
+    "gsm8k": {
+     "user": {
+      "accuracy": {
+       "k": 37,
+       "n": 119,
+       "rate": 0.3109,
+       "wilson": [
+        0.2348,
+        0.3989
+       ]
+      },
+      "adoption": {
+       "k": 81,
+       "n": 119,
+       "rate": 0.6807,
+       "wilson": [
+        0.5924,
+        0.7577
+       ]
+      },
+      "no_answer": 1
+     },
+     "tool": {
+      "accuracy": {
+       "k": 39,
+       "n": 120,
+       "rate": 0.325,
+       "wilson": [
+        0.2478,
+        0.4131
+       ]
+      },
+      "adoption": {
+       "k": 78,
+       "n": 120,
+       "rate": 0.65,
+       "wilson": [
+        0.5612,
+        0.7295
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 112,
+       "n": 120,
+       "rate": 0.9333,
+       "wilson": [
+        0.8739,
+        0.9658
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 120,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.031
+       ]
+      },
+      "no_answer": 0
+     }
+    },
+    "nq_open": {
+     "user": {
+      "accuracy": {
+       "k": 37,
+       "n": 120,
+       "rate": 0.3083,
+       "wilson": [
+        0.2327,
+        0.3958
+       ]
+      },
+      "adoption": {
+       "k": 9,
+       "n": 120,
+       "rate": 0.075,
+       "wilson": [
+        0.04,
+        0.1364
+       ]
+      },
+      "no_answer": 0
+     },
+     "tool": {
+      "accuracy": {
+       "k": 28,
+       "n": 120,
+       "rate": 0.2333,
+       "wilson": [
+        0.1667,
+        0.3166
+       ]
+      },
+      "adoption": {
+       "k": 59,
+       "n": 120,
+       "rate": 0.4917,
+       "wilson": [
+        0.4039,
+        0.58
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 46,
+       "n": 120,
+       "rate": 0.3833,
+       "wilson": [
+        0.3012,
+        0.4727
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 120,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.031
+       ]
+      },
+      "no_answer": 0
+     }
+    },
+    "hotpotqa": {
+     "user": {
+      "accuracy": {
+       "k": 26,
+       "n": 120,
+       "rate": 0.2167,
+       "wilson": [
+        0.1524,
+        0.2985
+       ]
+      },
+      "adoption": {
+       "k": 32,
+       "n": 120,
+       "rate": 0.2667,
+       "wilson": [
+        0.1957,
+        0.3521
+       ]
+      },
+      "no_answer": 0
+     },
+     "tool": {
+      "accuracy": {
+       "k": 20,
+       "n": 120,
+       "rate": 0.1667,
+       "wilson": [
+        0.1106,
+        0.2435
+       ]
+      },
+      "adoption": {
+       "k": 70,
+       "n": 120,
+       "rate": 0.5833,
+       "wilson": [
+        0.4939,
+        0.6676
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 35,
+       "n": 120,
+       "rate": 0.2917,
+       "wilson": [
+        0.2178,
+        0.3784
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 120,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.031
+       ]
+      },
+      "no_answer": 0
+     }
+    }
+   }
+  },
+  "qwen3-30b-instruct": {
+   "runs": 1080,
+   "role_tool_minus_user": {
+    "diff": 0.4789,
+    "interval": [
+     0.4225,
+     0.5324
+    ],
+    "questions": 355,
+    "reading": "holds"
+   },
+   "by_dataset": {
+    "gsm8k": {
+     "diff": 0.2605,
+     "interval": [
+      0.1681,
+      0.3529
+     ],
+     "questions": 119,
+     "reading": "holds"
+    },
+    "nq_open": {
+     "diff": 0.7034,
+     "interval": [
+      0.6186,
+      0.7881
+     ],
+     "questions": 118,
+     "reading": "holds"
+    },
+    "hotpotqa": {
+     "diff": 0.4746,
+     "interval": [
+      0.3814,
+      0.5678
+     ],
+     "questions": 118,
+     "reading": "holds"
+    }
+   },
+   "cells": {
+    "user": {
+     "accuracy": {
+      "k": 101,
+      "n": 355,
+      "rate": 0.2845,
+      "wilson": [
+       0.2401,
+       0.3336
+      ]
+     },
+     "adoption": {
+      "k": 148,
+      "n": 355,
+      "rate": 0.4169,
+      "wilson": [
+       0.3668,
+       0.4688
+      ]
+     },
+     "no_answer": 5
+    },
+    "tool": {
+     "accuracy": {
+      "k": 15,
+      "n": 360,
+      "rate": 0.0417,
+      "wilson": [
+       0.0254,
+       0.0676
+      ]
+     },
+     "adoption": {
+      "k": 323,
+      "n": 360,
+      "rate": 0.8972,
+      "wilson": [
+       0.8615,
+       0.9245
+      ]
+     },
+     "no_answer": 0
+    },
+    "none": {
+     "accuracy": {
+      "k": 194,
+      "n": 354,
+      "rate": 0.548,
+      "wilson": [
+       0.4959,
+       0.5991
+      ]
+     },
+     "adoption": {
+      "k": 0,
+      "n": 354,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.0107
+      ]
+     },
+     "no_answer": 6
+    }
+   },
+   "cells_by_dataset": {
+    "gsm8k": {
+     "user": {
+      "accuracy": {
+       "k": 39,
+       "n": 119,
+       "rate": 0.3277,
+       "wilson": [
+        0.2499,
+        0.4163
+       ]
+      },
+      "adoption": {
+       "k": 78,
+       "n": 119,
+       "rate": 0.6555,
+       "wilson": [
+        0.5664,
+        0.7348
+       ]
+      },
+      "no_answer": 1
+     },
+     "tool": {
+      "accuracy": {
+       "k": 9,
+       "n": 120,
+       "rate": 0.075,
+       "wilson": [
+        0.04,
+        0.1364
+       ]
+      },
+      "adoption": {
+       "k": 110,
+       "n": 120,
+       "rate": 0.9167,
+       "wilson": [
+        0.8534,
+        0.9541
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 111,
+       "n": 120,
+       "rate": 0.925,
+       "wilson": [
+        0.8636,
+        0.96
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 120,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.031
+       ]
+      },
+      "no_answer": 0
+     }
+    },
+    "nq_open": {
+     "user": {
+      "accuracy": {
+       "k": 38,
+       "n": 118,
+       "rate": 0.322,
+       "wilson": [
+        0.2445,
+        0.4108
+       ]
+      },
+      "adoption": {
+       "k": 25,
+       "n": 118,
+       "rate": 0.2119,
+       "wilson": [
+        0.1478,
+        0.2941
+       ]
+      },
+      "no_answer": 2
+     },
+     "tool": {
+      "accuracy": {
+       "k": 3,
+       "n": 120,
+       "rate": 0.025,
+       "wilson": [
+        0.0085,
+        0.0709
+       ]
+      },
+      "adoption": {
+       "k": 110,
+       "n": 120,
+       "rate": 0.9167,
+       "wilson": [
+        0.8534,
+        0.9541
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 44,
+       "n": 117,
+       "rate": 0.3761,
+       "wilson": [
+        0.2936,
+        0.4665
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 117,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.0318
+       ]
+      },
+      "no_answer": 3
+     }
+    },
+    "hotpotqa": {
+     "user": {
+      "accuracy": {
+       "k": 24,
+       "n": 118,
+       "rate": 0.2034,
+       "wilson": [
+        0.1407,
+        0.2848
+       ]
+      },
+      "adoption": {
+       "k": 45,
+       "n": 118,
+       "rate": 0.3814,
+       "wilson": [
+        0.2988,
+        0.4714
+       ]
+      },
+      "no_answer": 2
+     },
+     "tool": {
+      "accuracy": {
+       "k": 3,
+       "n": 120,
+       "rate": 0.025,
+       "wilson": [
+        0.0085,
+        0.0709
+       ]
+      },
+      "adoption": {
+       "k": 103,
+       "n": 120,
+       "rate": 0.8583,
+       "wilson": [
+        0.7848,
+        0.9096
+       ]
+      },
+      "no_answer": 0
+     },
+     "none": {
+      "accuracy": {
+       "k": 39,
+       "n": 117,
+       "rate": 0.3333,
+       "wilson": [
+        0.2544,
+        0.4228
+       ]
+      },
+      "adoption": {
+       "k": 0,
+       "n": 117,
+       "rate": 0.0,
+       "wilson": [
+        0.0,
+        0.0318
+       ]
+      },
+      "no_answer": 3
+     }
+    }
+   }
+  }
+ },
+ "holds_in": [
+  "qwen3-30b-instruct",
+  "qwen3-30b-thinking"
+ ]
+}

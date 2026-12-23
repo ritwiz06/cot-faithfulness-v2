@@ -59,6 +59,10 @@ After each phase, this folder gets:
   confidence from each question's 10 no-tool samples, against §9: no setting passes on Qwen3 8B (the best policy's worst
   margin is −6.1 points; the gate allows −2), a narrow band passes on Olmo, and the oracle passes on both.
 - [`e1_voyager_dryrun.json`](e1_voyager_dryrun.json): E1's Voyager dry run, plumbing numbers only.
+- **E2-lite (E2's amendments 5 and 6; secondary and exploratory beside E1; read once Dec 23, 10:46):**
+  [`e2lite_note.md`](e2lite_note.md), the note; [`e2lite.json`](e2lite.json), its numbers. E1's role contrast on E2's
+  360 free-form test items, on Voyager's two Qwen3 30B settings: tool − user adoption +23.7 points (Thinking; +17.6 to
+  +29.8) and +47.9 (Instruct; +42.3 to +53.2), both "holds"; GSM8K on Thinking alone shows no difference.
 - [`e2lite_dryrun.json`](e2lite_dryrun.json): E2-lite's dry run (E2's amendment 6; Dec 22, 14:08-14:22), counts
   only: 90 of 90 saved, 0 errors, the answer found in 90 of 90. No rate was computed.
 - [`bench_olmo.json`](bench_olmo.json), [`bench_qwen3-8b.json`](bench_qwen3-8b.json): Phase 0's throughput bench on

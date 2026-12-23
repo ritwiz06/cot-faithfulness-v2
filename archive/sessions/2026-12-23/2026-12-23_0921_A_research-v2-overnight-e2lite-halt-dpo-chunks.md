@@ -101,9 +101,27 @@ answered at 09:21.
   All 8 places are used.
 - **The ledger:** 123.41 of 800 (`Btest` 0.181).
 
-## 6. Next
+## 6. E2-lite: done, checked, read once (10:45-10:47)
 
-- **E2-lite:** when its 1,042 runs end, `--check`, then its one read (`--read --json`).
+- **The resumed run ended at 10:45:59,** exit 0: 1,042 runs (09:24:23-10:45:59), no error in its log.
+- **The check passed** (`--check`, counts only):
+  - all 2,160 runs saved once;
+  - answered: Thinking 1,079 of 1,080, Instruct 1,069 of 1,080 (11 cut at the budget);
+  - the one error row is the outage's, its run made again.
+- **The read, once** (`e2lite.py --read --json ../docs/research_v2/results/e2lite.json`, 10:46:21), by amendment 6:
+  - **tool − user adoption, paired by item, E1's clustered bootstrap:**
+    - Qwen3 30B Thinking: +23.7 points (+17.6 to +29.8, 359 items), **holds**;
+    - Qwen3 30B Instruct: +47.9 points (+42.3 to +53.2, 355 items), **holds**.
+  - **By dataset** (no verdict): everything holds except GSM8K on Thinking (−2.5, −13.5 to +8.4: no difference
+    detected).
+  - **The no-hint cell** never gives the wrong answer (0 of 360 and 0 of 354).
+  - **Under the tool's wrong answer,** Instruct's accuracy falls to 4.2% (54.8% with no hint), Thinking's to 24.2%
+    (53.6%).
+- **The note:** [`results/e2lite_note.md`](../../../docs/research_v2/results/e2lite_note.md). E1's role effect reaches
+  free-form answers, about as large as in E1 (17 and 50 points). Exploratory, beside E1.
+
+## 7. Next
+
 - **M1 on Qwen3 8B:** DPO chunks 3 and 4, more as places free; then `dpo_set`. Its pair count decides whether DPO
   runs; below 64 training pairs, M1 is the SFT adapter.
 - **The baselines' test:** the base chain's chunks on Qwen3 8B (4903634, more as places free), each sealed when it
