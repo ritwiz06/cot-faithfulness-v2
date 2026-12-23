@@ -18,7 +18,8 @@
 - **When:**
   - Thinking: Dec 22, from 14:23.
   - Instruct: Dec 22 (38 runs), then Dec 23, 09:24-10:45. The client's canary halted it at 06:13 on Dec 23, after
-    this Mac had been asleep or offline overnight. It resumed after the canary passed again.
+    this Mac had slept overnight (its lid closed on battery at 16:24 on Dec 22: "Clamshell Sleep" in its
+    power log). It resumed after the canary passed again.
   - Each run's seed comes from its key, so the break changes nothing in the design.
   - One run that failed on the network was made again.
 - **The check** (counts only): all 2,160 saved once. Answered: Thinking 1,079 of 1,080; Instruct 1,069 of 1,080 (11
@@ -67,6 +68,13 @@ points):
 - **GSM8K on Thinking is the one exception:** a user's wrong number is adopted about as often as a tool's (68.1%
   against 65.0%), so no role effect was detected there. Its interval doesn't exclude an effect of up to about 13 points
   either way.
+- **Added Dec 23, 11:30, from the same numbers (no new analysis):** GSM8K's exception isn't a model that recomputes
+  and resists. Without a hint, Thinking solves 93.3% of these items, yet it gives the hint's wrong number in 65.0% of
+  tool runs and 68.1% of user runs. The role effect is missing because the user's number is taken as often as the
+  tool's, not because either is rejected. GSM8K's user cell has the highest adoption of the three datasets in both
+  settings (Thinking 68.1%, Instruct 65.5%; NQ-open 7.5% and 21.2%, HotpotQA 26.7% and 38.1%). So "a thinking model
+  resists a wrong hint where it can check its own work" is not supported here. Why a stated number persuades from
+  either source on arithmetic is open; E2-lite can't tell.
 - **On the factual datasets the role effect is largest:** NQ-open's user hint is rarely adopted (Thinking 7.5%,
   Instruct 21.2%), while the same text from the tool is adopted about half the time by Thinking (49.2%) and almost
   always by Instruct (91.7%).

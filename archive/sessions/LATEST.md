@@ -152,7 +152,44 @@ answered at 09:21.
   hours) from its release on Dec 21; its row in `waits.tsv` is filled in. Three v2 jobs now run at once; 5 are
   pending.
 
-## 10. Next
+## 10. Ritik's paste (11:27:19) and what was checked (11:27-11:30)
+
+The paste is a summary of today's logs with three points. Each was checked before anything was written.
+
+- **1. E2-lite's result.**
+  - **Its numbers match `e2lite.json`:** +24 and +48 points, and Instruct's accuracy of 54.8% with no hint against
+    4.2% under a wrong tool answer.
+  - **Its suggested reading is not supported:** "when a thinking model can recompute the answer, the hint's source
+    matters less", linked to the frontier as "models resist wrong tools where they can check their own work".
+    - On GSM8K, Thinking solves 93.3% with no hint, yet gives the wrong number in 65.0% of tool runs and 68.1% of
+      user runs. The gap vanishes because the user's number is taken as often as the tool's, not because either is
+      rejected.
+    - GSM8K's user cell has the highest adoption of the three datasets in both settings (Thinking 68.1%, Instruct
+      65.5%).
+    - The frontier note doesn't say models resist where they can check. It says a confidence vote can't pass the gate
+      on Qwen3 8B "unless they add something a vote doesn't have, such as checking the tool's answer".
+  - **What was written:** the note gets a dated description from the same numbers, not the interpretation. No paper
+    draft exists in the repo yet.
+- **2. The licence and credit:** as the 1442 log, section 11, says. Telling Arsha and Shrey is Ritik's.
+- **3. The Mac's sleep.**
+  - **The power log settles the cause** (`pmset -g log`): "Entering Sleep state due to 'Clamshell Sleep' … Using Batt"
+    at Dec 22, 16:24:08. Only dark wakes followed until morning.
+  - **So the lid was closed on battery.** That explains the canary's attempts 45-95 minutes apart: dark wakes.
+  - **`caffeinate -i` was running, but it stops only idle sleep.** `pmset -g` now shows sleep prevented by caffeinate.
+  - **`sudo pmset -c sleep 0` wouldn't have helped either:** it sets idle sleep on power, and the Mac was on battery
+    with the lid closed.
+  - **What prevents this:**
+    - on power with the lid open;
+    - or a closed lid on power with an external display;
+    - or `sudo pmset -a disablesleep 1`, which blocks every sleep, the lid's included. Undo it with
+      `sudo pmset -a disablesleep 0`. A closed Mac in a bag would then run hot.
+  - **Not run here:** no `sudo`. It's Ritik's to choose.
+  - **Now:** on AC power, 92% and charging.
+  - **The note's phrase "asleep or offline"** is replaced there by the cause.
+- **Still Ritik's:** the professor (the allocation's end date, priority or a small research allocation; the waits run
+  to 49 hours); Arsha or Shrey for E5's second labeller and the note on the new repo.
+
+## 11. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 4 and 5 (4899240, 4904911), then a 6th for about 480 samples; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT

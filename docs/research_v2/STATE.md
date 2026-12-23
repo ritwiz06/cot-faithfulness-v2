@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 11:06 MST, by Ritik.
+**Last updated:** 2026-12-23 11:30 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -560,6 +560,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       met) and DPO chunk 4 (4899240, sg028; 8.6 minutes).
     - **11:03:25: B4's α = 4 grid on Olmo (4677873) started** on sg032, 2 A100s, 2:00. It waited 2,940.7 minutes (49
       hours) from its release. Three v2 jobs are running at once; 5 are pending.
+    - **11:27-11:30: Ritik's paste.**
+      - **The overnight outage's cause, from this Mac's power log:** "Clamshell Sleep" at Dec 22, 16:24:08, on battery,
+        then only dark wakes until morning. `caffeinate -i` stops idle sleep, not lid-close sleep, and
+        `pmset -c sleep 0` doesn't stop it either. For overnight runs: on power with the lid open.
+      - **E2-lite's GSM8K exception:** the suggested reading (the model recomputes and resists) is not supported. On
+        GSM8K, Thinking gives the wrong number in 68.1% of user runs and 65.0% of tool runs, though it solves 93.3%
+        unhinted. Added to `results/e2lite_note.md` as description, from the same numbers.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
