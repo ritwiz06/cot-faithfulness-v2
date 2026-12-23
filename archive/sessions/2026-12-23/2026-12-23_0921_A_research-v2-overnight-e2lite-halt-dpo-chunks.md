@@ -142,12 +142,15 @@ answered at 09:21.
 - **What it suggests:** at this rate, about 107 training pairs on all records, above the floor of 64. So DPO will
   probably run. The records in the later chunks may differ, so this is a forecast, not a count.
 
-## 9. Two jobs started (10:57)
+## 9. Three jobs started (10:57-11:03)
 
 - **4835459,** M1's job 1 chunk 3 on Olmo, started 10:57:49 on sg032. It waited 1,150.6 minutes (19.2 hours) from
   its dependency met (Dec 22, 15:47:14).
 - **4899240,** DPO chunk 4 on Qwen3 8B, started 10:57:56 on sg028, 8.6 minutes after chunk 3 ended.
 - Both waits are in `waits.tsv`. 6 jobs are pending: 3 waiting for priority and 3 on a dependency.
+- **4677873,** B4's α = 4 grid on Olmo (2 A100s, 2:00), started 11:03:25 on sg032. It waited 2,940.7 minutes (49
+  hours) from its release on Dec 21; its row in `waits.tsv` is filled in. Three v2 jobs now run at once; 5 are
+  pending.
 
 ## 10. Next
 

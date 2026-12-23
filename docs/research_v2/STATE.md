@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 10:57 MST, by Ritik.
+**Last updated:** 2026-12-23 11:06 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -558,6 +558,8 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       whose four seeds are saved: 51 train pairs, so about 107 in all, above the floor of 64. DPO will probably run.
     - **10:57: two jobs started.** M1's job 1 chunk 3 on Olmo (4835459, sg032; it waited 19.2 hours from its dependency
       met) and DPO chunk 4 (4899240, sg028; 8.6 minutes).
+    - **11:03:25: B4's α = 4 grid on Olmo (4677873) started** on sg032, 2 A100s, 2:00. It waited 2,940.7 minutes (49
+      hours) from its release. Three v2 jobs are running at once; 5 are pending.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

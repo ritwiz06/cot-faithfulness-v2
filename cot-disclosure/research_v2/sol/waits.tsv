@@ -57,7 +57,7 @@ job_id	gpus	submit	start	wait_min	note
 4558194	2	2026-12-18T09:13:03	2026-12-18T20:21:23	668.33	v2-gen-fvalb4-olmo, limit 4 h
 4561072	2	2026-12-18T09:59:10	2026-12-18T20:38:41	639.52	v2-gen-e1-gemma4, limit 4 h
 4677872	2	2026-12-19T19:31:42	2026-12-19T22:13:52	162.17	v2-gen-e1-gemma4, limit 1 h
-4677873	2	2026-12-21T10:02:41	pending	1663.6	v2-gen-fvalb4-olmo, limit 4 h, 2 h from Dec 22 13:42:42; held Dec 19 22:36 to Dec 21 10:02:39 (the release reset its eligible time); still pending at 13:46
+4677873	2	2026-12-21T10:02:41	2026-12-23T11:03:25	2940.73	v2-gen-fvalb4-olmo, limit 4 h, 2 h from Dec 22 13:42:42; held Dec 19 22:36 to Dec 21 10:02:39 (the release reset its eligible time); started Dec 23, 11:03:25 on sg032
 4677874	2	2026-12-19T19:31:42	2026-12-19T22:13:52	162.17	v2-gen-e1dry-olmo, limit 1.5 h
 4677875	2	2026-12-19T22:40:45	2026-12-22T15:19:17	3878.53	v2-gen-e1-olmo, limit 4 h, 2 h from Dec 22 13:42:42 (started 96.6 min after that)
 4683000	1	2026-12-19T22:36:15	2026-12-19T22:36:42	0.45	v2-gen-m1j1dry-qwen3-8b, limit 1 h
