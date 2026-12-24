@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-24 07:30 MST, by Ritik.
+**Last updated:** 2026-12-24 07:38 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -621,6 +621,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **The watcher's script had gone from the scratchpad;** rewritten unchanged from this session's record, a backup
       in the gitignored `research_v2_local/tools/`; restarted 07:27.
     - **131.29 of 800** (M1 36.20).
+    - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
+      Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
+      again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
+      (5005941), cancelled while pending at 07:37:23. Chained behind chunks 6 and 7, it could gain no age by waiting,
+      so it is chained again when chunk 6 ends. M3b's full job 1 goes in afterok on the dry run when a place frees.
+    - **Question 33 for Ritik:** E5's sheet sources (E2's validation runs won't exist; M1's and M3b's come later).
+      Recommended: 40 development rows now, the 200 held-out after M1's and M3b's validation runs.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1753,6 +1760,20 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 32. ~~**Sol is unreachable from this Mac**~~ **Answered: Ritik reconnected it (Dec 23, 17:02).** (Dec 23, 16:21): ssh refuses ("Permission denied (publickey, …)"). The shared
     connection is gone, and it needs Ritik to reconnect (Duo). Nothing here handles credentials. The Mac slept with its
     lid closed from 13:05, so for overnight work: on power with the lid open.
+33. **E5's sheet: where do its 240 answers come from now?** (Dec 24, 07:38; needed before any sheet is drawn, so before
+    you label.) E5 §3 draws them from F's validation runs (both models) and E2's validation runs, after Phase 3 (§7).
+    - **What changed:** E2's validation runs will never exist (E2 on Sol cut, E2's amendment 5, Dec 22). And M1's and
+      M3b's answers, the ones trained to name the tool (M3b's to name both sources), come only with Phase 4's
+      validation runs, not yet run.
+    - **Option A:** all 240 drawn now from the Phase 3 systems' F validation runs, both models, tool runs only.
+      You could label as soon as you're back. M1's and M3b's answers would be outside the check.
+    - **Option B:** all 240 drawn once M1's (both models) and M3b's (Olmo) validation runs exist, from every system's
+      F validation runs. The check covers every system F's test reports, but labelling waits days to weeks.
+    - **Option C (recommended):** the 40 development rows drawn now, as option A, so the rubric and the judges'
+      prompts can be fixed early. The 200 held-out rows drawn later, as option B, after the rubric is frozen. Each
+      is stratified as §3, and E2's share goes to F in every option, by amendment 3.
+    - **Until you answer:** no sheet is drawn. The sheet's builder can be written and tested meanwhile, because it
+      reads no answer until it is run.
 
 ## Rules (the brief, Dec 13)
 

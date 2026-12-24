@@ -40,9 +40,31 @@
   The watcher restarted at 07:27 with `caffeinate`.
 - **Records:** the ledger (131.29 of 800; M1 36.20 of 150), waits, COMPUTE (budget, M1's cell, the job's row), STATE.
 
-## 3. Next
+## 3. M3b's dry run on Olmo takes DPO chunk 8's place (07:34-07:38)
 
-- **M1 on Qwen3 8B:** DPO chunks 6, 7 and 8 (4907328, 4929559, 5005941), then about 2 more; then `dpo_set` on the Mac,
-  `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561), E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
+- **Why now:** M3b on Olmo is Phase 4's, its verdict needed before Phase 5's test, and it has waited for a place since
+  Dec 19 (its builder and job 1's files on Sol since then). Its pipeline (job 1 of 4,652 tasks, job 2, SFT,
+  validation) is about as long as M1's, so it starts beside M1 rather than after it.
+- **Its tasks checked first:** rebuilt with `m3b_build.py tasks --model olmo` (07:35). The files' content equals the Dec
+  19 files' (sha256 of the decompressed files; only gzip's timestamp differed), so Sol's copies (sha256 matching the
+  Mac's) stand. The Dec 19 files were put back, byte for byte.
+- **The place:** DPO chunk 8 (5005941), chained behind chunks 6 and 7, was cancelled while pending (07:37:23). A job
+  whose dependency isn't met gains no age, so it lost nothing; it is chained again when chunk 6 ends. Chunks 6 and 7
+  stay queued, so the DPO chain goes on through one absence of this session.
+- **Submitted:** 5006428, `v2-gen-m3bj1dry-olmo` (1 A100, 1:00, drain 5,
+  `M1_CHECK=in/m3b/m3bj1_olmo_dry_spec.jsonl.gz`, out `out/m3b`, line `M3`; 07:37:36). Its full job 1 goes in afterok
+  on it when a place frees.
+
+## 4. Question 33: E5's sheet sources (07:38)
+
+E5 §3 draws its 240 answers from F's and E2's validation runs. E2's will never exist (E2 on Sol cut), and M1's and
+M3b's come later. Options for Ritik in STATE (question 33); recommended: the 40 development rows now from Phase 3's
+systems, the 200 held-out after M1's and M3b's validation runs. No sheet is drawn until Ritik answers.
+
+## 5. Next
+
+- **M1 on Qwen3 8B:** DPO chunks 6 and 7 (4907328, 4929559); chunk 8 chained when chunk 6 ends, then about 2 more;
+  then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
+- **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561), E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465), M3b's
+  dry run (5006428), then its full job 1 afterok.
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
