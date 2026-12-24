@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 16:22 MST, by Ritik.
+**Last updated:** 2026-12-23 17:04 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -592,6 +592,21 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       - **On Sol, nothing waits on the Mac.** The chained jobs start on their own: Olmo's M1 chunk 4 after 4835459,
         B4's α = 4 second chunk after 4677873, DPO chunk 6 after chunk 5.
       - **What waits for the connection:** copying and recording the jobs that ended, and filling freed places.
+    - **17:02: Sol back** (Ritik reconnected it; question 32 answered, 17:02:15).
+      - **4835459,** Olmo's M1 job 1 chunk 3, completed 12:56:59 at its deadline: 169 saved, 19 lost in flight, 0
+        errors (1.986 GPU-hours). In all: pass 1 1,248 of 1,428, pass 2 84 of 4,520.
+      - **4677873,** B4's α = 4 on Olmo chunk 1 (2 GPUs), ended 13:02:32. It "failed" only by its own `GEN_CHECK`,
+        with runs left (3.971 GPU-hours).
+        - 157 of 320 saved, 0 errors.
+        - It ended at its deadline, not its drain: 77 runs in flight were lost, since a run near the cap outlasts the
+          30-minute drain.
+        - 113 of the 157 hit the token cap (the dry run answered 12 of 40).
+      - **Both copied,** sha256 matching.
+      - **Submitted:**
+        - DPO chunk 7 (4929559, afterany 4907328, 17:03:34);
+        - Olmo's M1 chunk 5 (4929561, afterany 4835467, 17:03:37).
+        - All 8 places are used.
+      - **130.67 of 800** (M1 35.58, B4 18.54).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1721,7 +1736,7 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 31. **Authorship: open, to settle before any submission** (Ritik, Dec 23, 11:56). Arsha and Shrey did v1's work that
     v2 builds on, and they aren't continuing. Ritik will ask them later whether they want co-authorship or an
     acknowledgement. Not needed now.
-32. **Sol is unreachable from this Mac** (Dec 23, 16:21): ssh refuses ("Permission denied (publickey, …)"). The shared
+32. ~~**Sol is unreachable from this Mac**~~ **Answered: Ritik reconnected it (Dec 23, 17:02).** (Dec 23, 16:21): ssh refuses ("Permission denied (publickey, …)"). The shared
     connection is gone, and it needs Ritik to reconnect (Duo). Nothing here handles credentials. The Mac slept with its
     lid closed from 13:05, so for overnight work: on power with the lid open.
 

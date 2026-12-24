@@ -284,7 +284,29 @@ The paste gives two decisions, each with a guardrail, and a reply block to act o
   - filling the places they freed (DPO chunk 7, Olmo's M1 chunk 5, E1 on Olmo's chunk 3, the base chain's chunk 2).
 - **Not synced to Sol:** this commit. `V2_COMMIT` there still names b5e51fb. Only records changed since, no code.
 
-## 15. Next
+## 15. Sol back (17:02:15); two jobs recorded, two chained (17:02-17:04)
+
+Ritik: "Sol is reconnected, continue" (17:02:15). The Mac is on battery.
+
+- **4835459,** Olmo's M1 job 1 chunk 3, completed 12:56:59, at its deadline as designed (1:59:10, 1.986 GPU-hours).
+  - 188 admitted, 169 saved, 19 lost in flight, 0 errors, at 406 tokens/s.
+  - In all, 1,332 of 5,948: pass 1 1,248 of 1,428, pass 2 84 of 4,520.
+- **4677873,** B4's α = 4 grid on Olmo, chunk 1 (2 A100s), ended 13:02:32 (1:59:07, 3.971 GPU-hours).
+  - **Exit 1 is only its own `GEN_CHECK`** on a chunk with runs left: 157 of 320 saved once, 0 errors, prompts and
+    steering the Mac's, 0 model calls.
+  - **It ended at its deadline, not its drain.** 77 runs in flight were lost (674,305 tokens), because a run near the
+    32k cap outlasts the 30-minute drain.
+  - **113 of the 157 hit the cap,** and 44 answered. The dry run answered 12 of 40. These are counts from the check;
+    nothing was read.
+  - **Its chunk 2** (4835465, 1 A100, 2:00) waits. With 163 runs left, a third chunk will be needed.
+- **Copied,** sha256 matching: 3 files for 4835459, 6 for 4677873.
+- **Chained through `gate.py`** (line `M1`):
+  - DPO chunk 7, 4929559 (1:00, afterany 4907328, 17:03:34);
+  - Olmo's M1 chunk 5, 4929561 (2:00, afterany 4835467, 17:03:37).
+  - All 8 places are used.
+- **The ledger:** 130.67 of 800 (M1 35.58 of 150, B4 18.54).
+
+## 16. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT
