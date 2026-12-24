@@ -306,7 +306,21 @@ Ritik: "Sol is reconnected, continue" (17:02:15). The Mac is on battery.
   - All 8 places are used.
 - **The ledger:** 130.67 of 800 (M1 35.58 of 150, B4 18.54).
 
-## 16. Next
+## 16. The queue at 19:15 ("continue", 19:15)
+
+- **Nothing started since 17:03:** all 8 v2 jobs pending (6 on priority, 3 on their chains; the watcher still waiting).
+- **`squeue --start`'s estimates,** the first for Dec 26:
+  - E1 on Olmo chunk 2 (4835464) 00:25;
+  - the base chain's chunk 1 on Qwen3 8B (4903634) 04:30;
+  - DPO chunk 5 (4904911) 05:40;
+  - Olmo's M1 chunk 4 (4835467) 06:20;
+  - B4's α = 4 chunk 2 (4835465) 06:30.
+- **Ahead of them:** 11 of Ritik's molt-transplant jobs (not v2's; untouched), the first estimated Dec 24, 20:35.
+- **No reordering:** a release resets a job's age (STATE, Dec 18), so holding E1 and the test chain to put M1 first
+  would cost them their place; the order stays by priority.
+- **The Mac:** on battery at 10% (about 13 minutes left), told to Ritik.
+
+## 17. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 5 and 6 (4904911, 4907328), then about one more; then `dpo_set`.
   Its pair count decides whether DPO runs (the preview suggests it will); below 64 training pairs, M1 is the SFT

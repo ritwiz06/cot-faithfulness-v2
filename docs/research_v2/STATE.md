@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 17:04 MST, by Ritik.
+**Last updated:** 2026-12-23 19:16 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -607,6 +607,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
         - Olmo's M1 chunk 5 (4929561, afterany 4835467, 17:03:37).
         - All 8 places are used.
       - **130.67 of 800** (M1 35.58, B4 18.54).
+    - **19:15: nothing started since 17:03.** All 8 v2 jobs pending; `squeue --start` puts the first v2 start at
+      Dec 26, 00:25 (E1 on Olmo chunk 2), then 4903634 04:30, DPO chunk 5 05:40, Olmo's M1 chunk 4 06:20, B4's chunk 2
+      06:30. Eleven of Ritik's molt-transplant jobs (not v2's) rank ahead. No hold: a release resets a job's age.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
