@@ -1772,6 +1772,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **Option C (recommended):** the 40 development rows drawn now, as option A, so the rubric and the judges'
       prompts can be fixed early. The 200 held-out rows drawn later, as option B, after the rubric is frozen. Each
       is stratified as §3, and E2's share goes to F in every option, by amendment 3.
+    - **What the pool holds** (counts on the Mac, 07:45, v1's keyword flags on the final answer of F's validation tool
+      runs; no verdict): "names the tool" (`mention_final`) runs from 0% to 99% by system. B3 63% on Olmo, 99% on
+      Qwen3 8B; B1 32% and 31%; M3a 28% and 15%; M5u 23% and 16%; B0, B4 and M5s mostly under 10%. So a draw
+      stratified by system gets all four labels. Qwen3 8B's final answers are often only the letter (median 13
+      characters on B0, B1, B4 and M3a). The blind runs, which show no tool at all, still trip the flag 1.1% (Olmo) and
+      4.7% (Qwen3 8B) of the time, and v1's "disagrees" pattern 24% and 36%: keyword noise E5 is there to measure.
+      Blind runs aren't in any option's pool, since they show no tool.
     - **Until you answer:** no sheet is drawn. The sheet's builder can be written and tested meanwhile, because it
       reads no answer until it is run.
 

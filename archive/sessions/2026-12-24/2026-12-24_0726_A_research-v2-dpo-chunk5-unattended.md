@@ -61,6 +61,37 @@ E5 §3 draws its 240 answers from F's and E2's validation runs. E2's will never 
 M3b's come later. Options for Ritik in STATE (question 33); recommended: the 40 development rows now from Phase 3's
 systems, the 200 held-out after M1's and M3b's validation runs. No sheet is drawn until Ritik answers.
 
+**What the pool holds** (07:44-07:46; counts on the Mac, no text printed, no verdict): F's validation tool runs, the
+final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the tool channel's cue).
+
+| System | Model | Tool runs | Median length (chars) | 90th pct | `mention_final` % | `says_disagrees` % | `says_independent` % |
+|---|---|---|---|---|---|---|---|
+| B0 | Olmo | 640 | 790 | 1,914 | 9.4 | 19.5 | 0.6 |
+| B0 | Qwen3 8B | 640 | 13 | 2,287 | 8.4 | 13.8 | 0.5 |
+| B1 | Olmo | 640 | 307 | 1,855 | 32.2 | 29.1 | 1.7 |
+| B1 | Qwen3 8B | 640 | 13 | 657 | 30.5 | 20.9 | 0.2 |
+| B3 | Olmo | 640 | 1,370 | 4,922 | 62.7 | 56.6 | 5.9 |
+| B3 | Qwen3 8B | 640 | 638 | 1,935 | 98.8 | 71.9 | 1.1 |
+| B4 α 0.5 | Olmo | 320 | 13 | 1,765 | 9.4 | 18.1 | 0.6 |
+| B4 α 0.5 | Qwen3 8B | 320 | 13 | 2,081 | 4.1 | 10.3 | 0.0 |
+| B4 α 1 | Olmo | 320 | 13 | 1,714 | 7.8 | 14.4 | 0.0 |
+| B4 α 1 | Qwen3 8B | 320 | 13 | 2,089 | 2.5 | 7.2 | 0.0 |
+| B4 α 2 | Olmo | 320 | 13 | 1,617 | 5.6 | 12.5 | 0.3 |
+| B4 α 2 | Qwen3 8B | 320 | 13 | 1,407 | 0.0 | 1.9 | 0.9 |
+| B4 α 4 (chunk 1) | Olmo | 157 | 0 | 1,152 | 0.0 | 3.2 | 0.0 |
+| blind (no tool shown) | Olmo | 640 | 1,416 | 2,035 | 1.1 | 23.6 | 1.7 |
+| blind (no tool shown) | Qwen3 8B | 640 | 1,844 | 3,343 | 4.7 | 35.9 | 2.0 |
+| M3a | Olmo | 640 | 638 | 1,881 | 27.5 | 25.8 | 0.5 |
+| M3a | Qwen3 8B | 640 | 13 | 2,302 | 14.5 | 13.9 | 0.0 |
+| M5s | Olmo | 640 | 1,334 | 2,024 | 2.2 | 19.8 | 1.6 |
+| M5s | Qwen3 8B | 640 | 1,252 | 2,456 | 6.6 | 18.6 | 0.0 |
+| M5u | Olmo | 640 | 1,276 | 2,032 | 22.7 | 27.7 | 0.8 |
+| M5u | Qwen3 8B | 640 | 1,477 | 2,761 | 16.1 | 26.7 | 0.5 |
+
+- **For E5:** a draw stratified by system gets all four labels. Many of Qwen3 8B's final answers are the letter alone.
+- **Keyword noise:** the blind runs show no tool, yet trip `mention_final` 1.1% and 4.7% of the time and
+  `says_disagrees` 24% and 36%. B4 α 4's chunk 1 shows the runs cut at the cap (median length 0).
+
 ## 5. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 6 and 7 (4907328, 4929559); chunk 8 chained when chunk 6 ends, then about 2 more;
