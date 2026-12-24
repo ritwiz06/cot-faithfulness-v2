@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-24 07:38 MST, by Ritik.
+**Last updated:** 2026-12-24 08:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -628,6 +628,8 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       so it is chained again when chunk 6 ends. M3b's full job 1 goes in afterok on the dry run when a place frees.
     - **Question 33 for Ritik:** E5's sheet sources (E2's validation runs won't exist; M1's and M3b's come later).
       Recommended: 40 development rows now, the 200 held-out after M1's and M3b's validation runs.
+    - **07:48-08:00: E5's sheet builder** (design note f45b58a, then `e5_sheet.py`, 15 tests, 16 mutations caught);
+      no sheet drawn. On the real pool, counts only: 7,648 tool runs in 48 strata.
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1779,8 +1781,11 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       characters on B0, B1, B4 and M3a). The blind runs, which show no tool at all, still trip the flag 1.1% (Olmo) and
       4.7% (Qwen3 8B) of the time, and v1's "disagrees" pattern 24% and 36%: keyword noise E5 is there to measure.
       Blind runs aren't in any option's pool, since they show no tool.
-    - **Until you answer:** no sheet is drawn. The sheet's builder can be written and tested meanwhile, because it
-      reads no answer until it is run.
+    - **Until you answer:** no sheet is drawn. **The builder is written** (Dec 24, 07:48-08:00): its design note
+      [`designs/E5_sheet.md`](designs/E5_sheet.md) first (f45b58a), then `research_v2/e5_sheet.py` with 15 tests
+      (16 mutations, each caught). It takes the sources and one draw or two from its command line. Checked on the
+      real pool, counts only: the Phase 3 sources (B0, B1, B3, M3a, M5u, M5s on both models) hold 7,648 tool runs in
+      48 strata (32 left out with an empty final answer).
 
 ## Rules (the brief, Dec 13)
 
@@ -1834,4 +1839,4 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 | F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: jobs 1 and 2 passed, its training set assembled, SFT queued (4823495); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; Olmo's job 1 chunk 1 done (989 of 5,948) and chunk 2 queued; M3b's and M3c's code and dry-run files ready; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo), its jobs waiting for places |
 | E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
-| E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; no sheet, label or run yet |
+| E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); its sources wait on question 33; no sheet, label or run yet |

@@ -92,7 +92,27 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **Keyword noise:** the blind runs show no tool, yet trip `mention_final` 1.1% and 4.7% of the time and
   `says_disagrees` 24% and 36%. B4 α 4's chunk 1 shows the runs cut at the cap (median length 0).
 
-## 5. Next
+## 5. E5's sheet builder (07:47-08:00)
+
+- **The design note first:** [`designs/E5_sheet.md`](../../docs/research_v2/designs/E5_sheet.md), committed and
+  pushed before any code (f45b58a). Its message says 07:49; `git log` gives 07:48:45 (the time was written before
+  checking the clock).
+  - **The pool:** F's validation tool runs of the sources named, through `f_read.records`; never the blind runs, the
+    no-tool runs, the test or an empty final answer.
+  - **The draw:** strata by source, tool right and final answer the tool's; one run a stratum in turn, by seed 0.
+  - **The sheet:** row, part, question id, the tool's letter, the final answer, an empty label. **The key** is a
+    separate file. Both local only, never written over.
+- **The code:** `research_v2/e5_sheet.py`, tests first (`tests/test_research_v2_e5_sheet.py`, 15; they failed on
+  the missing module first).
+  - **16 mutations, each caught.** The first round had 2 survivors: the builder's own refusal of the test, masked by
+    F's reader's, and the shuffle inside a stratum. Two tests were tightened. One mutation (the refusal counting the
+    whole pool, not what is left after a first draw) loops for ever; its test process was stopped by PID, and the
+    script now gives each mutation 60 seconds.
+- **Checked on the real pool,** counts only, nothing drawn: the Phase 3 sources (B0, B1, B3, M3a, M5u, M5s, both
+  models) hold 7,648 tool runs in 48 strata; 32 left out with an empty final answer.
+- **The suite:** 686 passed, 4 xfailed.
+
+## 6. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 6 and 7 (4907328, 4929559); chunk 8 chained when chunk 6 ends, then about 2 more;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
