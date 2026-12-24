@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-23 19:16 MST, by Ritik.
+**Last updated:** 2026-12-24 07:30 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -610,6 +610,17 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **19:15: nothing started since 17:03.** All 8 v2 jobs pending; `squeue --start` puts the first v2 start at
       Dec 26, 00:25 (E1 on Olmo chunk 2), then 4903634 04:30, DPO chunk 5 05:40, Olmo's M1 chunk 4 06:20, B4's chunk 2
       06:30. Eleven of Ritik's molt-transplant jobs (not v2's) rank ahead. No hold: a release resets a job's age.
+  - **Dec 24 (07:26-; the 0726 log). Ritik away for 48 hours (07:26:00); Sol connected (07:26:44).**
+    - **The Mac slept Dec 23, 19:53-Dec 24, 07:21** (the battery at 1%; power log).
+    - **DPO chunk 5 (4904911) ended by its drain,** Dec 24, 02:14:33-02:51:43 (0.619 GPU-hours): 399 saved, 0 lost, 0
+      errors; 3,956 of 5,952 in all; a mean 5,606 tokens a sample (chunk 4 3,633). It backfilled 14.6 hours after its
+      dependency was met, two days before `squeue --start`'s estimate; every 2-hour job still waits (Dec 26, 16:35-20:25
+      now). Copied, sha256 matching.
+    - **DPO chunk 8 submitted,** 5005941 (1:00, afterany 4929559, 07:27:07). 1,996 samples left, about 5 chunks at
+      chunk 5's length, so about 2 beyond chunks 6-8.
+    - **The watcher's script had gone from the scratchpad;** rewritten unchanged from this session's record, a backup
+      in the gitignored `research_v2_local/tools/`; restarted 07:27.
+    - **131.29 of 800** (M1 36.20).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
