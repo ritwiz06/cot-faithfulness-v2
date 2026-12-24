@@ -319,6 +319,9 @@ Ritik: "Sol is reconnected, continue" (17:02:15). The Mac is on battery.
 - **No reordering:** a release resets a job's age (STATE, Dec 18), so holding E1 and the test chain to put M1 first
   would cost them their place; the order stays by priority.
 - **The Mac:** on battery at 10% (about 13 minutes left), told to Ritik.
+- **19:23 ("continue"):** no change on Sol (the watcher still waiting, no job started); the Mac at 3% on battery
+  (about 5 minutes left). Nothing on Sol waits on the Mac: the chained jobs start on their own, and copying and
+  recording catch up when it is back.
 
 ## 17. Next
 
