@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 10:25 MST, by Ritik.
+**Last updated:** 2026-12-25 10:51 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -701,7 +701,11 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       800 runs, 1:00, drain 30). About 3 one-hour chunks. Its read (§9) waits for a session with Ritik.
     - **10:23: M1's Olmo chunk 7 ended by its drain:** 2,317 saved (pass 2), 0 lost, 0 errors; 4,898 of 5,948. Chunk 8
       (5084405) takes the last 1,050.
-    - **141.51 of 800** (M1 43.26, M3 8.47).
+    - **10:26: M1's validation full run, chunk 2, chained** (5107148, afterany 5106300).
+    - **10:46: E1's chunk 2 on Olmo stopped at its deadline:** 176 saved, 18 lost in flight (about 6% of its tokens), 0
+      errors; 650 of 3,000. Its `GEN_CHECK` failed only on the 2,350 runs left, as chunk 1's did. Chunk 3 in (5109453,
+      2:00, 10:50:28). About 13 more chunks at this rate: question 35.
+    - **143.50 of 800** (M1 43.26, M3 8.47, E1 22.54).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1867,6 +1871,15 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     baselines' test dry job (4899252) ran Dec 23. The plan was one amendment with B4's α on Olmo, once its α = 4
     chunk is in. **Proposed:** that amendment, dated when written, states the values and when each was fixed, and
     adds nothing. Nothing is written to F until you say.
+35. **E1 on Olmo's pace** (Dec 25, 10:51; not blocking). After 2 chunks, 650 of 3,000 runs are saved. Both chunks
+    made about 88 runs a GPU-hour (a finished run averages 16,066 tokens), so the 2,350 left take about 27 GPU-hours:
+    about 13 more 2-hour chunks on 1 A100. E1 would end near 49 GPU-hours, PLAN §4's 50 for Sol's settings and
+    patching, leaving little for patching. `singleton` runs one chunk at a time, and chunk 2 waited 63.5 hours from
+    eligible, so at this pace E1 on Olmo takes weeks. 1-hour chunks don't suit it (a run takes about 40 minutes at 64
+    in flight). **Options:** (A) as now, one 2-hour chunk at a time, behind M1 and M3b; (B) 2-GPU chunks (gen.py
+    shards by GPU), twice the runs a chunk, if 2-GPU jobs start soon enough; (C) once M1 and M3b are through, E1's
+    runs split into two task files with their own job names, so two chunks run at once (new tasks from the same
+    plan, a small code change with tests). **Doing (A)** until you say; chunk 3 (5109453) is in.
 
 ## Rules (the brief, Dec 13)
 

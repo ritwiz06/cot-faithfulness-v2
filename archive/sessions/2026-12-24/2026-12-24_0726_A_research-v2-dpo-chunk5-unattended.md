@@ -337,12 +337,27 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   (pass 1 1,428 of 1,428; pass 2 3,470 of 4,520). Copied, sha256 matching. Chunk 8 (5084405), eligible as it ended,
   takes the last 1,050 (about 25 minutes at chunk 7's 44 a minute). The watcher saw it at 10:25 and restarted.
   Ledger 141.51 of 800 (M1 43.26, M3 8.47).
+- **10:26:32: M1's validation full run, chunk 2, chained** (5107148, `v2-gen-fvalm1-qwen3-8b`, `afterany:5106300,singleton`,
+  1 A100, 1:00, drain 30, `GEN_CHECK=1`, the same adapter; `gate.py` ok, 8 live), in the 8th place, by M1's priority.
+  Committed 3457771 first (chunk 7's records).
+- **10:46:46: E1's chunk 2 on Olmo (4835464) stopped at its deadline** as designed, after 1:59:12 (1.987 GPU-hours;
+  the engine ready 120 s after start; admitting stopped 10:17:34): 194 admitted, 176 saved, 18 lost in flight (187,311
+  tokens, about 6% of its tokens), 0 errors; 404 tokens/s; a mean 16,066 tokens a finished run. 650 of 3,000 in all.
+  Sacct `FAILED` (exit 1): its own `GEN_CHECK` failed only on the 2,350 runs not yet made (650 saved once, 0 twice, 0
+  prompt or token differences, 0 model calls, 638 answered, 12 at the cap), as chunk 1's did on Dec 22. Copied, sha256
+  matching. The watcher saw it at 10:49.
+- **10:50:28: E1's chunk 3 on Olmo submitted** (5109453, `singleton`, 1 A100, 2:00, drain 30, `GEN_CHECK=1`, line `E1`;
+  `gate.py` ok, 8 live). 2 hours, not 1: a finished run averages 16,066 tokens, about 40 minutes at 64 in flight.
+  Both chunks made about 88 runs a GPU-hour, so about 13 more chunks (27 GPU-hours): **question 35** (STATE) on its
+  pace; doing one chunk at a time until Ritik says. The watcher restarted (PID 72412 stopped by its PID).
+  `squeue --start` at 10:49: M3b's chunk 5 17:05; M1's validation dry run Dec 26, 04:05; M1's Olmo chunk 8 Dec 26,
+  12:25; Btest and B4 Dec 28. Ledger 143.50 of 800 (M1 43.26, M3 8.47, E1 22.54).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the validation dry run (5106294) and the full run's chunk 1 (5106300, afterok); then about 2
-  more chunks; the §9 read in a session with Ritik.
+- **M1 on Qwen3 8B:** the validation dry run (5106294), the full run's chunk 1 (5106300, afterok) and chunk 2 (5107148,
+  afterany); perhaps one more; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunk 5 (5104618),
-  then about 2-3 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).
+  then about 2-3 more; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
