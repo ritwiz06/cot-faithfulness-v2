@@ -93,3 +93,4 @@ job_id	gpus	submit	start	wait_min	note
 4835464	1	2026-12-22T17:18:26	2026-12-25T08:47:34	3809.13	v2-gen-e1-olmo chunk 2, chained after 4677875 (afterany): the wait from its dependency met, not from submit (Dec 22, 13:45:42); limit 2 h
 5106294	1	2026-12-25T10:15:49	2026-12-25T11:49:47	93.97	v2-gen-fdrym1-qwen3-8b (M1's validation dry run); limit 1 h; singleton, no chained dependency
 5104618	1	2026-12-25T09:52:32	2026-12-25T11:49:46	117.23	v2-gen-m3bj1-olmo chunk 5; limit 1 h; singleton, no chained dependency
+4903634	1	2026-12-23T10:24:23	2026-12-25T13:25:57	3061.57	v2-gen-ftest-qwen3-8b, the baselines' test chunk 1, limit 2 h; chained afterok on 4899252, met before submission

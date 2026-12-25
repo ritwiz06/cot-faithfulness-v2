@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 12:52 MST, by Ritik.
+**Last updated:** 2026-12-25 15:04 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -713,7 +713,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **12:48: M3b's chunk 5 stopped at its deadline:** 79 saved (pass 1), 26 lost in flight (about 15% of its tokens),
       0 errors; 956 of 4,652 (pass 1 896 of 1,080). Pass 1's later samples are long (a mean 16,127 tokens). Chunk 6 in
       (5118283) and chunk 7 chained (5118284, afterany), both drain 30, for the last 184 pass 1; then pass 2 at drain 5.
-    - **144.95 of 800** (M1 43.73, M3 9.46, E1 22.54).
+    - **13:25 and 13:34: the baselines' test chunk 1 (4903634) and B4's α = 4 chunk 2 (4835465) started.**
+    - **14:59: the baselines' test chunk 1 on Qwen3 8B ended by its drain** (4903634, 1.557 GPU-hours): 1,102 saved, all
+      B0, 0 lost, 0 errors; 1,282 of 5,760. Copied, then its one `ftest-` file sealed at once (15:03:03; `f_seal.py check`:
+      5 sealed, 0 problems; the reader stays closed: M1 on both models and M3b on Olmo lack verdicts). Only its state,
+      summary and counts were looked at. Chunk 2 in (5127039, 2:00, singleton, 15:03:36); about 4 more chunks. A third
+      M1 validation chunk, if needed, is chained when chunk 1 frees a place: it could not start before chunk 2 ends.
+    - **146.50 of 800** (M1 43.73, M3 9.46, E1 22.54, Btest 1.74).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

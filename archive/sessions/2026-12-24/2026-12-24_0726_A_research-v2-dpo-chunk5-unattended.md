@@ -381,12 +381,37 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   samples a chunk at chunks 4-5's rate, so the last 184 take both; chunk 7's drain 30 stays even if it reaches pass
   2. Then pass 2 at drain 5. The watcher restarted (PID 78918 stopped by its PID). `squeue --start` at 12:51: M1's
   Olmo chunk 8 15:15; M1's validation chunk 1 19:00. Ledger 144.95 of 800 (M1 43.73, M3 9.46, E1 22.54).
+- **13:25:57: the baselines' test, the base chain's chunk 1 on Qwen3 8B (4903634, 2:00), started** on sg031; its
+  outputs are sealed when it ends (amendment 8), never read before Phase 5. The watcher saw it at 13:28 and
+  restarted. `squeue --start` at 13:29: B4's α = 4 chunk 2 (4835465) 14:26; the 1-hour jobs N/A. B4 isn't held to
+  favour M1: a hold and release would reset its 3 days of age, and M1's jobs wait on the cluster (`Priority`), not on
+  v2's running limit.
+- **13:34:48: B4's α = 4 chunk 2 on Olmo (4835465, 2:00) started** on sg021; 2 v2 jobs run. The watcher saw it at
+  13:37 and restarted. `squeue --start` at 13:38: M1's Olmo chunk 8 18:40; M1's validation chunk 1 20:25; M3b's
+  chunk 6 21:50; E1's chunk 3 Dec 26, 07:45.
+- **14:59:21: the baselines' test chunk 1 on Qwen3 8B (4903634) ended by its drain** as designed, after 1:33:24
+  (1.557 GPU-hours; the engine ready 115 s after start; the drain from 14:55:57 emptied in 3.2 minutes), exit 0: 1,102
+  admitted and saved, all B0, 0 lost, 0 errors; 1,112 tokens/s; a mean 5,511 tokens a run. 1,282 of 5,760 in all (B0
+  1,152 of 1,600; B1 50, blind 40, B6 40, the dry job's). No `GEN_CHECK` in this chunk, as submitted Dec 23. The
+  watcher saw it at 15:02.
+  - Copied (3 files), sha256 matching; **its one `ftest-` file sealed at once** (`f_seal.py seal --job 4903634`,
+    15:03:03): moved to `results/research_v2/sealed/f_test/`, read-only, recorded in `research_v2/sol/f_test_seal.tsv`.
+    `f_seal.py check`: 5 sealed, 0 problems; verdicts missing for M1 on both models and M3b on Olmo, so the reader
+    stays closed. Only the job's state, its summary and its counts were looked at; no answer was parsed.
+  - **Chunk 2 submitted** (5127039, `singleton`, 15:03:36): the same four files, 1 A100, 2:00, drain 30, line
+    `Btest`; `gate.py` ok, 8 live. 4,478 runs left, about 25 million tokens at chunk 1's rate: about 4 more chunks.
+  - **The free place went to the test, not to a third M1 validation chunk:** that chunk, if needed, would be chained
+    afterany on chunk 2 (5107148), so it gains no age before chunk 2 ends; it is chained when chunk 1 (5106300) frees
+    a place, and starts no later.
+  - `squeue --start` at 15:04: M1's Olmo chunk 8 20:00; M1's validation chunk 1, E1's chunk 3, M3b's chunk 6 and
+    the test's chunk 2 Dec 29, 03:10-03:15. No reservation is set on Sol (`scontrol show res`); these estimates have
+    swung widely before. Ledger 146.50 of 800 (M1 43.73, M3 9.46, E1 22.54, Btest 1.74).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); perhaps
-  one more; the §9 read in a session with Ritik.
+- **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); a third
+  chained afterany on chunk 2 when chunk 1 frees a place, if runs are left; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunks 6 and 7 (5118283, 5118284),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
-- **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
+- **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
