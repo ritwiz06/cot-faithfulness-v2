@@ -218,11 +218,21 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **23:50:48: DPO chunk 10 chained** (5061235, `afterany:5048549,singleton`, 1:00, line `M1`; `gate.py` ok, 8 live).
   660 left: chunk 9 at about 440 and chunk 10 for the rest. Ledger 135.69 of 800 (M1 39.06, M3 6.85). The watcher
   restarted 23:50.
+- **Dec 25, 00:09:53: M1's Olmo job 1 chunk 5 (4929561) stopped at its deadline** as designed, after 59:10 (0.986
+  GPU-hours; the engine ready 84 s after start): 101 admitted, 90 saved, 11 lost in flight (113,394 tokens, about 7% of
+  its tokens), 0 errors; 418 tokens/s; a mean 15,999 tokens a sample. 1,504 of 5,948 in all (pass 1 1,417 of 1,428;
+  pass 2 87 of 4,520). Copied, sha256 matching. Chunk 6 (5049241) became eligible as it ended. The watcher saw it at
+  00:11.
+- **00:12:24: M1's Olmo chunk 7 chained** (5063928, `afterany:5049241,singleton`, 1:00, drain 30, line `M1`;
+  `gate.py` ok, 8 live). Left: 11 pass 1 samples and 4,433 pass 2 (at most 2,048 tokens each, about 3.4 million
+  tokens); Olmo's rate on them with 64 in flight is not yet measured, so chunks 6 and 7 and perhaps 1-2 more.
+  Ledger 136.68 of 800 (M1 40.05, M3 6.85). The watcher restarted 00:12. From here the day's record is
+  [DAILY_2026-12-25](../2026-12-25/DAILY_2026-12-25.md).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 9 and 10 (5048549, 5061235), the last;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 5 and 6 (4929561, 5049241), then perhaps 2 more; M3b's job 1 chunk 3 (5060886),
+- **Olmo:** M1's job 1 chunks 6 and 7 (5049241, 5063928), then perhaps 1-2 more; M3b's job 1 chunk 3 (5060886),
   then about 5 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
