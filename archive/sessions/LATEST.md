@@ -278,12 +278,36 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   learning rate (140 pairs, 8 a step), two learning rates; at SFT's 0.000566 s a token, about 55 minutes with the
   reference and the memory check, so two chunks. Submitted after this commit reaches Sol, so the job reads the
   inputs file under the commit it names. Ledger 138.85 of 800 (M1 41.57, M3 7.51).
+- **09:17-09:18: committed 3095c00, pushed, synced; V2_COMMIT written.** On Sol the inputs file's sha256 matches the
+  Mac's. `dpo_train.py --dry-run` on the Mac: 140 training and 16 validation pairs, β 0.1, learning rates 5e-6 and
+  5e-5, 1 epoch of 18 steps.
+- **09:18:18: DPO's training, chunk 1, submitted** (5101204, `v2-dpo-qwen3-8b`, `singleton`, 1 A100, 1:00, line `M1`;
+  `gate.py` ok, 7 live): `dpo.sbatch finetune/data/m1dpo_qwen3_8b research_v2/sol/m1dpo_qwen3-8b_inputs.json
+  out/m1-sft-qwen3-8b/final/adapter out/m1-dpo-qwen3-8b`. **Chunk 2 chained** (5101232, `afterany:5101204,singleton`,
+  09:18:27; `gate.py` ok, 8 live): it resumes from the last checkpoint. If chunk 1 finishes the export, chunk 2 is
+  cancelled while pending (a resume after the export would only write the same adapter again). The watcher was
+  restarted (PID 6360 stopped by its PID) so it watches the two.
+- **09:25:45: M1's Olmo chunk 7 (5084401, drain 5) started** on sg021, 1.3 hours after it was submitted; 3 v2 jobs run.
+  The watcher saw it at 09:27 and restarted. `squeue --start` at 09:28: DPO's training chunk 1 (5101204) 09:28:26.
+- **09:28:43: DPO's training, chunk 1 (5101204), started** on sg002, 10 minutes after it was submitted, on 3095c00;
+  its log shows the inputs check passed (140 training and 16 validation pairs, 18 steps a learning rate). 4 v2 jobs
+  run. The watcher saw it at 09:30 and restarted.
+- **09:50:11: M3b's job 1 chunk 4 (5066021) ended by its drain** as designed, after 57:35 (0.960 GPU-hours; the engine
+  ready 135 s after start; admitting stopped 09:22:36, the last in flight ended 09:50:02, so the drain took 27.4 of
+  its 30 minutes): 113 admitted and saved, all pass 1, 0 lost, 0 errors; 457 tokens/s; a mean 13,353 tokens a sample,
+  against chunks 1-3's 5,008-6,549. 877 of 4,652 in all (pass 1 817 of 1,080; pass 2 60 of 3,572). Copied, sha256
+  matching. The watcher saw it at 09:52.
+- **09:52:32: M3b's job 1 chunk 5 submitted** (5104618, `singleton`, 1:00, drain 30, line `M3`; `gate.py` ok, 8 live).
+  Drain 30 stays while pass 1 (263 left) lasts: chunk 4's drain needed 27 minutes. Then drain 5 for its pass 2.
+- **09:53: DPO's training chunk 1, its memory check passed:** the longest pair (27,729 and 21,643 tokens) peaked at
+  37.6 GB on the 80 GB A100. `reference.json` saved; the 5e-6 learning rate is training. The watcher restarted (PID
+  71475 stopped by its PID, to watch 5104618). Ledger 139.81 of 800 (M1 41.57, M3 8.47).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO's training (`dpo.sbatch`, two 1-hour chunks); then the final adapter copied to the Mac,
+- **M1 on Qwen3 8B:** DPO's training (`dpo.sbatch`; chunk 1, 5101204, running, and chunk 2, 5101232); then the final adapter copied to the Mac,
   `f_tasks.py --system M1`, `lora_check.py tasks --arm m1`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 7 and 8 (5084401, 5084405, drain 5), the last; then `m1_build.py check`, `tasks2` and
-  job 2; M3b's job 1 chunk 4 (5066021, running),
-  then about 4 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).
+- **Olmo:** M1's job 1 chunks 7 (5084401, running) and 8 (5084405), drain 5, the last; then `m1_build.py check`, `tasks2` and
+  job 2; M3b's job 1 chunk 5 (5104618),
+  then about 2-3 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.

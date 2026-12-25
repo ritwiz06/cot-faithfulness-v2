@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 09:17 MST, by Ritik.
+**Last updated:** 2026-12-25 09:53 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -684,7 +684,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       Qwen3 8B (95 agrees, 39 reject, 22 relies; 1,136 records had no rejected sample). The pairs copied to Sol, sha256
       matching the tracked `research_v2/sol/m1dpo_qwen3-8b_inputs.json`. DPO's training (`v2-dpo-qwen3-8b`) goes in
       once this commit is on Sol, in 1-hour chunks chained afterany.
-    - **138.85 of 800** (M1 41.57, M3 7.51).
+    - **09:18: DPO's training on Qwen3 8B submitted** (5101204, 1:00; chunk 2, 5101232, chained afterany), on 3095c00;
+      started 09:28:43. Its memory check passed (37.6 GB on the longest pair, 27,729 and 21,643 tokens).
+    - **09:25: M1's Olmo chunk 7 (5084401, drain 5) started.**
+    - **09:50: M3b's chunk 4 ended by its drain:** 113 saved (pass 1), 0 lost, 0 errors, a mean 13,353 tokens a sample;
+      877 of 4,652 (pass 1 817 of 1,080). Chunk 5 in its place (5104618, drain 30, 09:52:32); about 3-4 chunks left.
+    - **139.81 of 800** (M1 41.57, M3 8.47).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
