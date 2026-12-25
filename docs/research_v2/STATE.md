@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-24 18:46 MST, by Ritik.
+**Last updated:** 2026-12-24 18:58 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -645,7 +645,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **Ritik's molt-transplant jobs share the class QoS's per-user limits:** three started 18:32-18:43, and the others
       wait on `MaxGRESRunMinsPerUser` (960 GPU-minutes running). The limit holds 2 running jobs in name only (4 ran at
       18:45). v2 doesn't touch them.
-    - **131.58 of 800** (M1 36.20, M3 5.60).
+    - **18:57: DPO chunk 6 (4907328) ended by its drain** (18:22:20-18:57:39, 0.589 GPU-hours, 15.5 hours from its
+      dependency met): 444 saved, 0 lost, 0 errors, a mean 6,048 tokens a sample; 4,400 of 5,952 in all. Copied, sha256
+      matching. **DPO chunk 8 chained again** (5041676, afterany 4929559, 18:58:07, in chunk 6's place). 1,552 left:
+      chunks 7 and 8 and about 2 more.
+    - **After the shortening, `squeue --start`** puts M1's Olmo chunk 4 at Dec 25, 01:50 (Dec 28 before) and M3b's chunk 1
+      at 02:05; the 2-hour jobs at Dec 28.
+    - **132.17 of 800** (M1 36.79, M3 5.60).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

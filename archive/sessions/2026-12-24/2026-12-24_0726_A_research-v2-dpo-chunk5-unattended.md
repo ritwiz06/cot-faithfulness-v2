@@ -157,9 +157,20 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - Ledger 131.58 of 800 (M3 5.60); ledger, waits and COMPUTE updated. The watcher restarted 18:46, now watching
   5040928 too.
 
-## 8. Next
+## 8. DPO chunk 6 ends; chunk 8 chained again (18:57-18:58)
 
-- **M1 on Qwen3 8B:** DPO chunks 6 and 7 (4907328, 4929559); chunk 8 chained when chunk 6 ends, then about 2 more;
+- **18:57:39: DPO chunk 6 (4907328) ended by its drain** after 35:19 (0.589 GPU-hours; its wait 15.5 hours from its
+  dependency met): 444 admitted and saved, 0 lost, 0 errors, 1,552 not admitted; the engine ready 165 s after start;
+  1,394 tokens/s; a mean 6,048 tokens a sample (chunk 5 5,606). 4,400 of 5,952 in all. Copied, sha256 matching.
+- **18:58:07: DPO chunk 8 chained again** (5041676, `afterany:4929559,singleton`, 1:00, line `M1`; `gate.py` ok, 7
+  live). 1,552 left: at chunk 6's 444 a chunk, chunks 7 and 8 and about 2 more.
+- **`squeue --start` after the shortening:** M1's Olmo chunk 4 (4835467) Dec 25, 01:50 (Dec 28 at 18:45, before it)
+  and M3b's chunk 1 (5040928) Dec 25, 02:05; E1's, B4's and the test's 2-hour chunks Dec 28, 02:30-08:20.
+- Ledger 132.17 of 800 (M1 36.79). The watcher restarted 18:58.
+
+## 9. Next
+
+- **M1 on Qwen3 8B:** DPO chunks 7 and 8 (4929559, 5041676), then about 2 more;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
 - **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561; 1:00 now), then about 4 more; M3b's job 1 chunk 1
   (5040928), then about 19 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
