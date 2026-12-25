@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 12:19 MST, by Ritik.
+**Last updated:** 2026-12-25 12:52 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -710,7 +710,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       dry run (4206108, Dec 15), saved in `out/fdry` under the same ids, so gen.py resumed past them; they set only
       the check's noise floor, which M1's D_ab (0.105 against 0.120) clears. The full run's chunk 1 (5106300) is
       eligible.
-    - **143.96 of 800** (M1 43.73, M3 8.47, E1 22.54).
+    - **12:48: M3b's chunk 5 stopped at its deadline:** 79 saved (pass 1), 26 lost in flight (about 15% of its tokens),
+      0 errors; 956 of 4,652 (pass 1 896 of 1,080). Pass 1's later samples are long (a mean 16,127 tokens). Chunk 6 in
+      (5118283) and chunk 7 chained (5118284, afterany), both drain 30, for the last 184 pass 1; then pass 2 at drain 5.
+    - **144.95 of 800** (M1 43.73, M3 9.46, E1 22.54).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

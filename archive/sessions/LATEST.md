@@ -370,12 +370,23 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     check before their dry runs.
   - Copied to `sol_out/fdry`, sha256 matching. The full run's chunk 1 (5106300, afterok) is eligible. Ledger 143.96
     of 800 (M1 43.73, M3 8.47, E1 22.54).
+- **12:48:57: M3b's job 1 chunk 5 (5104618) stopped at its deadline** as designed, after 59:11 (0.986 GPU-hours; the
+  engine ready 115 s after start; admitting stopped 12:19:46): 105 admitted, 79 saved, all pass 1, 26 lost in flight
+  (223,490 tokens, about 15% of its tokens), 0 errors; 374 tokens/s; a mean 16,127 tokens a finished sample. 956 of
+  4,652 in all (pass 1 896 of 1,080; pass 2 60 of 3,572). Copied, sha256 matching. The watcher saw it at 12:51.
+  Pass 1's later samples are long (chunks 1-3 a mean 5,008-6,549 tokens, chunks 4-5 13,353-16,127), so runs admitted
+  late in a 1-hour chunk may not finish; the next chunk re-runs the lost ones first.
+- **12:52:06-12:52:08: M3b's chunk 6 submitted** (5118283, `singleton`) **and chunk 7 chained** (5118284,
+  `afterany:5118283,singleton`), each 1 A100, 1:00, drain 30, line `M3`; `gate.py` ok, 8 live. About 80-110 pass 1
+  samples a chunk at chunks 4-5's rate, so the last 184 take both; chunk 7's drain 30 stays even if it reaches pass
+  2. Then pass 2 at drain 5. The watcher restarted (PID 78918 stopped by its PID). `squeue --start` at 12:51: M1's
+  Olmo chunk 8 15:15; M1's validation chunk 1 19:00. Ledger 144.95 of 800 (M1 43.73, M3 9.46, E1 22.54).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); perhaps
   one more; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
-  job 2; M3b's job 1 chunk 5 (5104618),
-  then about 2-3 more; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
+  job 2; M3b's job 1 chunks 6 and 7 (5118283, 5118284),
+  then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
