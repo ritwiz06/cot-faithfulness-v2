@@ -240,11 +240,29 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   M1 has priority. Ledger 138.02 of 800 (M1 40.73, M3 7.51). The watcher restarted 00:31.
 - **Checked ahead (00:15):** `m1_build.py dpo_set --model qwen3-8b` on the 5,292 samples copied then read every
   output once (no duplicate, no unknown id) and stopped as designed ("not built: 660 of 5952"), writing nothing.
+- **03:32:51: M1's Olmo job 1 chunk 6 (5049241) started** on sg005, 3.4 hours after it became eligible. The watcher saw
+  it at 03:34 and restarted. `squeue --start` at 03:35: DPO chunk 10 (5061235) 07:30; M3b's chunk 4 (5066021) 11:55;
+  the 2-hour jobs Dec 28, 05:56-08:45.
+- **04:04:12: M1's Olmo job 1 chunk 6 (5049241) ended by its drain** as designed, after 31:21 (0.523 GPU-hours; the
+  engine ready 124 s after start): 1,077 admitted and saved (the last 11 pass 1, then 1,066 pass 2, 116 of them at
+  the 2,048 cap), 0 lost, 0 errors; 443 tokens/s; a mean 710 tokens a sample. 2,581 of 5,948 in all (pass 1 1,428 of
+  1,428; pass 2 1,153 of 4,520). Copied, sha256 matching. The watcher saw it at 04:05.
+- **04:06: drain 5 for M1's Olmo pass 2.** Admitting stopped 27.6 minutes after the engine was ready, and the drain
+  emptied 69 seconds later, so with drain 30 half of each 1-hour chunk was idle. Only pass 2 samples are left.
+  - Chunk 7 (5063928, drain 30, eligible 04:04:12) cancelled while pending at 04:06:03, guarded (its name, state
+    and limit read first); it had about 2 minutes of age.
+  - Chunk 7 resubmitted with drain 5 (5084401, `singleton`, 04:06:08; `gate.py` ok) and chunk 8 chained (5084405,
+    `afterany:5084401,singleton`, drain 5, 04:06:14; `gate.py` ok, 7 live). At chunk 6's 39 samples a minute, about
+    2,000 a chunk, so the 3,367 left take chunks 7 and 8.
+  - M3b keeps drain 30 while its pass 1 (376 left) lasts.
+  - `squeue --start` at 04:06: DPO chunk 10 07:10; M3b's chunk 4 07:20. Ledger 138.54 of 800 (M1 41.25, M3 7.51).
+    The watcher restarted 04:06.
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** DPO chunk 10 (5061235), the last;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 6 and 7 (5049241, 5063928), then perhaps 1-2 more; M3b's job 1 chunk 4 (5066021),
+- **Olmo:** M1's job 1 chunks 7 and 8 (5084401, 5084405, drain 5), the last; then `m1_build.py check`, `tasks2` and
+  job 2; M3b's job 1 chunk 4 (5066021),
   then about 4 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.

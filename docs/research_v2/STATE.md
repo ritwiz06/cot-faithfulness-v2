@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 00:31 MST, by Ritik.
+**Last updated:** 2026-12-25 04:06 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -672,7 +672,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **00:29-00:30: M3b's chunk 3 and DPO chunk 9 ended by their drain:** M3b 297 saved (pass 1), 0 lost; 764 of 4,652
       (pass 1 704 of 1,080); chunk 4 in its place (5066021, 00:31:07). DPO 428 saved, 0 lost; 5,720 of 5,952; chunk 10
       (5061235), the last, eligible 00:30:20. The 8th place is left free for M1's DPO training and validation dry run.
-    - **138.02 of 800** (M1 40.73, M3 7.51).
+    - **04:04: M1's Olmo chunk 6 ended by its drain** (started 03:32:51): 1,077 saved, 0 lost, 0 errors; 2,581 of 5,948;
+      every pass 1 sample saved (1,428), 3,367 pass 2 left. **Drain 5 from chunk 7:** the pass 2 samples are short (at
+      most 2,048 tokens) and chunk 6's drain emptied in 69 s, so drain 30 left half of each chunk idle. Chunk 7
+      (5063928) was cancelled while pending (2 minutes of age) and resubmitted with drain 5 (5084401); chunk 8 chained
+      (5084405, afterany 5084401). About 2,000 samples a chunk, so 2 chunks. M3b keeps drain 30 while its pass 1 lasts.
+    - **138.54 of 800** (M1 41.25, M3 7.51).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
