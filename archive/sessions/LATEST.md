@@ -352,11 +352,29 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   pace; doing one chunk at a time until Ritik says. The watcher restarted (PID 72412 stopped by its PID).
   `squeue --start` at 10:49: M3b's chunk 5 17:05; M1's validation dry run Dec 26, 04:05; M1's Olmo chunk 8 Dec 26,
   12:25; Btest and B4 Dec 28. Ledger 143.50 of 800 (M1 43.26, M3 8.47, E1 22.54).
+- **11:49:46-11:49:47: M3b's chunk 5 (5104618) and M1's validation dry run on Qwen3 8B (5106294) started**, both on
+  sg033. The watcher saw them at 11:50 and restarted. `squeue --start` at 11:51: M1's Olmo chunk 8 (5084405) 13:49;
+  E1's chunk 3 Dec 28, 16:40; Btest and B4 Dec 28, 09:05-09:30.
+- **12:17:44: M1's validation dry run on Qwen3 8B (5106294) passed** after 27:57 (0.466 GPU-hours; the engine ready
+  131 s after start; 529 tokens/s), on c09c801. The watcher saw it at 12:18.
+  - **`GEN_CHECK`:** 50 of 50 saved once, 0 prompt sha256 or token differences, 0 model calls, 45 stop and 5 at the
+    cap (B3's dry run: 5 of 50), 45 answered.
+  - **The serving check** (adapter `m1`, sha256 `7a248fed…`, 252 LoRA modules): served_is_trained (D_ab 0.105 against
+    the base's D_cc 0.120, G_ab 1.0), adapter_is_on (D_ac 2.29), base_is_base (G_cc 1.0, D_ca 2.83), every_run_saved.
+  - **A finding, reported plainly:** the job admitted 55 and resumed past 5: the check's base-arm runs
+    (`lorachk:qwen3-8b:base:<key>`), which B3's dry run (4206108, Dec 15) had saved in the same `out/fdry` under the
+    same ids. So the base arm's vLLM side is Dec 15's (same model, same prompts by sha256, same seeds), not this
+    job's. The rules on M1's adapter compare its vLLM runs, made here, with Hugging Face sides scored here; the base
+    runs enter only D_cc, the noise floor, and M1's D_ab is under half the allowance (0.105 against 2 × 0.120 + 0.02).
+    The pass stands. For Olmo's M1 and M3b's checks, the out folder or the arm names keep this from recurring: to
+    check before their dry runs.
+  - Copied to `sol_out/fdry`, sha256 matching. The full run's chunk 1 (5106300, afterok) is eligible. Ledger 143.96
+    of 800 (M1 43.73, M3 8.47, E1 22.54).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the validation dry run (5106294), the full run's chunk 1 (5106300, afterok) and chunk 2 (5107148,
-  afterany); perhaps one more; the §9 read in a session with Ritik.
+- **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); perhaps
+  one more; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunk 5 (5104618),
   then about 2-3 more; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
