@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 00:13 MST, by Ritik.
+**Last updated:** 2026-12-25 00:31 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -669,7 +669,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **Dec 25, 00:09: M1's Olmo chunk 5 stopped at its deadline:** 90 saved, 11 lost in flight (about 7% of its
       tokens), 0 errors; 1,504 of 5,948 (11 pass 1 left, then 4,433 short pass 2). Chunk 6 (5049241) eligible 00:09:53;
       chunk 7 chained (5063928, afterany 5049241, 00:12:24).
-    - **136.68 of 800** (M1 40.05, M3 6.85).
+    - **00:29-00:30: M3b's chunk 3 and DPO chunk 9 ended by their drain:** M3b 297 saved (pass 1), 0 lost; 764 of 4,652
+      (pass 1 704 of 1,080); chunk 4 in its place (5066021, 00:31:07). DPO 428 saved, 0 lost; 5,720 of 5,952; chunk 10
+      (5061235), the last, eligible 00:30:20. The 8th place is left free for M1's DPO training and validation dry run.
+    - **138.02 of 800** (M1 40.73, M3 7.51).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

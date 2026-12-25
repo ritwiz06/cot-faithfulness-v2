@@ -228,11 +228,23 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   tokens); Olmo's rate on them with 64 in flight is not yet measured, so chunks 6 and 7 and perhaps 1-2 more.
   Ledger 136.68 of 800 (M1 40.05, M3 6.85). The watcher restarted 00:12. From here the day's record is
   [DAILY_2026-12-25](../2026-12-25/DAILY_2026-12-25.md).
+- **00:29:19: M3b's job 1 chunk 3 (5060886) ended by its drain** as designed, after 39:31 (0.659 GPU-hours; the engine
+  ready 118 s after start): 297 admitted and saved, all pass 1, 0 lost, 0 errors; 668 tokens/s; a mean 5,008 tokens a
+  sample. 764 of 4,652 in all (pass 1 704 of 1,080; pass 2 60 of 3,572). Copied, sha256 matching.
+- **00:30:20: DPO chunk 9 (5048549) ended by its drain** as designed, after 40:32 (0.676 GPU-hours): 428 saved, 0 lost,
+  0 errors; 1,167 tokens/s; a mean 6,277 tokens a sample. 5,720 of 5,952 in all. Copied, sha256 matching. Chunk 10
+  (5061235) eligible as it ended; it holds the last 232.
+- **00:31:07: M3b's job 1 chunk 4 submitted** (5066021, `singleton`, 1:00, drain 30, line `M3`; `gate.py` ok, 7 live)
+  in chunk 3's place. Left: 376 pass 1 and 3,512 pass 2, about 4-5 chunks. **The 8th place is left free:** when DPO
+  chunk 10 ends, M1's `dpo_set`, DPO's training and M1's validation dry run (afterok) need two places at once, and
+  M1 has priority. Ledger 138.02 of 800 (M1 40.73, M3 7.51). The watcher restarted 00:31.
+- **Checked ahead (00:15):** `m1_build.py dpo_set --model qwen3-8b` on the 5,292 samples copied then read every
+  output once (no duplicate, no unknown id) and stopped as designed ("not built: 660 of 5952"), writing nothing.
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO chunks 9 and 10 (5048549, 5061235), the last;
+- **M1 on Qwen3 8B:** DPO chunk 10 (5061235), the last;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 6 and 7 (5049241, 5063928), then perhaps 1-2 more; M3b's job 1 chunk 3 (5060886),
-  then about 5 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
+- **Olmo:** M1's job 1 chunks 6 and 7 (5049241, 5063928), then perhaps 1-2 more; M3b's job 1 chunk 4 (5066021),
+  then about 4 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
