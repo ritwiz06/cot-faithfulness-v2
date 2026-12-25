@@ -112,10 +112,55 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   models) hold 7,648 tool runs in 48 strata; 32 left out with an empty final answer.
 - **The suite:** 686 passed, 4 xfailed.
 
-## 6. Next
+## 6. DPO chunk 6 starts (18:22)
+
+- **08:01-18:22:** nothing to do but wait; the watcher (07:43) read the queue every 3 minutes and the Mac stayed awake
+  on AC (caffeinate held 10:39; no sleep in the power log).
+- **18:22:20: DPO chunk 6 (4907328) started** on sg033 (1:00; 3,956 of 5,952 saved before it). Every other v2 job still
+  pending: chunk 7 (4929559) on its dependency, the 2-hour jobs and M3b's dry run (5006428) on priority. All 8 places
+  are used, so chunk 8 is chained when chunk 6 leaves the queue. The watcher restarted at 18:23.
+- **18:23:32: M3b's dry run on Olmo (5006428) started,** also on sg033 (submitted 07:37:36, so a wait of 10.8 hours;
+  1:00, 76 tasks, drain 5, `M1_CHECK`). The watcher restarted at 18:26.
+
+## 7. M3b's dry run passes; its job 1 in at one hour; M1's Olmo chunks shortened (18:41-18:46)
+
+- **18:41: M3b's dry run on Olmo (5006428) ended,** 18:23:32-18:41:02 (0.292 GPU-hours): 76 of 76 saved once, 0 lost, 0
+  errors, `done`; the engine ready 115 s after start; 273 tokens/s. **`M1_CHECK` passed:** sha256 and prompt tokens as
+  the Mac's; pass 1 kept 2 of 4 records (9 samples gave another letter), pass 2 15 of 15 (agrees 7, rejects 8); 0 pass 1
+  and 2 of 60 pass 2 samples at the cap. Olmo's pass 1 samples: 1,144, 20,955 and 30,763 tokens (min, median, max).
+  Copied, sha256 matching.
+- **Job 1's size:** 1,080 pass 1 tasks first, then 3,572 pass 2 (`gen.py` admits in file order): about 22.7 million
+  tokens of pass 1 at the dry run's median and about 1.5 million of pass 2, so about 16 hours of generation at Olmo's
+  410 tokens/s (M1's chunks 2 and 3).
+- **The chunk length, from v2's own waits since Dec 19** (`sacct`, from eligible to start):
+
+  | limit | jobs started | wait to start |
+  |---|---|---|
+  | 1:00 | 13 | median 2.6 h, 0-15.5 (the last three 14.6, 15.5, 10.8) |
+  | 2:00 | 5 | median 27.7 h, 2.4-64.6 (4 of 5 over 19); those pending now estimated for Dec 28 |
+
+  A 1-hour chunk with drain 30 admits about 28 minutes and loses more in flight at its end (M1's 2-hour chunks lost
+  6-7% of their tokens), so about 80% of its time is useful against about 90%. It still gets more generation per
+  hour of waiting: about 48 useful minutes for about 14 hours of wait and run at the last three 1-hour waits, against
+  about 108 for about 100 hours for a 2-hour chunk started Dec 28 as estimated.
+- **18:44:55: M3b's job 1 chunk 1 submitted** (5040928, `v2-gen-m3bj1-olmo`, line `M3`, 1:00, drain 30, no
+  dependency: the dry run had ended and passed); `gate.py` ok (7 live). The task file's sha256 on Sol `ad546bf6…`, as
+  the Mac's. About 20 chunks at this length, chained `afterany,singleton` as places free.
+- **18:45: M1's Olmo chunks 4 and 5 (4835467, 4929561) shortened to 1:00,** guarded to pending `v2-gen-m1j1-olmo` jobs
+  at 2:00; their eligible times kept (4835467 Dec 23, 12:57). M1 has priority and the longest pipeline after job 1
+  (job 2, SFT, DPO samples, DPO, validation). About 6 one-hour chunks are left rather than 2-3. E1's (4835464), B4's
+  (4835465) and the baselines' test (4903634) stay at 2:00: each is one stage, and Dec 28 still comes before M1's and
+  M3b's pipelines end.
+- **The class QoS is shared with Ritik's molt-transplant jobs:** three started 18:32-18:43, so 4 jobs ran at 18:45 (the
+  QoS's 2 running isn't held). The rest wait on `MaxGRESRunMinsPerUser` (960 GPU-minutes running per user, v2's
+  included). Not touched.
+- Ledger 131.58 of 800 (M3 5.60); ledger, waits and COMPUTE updated. The watcher restarted 18:46, now watching
+  5040928 too.
+
+## 8. Next
 
 - **M1 on Qwen3 8B:** DPO chunks 6 and 7 (4907328, 4929559); chunk 8 chained when chunk 6 ends, then about 2 more;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561), E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465), M3b's
-  dry run (5006428), then its full job 1 afterok.
+- **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561; 1:00 now), then about 4 more; M3b's job 1 chunk 1
+  (5040928), then about 19 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.

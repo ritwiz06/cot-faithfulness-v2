@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-24 08:00 MST, by Ritik.
+**Last updated:** 2026-12-24 18:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -630,6 +630,22 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       Recommended: 40 development rows now, the 200 held-out after M1's and M3b's validation runs.
     - **07:48-08:00: E5's sheet builder** (design note f45b58a, then `e5_sheet.py`, 15 tests, 16 mutations caught);
       no sheet drawn. On the real pool, counts only: 7,648 tool runs in 48 strata.
+    - **18:22:20: DPO chunk 6 (4907328) started;** 18:23:32: M3b's dry run on Olmo (5006428) started, both on sg033.
+      From 08:01 the session only waited; the Mac stayed awake on AC.
+    - **18:41: M3b's dry run passed** (17:30 on the clock, 0.292 GPU-hours): 76 of 76 saved, 0 errors; `M1_CHECK`
+      passed (pass 1 kept 2 of 4 records, pass 2 15 of 15). Olmo's pass 1 samples are long: a median 20,955 tokens, at
+      most 30,763. Copied, sha256 matching.
+    - **18:44:55: M3b's job 1 on Olmo, chunk 1** (5040928, line `M3`, 1:00, drain 30, the dry run's place): 4,652
+      tasks, about 24 million tokens, so about 20 one-hour chunks, chained as places free.
+    - **18:45: M1's Olmo chunks 4 and 5 (4835467, 4929561) shortened from 2:00 to 1:00** (guarded `scontrol update
+      TimeLimit`; their age kept). Since Dec 19, v2's 1-hour jobs waited a median 2.6 hours to start (13 jobs, at most 15.5) and its 2-hour jobs a
+      median 27.7 (5 jobs, 2.4-64.6);
+      the 2-hour jobs are now estimated for Dec 28. M1 has priority and the longest pipeline left, so its chunks
+      go first; about 6 one-hour chunks are left rather than 2-3. E1's, B4's and the baselines' test chunks stay at 2:00.
+    - **Ritik's molt-transplant jobs share the class QoS's per-user limits:** three started 18:32-18:43, and the others
+      wait on `MaxGRESRunMinsPerUser` (960 GPU-minutes running). The limit holds 2 running jobs in name only (4 ran at
+      18:45). v2 doesn't touch them.
+    - **131.58 of 800** (M1 36.20, M3 5.60).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
