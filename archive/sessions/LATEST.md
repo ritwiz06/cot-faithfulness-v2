@@ -167,11 +167,40 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **`squeue --start` after the shortening:** M1's Olmo chunk 4 (4835467) Dec 25, 01:50 (Dec 28 at 18:45, before it)
   and M3b's chunk 1 (5040928) Dec 25, 02:05; E1's, B4's and the test's 2-hour chunks Dec 28, 02:30-08:20.
 - Ledger 132.17 of 800 (M1 36.79). The watcher restarted 18:58.
+- **20:47:41: M1's Olmo job 1 chunk 4 (4835467) started** on sg013 at 1:00, 2 hours after the shortening and 5 hours
+  before `squeue --start`'s 01:50 (eligible Dec 23, 12:57:00). Running beside it: two of Ritik's molt-transplant jobs.
+  The watcher restarted 20:50.
+- **20:50:02: M3b's job 1 chunk 1 (5040928) started** on sg019 (2.1 hours after submit), and **20:52:17: DPO chunk 7
+  (4929559)** on sg036 (1.9 hours after its dependency met). Three v2 jobs run at once; Ritik's molt-transplant jobs
+  each completed in about 20 minutes (18:32-20:53). The watcher restarted 20:53. As each chunk ends, its line's next
+  chunk goes in its place: M1's Olmo chunk 6 (afterany 4929561), M3b's chunk 2, DPO chunk 9 (afterany 5041676).
+- **21:24:31: M3b's job 1 chunk 1 (5040928) ended by its drain** after 34:29 (0.575 GPU-hours): 184 admitted and saved,
+  all pass 1, 0 lost, 0 errors; the engine ready 49 s after start; 602 tokens/s; a mean 6,549 tokens a sample, far
+  below the dry run's 4 records' median (20,955). The drain took 4 minutes, so a 1-hour chunk loses nothing here.
+  260 of 4,652 in all (pass 1 200 of 1,080, pass 2 60 of 3,572). Copied, sha256 matching. Left: 880 pass 1 (about 5
+  chunks at 184) and 3,512 short pass 2, so about 7 chunks.
+- **21:26:39: M3b's chunk 2 submitted** (5048353, 1:00, drain 30, `singleton`, line `M3`; `gate.py` ok, 7 live) in
+  chunk 1's place. Ledger 132.74 of 800 (M3 6.17). The watcher restarted 21:27.
+- **21:29:25: DPO chunk 7 (4929559) ended by its drain** after 37:08 (0.619 GPU-hours): 453 saved, 0 lost, 0 errors;
+  1,296 tokens/s; a mean 5,927 tokens a sample. 4,853 of 5,952 in all. Copied, sha256 matching.
+- **21:30:03: DPO chunk 9 chained** (5048549, `afterany:5041676,singleton`, 1:00, line `M1`; `gate.py` ok, 7 live) in
+  chunk 7's place. 1,099 left: chunks 8 and 9 and about 1 more. Ledger 133.36 of 800 (M1 37.41). The watcher restarted
+  21:30.
+- **21:46:52: M1's Olmo job 1 chunk 4 (4835467) stopped at its deadline** as designed, after 59:11 (0.986 GPU-hours),
+  the first 1-hour chunk on Olmo's long samples: 98 admitted, 82 saved, 16 lost in flight (188,120 tokens, about 12% of
+  its tokens; the 2-hour chunks lost 6-7%), 0 errors; 394 tokens/s; a mean 16,356 tokens a sample. 1,414 of 5,948 in
+  all (pass 1 1,330 of 1,428; pass 2 84 of 4,520). Copied, sha256 matching. The loss is as expected and the start came
+  31.8 hours after eligibility against 2 hours after the shortening, so the length stays.
+- **21:48:47: M1's Olmo chunk 6 chained** (5049241, `afterany:4929561,singleton`, 1:00, drain 30, line `M1`; `gate.py`
+  ok, 7 live). Left: 98 pass 1 samples (about 1.6 million tokens, about 1 chunk) and 4,436 pass 2 (at most 2,048
+  tokens each), so chunks 5 and 6 and perhaps 2 more.
+- **`squeue --start` at 21:49:** M3b's chunk 2 Dec 25, 01:45; DPO chunk 8 04:40; M1's Olmo chunk 5 07:50; the 2-hour
+  jobs Dec 28, 10:00-12:00. Ledger 134.35 of 800 (M1 38.39, M3 6.17). The watcher restarted 21:49.
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO chunks 7 and 8 (4929559, 5041676), then about 2 more;
+- **M1 on Qwen3 8B:** DPO chunks 8 and 9 (5041676, 5048549), then about 1 more;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
-- **Olmo:** M1's job 1 chunks 4 and 5 (4835467, 4929561; 1:00 now), then about 4 more; M3b's job 1 chunk 1
-  (5040928), then about 19 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
+- **Olmo:** M1's job 1 chunks 5 and 6 (4929561, 5049241), then perhaps 2 more; M3b's job 1 chunk 2 (5048353),
+  then about 6 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
