@@ -406,6 +406,17 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - `squeue --start` at 15:04: M1's Olmo chunk 8 20:00; M1's validation chunk 1, E1's chunk 3, M3b's chunk 6 and
     the test's chunk 2 Dec 29, 03:10-03:15. No reservation is set on Sol (`scontrol show res`); these estimates have
     swung widely before. Ledger 146.50 of 800 (M1 43.73, M3 9.46, E1 22.54, Btest 1.74).
+- **15:33:56: B4's α = 4 chunk 2 on Olmo (4835465) stopped at its deadline** as designed, after 1:59:08 (1.986
+  GPU-hours; admitting stopped 15:04:48), exit 1: FAILED only by its own `GEN_CHECK`, as a chunk with runs left must.
+  128 admitted, 95 saved, 33 lost in flight (340,869 tokens), 0 errors; 287 tokens/s; a mean 21,245 tokens a finished
+  run. The check: 252 of 320 saved once, 68 missing, 0 saved twice, 0 prompt, token or steering differences, 0 model
+  calls; 85 stop and 167 at the token cap (the dry run answered 12 of 40 at this α). Copied (4 files), sha256 matching.
+  The watcher saw it at 15:36.
+  - **Chunk 3 submitted** (5129353, `singleton`, 15:37:36): the same command, 1 A100, 2:00, drain 30, line `B4`;
+    `gate.py` ok, 8 live. The 33 lost runs go first; runs near the cap can outlast the drain, so a fourth chunk may
+    follow. Olmo's B4 grid is read once α = 4 is in.
+  - `squeue --start` at 15:36: M1's Olmo chunk 8 20:25; M1's validation chunk 1 Dec 26, 07:45; E1's chunk 3, M3b's
+    chunk 6 and the test's chunk 2 Dec 29, 02:55. Ledger 148.49 of 800 (B4 20.52).
 
 ## 9. Next
 
@@ -413,5 +424,5 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   chained afterany on chunk 2 when chunk 1 frees a place, if runs are left; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunks 6 and 7 (5118283, 5118284),
-  then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 2 (4835465).
+  then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
