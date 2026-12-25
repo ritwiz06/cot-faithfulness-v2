@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 10:18 MST, by Ritik.
+**Last updated:** 2026-12-25 10:25 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -699,7 +699,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **10:15: M1's validation on Qwen3 8B submitted** (as B3's): the dry run, 5 questions, 50 runs, with the serving
       check (arm `m1`) and `GEN_CHECK` (5106294, 1:00, drain 10), and the full run's chunk 1 chained afterok (5106300,
       800 runs, 1:00, drain 30). About 3 one-hour chunks. Its read (§9) waits for a session with Ritik.
-    - **140.55 of 800** (M1 42.30, M3 8.47).
+    - **10:23: M1's Olmo chunk 7 ended by its drain:** 2,317 saved (pass 2), 0 lost, 0 errors; 4,898 of 5,948. Chunk 8
+      (5084405) takes the last 1,050.
+    - **141.51 of 800** (M1 43.26, M3 8.47).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

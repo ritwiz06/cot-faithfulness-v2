@@ -331,12 +331,18 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   learning rate, by amendment before the first test run; the values were fixed by their rules, but no amendment
   records them, and the baselines' test dry job ran Dec 23. Proposed: one amendment with B4's α, stating the values
   and when each was fixed. Nothing is written to F until Ritik says. Ledger 140.55 of 800 (M1 42.30, M3 8.47).
+- **10:23:21: M1's Olmo job 1 chunk 7 (5084401, drain 5) ended by its drain** as designed, after 57:36 (0.960
+  GPU-hours; the engine ready 133 s after start; admitting stopped 10:20:45 and the drain emptied by 10:23:07): 2,317
+  admitted and saved, all pass 2, 0 lost, 0 errors; 367 tokens/s; a mean 522 tokens a sample. 4,898 of 5,948 in all
+  (pass 1 1,428 of 1,428; pass 2 3,470 of 4,520). Copied, sha256 matching. Chunk 8 (5084405), eligible as it ended,
+  takes the last 1,050 (about 25 minutes at chunk 7's 44 a minute). The watcher saw it at 10:25 and restarted.
+  Ledger 141.51 of 800 (M1 43.26, M3 8.47).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** the validation dry run (5106294) and the full run's chunk 1 (5106300, afterok); then about 2
   more chunks; the §9 read in a session with Ritik.
-- **Olmo:** M1's job 1 chunks 7 (5084401, running) and 8 (5084405), drain 5, the last; then `m1_build.py check`, `tasks2` and
+- **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunk 5 (5104618),
   then about 2-3 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
