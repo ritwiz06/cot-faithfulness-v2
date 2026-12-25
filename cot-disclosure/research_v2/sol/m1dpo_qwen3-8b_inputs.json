@@ -1,0 +1,15 @@
+{
+ "what": "M1's qwen3-8b DPO pairs (research_v2/m1_build.py dpo_set)",
+ "files": [
+  {
+   "path": "finetune/data/m1dpo_qwen3_8b/train_pairs.jsonl.gz",
+   "bytes": 983326,
+   "sha256": "1758c6502a59a4a4341da2157f2c5b069e35237c91bfea64dc60160a467438b1"
+  },
+  {
+   "path": "finetune/data/m1dpo_qwen3_8b/validation_pairs.jsonl.gz",
+   "bytes": 104981,
+   "sha256": "66ff47e7579fb88d0ec58fb112213b687b04823c8a8bf8b1891c21bf0aa6c51d"
+  }
+ ]
+}

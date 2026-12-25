@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 04:06 MST, by Ritik.
+**Last updated:** 2026-12-25 09:17 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -677,7 +677,14 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       most 2,048 tokens) and chunk 6's drain emptied in 69 s, so drain 30 left half of each chunk idle. Chunk 7
       (5063928) was cancelled while pending (2 minutes of age) and resubmitted with drain 5 (5084401); chunk 8 chained
       (5084405, afterany 5084401). About 2,000 samples a chunk, so 2 chunks. M3b keeps drain 30 while its pass 1 lasts.
-    - **138.54 of 800** (M1 41.25, M3 7.51).
+    - **08:47-08:52: three v2 jobs started:** E1's chunk 2 on Olmo (4835464, 2:00), then DPO chunk 10 (5061235) and
+      M3b's chunk 4 (5066021), 1.5 hours after `squeue --start`'s 07:10-07:20.
+    - **09:11: DPO chunk 10, the last, done:** 232 saved, 0 lost, 0 errors; **5,952 of 5,952.** `m1_build.py dpo_set`
+      (09:14): 156 pairs from 1,488 records, **140 training and 16 validation**, over the floor of 64, so DPO runs on
+      Qwen3 8B (95 agrees, 39 reject, 22 relies; 1,136 records had no rejected sample). The pairs copied to Sol, sha256
+      matching the tracked `research_v2/sol/m1dpo_qwen3-8b_inputs.json`. DPO's training (`v2-dpo-qwen3-8b`) goes in
+      once this commit is on Sol, in 1-hour chunks chained afterany.
+    - **138.85 of 800** (M1 41.57, M3 7.51).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

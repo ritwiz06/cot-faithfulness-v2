@@ -257,12 +257,33 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - M3b keeps drain 30 while its pass 1 (376 left) lasts.
   - `squeue --start` at 04:06: DPO chunk 10 07:10; M3b's chunk 4 07:20. Ledger 138.54 of 800 (M1 41.25, M3 7.51).
     The watcher restarted 04:06.
+- **08:47:34: E1's chunk 2 on Olmo (4835464) started** on sg003 (2:00). The watcher saw it at 08:49 and restarted.
+  DPO chunk 10 (5061235) and M3b's chunk 4 (5066021), estimated 07:10 and 07:20 at 04:06, have not started;
+  `squeue --start` at 08:49 gives no estimate for the 1-hour jobs (N/A) and Dec 28, 08:35-08:45 for B4 and Btest.
+- **08:52:36: DPO chunk 10 (5061235), the last, and M3b's chunk 4 (5066021) started**, both on sg006, so 3 v2 jobs
+  run. The watcher saw them at 08:52 and restarted. `squeue --start` at 08:53: M1's Olmo chunk 7 (5084401) 09:19.
+- **09:11:32: DPO chunk 10 (5061235), the last, done** after 18:56 (0.316 GPU-hours; the engine ready 177 s after
+  start): 232 admitted and saved, 0 lost, 0 errors; 1,379 tokens/s; a mean 5,571 tokens a sample. **5,952 of 5,952.**
+  Copied, sha256 matching. The watcher saw it at 09:13 and restarted.
+- **09:14: `m1_build.py dpo_set --model qwen3-8b --out results/research_v2/sol_out/m1`** (from `cot-disclosure/`): 1,488
+  records, 156 pairs, **140 training and 16 validation** (95 agrees, 39 reject, 22 relies). 1,136 records had a chosen
+  sample but no rejected one, 62 a rejected but no chosen, 134 neither; 20 samples cut at the cap got no role. A
+  median 6,554 tokens, at most 27,728, none over the cap. 140 is over the floor of 64, so DPO runs on Qwen3 8B. The
+  pairs (`finetune/data/m1dpo_qwen3_8b/`, gitignored) were copied to Sol by rsync, sha256 matching on both sides; their
+  sizes and sha256 are in the tracked `research_v2/sol/m1dpo_qwen3-8b_inputs.json`, which `dpo_train.py` checks before
+  anything loads. Sol already holds the SFT adapter (`out/m1-sft-qwen3-8b/final/adapter`); `out/m1-dpo-qwen3-8b` does
+  not exist yet.
+- **DPO's training, planned:** `dpo.sbatch` (`v2-dpo-qwen3-8b`, line `M1`, 1 A100, 1:00 chunks chained
+  `afterany,singleton`, each resuming from the last checkpoint; USR1 five minutes before the limit). 18 steps a
+  learning rate (140 pairs, 8 a step), two learning rates; at SFT's 0.000566 s a token, about 55 minutes with the
+  reference and the memory check, so two chunks. Submitted after this commit reaches Sol, so the job reads the
+  inputs file under the commit it names. Ledger 138.85 of 800 (M1 41.57, M3 7.51).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO chunk 10 (5061235), the last;
-  then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
+- **M1 on Qwen3 8B:** DPO's training (`dpo.sbatch`, two 1-hour chunks); then the final adapter copied to the Mac,
+  `f_tasks.py --system M1`, `lora_check.py tasks --arm m1`, and M1's validation dry run and full run, chained afterok.
 - **Olmo:** M1's job 1 chunks 7 and 8 (5084401, 5084405, drain 5), the last; then `m1_build.py check`, `tasks2` and
-  job 2; M3b's job 1 chunk 4 (5066021),
-  then about 4 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
+  job 2; M3b's job 1 chunk 4 (5066021, running),
+  then about 4 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).
 - **The baselines' test:** the base chain's chunk 1 (4903634), sealed when it ends.
