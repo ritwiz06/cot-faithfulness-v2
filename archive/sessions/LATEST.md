@@ -302,11 +302,40 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **09:53: DPO's training chunk 1, its memory check passed:** the longest pair (27,729 and 21,643 tokens) peaked at
   37.6 GB on the 80 GB A100. `reference.json` saved; the 5e-6 learning rate is training. The watcher restarted (PID
   71475 stopped by its PID, to watch 5104618). Ledger 139.81 of 800 (M1 41.57, M3 8.47).
+- **10:12:45: DPO's training chunk 1 (5101204) did the whole training** after 44:02 (0.734 GPU-hours; MaxRSS 14.9 GB):
+  the reference, 18 steps at 5e-6 (797 s), 18 at 5e-5 (796 s; peak 38.25 GB), the choice and the export. The watcher
+  saw it leave at 10:13.
+  - **5e-5 chosen** by the rule (the lower DPO loss on the 16 validation pairs: 0.7166 against 0.7362).
+  - **DPO moved the model little.** At the start the loss is ln 2 = 0.693 (the policy equals the reference). The
+    training loss averaged 0.679 over 5e-5's 18 steps and 0.661 over 5e-6's; on the validation pairs both ended
+    above ln 2. The chosen side still gained on the rejected in 11 of 16 validation pairs at 5e-5 (10 at 5e-6; mean
+    margin 0.311 and 0.090), and both sides' log-probabilities fell (at 5e-5 chosen -17.9, rejected -21.0). With 16
+    pairs this is noise-sized. The rule has no fallback to the SFT adapter, so M1 on Qwen3 8B is this adapter.
+  - **The adapter** (`out/m1-dpo-qwen3-8b/final/adapter`, sha256 `7a248fed…`) and the run's records, without the
+    `.pt` checkpoints, copied to `results/research_v2/sol_out/m1-dpo-qwen3-8b/`, sha256 matching.
+- **10:14:06: DPO's chunk 2 (5101232) cancelled while pending** (guarded: its name, state and limit read first).
+- **10:14-10:15: M1's validation tasks on Qwen3 8B** (as B3's; M1's design, note of Dec 19, 23:16), from
+  `cot-disclosure/`, into `results/research_v2/tasks/f/`:
+  - `f_tasks.py --system M1 --model qwen3-8b --split f_validation --lora m1=<the adapter> [--questions 5]`: the full
+    file 800 runs (80 questions: 320 inserted, 320 pasted, 160 no tool; prompts 104-1,214 tokens), the dry run's 50
+    (5 questions); every run with the adapter's sha256 `7a248fed…`;
+  - `lora_check.py tasks --from <the dry run's tasks> --out lorachk-m1_qwen3-8b_dry5.jsonl.gz --arm m1`: 10 runs.
+  - Copied to Sol `in/f/`, sha256 matching.
+- **10:15:49: M1's validation dry run submitted** (5106294, `v2-gen-fdrym1-qwen3-8b`, `singleton`, 1 A100, 1:00, drain
+  10, `GEN_CHECK=1`, `GEN_LORA=m1=out/m1-dpo-qwen3-8b/final/adapter`, `LORA_CHECK=in/f/lorachk-m1_qwen3-8b_dry5.jsonl.gz`,
+  out `out/fdry`; `gate.py` ok, 7 live). **The full run's chunk 1 chained afterok** (5106300, `v2-gen-fvalm1-qwen3-8b`,
+  `afterok:5106294,singleton`, 1:00, drain 30, `GEN_CHECK=1`, out `out/fval`; 10:15:56, 8 live). B3's full run took
+  2.22 GPU-hours on 2 A100s, so about 3 one-hour chunks; the next goes in as places free. M1's §9 read waits for a
+  session with Ritik. `squeue --start` at 10:16: M3b's chunk 5 13:03; Btest and B4 14:35-14:45 today.
+- **10:17: question 34 for Ritik** (STATE): F §13 asks for M1's level and temperature, and by M1's design DPO's
+  learning rate, by amendment before the first test run; the values were fixed by their rules, but no amendment
+  records them, and the baselines' test dry job ran Dec 23. Proposed: one amendment with B4's α, stating the values
+  and when each was fixed. Nothing is written to F until Ritik says. Ledger 140.55 of 800 (M1 42.30, M3 8.47).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO's training (`dpo.sbatch`; chunk 1, 5101204, running, and chunk 2, 5101232); then the final adapter copied to the Mac,
-  `f_tasks.py --system M1`, `lora_check.py tasks --arm m1`, and M1's validation dry run and full run, chained afterok.
+- **M1 on Qwen3 8B:** the validation dry run (5106294) and the full run's chunk 1 (5106300, afterok); then about 2
+  more chunks; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 1 chunks 7 (5084401, running) and 8 (5084405), drain 5, the last; then `m1_build.py check`, `tasks2` and
   job 2; M3b's job 1 chunk 5 (5104618),
   then about 2-3 more; E1's chunk 2 (4835464, running), B4's α = 4 chunk 2 (4835465).

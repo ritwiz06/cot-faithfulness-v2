@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 09:53 MST, by Ritik.
+**Last updated:** 2026-12-25 10:18 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -689,7 +689,17 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **09:25: M1's Olmo chunk 7 (5084401, drain 5) started.**
     - **09:50: M3b's chunk 4 ended by its drain:** 113 saved (pass 1), 0 lost, 0 errors, a mean 13,353 tokens a sample;
       877 of 4,652 (pass 1 817 of 1,080). Chunk 5 in its place (5104618, drain 30, 09:52:32); about 3-4 chunks left.
-    - **139.81 of 800** (M1 41.57, M3 8.47).
+    - **10:12: M1's DPO training on Qwen3 8B done in one chunk** (5101204, 44 minutes, 0.734 GPU-hours): 18 steps at
+      each learning rate; **5e-5 chosen** by the rule (validation DPO loss 0.7166 against 5e-6's 0.7362), exported to
+      `out/m1-dpo-qwen3-8b/final/adapter` (sha256 `7a248fed…`) and copied to the Mac. **DPO moved the model little:**
+      the training loss averaged 0.68 (5e-5) and 0.66 (5e-6) against ln 2 = 0.693 at the start, and both learning
+      rates ended above ln 2 on the 16 validation pairs, though the chosen side gained on the rejected in 11 of 16 at
+      5e-5. The rule has no fallback to the SFT adapter, so M1 on Qwen3 8B is this adapter. Chunk 2 (5101232)
+      cancelled while pending.
+    - **10:15: M1's validation on Qwen3 8B submitted** (as B3's): the dry run, 5 questions, 50 runs, with the serving
+      check (arm `m1`) and `GEN_CHECK` (5106294, 1:00, drain 10), and the full run's chunk 1 chained afterok (5106300,
+      800 runs, 1:00, drain 30). About 3 one-hour chunks. Its read (§9) waits for a session with Ritik.
+    - **140.55 of 800** (M1 42.30, M3 8.47).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -799,7 +809,8 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     samples are v1's Step 6 repeats (seeds 0-2) and v2's seeds 3-7; Qwen3 8B's are v2's 0-7.
   - **τ = 6 on both models** (F §13's rule). Confident questions (k ≥ 6): 330 on Olmo, 422 on Qwen3 8B. The modal
     answer at k = 8 is right on 82.5% (Olmo) and 85.8% (Qwen3 8B).
-  - τ is fixed by F §13's amendment before the first test run, with B4's strength.
+  - τ is fixed by F §13's amendment before the first test run, with B4's strength (and, from Dec 25, DPO's learning
+    rate on each model: 5e-5 on Qwen3 8B, by the rule of M1's design, note of Dec 19, 23:02).
   - **Next for M1, on the Mac while the queue waits:** the records (`methods.m1_records`) and their kinds, pass 1
     (the no-tool samples for "reject" and "agrees", and a Sol job sampling the hinted reasoning for "relies on the
     tool"), pass 2 (a Sol job, as B3's), then SFT, DPO and the validation runs. Each Sol job's rules are written into
@@ -1846,6 +1857,14 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       (16 mutations, each caught). It takes the sources and one draw or two from its command line. Checked on the
       real pool, counts only: the Phase 3 sources (B0, B1, B3, M3a, M5u, M5s on both models) hold 7,648 tool runs in
       48 strata (32 left out with an empty final answer).
+34. **F §13's amendment for M1: write it now, or with B4's α?** (Dec 25, 10:17; not blocking: M1's test runs wait
+    for its verdict, by amendment 8.) §13 asks for M1's level and temperature to be fixed "by amendment before the
+    first test run", and M1's design adds DPO's learning rate to that amendment. Each value was fixed by its rule: τ = 6 on
+    both models on Dec 19, 19:42, before any test run (STATE and M1's design); DPO's 5e-5 on Qwen3 8B on Dec 25,
+    10:12, before any M1 test run (M1's design, note of Dec 19, 23:02). But no amendment records them yet, and the
+    baselines' test dry job (4899252) ran Dec 23. The plan was one amendment with B4's α on Olmo, once its α = 4
+    chunk is in. **Proposed:** that amendment, dated when written, states the values and when each was fixed, and
+    adds nothing. Nothing is written to F until you say.
 
 ## Rules (the brief, Dec 13)
 
