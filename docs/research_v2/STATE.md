@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-24 23:47 MST, by Ritik.
+**Last updated:** 2026-12-24 23:51 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -664,7 +664,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       (4929561), each 1-3 hours before `squeue --start` had said.
     - **23:45: M3b's chunk 2 ended by its drain:** 207 saved (pass 1), 0 lost, 0 errors, a mean 6,334 tokens a sample;
       467 of 4,652 (pass 1 407 of 1,080). Chunk 3 in its place (5060886, 23:47:21); about 6 chunks left.
-    - **135.02 of 800** (M1 38.39, M3 6.85).
+    - **23:48: DPO chunk 8 ended by its drain:** 439 saved, 0 lost; 5,292 of 5,952. Chunk 9 (5048549) and M3b's chunk 3
+      (5060886) started 23:49:48; chunk 10 chained (5061235, afterany 5048549, 23:50:48); 660 left, chunks 9 and 10.
+    - **135.69 of 800** (M1 39.06, M3 6.85).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

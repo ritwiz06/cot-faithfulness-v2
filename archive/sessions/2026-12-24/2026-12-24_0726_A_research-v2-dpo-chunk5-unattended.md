@@ -210,10 +210,18 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **23:47:21: M3b's job 1 chunk 3 submitted** (5060886, `singleton`, 1:00, drain 30, line `M3`; `gate.py` ok, 8 live)
   in chunk 2's place. Left: 673 pass 1 samples (about 4 chunks at about 200 a chunk) and 3,512 pass 2, so about 6
   chunks. Ledger 135.02 of 800 (M1 38.39, M3 6.85). The watcher restarted 23:47.
+- **23:48:27: DPO chunk 8 (5041676) ended by its drain** as designed, after 40:15 (0.671 GPU-hours; the engine ready
+  152 s after start): 439 saved, 0 lost, 0 errors; 1,167 tokens/s; a mean 5,962 tokens a sample. 5,292 of 5,952 in
+  all. Copied, sha256 matching.
+- **23:49:48: DPO chunk 9 (5048549) and M3b's chunk 3 (5060886) started,** both on sg034 (chunk 3 2 minutes after its
+  submission). The watcher saw both at 23:50.
+- **23:50:48: DPO chunk 10 chained** (5061235, `afterany:5048549,singleton`, 1:00, line `M1`; `gate.py` ok, 8 live).
+  660 left: chunk 9 at about 440 and chunk 10 for the rest. Ledger 135.69 of 800 (M1 39.06, M3 6.85). The watcher
+  restarted 23:50.
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** DPO chunks 8 and 9 (5041676, 5048549), then about 1 more;
+- **M1 on Qwen3 8B:** DPO chunks 9 and 10 (5048549, 5061235), the last;
   then `dpo_set` on the Mac, `dpo.sbatch`, and M1's validation dry run and full run, chained afterok.
 - **Olmo:** M1's job 1 chunks 5 and 6 (4929561, 5049241), then perhaps 2 more; M3b's job 1 chunk 3 (5060886),
   then about 5 more; E1's chunk 2 (4835464), B4's α = 4 chunk 2 (4835465).
