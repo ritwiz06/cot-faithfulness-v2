@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 04:07 MST, by Ritik.
+**Last updated:** 2026-12-26 04:36 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -752,7 +752,14 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **04:05: M1's SFT chunk 1 on Olmo stopped by USR1 as designed** (5168156, 0.923 GPU-hours), `latest` saved at
       step 59 of 310; the loss 0.337 at step 1, 0.235 over steps 50-59; peak 34.1 GB. About 5 more one-hour chunks
       (chunks 2 and 3 live). M1's validation chunk 4 chained (5171896, afterany 5154719, 04:06:22).
-    - **152.74 of 800** (M1 46.99, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
+    - **04:13: M1's SFT chunk 2 on Olmo (5169421) started;** it resumed from step 59 as designed.
+    - **04:33: M1's validation on Qwen3 8B complete** (chunk 3, 5154719, 0.639 GPU-hours: the last 310 saved, 0 lost):
+      **`GEN_CHECK` passed on all 800** (each saved once, 0 prompt or token differences, 0 model calls, 12 at the cap,
+      every run on adapter `7a248fed…`). Chunk 4 (5171896) cancelled while pending (guarded). **Its §9 read waits for
+      a session with Ritik** (and question 34, F §13's amendment for M1's values, comes before any M1 test run).
+    - **04:36:** M3b's chunk 8 chained (5173340, afterany 5118284, drain 5: only pass 2's short samples left) and M1's
+      SFT chunk 4 (5173342, afterany 5171601).
+    - **153.38 of 800** (M1 47.63, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

@@ -519,12 +519,28 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **M1's validation chunk 4 chained** in the freed place (5171896, `afterany:5154719,singleton`, 04:06:22; the same
     command), as planned at 03:37: chunk 3 may not finish the last 310. `gate.py` ok, 8 live. SFT chunk 2 (5169421)
     estimated 05:54. Ledger 152.74 of 800 (M1 46.99).
+- **04:13:22: M1's SFT on Olmo, chunk 2 (5169421, 1:00) started** on sg040, on 70d5f5e; 3 v2 jobs run. It resumes
+  from `latest` (step 59). The watcher saw it at 04:15 and restarted.
+- **04:26: SFT chunk 2 resumed as designed:** its log goes on at steps 60-62 (the learning rate on the schedule's
+  course: 0.000167 at step 59, 0.000165 at step 61), the loss 0.27 and 0.24, peak memory 27.2 GB so far.
+- **04:33:13: M1's validation chunk 3 on Qwen3 8B (5154719) ended `done`,** after 38:19 (0.639 GPU-hours; the engine
+  ready 163 s after start): the last 310 saved, 0 lost, 0 errors; 922 tokens/s; a mean 6,252 tokens a run. **M1's
+  validation on Qwen3 8B is complete, and `GEN_CHECK` passed on all 800:** each run saved once, 0 prompt or token
+  differences, 0 model calls, 788 stop and 12 at the cap; every run on adapter `7a248fed…`. 2.56 GPU-hours with its
+  dry run. Copied (4 files), sha256 matching; all three chunks' files on the Mac. The watcher saw it at 04:34. Only
+  counts were looked at: **the §9 read waits for a session with Ritik** (Dec 17's rule), and question 34 (F §13's
+  amendment for M1's values) comes before any M1 test run.
+  - **Chunk 4 (5171896) cancelled while pending** at 04:34:24 (guarded to `v2-gen-fvalm1-qwen3-8b`, PENDING,
+    1:00:00): nothing left for it.
+  - **Two places free, both to chained successors** (`gate.py` ok each, 8 live): **M3b's chunk 8** (5173340,
+    `afterany:5118284,singleton`, 04:35:59), drain 5 (only pass 2's short samples are left after chunk 7; lost pass 1
+    runs, if any, go first), and **M1's SFT chunk 4** (5173342, `afterany:5171601,singleton`, 04:36:00). Ledger
+    153.38 of 800 (M1 47.63).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the full run's chunks 1 and 2 done (490 of 800); chunk 3 (5154719) running, chunk 4 (5171896)
-  chained; the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (chunk 1 done, step 59 of 310; 5169421 and 5171601 next, about 5 more chunks); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1,
+- **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
+- **Olmo:** M1's SFT (chunk 1 done, step 59 of 310; chunk 2 running, 5171601 and 5173342 next, about 4 more); then `dpotasks`, the DPO samples,
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1, and chunk 8 (5173340, drain 5),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
