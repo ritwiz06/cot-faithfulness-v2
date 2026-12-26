@@ -682,11 +682,22 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   chunk 3's command; line `E1`). The full DPO run is not chained: the note of Dec 19, 23:15 sets its seeds from the
   dry run's projection (seeds 0-1 only if M1's line would pass 120 with 30 set aside). 6 live. The watcher was
   stopped by its PID and restarted with both. Ledger 164.55 of 800 (M1 51.98, E1 24.52).
+- **09:27:01: M1's DPO samples' dry run on Olmo (5182205) started** on sg014, on e9ce9bd, a minute after its submission; 2 v2
+  jobs run (with M3b's SFT chunk 2). The watcher saw it at 09:29 and restarted. E1's chunk 4 and the test's chunk 3
+  are estimated for Dec 29, 14:00 and 13:50.
+- **09:35:24: M3b's SFT on Olmo, chunk 2 (5177873) ended** after 54:58 (0.916 GPU-hours), exit 0: resumed at step 60;
+  stopped by USR1 as designed after saving `latest` at step 113 of 272 (epoch 1, example 904). 3,512,617 tokens in
+  2,820 s of steps (0.000803 s a token); the loss 0.241 over steps 104-113; peak 38.6 GB. Across its resume the loss
+  was 0.250 over steps 50-59 and 0.249 over 60-69, no rise, so M1's five small rises look like chance. Its log and
+  state copied. The watcher saw it at 09:35.
+  - **Chunk 4 chained** (5182648, `afterany:5180612,singleton`, 09:36:24; `gate.py` ok, line `M3`). 159 steps, both
+    epochs' validation and the export left: about 3 chunks. 6 live; the watcher stopped by its PID and restarted
+    with it. Ledger 165.47 of 800 (M3 14.63).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run (5182205), then the full run (seeds by
   its projection), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (step 59 of 272; chunk 2, 5177873, running, chunk 3, 5180612, chained; about 2 more), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  its training set assembled (1,202); its SFT (step 113 of 272; chunks 3, 5180612, and 4, 5182648, queued; about 1 more), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

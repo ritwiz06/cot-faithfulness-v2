@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 09:27 MST, by Ritik.
+**Last updated:** 2026-12-26 09:36 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -805,7 +805,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **09:25-09:26: M1's DPO samples on Olmo built** (5,952 tasks, the dry run's 60, the serving check's 10; on Sol,
       sha256 matching) and **the dry run submitted** (5182205, 1:00, `LORA_CHECK`, `GEN_CHECK`). The full run waits for
       its projection (seeds 0-1 only if M1's line would pass 120 with the 30 set aside).
-    - **164.55 of 800** (M1 51.98, M3 13.72, E1 24.52, Btest 3.30; B4 20.52).
+    - **09:27: M1's DPO samples' dry run on Olmo (5182205) started.**
+    - **09:35: M3b's SFT chunk 2 on Olmo stopped by USR1 as designed** (5177873, 0.916 GPU-hours), `latest` at step 113
+      of 272 (the loss 0.241; peak 38.6 GB; no rise across the resume). Chunk 4 chained (5182648).
+    - **165.47 of 800** (M1 51.98, M3 14.63, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
