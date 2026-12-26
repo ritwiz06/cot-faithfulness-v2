@@ -625,11 +625,22 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     finds `latest` at epoch 2 and only exports the chosen epoch again (`train_lora.py`, `finetune/train.train`), so it
     would cost GPU time for nothing; if chunk 6 stops short, chunk 7 is chained then. The free place stays for M1's
     DPO samples. Ledger 159.43 of 800 (M1 51.33).
+- **08:14: committed f06dd17** (its message's time from the clock), pushed, synced; V2_COMMIT f06dd17.
+- **08:39:01: M3b's SFT on Olmo, chunk 1 (5177867) ended** after 55:46 (0.929 GPU-hours), exit 0: steps 1-59 of 272,
+  stopped by USR1 as designed after saving `latest` at step 59 (epoch 1, example 472). 3,614,574 tokens in 2,837 s of
+  steps (0.000785 s a token, as M1's); the loss 0.301 over steps 1-10, 0.250 over steps 50-59; peak 33.5 GB. Its log
+  and state copied to `results/research_v2/sol_out/m3b-sft-olmo/`. The watcher saw it at 08:40.
+  - **Chunk 3 chained** (5180612, `afterany:5177873,singleton`, 08:40:42; `gate.py` ok, line `M3`). 213 steps, both
+    epochs' validation and the export left: about 4 chunks.
+- **08:40:26: M1's SFT chunk 6 (5176114) and M3b's SFT chunk 2 (5177873) started** together on sg003, on f06dd17
+  (estimated 10:18 and 10:40 at 08:40:13); 4 v2 jobs run (with the test's chunk 2 and E1's chunk 3). `gate.py` saw
+  4 running at 08:40:42; the watcher, started at 08:40 before chunk 3's submission, was stopped by its PID and
+  restarted with 5180612. Ledger 160.36 of 800 (M3 13.72).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 279 of 310; chunk 6, 5176114, for the rest); then `dpotasks`, the DPO samples,
+- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 279 of 310; chunk 6, 5176114, running from 08:40 for the rest); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (chunk 1 5177867, chunk 2 5177873 chained; about 3-4 more), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  its training set assembled (1,202); its SFT (step 59 of 272; chunk 2, 5177873, running, chunk 3, 5180612, chained; about 2 more), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039, running from 07:16), sealed when it ends; about 3 more after it.
