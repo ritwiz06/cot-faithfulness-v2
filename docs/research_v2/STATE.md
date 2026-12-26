@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 11:44 MST, by Ritik.
+**Last updated:** 2026-12-26 11:50 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -825,7 +825,11 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       about 147), seeds 0-1 about 31.5 (about 116). **Question 36.** Meanwhile the chunks run seeds 0-1 of every record
       first (`in/m1/m1dpo_olmo_s01.jsonl.gz`, the same 2,976 tasks); chunk 2 cancelled while pending and resubmitted
       on it (5186808), chunk 3 chained (5186809). Seeds 2-3 wait for the answer.
-    - **167.75 of 800** (M1 53.34, M3 15.56, E1 24.52, Btest 3.30; B4 20.52).
+    - **11:43: M3b's SFT chunk 4 on Olmo stopped by USR1 as designed** (5182648, 0.936 GPU-hours), `latest` at step 225
+      of 272 (the loss 0.212; peak 38.6 GB; no rise across the resume). Chunk 5 (5184895) queued; chunk 6 chained
+      (5186945) in case chunk 5 runs short (47 steps, then epoch 2's validation and the export).
+    - **11:45: M1's DPO samples on Olmo, chunk 2 (5186808), started** on the seeds 0-1 file.
+    - **168.69 of 800** (M1 53.34, M3 16.50, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

@@ -118,3 +118,5 @@ job_id	gpus	submit	start	wait_min	note
 5182205	1	2026-12-26T09:26:20	2026-12-26T09:27:01	0.68	v2-gen-m1dpodry-olmo (drain 5, LORA_CHECK, GEN_CHECK); limit 1 h; singleton
 5180612	1	2026-12-26T09:35:24	2026-12-26T09:43:38	8.23	v2-train-m3bsft-olmo chunk 3; limit 1 h; chained afterany on 5177873 (submitted 08:40:42), counted from its end
 5183224	1	2026-12-26T09:54:40	2026-12-26T10:39:49	45.15	v2-gen-m1dpo-olmo chunk 1 (drain 30); limit 1 h; singleton
+5182648	1	2026-12-26T10:39:19	2026-12-26T10:47:15	7.93	v2-train-m3bsft-olmo chunk 4; limit 1 h; chained afterany on 5180612 (submitted 09:36:24), counted from its end
+5186808	1	2026-12-26T11:43:14	2026-12-26T11:45:16	2.03	v2-gen-m1dpo-olmo chunk 2 on the seeds 0-1 file (drain 30); limit 1 h; singleton
