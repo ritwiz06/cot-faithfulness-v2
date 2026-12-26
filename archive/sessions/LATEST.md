@@ -715,11 +715,25 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     `GEN_LORA=m1sft=out/m1-sft-olmo/final/adapter`, 1 A100, 1:00 chunks (Qwen3 8B's were shortened to 1:00 too),
     drain 30 (the dry run's longest sample, 32,556 tokens, finished within its 13.7 minutes), out `out/m1`, line `M1`;
     it resumes past the dry run's 60. About 20 chunks at job 1's rate. Ledger 165.84 of 800 (M1 52.35).
+- **09:54: committed b05b133** (the dry run and the budget rule's numbers), pushed, synced; V2_COMMIT b05b133.
+- **09:54: M1's DPO samples on Olmo, full run, submitted** through `gate.py`, line `M1`: chunk 1, 5183224
+  (`v2-gen-m1dpo-olmo`, 1 A100, 1:00, drain 30, `GEN_LORA=m1sft=out/m1-sft-olmo/final/adapter`, out `out/m1`,
+  `in/m1/m1dpo_olmo.jsonl.gz`, singleton, 09:54:40), and chunk 2, 5183226 (`afterany:5183224,singleton`, 09:54:43).
+  7 live; one place kept for M3b's next step. The watcher stopped by its PID and restarted with both.
+- **10:39:19: M3b's SFT on Olmo, chunk 3 (5180612) ended** after 55:41 (0.928 GPU-hours), exit 0: resumed at step 114;
+  **epoch 1 ended at step 136, validation loss 0.21460** (936,509 validation tokens; `epoch1` and `chosen.json`
+  saved); stopped by USR1 as designed after saving `latest` at step 169 of 272 (epoch 2, example 264). 3,607,852 tokens
+  in 3,020 s of steps (0.000837 s a token); the loss 0.219 over steps 160-169; peak 33.4 GB. Across its resume the loss
+  went 0.241 to 0.210 (steps 104-113, 114-123). Its log and state copied. The watcher saw it at 10:39.
+  - **Chunk 5 chained** (5184895, `afterany:5182648,singleton`, 10:40:26; `gate.py` ok, line `M3`): 103 steps, epoch
+    2's validation and the export left for chunks 4 and 5. 8 live. The watcher stopped by its PID and restarted.
+- **10:39:49: M1's DPO samples on Olmo, full run, chunk 1 (5183224) started** on sg025, on b05b133; 1 v2 job runs
+  (M3b's chunk 4 estimated 11:08). Ledger 166.77 of 800 (M3 15.56).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
-  the full run (seeds 0-3, about 20 one-hour chunks), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (step 113 of 272; chunks 3, 5180612, and 4, 5182648, queued; about 1 more), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  the full run (seeds 0-3; chunks 1, 5183224, and 2, 5183226, in; about 20 one-hour chunks), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  its training set assembled (1,202); its SFT (epoch 1 done, validation loss 0.21460; step 169 of 272; chunks 4, 5182648, and 5, 5184895, queued), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

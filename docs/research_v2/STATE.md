@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 09:53 MST, by Ritik.
+**Last updated:** 2026-12-26 10:41 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -814,7 +814,11 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       the trained one, D_ab 0.048; it is on, D_ac 1.840 against D_cc 0.043; the base is the base). **The budget rule:**
       26.5 million tokens at Olmo's job 1 rate (435 tokens/s) = 16.9 GPU-hours; M1's line 52.35 + 16.9 + 30 = 99.3,
       under 120, so seeds 0-3 stay. The full run goes in after this record's commit (1-hour chunks, drain 30).
-    - **165.84 of 800** (M1 52.35, M3 14.63, E1 24.52, Btest 3.30; B4 20.52).
+    - **09:54: M1's DPO samples on Olmo, full run, submitted** (chunk 1 5183224, chunk 2 5183226 chained; 1:00, drain
+      30); chunk 1 started 10:39:49.
+    - **10:39: M3b's SFT chunk 3 on Olmo ended epoch 1** (validation loss 0.21460) and stopped by USR1 at step 169 of
+      272 (5180612, 0.928 GPU-hours). Chunk 4 (5182648) queued; chunk 5 chained (5184895).
+    - **166.77 of 800** (M1 52.35, M3 15.56, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
