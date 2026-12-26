@@ -636,6 +636,20 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   (estimated 10:18 and 10:40 at 08:40:13); 4 v2 jobs run (with the test's chunk 2 and E1's chunk 3). `gate.py` saw
   4 running at 08:40:42; the watcher, started at 08:40 before chunk 3's submission, was stopped by its PID and
   restarted with 5180612. Ledger 160.36 of 800 (M3 13.72).
+- **08:41: committed 9c2f37e**, pushed, synced; V2_COMMIT 9c2f37e.
+- **08:49:43: the baselines' test chunk 2 on Qwen3 8B (5127039) ended by its drain** as designed, after 1:33:31 (1.559
+  GPU-hours; the engine ready 110 s after start; the drain from 08:46:12 emptied in 3.4 minutes), exit 0: 1,474 admitted
+  and saved (B0's last 448, so B0 1,600 of 1,600; B1 1,026 of 1,600), 0 lost, 0 errors; 1,479 requests (5 runs had a
+  second round, as gen.py sends one); 1,215 tokens/s; a mean 4,516 tokens a run. 2,756 of 5,760 in all. The watcher
+  saw it at 08:49.
+  - Copied (4 files), sha256 matching; **its two `ftest-` files sealed at once** (`f_seal.py seal --job 5127039`,
+    08:50:17): moved to `results/research_v2/sealed/f_test/`, read-only, recorded in `research_v2/sol/f_test_seal.tsv`.
+    `f_seal.py check`: 7 sealed, 0 problems; verdicts missing for M1 on both models and M3b on Olmo, so the reader
+    stays closed. Only the job's state, its summary and its counts were looked at; no answer was parsed.
+  - **Chunk 3 submitted** (5181385, `singleton`, 08:50:45): the same four files, 1 A100, 2:00, drain 30, line `Btest`;
+    `gate.py` ok, 6 live. 3,004 runs left (B1 524, blind 1,240, B6 1,240): about 2-3 more chunks at chunk 2's rate.
+    The watcher, started 08:50, was stopped by its PID and restarted with 5181385. One place stays free for M1's
+    next step. Ledger 161.92 of 800 (Btest 3.30).
 
 ## 9. Next
 
@@ -643,4 +657,4 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 279 of 310; chunk 6, 5176114, running from 08:40 for the rest); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
   its training set assembled (1,202); its SFT (step 59 of 272; chunk 2, 5177873, running, chunk 3, 5180612, chained; about 2 more), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
-- **The baselines' test:** the base chain's chunk 2 (5127039, running from 07:16), sealed when it ends; about 3 more after it.
+- **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

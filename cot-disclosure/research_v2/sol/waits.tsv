@@ -111,3 +111,4 @@ job_id	gpus	submit	start	wait_min	note
 5173342	1	2026-12-26T06:19:19	2026-12-26T06:20:13	0.90	v2-train-m1sft-olmo chunk 4; limit 1 h; chained afterany on 5171601 (submitted 04:36:00), counted from its end
 5174252	1	2026-12-26T07:15:09	2026-12-26T07:15:32	0.38	v2-train-m1sft-olmo chunk 5; limit 1 h; chained afterany on 5173342 (submitted 05:10:29), counted from its end
 5177867	1	2026-12-26T07:21:16	2026-12-26T07:43:15	21.98	v2-train-m3bsft-olmo chunk 1; limit 1 h; singleton
+5127039	1	2026-12-25T15:03:36	2026-12-26T07:16:12	972.60	v2-gen-ftest-qwen3-8b chunk 2 (drain 30); limit 2 h; singleton
