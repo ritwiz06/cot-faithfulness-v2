@@ -693,11 +693,33 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **Chunk 4 chained** (5182648, `afterany:5180612,singleton`, 09:36:24; `gate.py` ok, line `M3`). 159 steps, both
     epochs' validation and the export left: about 3 chunks. 6 live; the watcher stopped by its PID and restarted
     with it. Ledger 165.47 of 800 (M3 14.63).
+- **09:37: committed 7c3e677**, pushed, synced; V2_COMMIT 7c3e677.
+- **09:43:38: M3b's SFT chunk 3 on Olmo (5180612) started** on sg003, on 7c3e677; 2 v2 jobs run (with M1's DPO samples'
+  dry run). The watcher saw it at 09:45 and restarted. The 2-hour jobs' estimates show N/A at 09:45.
+- **09:49:28: M1's DPO samples' dry run on Olmo (5182205) done** after 22:27 (0.374 GPU-hours; the engine ready 159 s
+  after start, the runs done 13.7 minutes later), exit 0: 70 of 70 saved (60 samples, the check's 10), 0 lost, 0
+  errors; 325 tokens/s. Copied (6 files), sha256 matching. The watcher saw it at 09:51.
+  - **`GEN_CHECK` passed:** 60 of 60 and 10 of 10 saved once, 0 prompt or token differences. The samples: 57 stop, 3
+    at the cap; a mean 4,445 tokens, a median 2,354, at most 32,556. (The check's 10 runs are 20-token greedy runs,
+    so all 10 end at their cap, by design.)
+  - **The serving check passed:** the served adapter is the trained one (D_ab 0.048, G_ab 0.99), it is on (D_ac 1.840,
+    against the noise floor D_cc 0.043) and the base arm is the base (G_cc 0.99, D_ca 2.493); 224 LoRA modules, bf16;
+    on all 5 prompts the adapter's tokens differ from the base's. This answers the 09:24 question: the SFT adapter
+    changes Olmo's outputs, so its flat validation loss was not a dead adapter.
+  - **The budget rule** (the note of Dec 19, 23:15), recorded before the full run goes in. The projection: the dry
+    run's mean 4,445 tokens × 5,952 samples = 26.5 million tokens, at Olmo's job 1 throughput (its 8 full-run chunks,
+    18,350,598 tokens over 42,192 s at their engine rates, 434.9 tokens/s; each one shard) = 16.9 GPU-hours. M1's
+    line: 52.35 (the ledger with the dry run) + 0 live M1 jobs + 16.9 + 30 set aside = 99.3, under 120. **Seeds 0-3
+    stay** (all 5,952).
+  - The full run is submitted after this record's commit: `v2-gen-m1dpo-olmo`, `in/m1/m1dpo_olmo.jsonl.gz`,
+    `GEN_LORA=m1sft=out/m1-sft-olmo/final/adapter`, 1 A100, 1:00 chunks (Qwen3 8B's were shortened to 1:00 too),
+    drain 30 (the dry run's longest sample, 32,556 tokens, finished within its 13.7 minutes), out `out/m1`, line `M1`;
+    it resumes past the dry run's 60. About 20 chunks at job 1's rate. Ledger 165.84 of 800 (M1 52.35).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run (5182205), then the full run (seeds by
-  its projection), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+- **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
+  the full run (seeds 0-3, about 20 one-hour chunks), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
   its training set assembled (1,202); its SFT (step 113 of 272; chunks 3, 5180612, and 4, 5182648, queued; about 1 more), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).
