@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 13:56 MST, by Ritik.
+**Last updated:** 2026-12-26 14:40 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -847,6 +847,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       errors; 517 of 2,976. A mean 5,212 tokens a sample; with three chunks all four seeds take about 25 more GPU-hours
       (M1's line about 110), seeds 0-1 about 11.5 (about 96): back under the rule's 120 (question 36). Chunk 5 chained
       (5192229).
+    - **14:32-14:39: Sol unreachable; work stopped** (the brief's stop condition). Its login name no longer resolves
+      (NXDOMAIN) while the Mac's network is up, and the SSH master connection is gone: reconnecting needs Ritik
+      (credentials, Duo). Sol's 8 v2 jobs go on by their dependencies; nothing is copied, recorded or chained until it
+      answers. The Mac's battery was at 12%.
     - **171.06 of 800** (M1 54.86, M3 17.34, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

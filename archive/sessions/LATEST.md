@@ -831,9 +831,21 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     otherwise, seeds 2-3 follow seeds 0-1 if the estimate is still under 120 then; past 120, stop at seeds 0-1 and wait.
   - **Chunk 5 chained** (5192229, `afterany:5188786,singleton`, 13:55:50; `gate.py` ok, line `M1`, the seeds 0-1 file).
     Chunk 4 (5188786) eligible from 13:54:15. 8 live. The watcher restarted with it. Ledger 171.06 of 800 (M1 54.86).
+- **13:57: committed f7eb0f4**, pushed, synced; V2_COMMIT f7eb0f4.
+- **14:32-14:39: Sol unreachable; work stopped (the brief's stop condition).** The watcher's reads failed at 14:32:35,
+  14:35:52 and 14:39:08, and it exited. One test at 14:39: `ssh: Could not resolve hostname login.sol.rc.asu.edu`; the
+  name gets NXDOMAIN from the public resolver, while the Mac's network is up (asu.edu resolves, ping answers). The SSH
+  master connection is gone (no control socket), so a new connection would ask for credentials and Duo: Ritik
+  reconnects. The Mac is on battery, 12% and discharging. Nothing on Sol changed: its 8 v2 jobs (none running at 13:55)
+  go on by their dependencies: M1's DPO samples' chunks 4 (5188786) and 5 (5192229); M3b's validation dry run
+  (5189438) and its full run's chunks 1 (5189443, afterok) and 2 (5189453); E1's chunk 4 (5182212); the baselines'
+  test chunk 3 (5181385); B4's α = 4 chunk 3 (5129353). Not done until Sol answers: copying and recording any job that
+  ends, chaining the next chunks, sealing the test chunk.
 
 ## 9. Next
 
+- **First, when Ritik reconnects Sol:** `sacct` for every v2 job since 13:55; copy and record each that ended (the
+  baselines' test chunk sealed at once); chain M1's next chunks; check M3b's dry run (the serving check, `GEN_CHECK`).
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
   the full run (chunks 1-3 done; seeds 0-1 first, 517 of 2,976, chunk 4, 5188786,
