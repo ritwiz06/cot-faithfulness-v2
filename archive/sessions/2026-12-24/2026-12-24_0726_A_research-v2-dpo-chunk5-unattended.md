@@ -650,11 +650,43 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     `gate.py` ok, 6 live. 3,004 runs left (B1 524, blind 1,240, B6 1,240): about 2-3 more chunks at chunk 2's rate.
     The watcher, started 08:50, was stopped by its PID and restarted with 5181385. One place stays free for M1's
     next step. Ledger 161.92 of 800 (Btest 3.30).
+- **08:51: committed e9ce9bd**, pushed, synced; V2_COMMIT e9ce9bd.
+- **09:18:06: E1's chunk 3 on Olmo (5109453) stopped by its deadline** as designed, after 1:59:10 (1.986 GPU-hours; the
+  engine ready 84 s after start; the drain from 08:48:56): 189 admitted, 182 saved, 7 lost in flight (120,521 tokens,
+  about 4%), 0 errors, 0 model calls, 0 prompt or token differences; 411 tokens/s; a mean 15,906 tokens a finished run.
+  832 of 3,000. sacct says FAILED (exit 1): its own `GEN_CHECK`, on the 2,168 runs left, as chunks 1 and 2, by design.
+  Copied (4 files), sha256 matching. The watcher saw it at 09:21.
+- **09:19:20: M1's SFT on Olmo, chunk 6 (5176114) ended, complete,** after 38:54 (0.648 GPU-hours), exit 0: steps
+  280-310 (0.000790 s a token; the loss 0.221 over the last 10; peak 35.4 GB); epoch 2's validation loss 0.21568733
+  against epoch 1's 0.21568972, so epoch 2 chosen and exported to `out/m1-sft-olmo/final/adapter` (sha256
+  `7118bdf7…`). The whole output folder copied to the Mac, sha256 matching.
+  - **The flat validation loss, checked before using the adapter.** The epochs differ by 0.0000024, against 0.00036
+    on Qwen3 8B (M1 0.15100 then 0.15065; B3 0.14413 then 0.14377), which would fit a LoRA that leaves the model
+    unchanged. Evidence against that: the LoRA's weights moved between the epochs as much as Qwen3 8B's (lora_B's
+    norm 9.17 then 10.84, the change 3.17, against 8.61, 9.68 and 2.97), none of the 224 B tensors is zero, and the
+    training loss fell as Qwen3 8B's did (token-weighted 0.250, then 0.219; Qwen3 8B 0.169, 0.143). v1's Olmo runs
+    with this same loop are as flat after epoch 1 (`a40` 0.19873 then 0.19879; `lora` 0.18567 then 0.18537, its
+    not-taught tokens, 94% of them, 0.184690 then 0.184666, against the base's 0.2442): on Olmo the bulk is learned
+    in epoch 1. No fault seen; the serving check in the DPO samples' dry run compares the served adapter with the
+    base. Also noted: after each of the 5 resumes the loss was 0.004-0.016 above the 10 steps before it, never near
+    the start's 0.30, so the weights were resumed; to watch in M3b's chunks.
+- **09:25: M1's DPO samples on Olmo built** (`m1_build.py dpotasks --model olmo --adapter
+  results/research_v2/sol_out/m1-sft-olmo/final/adapter`): 5,952 tasks (1,488 records × seeds 0-3, none over the
+  cap; served as `m1sft`, sha256 `7118bdf7…`), sha256 `23a77ee7…`; the dry run's 60 (the plan's first 5 questions),
+  `08a09207…`; the serving check's 10 (`lora_check.py tasks --from ... --first-runs --arm m1`: 5 on `m1sft`, 5 on the
+  base), `55f4e4f8…`. All three copied to Sol's `in/m1/`, sha256 matching; the adapter on Sol `7118bdf7…`; none of
+  their run ids among `out/m1`'s 19,354 saved.
+- **09:26: submitted through `gate.py`:** M1's DPO samples' dry run on Olmo (5182205, `v2-gen-m1dpodry-olmo`, 1 A100,
+  1:00, drain 5, `GEN_LORA=m1sft=out/m1-sft-olmo/final/adapter`, `LORA_CHECK=in/m1/lorachk-m1_olmo.jsonl.gz`,
+  `GEN_CHECK=1`, out `out/m1`, singleton; line `M1`; Qwen3 8B's command with Olmo's files), and E1's chunk 4 (5182212,
+  chunk 3's command; line `E1`). The full DPO run is not chained: the note of Dec 19, 23:15 sets its seeds from the
+  dry run's projection (seeds 0-1 only if M1's line would pass 120 with 30 set aside). 6 live. The watcher was
+  stopped by its PID and restarted with both. Ledger 164.55 of 800 (M1 51.98, E1 24.52).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 279 of 310; chunk 6, 5176114, running from 08:40 for the rest); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (step 59 of 272; chunk 2, 5177873, running, chunk 3, 5180612, chained; about 2 more), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+- **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run (5182205), then the full run (seeds by
+  its projection), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  its training set assembled (1,202); its SFT (step 59 of 272; chunk 2, 5177873, running, chunk 3, 5180612, chained; about 2 more), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

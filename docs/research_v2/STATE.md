@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 08:51 MST, by Ritik.
+**Last updated:** 2026-12-26 09:27 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -795,7 +795,17 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **08:49: the baselines' test chunk 2 on Qwen3 8B ended by its drain** (5127039, 1.559 GPU-hours): 1,474 saved (B0
       complete, 1,600; B1 1,026), 0 lost, 0 errors; 2,756 of 5,760. **Sealed at once** (08:50:17; `f_seal.py check`: 7
       sealed, 0 problems; the reader stays closed). Chunk 3 submitted (5181385, 2:00); 3,004 runs left, about 2-3 chunks.
-    - **161.92 of 800** (M1 51.33, M3 13.72, E1 22.54, Btest 3.30; B4 20.52).
+    - **09:18: E1's chunk 3 on Olmo stopped at its deadline** (5109453, 1.986 GPU-hours): 182 saved, 7 lost in flight,
+      0 errors; 832 of 3,000; its `GEN_CHECK` failed only on the 2,168 runs left, as chunks 1 and 2. Chunk 4 in
+      (5182212, option A of question 35).
+    - **09:19: M1's SFT on Olmo complete** (chunk 6, 5176114, 0.648 GPU-hours): epoch 2 chosen (validation loss
+      0.21568733, epoch 1 0.21568972) and exported (sha256 `7118bdf7…`). The flat loss was checked: the LoRA's weights
+      moved between the epochs as much as Qwen3 8B's, and v1's Olmo runs with this loop are as flat after epoch 1; no
+      fault seen, and the serving check in the next dry run tests the adapter against the base.
+    - **09:25-09:26: M1's DPO samples on Olmo built** (5,952 tasks, the dry run's 60, the serving check's 10; on Sol,
+      sha256 matching) and **the dry run submitted** (5182205, 1:00, `LORA_CHECK`, `GEN_CHECK`). The full run waits for
+      its projection (seeds 0-1 only if M1's line would pass 120 with the 30 set aside).
+    - **164.55 of 800** (M1 51.98, M3 13.72, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
