@@ -470,12 +470,23 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **Its SFT** goes in once this commit is on Sol: B3's command with `--base olmo`, 1 A100, 2:00, resumed from
     `latest` by chained chunks. No timing job: v1 trained Olmo with this loop at up to 32,768 tokens on a 48 GB A40.
     Ledger 150.24 of 800 (M1 45.48).
+- **02:02:27: M1's SFT on Olmo, chunk 1, submitted** (5168156, `v2-train-m1sft-olmo`, through `gate.py`, line `M1`,
+  on 21208fb): `train.sbatch finetune/data/m1_olmo research_v2/sol/m1_olmo_inputs.json out/m1-sft-olmo --base olmo`,
+  1 A100, 2:00, `singleton`, as Qwen3 8B's SFT (4823495) but 2:00. 8 live. Chunk 2 is chained afterany when a place
+  frees (M3b's chunk 6 ends by 02:36); it resumes from `latest`. The watcher restarted.
+- **02:35:07: M3b's chunk 6 (5118283) stopped at its deadline** as designed, after 59:10 (0.986 GPU-hours; the engine
+  ready 148 s after start; admitting stopped 02:05:57): 107 admitted, 100 saved, all pass 1, 7 lost in flight (111,727
+  tokens, about 7% of its tokens), 0 errors; 427 tokens/s; a mean 14,412 tokens a finished sample. 1,056 of 4,652 in
+  all (pass 1 996 of 1,080; 84 left). Copied (3 files), sha256 matching. The watcher saw it at 02:35.
+  - Chunk 7 (5118284, drain 30) is eligible for the last 84 pass 1; then pass 2 (3,512) at drain 5.
+  - **M1's SFT on Olmo, chunk 2, chained** in the freed place (5169421, `afterany:5168156,singleton`, 02:36:12; the
+    same command, resuming from `latest`); `gate.py` ok, 8 live. Ledger 151.23 of 800 (M3 10.44).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** the full run's chunk 1 done (289 of 800); chunk 2 (5107148) and chunk 3 (5154719, afterany);
   perhaps a fourth; the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (`train.sbatch --base olmo`, 2-hour chunks); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 6 and 7 (5118283, 5118284),
+- **Olmo:** M1's SFT (5168156, then 5169421, 2-hour chunks); then `dpotasks`, the DPO samples,
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1,
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.

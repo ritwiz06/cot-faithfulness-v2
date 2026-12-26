@@ -98,3 +98,4 @@ job_id	gpus	submit	start	wait_min	note
 5084405	1	2026-12-25T10:23:21	2026-12-25T20:31:02	607.68	v2-gen-m1j1-olmo chunk 8 (drain 5); limit 1 h; chained afterany on 5084401 (submitted 04:06:14), counted from its end
 5106300	1	2026-12-25T12:17:44	2026-12-25T20:32:46	495.03	v2-gen-fvalm1-qwen3-8b chunk 1; limit 1 h; chained afterok on 5106294 (submitted 10:15:56), counted from its end
 5153761	1	2026-12-25T21:12:28	2026-12-26T01:39:54	267.43	v2-gen-m1j2-olmo (M1's job 2 on Olmo); limit 1 h; singleton, no chained dependency
+5118283	1	2026-12-25T12:52:06	2026-12-26T01:35:57	763.85	v2-gen-m3bj1-olmo chunk 6; limit 1 h; singleton, no chained dependency

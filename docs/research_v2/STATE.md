@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 02:01 MST, by Ritik.
+**Last updated:** 2026-12-26 02:37 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -737,7 +737,11 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       plus 138 with no hint, 1,239 train and 144 validation; median 7,548 tokens, longest 32,033. Its sizes and sha256
       in `research_v2/sol/m1_olmo_inputs.json`; the data copied to Sol, sha256 matching. Next: its SFT (B3's command,
       `--base olmo`), in 2-hour chunks.
-    - **150.24 of 800** (M1 45.48, M3 9.46, E1 22.54, Btest 1.74; B4 20.52).
+    - **02:02: M1's SFT on Olmo, chunk 1, in** (5168156, `train.sbatch ... --base olmo`, 2:00); chunk 2 chained
+      afterany at 02:36 (5169421), resuming from `latest`.
+    - **02:35: M3b's chunk 6 stopped at its deadline:** 100 saved (pass 1), 7 lost in flight, 0 errors; 1,056 of 4,652
+      (pass 1 996 of 1,080). Chunk 7 (5118284, drain 30) is eligible for the last 84; then pass 2 at drain 5.
+    - **151.23 of 800** (M1 45.48, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
