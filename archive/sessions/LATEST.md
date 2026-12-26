@@ -545,11 +545,18 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     drain 5, 04:54:44; `gate.py` ok, 8 live): at M1's Olmo pass 2 rate (about 2,300 a chunk) the 3,492 take two.
   - Then, on the Mac: M3b's check over job 1, `tasks2`, job 2, assemble, SFT and validation (its dry run in a fresh out
     folder). Ledger 154.27 of 800 (M3 11.33).
+- **05:09:18: M1's SFT on Olmo, chunk 2 (5169421) ended** after 55:56 (0.932 GPU-hours), exit 0: stopped by Slurm's
+  USR1 as designed after saving `latest` at step 112 of 310 (epoch 1, example 896). 53 steps: 3,494,236 tokens in
+  2,789 s of steps (0.000798 s a token); the loss 0.241 over steps 103-112; peak 38.6 GB. 198 steps left, about 4
+  more chunks. Its log and state copied to the Mac. The watcher saw it at 05:10.
+- **05:09:59: M3b's chunk 8 on Olmo (5173340, 1:00, drain 5) started** on sg025, on 2652a86.
+  - **M1's SFT chunk 5 chained** in the freed place (5174252, `afterany:5173342,singleton`, 05:10:29); `gate.py` ok, 8
+    live. SFT chunk 3 (5171601) estimated 05:49. Ledger 155.21 of 800 (M1 48.56).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (chunk 1 done, step 59 of 310; chunk 2 running, 5171601 and 5173342 next, about 4 more); then `dpotasks`, the DPO samples,
+- **Olmo:** M1's SFT (chunks 1 and 2 done, step 112 of 310; 5171601, 5173342 and 5174252 next, about 4 more); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 8 and 9 (5173340, 5174042, drain 5; pass 1 done, 3,492 pass 2 left),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
