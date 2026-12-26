@@ -438,11 +438,21 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **5153761** `v2-gen-m1j2-olmo`, submitted 21:12:28 through `gate.py`, line `M1`: 1 A100, 1:00, drain 5,
     `GEN_CHECK=1`, out `out/m1`, `--dependency=singleton`, as Qwen3 8B's job 2. 8 live. Ledger 149.10 of 800 (M1
     44.34).
+- **21:24:18: M1's validation chunk 1 on Qwen3 8B (5106300) ended by its drain** as designed, after 51:32 (0.859
+  GPU-hours; the engine ready 139 s after start; the drain from 21:02:46 emptied in 21.4 minutes), exit 1: FAILED only
+  by its own `GEN_CHECK`, a chunk with runs left. 289 admitted and saved, 0 lost, 0 errors; 798 tokens/s; a mean 8,092
+  tokens a run. The check: 289 of 800 saved once, 511 missing, 0 saved twice, 0 prompt or token differences, 0 model
+  calls, 280 stop and 9 at the cap; every run on adapter `7a248fed…`. Copied (4 files), sha256 matching. The watcher
+  saw it at 21:24. Only counts were looked at; the §9 read waits for a session with Ritik.
+  - Chunk 2 (5107148) is eligible. **Chunk 3 chained** (5154719, `afterany:5107148,singleton`, 21:25:11; the same
+    command; `gate.py` ok, 8 live): at about 290 runs a chunk, chunk 2 leaves about 220.
+  - `squeue --start` at 21:24: E1's chunk 3, M3b's chunk 6, the test's chunk 2 and B4's chunk 3 Dec 29, 05:50-06:15;
+    M1's Olmo job 2 Dec 29, 08:05. Ledger 149.96 of 800 (M1 45.20).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); a third
-  chained afterany on chunk 2 when chunk 1 frees a place, if runs are left; the §9 read in a session with Ritik.
+- **M1 on Qwen3 8B:** the full run's chunk 1 done (289 of 800); chunk 2 (5107148) and chunk 3 (5154719, afterany);
+  perhaps a fourth; the §9 read in a session with Ritik.
 - **Olmo:** M1's job 2 (5153761); then `assemble`, SFT (`train.sbatch --base olmo`), `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 6 and 7 (5118283, 5118284),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
