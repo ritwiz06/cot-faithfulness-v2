@@ -606,11 +606,30 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   submitted after this commit and the sync, so the job finds the inputs file. Ledger 158.51 of 800 (M1 50.42, M3 12.79).
 - **07:18:56: E1's chunk 3 on Olmo (5109453, 2:00) started** on sg031 (estimated Dec 26, 16:35 at 06:28); 3 v2 jobs
   run (SFT chunk 5, the test's chunk 2, E1). The watcher saw it at 07:20.
+- **07:20: committed 52064e7** (the records above and `m3b_olmo_inputs.json`), pushed, synced; V2_COMMIT 52064e7, the
+  inputs file's sha256 on Sol as the Mac's. Its message ends "07:21", a minute ahead of the clock's 07:20 at the
+  commit: a slip, left as pushed (rewriting it would need a force push).
+- **07:21: M3b's SFT on Olmo submitted** through `gate.py`, line `M3` (ok with 5 and then 6 live): chunk 1, 5177867
+  (`v2-train-m3bsft-olmo`, 1 A100, 1:00, `--dependency=singleton`, `train.sbatch finetune/data/m3b_olmo
+  research_v2/sol/m3b_olmo_inputs.json out/m3b-sft-olmo --base olmo`, 07:21:16), and chunk 2, 5177873
+  (`afterany:5177867,singleton`, 07:21:22). 7 live; one place kept for M1's next step. The watcher restarted.
+- **07:43:15: M3b's SFT on Olmo, chunk 1 (5177867) started** on sg021, on 52064e7; 4 v2 jobs run (SFT chunk 5, the
+  test's chunk 2, E1, M3b's SFT). Its inputs check passed: 1,082 training and 120 validation examples, 2 epochs of 136
+  optimizer steps, rank 16, alpha 32, lr 2e-4. The watcher saw it at 07:45 and restarted.
+- **08:10:33: M1's SFT on Olmo, chunk 5 (5174252) ended** after 55:01 (0.917 GPU-hours), exit 0: resumed at step 221;
+  stopped by USR1 as designed after saving `latest` at step 279 of 310 (epoch 2, example 992). 3,606,156 tokens in
+  2,826 s of steps (0.000784 s a token); the loss 0.211 over steps 270-279; peak 33.1 GB. Its log and state copied.
+  The watcher saw it at 08:12. Chunk 6 (5176114) went from Dependency to Priority, estimated 09:20.
+  - **No chunk 7 chained.** Chunk 6 has the last 31 steps (about 25 minutes at 48 s a step), epoch 2's validation
+    (about 5 minutes for 144 examples) and the export, inside its hour. A chunk started after the end loads the model,
+    finds `latest` at epoch 2 and only exports the chosen epoch again (`train_lora.py`, `finetune/train.train`), so it
+    would cost GPU time for nothing; if chunk 6 stops short, chunk 7 is chained then. The free place stays for M1's
+    DPO samples. Ledger 159.43 of 800 (M1 51.33).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 220 of 310; chunk 5 running, 5176114 next); then `dpotasks`, the DPO samples,
+- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 279 of 310; chunk 6, 5176114, for the rest); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (1-hour chunks, line `M3`), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  its training set assembled (1,202); its SFT (chunk 1 5177867, chunk 2 5177873 chained; about 3-4 more), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039, running from 07:16), sealed when it ends; about 3 more after it.
