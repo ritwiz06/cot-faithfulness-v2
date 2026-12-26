@@ -562,11 +562,19 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **M1's SFT chunk 6 chained** in the free place (5176114, `afterany:5174252,singleton`, 06:08:56): after chunks
     3-5 (about 55 steps each) about 33 steps, the two epochs' validation and the export remain. `gate.py` ok, 8 live.
     Ledger 156.15 of 800 (M3 12.28).
+- **06:09:39: M3b's chunk 9 on Olmo (5174042, 1:00, drain 5) started** on sg047, on cf7a88b; 2 v2 jobs run (with SFT
+  chunk 3). It takes the last 425 pass 2 samples. The watcher saw it at 06:12 and restarted.
+- **06:19:19: M1's SFT on Olmo, chunk 3 (5171601) ended** after 56:15 (0.938 GPU-hours), exit 0: resumed at step
+  113; **epoch 1 ended at step 155, validation loss 0.2157** (1,175,226 validation tokens; `epoch1` and `chosen.json`
+  saved); stopped by USR1 as designed after saving `latest` at step 165 of 310 (epoch 2, example 80). 3,339,758 tokens
+  in 2,846 s of steps; the loss 0.223 over steps 156-165; peak 32.7 GB. Its log and state copied to the Mac.
+- **06:20:13: M1's SFT chunk 4 (5173342) started** on sg025; 2 v2 jobs run. 145 steps, epoch 2's validation and the
+  export are left for chunks 4-6. The watcher saw both at 06:21. Ledger 157.09 of 800 (M1 49.50).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (chunks 1 and 2 done, step 112 of 310; chunk 3 running; 5173342, 5174252 and 5176114 next); then `dpotasks`, the DPO samples,
+- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 165 of 310; chunk 4 running, 5174252 and 5176114 next); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 9 (5174042, drain 5; the last 425 pass 2),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
