@@ -729,11 +729,37 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     2's validation and the export left for chunks 4 and 5. 8 live. The watcher stopped by its PID and restarted.
 - **10:39:49: M1's DPO samples on Olmo, full run, chunk 1 (5183224) started** on sg025, on b05b133; 1 v2 job runs
   (M3b's chunk 4 estimated 11:08). Ledger 166.77 of 800 (M3 15.56).
+- **10:41: committed aab10b1**, pushed, synced; V2_COMMIT aab10b1.
+- **10:47:15: M3b's SFT chunk 4 on Olmo (5182648) started** on sg022, on aab10b1; 2 v2 jobs run (with the DPO samples'
+  chunk 1). The watcher saw it at 10:49 and restarted.
+- **11:38:56: M1's DPO samples on Olmo, full run, chunk 1 (5183224) stopped by its deadline** as designed, after
+  59:07 (0.985 GPU-hours; the engine ready 164 s after start; the drain from 11:09:49), exit 0: 111 admitted, 101
+  saved, 10 lost in flight (213,498 tokens, about 15%), 0 errors; 364 tokens/s. 161 of 5,952 (15 questions, all four
+  seeds each). Copied (3 files), sha256 matching. The watcher saw it at 11:40.
+  - **Its samples are far longer than the dry run's:** a mean 12,123 tokens a finished sample (a median 9,962; 3 at
+    the cap), against the dry run's 4,445 (a median 2,354) on the plan's first 5 questions; the 10 lost ones were
+    longer still (21,350 tokens each on average when cut). The 09:53 projection (16.9 GPU-hours) used the dry run's
+    mean, as the note of Dec 19, 23:15 says. At about 13,000 tokens a sample and chunk 1's 1.22 million finished
+    tokens a chunk, the 5,791 left take about 64 one-hour chunks, about 63 GPU-hours: M1's line 53.34 + 1 live + 63 +
+    30 = about 147, past the rule's 120 (and its 140). Seeds 0-1 only (2,895 left): about 32 chunks, 31.5 GPU-hours,
+    about 116.
+  - **Not decided here.** The rule fixed its projection at the dry run, and its own answer past 120 (seeds 0-1)
+    roughly halves the DPO pairs, with DPO not run under 64 training pairs (Qwen3 8B had 140 from four seeds). That
+    trade is Ritik's: **question 36** in STATE.
+  - **Done meanwhile, a step that suits either answer:** seeds 0-1 of every record run first. A new task file,
+    `m1dpo_olmo_s01.jsonl.gz`: the original's 2,976 seed 0-1 rows, checked identical and in the same order (written
+    with gen.py's `write_runs`; sha256 `9e6aa70e…`, the same on Sol's `in/m1/`). Its run ids are the original's, so
+    gen.py resumes past the 81 seed 0-1 samples saved, and the original file later resumes past all of these.
+  - **Chunk 2 switched:** 5183226 (the four-seed file, pending) cancelled at 11:43:00 (guarded to
+    `v2-gen-m1dpo-olmo`, PENDING, 1:00:00) and resubmitted on the seeds 0-1 file through `gate.py`: chunk 2, 5186808
+    (singleton, 11:43:14), chunk 3, 5186809 (`afterany:5186808,singleton`, 11:43:14). 7 live. The watcher stopped
+    by its PID and restarted with both. Ledger 167.75 of 800 (M1 53.34).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
-  the full run (seeds 0-3; chunks 1, 5183224, and 2, 5183226, in; about 20 one-hour chunks), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  the full run (chunk 1 done, 161 of 5,952; seeds 0-1 first, chunks 2, 5186808,
+  and 3, 5186809, in, about 32 chunks; seeds 2-3 wait for question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
   its training set assembled (1,202); its SFT (epoch 1 done, validation loss 0.21460; step 169 of 272; chunks 4, 5182648, and 5, 5184895, queued), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

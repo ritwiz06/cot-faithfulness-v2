@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 10:41 MST, by Ritik.
+**Last updated:** 2026-12-26 11:44 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -818,7 +818,14 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       30); chunk 1 started 10:39:49.
     - **10:39: M3b's SFT chunk 3 on Olmo ended epoch 1** (validation loss 0.21460) and stopped by USR1 at step 169 of
       272 (5180612, 0.928 GPU-hours). Chunk 4 (5182648) queued; chunk 5 chained (5184895).
-    - **166.77 of 800** (M1 52.35, M3 15.56, E1 24.52, Btest 3.30; B4 20.52).
+    - **10:47: M3b's SFT chunk 4 on Olmo (5182648) started.**
+    - **11:38: M1's DPO samples on Olmo, full run chunk 1 stopped at its deadline** (5183224, 0.985 GPU-hours): 101
+      saved, 10 lost in flight, 0 errors; 161 of 5,952. **Its samples average 12,123 tokens, against the dry run's
+      4,445**, so the rule's projection (16.9 GPU-hours) was low: all four seeds would take about 63 more (M1's line
+      about 147), seeds 0-1 about 31.5 (about 116). **Question 36.** Meanwhile the chunks run seeds 0-1 of every record
+      first (`in/m1/m1dpo_olmo_s01.jsonl.gz`, the same 2,976 tasks); chunk 2 cancelled while pending and resubmitted
+      on it (5186808), chunk 3 chained (5186809). Seeds 2-3 wait for the answer.
+    - **167.75 of 800** (M1 53.34, M3 15.56, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1992,7 +1999,20 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     in flight). **Options:** (A) as now, one 2-hour chunk at a time, behind M1 and M3b; (B) 2-GPU chunks (gen.py
     shards by GPU), twice the runs a chunk, if 2-GPU jobs start soon enough; (C) once M1 and M3b are through, E1's
     runs split into two task files with their own job names, so two chunks run at once (new tasks from the same
-    plan, a small code change with tests). **Doing (A)** until you say; chunk 3 (5109453) is in.
+    plan, a small code change with tests). **Doing (A)** until you say; chunk 3 (5109453) ended Dec 26, 09:18 (832 of 3,000), chunk 4 (5182212) is in.
+36. **M1's DPO samples on Olmo: seeds 0-1 only, or all four?** (Dec 26, 11:44; needed when seeds 0-1 are done,
+    about 32 one-hour chunks, roughly two days at today's pace.) The note of Dec 19, 23:15 projected the full run from
+    the dry run's mean, 4,445 tokens a sample: 16.9 GPU-hours, M1's line 99.3, under 120, so seeds 0-3 stayed. The full
+    run's chunk 1 measured 12,123 tokens a finished sample (a median 9,962; 10 of 111 lost in flight, longer still), so
+    about 13,000: all four seeds take about 63 more GPU-hours (M1's line about 147, past the rule's 120 and 140), seeds
+    0-1 about 31.5 (about 116). The dry run's first 5 questions were shorter than the next 10. **Done meanwhile, a step
+    that suits either answer:** the chunks run seeds 0-1 of every record first (`in/m1/m1dpo_olmo_s01.jsonl.gz`: the
+    original's 2,976 seed 0-1 rows, identical, same order and run ids); seeds 2-3 (the original file, which resumes
+    past the rest) wait for you. **The trade:** seeds 0-1 give roughly half the pairs (a record needs a chosen and a
+    rejected sample among its seeds); Qwen3 8B had 140 training pairs from four seeds, and DPO isn't run under 64.
+    `dpo_set` reads the four-seed task file, so seeds 0-1 alone needs a small change there (tests first) before DPO.
+    **Options:** (A) seeds 0-1 only, the rule's own answer past 120; (B) all four, about 63 GPU-hours, M1's line about
+    147 of its 150; (C) seeds 0-1, then decide on 2-3 from their pair count. **Doing seeds 0-1 first** until you say.
 
 ## Rules (the brief, Dec 13)
 
