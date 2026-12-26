@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 11:50 MST, by Ritik.
+**Last updated:** 2026-12-26 12:33 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -829,7 +829,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       of 272 (the loss 0.212; peak 38.6 GB; no rise across the resume). Chunk 5 (5184895) queued; chunk 6 chained
       (5186945) in case chunk 5 runs short (47 steps, then epoch 2's validation and the export).
     - **11:45: M1's DPO samples on Olmo, chunk 2 (5186808), started** on the seeds 0-1 file.
-    - **168.69 of 800** (M1 53.34, M3 16.50, E1 24.52, Btest 3.30; B4 20.52).
+    - **11:50: M3b's SFT chunk 5 on Olmo (5184895) started.**
+    - **12:30: M1's DPO samples on Olmo, chunk 2 ended by its drain** (5186808, 0.746 GPU-hours): 156 saved, 0 lost, 0
+      errors; 237 of the seeds 0-1 file's 2,976. Its samples a mean 7,904 tokens, so question 36's estimate is lower:
+      with both chunks, all four seeds about 38 more GPU-hours (M1's line about 122), seeds 0-1 about 18 (about 102).
+      Chunk 3 (5186809) eligible; chunk 4 chained (5188786).
+    - **169.44 of 800** (M1 54.09, M3 16.50, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -2017,6 +2022,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     `dpo_set` reads the four-seed task file, so seeds 0-1 alone needs a small change there (tests first) before DPO.
     **Options:** (A) seeds 0-1 only, the rule's own answer past 120; (B) all four, about 63 GPU-hours, M1's line about
     147 of its 150; (C) seeds 0-1, then decide on 2-3 from their pair count. **Doing seeds 0-1 first** until you say.
+    **Revised Dec 26, 12:33, after chunk 2:** chunk 2 (seeds 0-1 only) measured 7,904 tokens a sample (a median 7,286;
+    2 of 156 at the cap, 0 lost). With both chunks, 9,562 tokens a finished sample and 1.42 million finished tokens a
+    GPU-hour: seeds 0-1's 2,739 left take about 18 GPU-hours, about 18 one-hour chunks (M1's line about 102); all four
+    seeds' 5,635 left about 38 (about 122; 119-132 for 8,844-12,123 tokens a sample). So (B) is about 38 GPU-hours, not
+    63, and M1's line about 122, near the rule's 120 rather than 150. The lengths vary by question, so the estimate
+    moves as chunks come in.
 
 ## Rules (the brief, Dec 13)
 

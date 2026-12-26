@@ -766,12 +766,27 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **11:45: committed 4909d9d**, pushed, synced; V2_COMMIT 4909d9d.
 - **11:45:16: M1's DPO samples on Olmo, chunk 2 (5186808) started** on sg025, on 4909d9d, the seeds 0-1 file (wait 2.0
   min); 1 v2 job runs. Ledger 168.69 of 800 (M3 16.50).
+- **11:50:57: M3b's SFT chunk 5 on Olmo (5184895) started** on sg039, on 4909d9d (wait 7.6 min from chunk 4's end); 2 v2
+  jobs run (with the DPO samples' chunk 2). The watcher saw it at 11:52 and restarted.
+- **11:51: committed 3dbdab0**, pushed, synced; V2_COMMIT 3dbdab0.
+- **12:30:01: M1's DPO samples on Olmo, chunk 2 (5186808) ended by its drain** after 44:45 (0.746 GPU-hours; the
+  engine ready 122 s after start; the drain from 12:15:16, emptied in 14.6 minutes), exit 0: 156 admitted, 156 saved
+  (seeds 0 and 1, 78 each), 0 lost, 0 errors, every sample on adapter `7118bdf7…`; 237 of the seeds 0-1 file's 2,976;
+  486 tokens/s; a mean 7,904 tokens a sample (a median 7,286; 2 at the cap). Copied (3 files), sha256 matching. The
+  watcher saw it at 12:31.
+  - **Question 36's estimate revised:** over both chunks, 9,562 tokens a finished sample and 1.42 million finished
+    tokens a GPU-hour (chunk 1 1.24, chunk 2 1.65). Seeds 0-1's 2,739 left: about 18 GPU-hours, about 18 chunks (M1's
+    line about 102). All four seeds' 5,635 left: about 38 (about 122; 119-132 for 8,844-12,123 tokens a sample),
+    not chunk 1's 63 and 147. Recorded under question 36; still Ritik's.
+  - **Chunk 4 chained** (5188786, `afterany:5186809,singleton`, 12:31:59; `gate.py` ok, line `M1`, the seeds 0-1
+    file). Chunk 3 (5186809) eligible from 12:30:01. 7 live. The watcher restarted with it. Ledger 169.44 of 800 (M1
+    54.09).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
-  the full run (chunk 1 done, 161 of 5,952; seeds 0-1 first, chunk 2, 5186808,
-  running, and 3, 5186809, chained, about 32 chunks; seeds 2-3 wait for question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (epoch 1 done, validation loss 0.21460; step 225 of 272; chunk 5, 5184895, queued, chunk 6, 5186945, chained in case it runs short), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  the full run (chunks 1 and 2 done; seeds 0-1 first, 237 of 2,976, chunk 3, 5186809,
+  eligible, and 4, 5188786, chained, about 18 chunks; seeds 2-3 wait for question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  its training set assembled (1,202); its SFT (epoch 1 done, validation loss 0.21460; step 225 of 272; chunk 5, 5184895, running, chunk 6, 5186945, chained in case it runs short), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).
