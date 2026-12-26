@@ -417,12 +417,33 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     follow. Olmo's B4 grid is read once α = 4 is in.
   - `squeue --start` at 15:36: M1's Olmo chunk 8 20:25; M1's validation chunk 1 Dec 26, 07:45; E1's chunk 3, M3b's
     chunk 6 and the test's chunk 2 Dec 29, 02:55. Ledger 148.49 of 800 (B4 20.52).
+- **20:31:02 and 20:32:46: M1's Olmo chunk 8 (5084405, drain 5) and M1's validation full run's chunk 1 on Qwen3 8B
+  (5106300, drain 30) started,** both on sg235, both on 2ffc318; 2 v2 jobs run. The watcher saw them at 20:33 and
+  restarted. `squeue --start` at 20:33: M3b's chunk 6 21:19; E1's chunk 3 and the test's chunk 2 Dec 29, 05:30;
+  B4's chunk 3 Dec 29, 06:00.
+- **21:07:45: M1's Olmo chunk 8 (5084405) ended `done`,** after 36:43 (0.612 GPU-hours; the engine ready 137 s after
+  start): 1,050 saved, all pass 2, 0 lost, 0 errors; 223 tokens/s; a mean 432 tokens a sample. **M1's job 1 on Olmo is
+  complete: 5,948 of 5,948** (pass 1 1,428, pass 2 4,520). Copied (3 files), sha256 matching. The watcher saw it at
+  21:09.
+  - **`m1_build.py check --spec results/research_v2/m1/m1j1_olmo_spec.jsonl.gz --out results/research_v2/sol_out/m1`
+    (21:10): passed.** 5,948 of 5,948 saved once and nothing else; 0 sha256 or prompt token differences. Pass 1 kept
+    257 of 357 "relies" records (0.72; of the samples that didn't, 483 gave another letter, 32 no answer, 3 called
+    a tool); 53 of 1,428 at the cap. Pass 2 kept 1,025 of 1,130 (0.907, the floor 0.75): agrees 501 (55 not), reject
+    524 (50 not); 409 of 4,520 samples at the 2,048 cap (0.09, the most 0.25).
+  - **Job 2's tasks** (`m1_build.py tasks2 --model olmo --out results/research_v2/sol_out/m1`, 21:12): pass 2 of
+    the 257 records that kept a pass 1 sample, 4 samples each, 1,028 tasks, none over the cap
+    (`results/research_v2/m1/m1j2_olmo.jsonl.gz`, sha256 fb44aeb9…). The first try left out `--out` and stopped with a
+    TypeError before writing anything (Dec 21's log names the command without it). Copied to Sol's `in/m1/`, sha256
+    matching.
+  - **5153761** `v2-gen-m1j2-olmo`, submitted 21:12:28 through `gate.py`, line `M1`: 1 A100, 1:00, drain 5,
+    `GEN_CHECK=1`, out `out/m1`, `--dependency=singleton`, as Qwen3 8B's job 2. 8 live. Ledger 149.10 of 800 (M1
+    44.34).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** the dry run passed; the full run's chunk 1 (5106300) and chunk 2 (5107148, afterany); a third
   chained afterany on chunk 2 when chunk 1 frees a place, if runs are left; the §9 read in a session with Ritik.
-- **Olmo:** M1's job 1 chunk 8 (5084405, drain 5), the last 1,050; then `m1_build.py check`, `tasks2` and
-  job 2; M3b's job 1 chunks 6 and 7 (5118283, 5118284),
+- **Olmo:** M1's job 2 (5153761); then `assemble`, SFT (`train.sbatch --base olmo`), `dpotasks`, the DPO samples,
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 6 and 7 (5118283, 5118284),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.

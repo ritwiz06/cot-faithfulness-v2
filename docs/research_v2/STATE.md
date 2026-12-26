@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-25 15:38 MST, by Ritik.
+**Last updated:** 2026-12-25 21:13 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -722,7 +722,13 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **15:33: B4's α = 4 chunk 2 on Olmo stopped at its deadline** (4835465, 1.986 GPU-hours): 95 saved, 33 lost in
       flight, 0 errors; 252 of 320, 167 of them at the token cap. Its `GEN_CHECK` failed only on the 68 runs left, as
       a chunk's must (sacct FAILED). Chunk 3 in (5129353, 2:00, 15:37:36).
-    - **148.49 of 800** (M1 43.73, M3 9.46, E1 22.54, Btest 1.74; B4 20.52).
+    - **20:31 and 20:32: M1's Olmo chunk 8 (5084405) and M1's validation chunk 1 on Qwen3 8B (5106300) started.**
+    - **21:07: M1's job 1 on Olmo complete** (chunk 8, 5084405, 0.612 GPU-hours: the last 1,050 saved, 0 lost, 0
+      errors; 5,948 of 5,948). `m1_build.py check` on the Mac **passed** (21:10): pass 1 kept 257 of 357 "relies"
+      records (0.72); pass 2 kept 1,025 of 1,130 (0.907, the floor 0.75); 9% of pass 2 at the 2,048 cap (the most
+      25%). Job 2's tasks built (`tasks2 --model olmo`: 1,028, sha256 fb44aeb9…), copied to Sol, and job 2 in
+      (5153761, 1:00, drain 5, `GEN_CHECK=1`, 21:12:28). Then assemble, SFT, dpotasks, DPO samples, DPO, validation.
+    - **149.10 of 800** (M1 44.34, M3 9.46, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
