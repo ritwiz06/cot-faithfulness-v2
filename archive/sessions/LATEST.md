@@ -816,12 +816,27 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     the same adapter, out `out/fval`), and chunk 2, 5189453 (`afterany:5189443,singleton`). 8 live. M3a's validation on
     Olmo took 4.12 GPU-hours, so about 5 chunks. Its §9 read waits for a session with Ritik. The watcher restarted
     with all three. Ledger 170.28 of 800 (M3 17.34).
+- **12:50: committed 6973d28**, pushed, synced; V2_COMMIT 6973d28.
+- **13:07:34: M1's DPO samples on Olmo, chunk 3 (5186809) started** on sg018, on 6973d28, the seeds 0-1 file (wait
+  37.6 min from chunk 2's end); 1 v2 job runs. The watcher saw it at 13:10 and restarted.
+- **13:54:15: M1's DPO samples on Olmo, chunk 3 (5186809) ended by its drain** after 46:41 (0.778 GPU-hours; the engine
+  ready 147 s after start; the drain from 13:37:34, emptied in 16.5 minutes), exit 0: 280 admitted, 280 saved (seeds 0
+  and 1, 140 each), 0 lost, 0 errors, every sample on `7118bdf7…`; 517 of the seeds 0-1 file's 2,976; 556 tokens/s; a
+  mean 5,212 tokens a sample (a median 3,793; 2 at the cap). Copied (3 files), sha256 matching. The watcher saw it at
+  13:55.
+  - **Question 36's estimate with three chunks:** 7,294 tokens a finished sample, 1.56 million finished tokens a
+    GPU-hour (chunk 3 1.88). Seeds 0-1's 2,459 left: about 11.5 GPU-hours, about 9 chunks (M1's line about 96). All four
+    seeds' 5,355 left: about 25 (about 110; 108-126 for 6,756-12,123 tokens a sample). Back under the rule's 120, so
+    the rule's projection and the measurement agree on all four seeds. Recorded under question 36: unless Ritik says
+    otherwise, seeds 2-3 follow seeds 0-1 if the estimate is still under 120 then; past 120, stop at seeds 0-1 and wait.
+  - **Chunk 5 chained** (5192229, `afterany:5188786,singleton`, 13:55:50; `gate.py` ok, line `M1`, the seeds 0-1 file).
+    Chunk 4 (5188786) eligible from 13:54:15. 8 live. The watcher restarted with it. Ledger 171.06 of 800 (M1 54.86).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
-  the full run (chunks 1 and 2 done; seeds 0-1 first, 237 of 2,976, chunk 3, 5186809,
-  eligible, and 4, 5188786, chained, about 18 chunks; seeds 2-3 wait for question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  the full run (chunks 1-3 done; seeds 0-1 first, 517 of 2,976, chunk 4, 5188786,
+  eligible, and 5, 5192229, chained, about 9 chunks; then seeds 2-3 if the estimate stays under 120, question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
   its training set assembled (1,202); its SFT complete (epoch 2 chosen, `ee142320…`); its validation (dry run 5189438 with the serving check, the full run's chunks 1, 5189443, afterok, and 2, 5189453, about 5 chunks), then its §9 read with Ritik; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).

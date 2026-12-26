@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 12:49 MST, by Ritik.
+**Last updated:** 2026-12-26 13:56 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -842,7 +842,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       seeds; the serving check by each question's first run (`--first-runs`), since M3b's runs are all tool runs. The
       dry run 5189438 (`LORA_CHECK`, `GEN_CHECK`, out `out/fdry-m3b`), the full run's chunk 1 afterok (5189443) and
       chunk 2 (5189453). Its §9 read waits for a session with Ritik.
-    - **170.28 of 800** (M1 54.09, M3 17.34, E1 24.52, Btest 3.30; B4 20.52).
+    - **13:07: M1's DPO samples on Olmo, chunk 3 (5186809) started.**
+    - **13:54: M1's DPO samples on Olmo, chunk 3 ended by its drain** (5186809, 0.778 GPU-hours): 280 saved, 0 lost, 0
+      errors; 517 of 2,976. A mean 5,212 tokens a sample; with three chunks all four seeds take about 25 more GPU-hours
+      (M1's line about 110), seeds 0-1 about 11.5 (about 96): back under the rule's 120 (question 36). Chunk 5 chained
+      (5192229).
+    - **171.06 of 800** (M1 54.86, M3 17.34, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -2036,6 +2041,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     seeds' 5,635 left about 38 (about 122; 119-132 for 8,844-12,123 tokens a sample). So (B) is about 38 GPU-hours, not
     63, and M1's line about 122, near the rule's 120 rather than 150. The lengths vary by question, so the estimate
     moves as chunks come in.
+    **Revised again Dec 26, 13:56, after chunk 3:** chunk 3 measured 5,212 tokens a sample (a median 3,793; 280 saved,
+    0 lost). With three chunks, 7,294 tokens a finished sample and 1.56 million finished tokens a GPU-hour: seeds 0-1's
+    2,459 left about 11.5 GPU-hours, about 9 chunks (M1's line about 96); all four seeds' 5,355 left about 25 (about
+    110; 108-126 for 6,756-12,123 tokens a sample). That is back under the rule's 120, so the rule's projection and the
+    measurement now agree on all four seeds. **Unless you say otherwise,** seeds 2-3 follow seeds 0-1 if the estimate
+    is still under 120 when seeds 0-1 are done; past 120 I stop at seeds 0-1 and wait for you.
 
 ## Rules (the brief, Dec 13)
 
