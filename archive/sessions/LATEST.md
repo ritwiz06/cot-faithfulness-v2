@@ -552,11 +552,21 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **05:09:59: M3b's chunk 8 on Olmo (5173340, 1:00, drain 5) started** on sg025, on 2652a86.
   - **M1's SFT chunk 5 chained** in the freed place (5174252, `afterany:5173342,singleton`, 05:10:29); `gate.py` ok, 8
     live. SFT chunk 3 (5171601) estimated 05:49. Ledger 155.21 of 800 (M1 48.56).
+- **05:23:04: M1's SFT on Olmo, chunk 3 (5171601, 1:00) started** on sg031, on cf7a88b; 2 v2 jobs run (with M3b's
+  chunk 8). It resumes from step 112. The watcher saw it at 05:25 and restarted.
+- **06:06:55: M3b's chunk 8 (5173340) ended by its drain** as designed, after 56:56 (0.949 GPU-hours; the engine ready
+  118 s after start; the drain from 06:04:59 emptied in 1.8 minutes): 3,067 admitted and saved, all pass 2, 0 lost, 0
+  errors; 271 tokens/s; a mean 288 tokens a sample. 4,227 of 4,652 in all (pass 2 3,147 of 3,572; 425 left). Copied
+  (3 files), sha256 matching. The watcher saw it at 06:08.
+  - Chunk 9 (5174042, drain 5) eligible (estimated 06:09) for the last 425. Its end frees the place M3b's job 2 needs.
+  - **M1's SFT chunk 6 chained** in the free place (5176114, `afterany:5174252,singleton`, 06:08:56): after chunks
+    3-5 (about 55 steps each) about 33 steps, the two epochs' validation and the export remain. `gate.py` ok, 8 live.
+    Ledger 156.15 of 800 (M3 12.28).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (chunks 1 and 2 done, step 112 of 310; 5171601, 5173342 and 5174252 next, about 4 more); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 8 and 9 (5173340, 5174042, drain 5; pass 1 done, 3,492 pass 2 left),
+- **Olmo:** M1's SFT (chunks 1 and 2 done, step 112 of 310; chunk 3 running; 5173342, 5174252 and 5176114 next); then `dpotasks`, the DPO samples,
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 9 (5174042, drain 5; the last 425 pass 2),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
