@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 12:33 MST, by Ritik.
+**Last updated:** 2026-12-26 12:49 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -834,7 +834,15 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       errors; 237 of the seeds 0-1 file's 2,976. Its samples a mean 7,904 tokens, so question 36's estimate is lower:
       with both chunks, all four seeds about 38 more GPU-hours (M1's line about 122), seeds 0-1 about 18 (about 102).
       Chunk 3 (5186809) eligible; chunk 4 chained (5188786).
-    - **169.44 of 800** (M1 54.09, M3 16.50, E1 24.52, Btest 3.30; B4 20.52).
+    - **12:41: M3b's SFT on Olmo complete** (chunk 5, 5184895, 0.843 GPU-hours): epoch 2 chosen (validation loss
+      0.21456, epoch 1 0.21460) and exported (sha256 `ee142320…`), copied to the Mac; 4.55 GPU-hours in 5 chunks. Chunk
+      6 (5186945) cancelled while pending.
+    - **12:45-12:48: M3b's validation on Olmo built and submitted:** M3a's decision tasks on the blind pool with M3b's
+      adapter (640 runs; the dry run's 40), each run checked identical to M3a's but for its task name, adapter and
+      seeds; the serving check by each question's first run (`--first-runs`), since M3b's runs are all tool runs. The
+      dry run 5189438 (`LORA_CHECK`, `GEN_CHECK`, out `out/fdry-m3b`), the full run's chunk 1 afterok (5189443) and
+      chunk 2 (5189453). Its §9 read waits for a session with Ritik.
+    - **170.28 of 800** (M1 54.09, M3 17.34, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -2078,7 +2086,7 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 
 | | What | Status |
 |---|---|---|
-| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: jobs 1 and 2 passed, its training set assembled, SFT queued (4823495); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; Olmo's job 1 chunk 1 done (989 of 5,948) and chunk 2 queued; M3b's and M3c's code and dry-run files ready; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo), its jobs waiting for places |
+| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: SFT and DPO done, its validation complete (800 of 800), the §9 read waits for Ritik; M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation's dry run queued (5189438); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 2,756 of 5,760 saved and sealed (chunk 3, 5181385, queued) |
 | E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
 | E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); its sources wait on question 33; no sheet, label or run yet |

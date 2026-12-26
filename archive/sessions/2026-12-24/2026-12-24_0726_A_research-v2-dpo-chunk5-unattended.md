@@ -781,6 +781,41 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **Chunk 4 chained** (5188786, `afterany:5186809,singleton`, 12:31:59; `gate.py` ok, line `M1`, the seeds 0-1
     file). Chunk 3 (5186809) eligible from 12:30:01. 7 live. The watcher restarted with it. Ledger 169.44 of 800 (M1
     54.09).
+- **12:33: committed 928e499**, pushed, synced; V2_COMMIT 928e499.
+- **12:41:31: M3b's SFT on Olmo, chunk 5 (5184895) ended** after 50:34 (0.843 GPU-hours), exit 0: resumed at step 226;
+  **epoch 2 ended at step 272, validation loss 0.21456** (epoch 1 0.21460), so **epoch 2 chosen** by the rule and
+  exported to `out/m3b-sft-olmo/final/adapter` (`adapter_model.safetensors` sha256 `ee142320…`). 2,918,418 tokens in
+  2,330 s of steps (0.000798 s a token); the loss 0.206 over steps 263-272; peak 33.6 GB; across its resume 0.212 to
+  0.215. **M3b's SFT on Olmo complete:** 272 steps, 17,216,314 tokens, 4.55 GPU-hours in 5 chunks. The validation
+  loss barely moved between the epochs, as M1's on Olmo (checked 09:19, no fault); the dry run's serving check tests
+  the adapter against the base. The watcher saw it at 12:44.
+  - **Chunk 6 (5186945) cancelled while pending** at 12:44:19 (guarded to `v2-train-m3bsft-olmo`, PENDING, 1:00:00).
+  - **The whole folder copied to the Mac** (`results/research_v2/sol_out/m3b-sft-olmo/`), sha256 matching (13 files).
+- **12:45-12:48: M3b's validation on Olmo built** (M3's design, note of Dec 19, 23:22: M3a's decision tasks on the blind
+  pool, served with M3b's adapter as `m3b`), from `cot-disclosure/`, into `results/research_v2/tasks/f/`:
+  - `f_tasks.py --system M3b --model olmo --split f_validation --blind results/research_v2/sol_out/fval --lora
+    m3b=<the adapter>`: 640 runs (80 questions: 320 inserted, 320 pasted; prompts 222-1,143 tokens), every run with
+    `ee142320…`.
+  - The dry run's 40 (`--questions 5`): with the full blind pool the reader refused (600 saved blind runs outside a
+    5-question plan), so from the blind runs' dry run (`sol_out/fdry`, 4247035), as M3a's dry run on Olmo was built.
+    5 of its 40 prompts differ from the full file's first 5 questions (the two blind runs' answers differ there).
+  - **Checked against M3a's tasks:** M3a's full file on Sol (`in/f/fval-m3a_olmo.jsonl.gz`, built in its job) and its
+    dry file on the Mac: the same 640 and 40 keys, each run identical but for its task name, its adapter and M3b's own
+    seeds. The copy of M3a's file then deleted from the Mac.
+  - **The serving check:** `lora_check.py tasks --from <the dry run's tasks> --out lorachk-m3b_olmo_dry5.jsonl.gz
+    --first-runs --arm m3b`: 10 runs, each question's first run (`right|0`). F's keys refused ("no run none|0 for
+    question 4448"): they take a no-tool run for the 5th question, and M3b's runs are all tool runs. The rules are
+    unchanged (served is trained, adapter on, base is base).
+  - Copied to Sol `in/f/`, sha256 matching (`f634bed6…`, `ef4ada69…`, `90669ed5…`).
+- **12:48:40-12:48:57: M3b's validation submitted** through `gate.py` (line `M3`):
+  - the dry run, 5189438 (`v2-gen-fdrym3b-olmo`, singleton, 1 A100, 1:00, drain 10, `GEN_CHECK=1`,
+    `GEN_LORA=m3b=out/m3b-sft-olmo/final/adapter`, `LORA_CHECK=in/f/lorachk-m3b_olmo_dry5.jsonl.gz`, out
+    `out/fdry-m3b`, a fresh folder: the check's base-arm run ids are shared across systems, and in `out/fdry` gen.py
+    would resume past old ones);
+  - the full run's chunk 1, 5189443 (`v2-gen-fvalm3b-olmo`, `afterok:5189438,singleton`, 1:00, drain 30, `GEN_CHECK=1`,
+    the same adapter, out `out/fval`), and chunk 2, 5189453 (`afterany:5189443,singleton`). 8 live. M3a's validation on
+    Olmo took 4.12 GPU-hours, so about 5 chunks. Its §9 read waits for a session with Ritik. The watcher restarted
+    with all three. Ledger 170.28 of 800 (M3 17.34).
 
 ## 9. Next
 
@@ -788,5 +823,5 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
 - **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
   the full run (chunks 1 and 2 done; seeds 0-1 first, 237 of 2,976, chunk 3, 5186809,
   eligible, and 4, 5188786, chained, about 18 chunks; seeds 2-3 wait for question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT (epoch 1 done, validation loss 0.21460; step 225 of 272; chunk 5, 5184895, running, chunk 6, 5186945, chained in case it runs short), then the validation; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  its training set assembled (1,202); its SFT complete (epoch 2 chosen, `ee142320…`); its validation (dry run 5189438 with the serving check, the full run's chunks 1, 5189443, afterok, and 2, 5189453, about 5 chunks), then its §9 read with Ritik; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).
