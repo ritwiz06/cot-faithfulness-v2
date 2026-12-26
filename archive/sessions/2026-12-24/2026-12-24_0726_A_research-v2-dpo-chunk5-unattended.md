@@ -585,11 +585,32 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - **Job 2 submitted** (5176761, `v2-gen-m3bj2-olmo`; 1 A100, 1:00, drain 5, `GEN_CHECK=1`; `--dependency=singleton`;
     06:28:11 through `gate.py`, line `M3`, ok with 6 live). The watcher restarted with it. Ledger 157.31 of 800 (M3
     12.50).
+- **06:58:06: M3b's job 2 on Olmo (5176761, 1:00, drain 5, `GEN_CHECK`) started** on sg015, on fc0df45, after a 29.9
+  minute wait; 2 v2 jobs run (with SFT chunk 4). The watcher saw it at 06:58 and restarted.
+- **07:15:09: M1's SFT on Olmo, chunk 4 (5173342) ended** after 54:56 (0.916 GPU-hours), exit 0: resumed at step 166;
+  stopped by USR1 as designed after saving `latest` at step 220 of 310 (epoch 2, example 520). 3,460,142 tokens in
+  2,743 s of steps (0.000793 s a token); the loss 0.203 over steps 211-220; peak 38.6 GB. Its log and state copied.
+  90 steps, epoch 2's validation and the export are left for chunks 5 and 6.
+- **07:15:16: M3b's job 2 on Olmo (5176761) done** after 17:10 (0.286 GPU-hours; the engine ready 108 s after start),
+  exit 0: 912 of 912 saved, 0 lost, 0 errors; 190 tokens/s; a mean 187 tokens a sample. **`GEN_CHECK` passed** (each
+  saved once, 0 prompt or token differences, 903 stop and 9 at the cap). Copied (4 files), sha256 matching.
+- **07:15:32: M1's SFT chunk 5 (5174252) started** on sg011, on fc0df45; **07:16:12: the baselines' test chunk 2
+  (5127039, 2:00) started** on sg235 (its estimate had moved from Dec 27, 06:45 to 09:25 by 06:58). 2 v2 jobs run
+  (with chunk 2 of the test, 3 at 07:16). The watcher saw them at 07:16 and restarted.
+- **07:18: M3b's Olmo training set assembled** (`m3b_build.py assemble --model olmo --out results/research_v2/sol_out/m3b`):
+  1,082 examples from 1,176 records (agrees 428, disagrees 431, relies 223; dropped 42 with no pass 1 sample on the
+  tool's letter, 39 with no pass 2 sample that passed, 13 sharing a reasoning) and 120 with no hint: 1,202 in all
+  (1,082 train, 120 validation), a median 8,076 tokens, at most 32,023 (under the 32,768 limit). In
+  `finetune/data/m3b_olmo/` (gitignored), its bytes in the tracked `research_v2/sol/m3b_olmo_inputs.json`; copied to
+  Sol's `cot-disclosure/finetune/data/m3b_olmo/`, sha256 matching (3 files). About 136 steps an epoch. Its SFT is
+  submitted after this commit and the sync, so the job finds the inputs file. Ledger 158.51 of 800 (M1 50.42, M3 12.79).
+- **07:18:56: E1's chunk 3 on Olmo (5109453, 2:00) started** on sg031 (estimated Dec 26, 16:35 at 06:28); 3 v2 jobs
+  run (SFT chunk 5, the test's chunk 2, E1). The watcher saw it at 07:20.
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 165 of 310; chunk 4 running, 5174252 and 5176114 next); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 complete and checked;
-  job 2 (5176761, 912 tasks, `GEN_CHECK`), then `assemble`, the inputs json, SFT and the validation; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
-- **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
+- **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 220 of 310; chunk 5 running, 5176114 next); then `dpotasks`, the DPO samples,
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
+  its training set assembled (1,202); its SFT (1-hour chunks, line `M3`), then the validation; E1's chunk 3 (5109453, running from 07:18; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+- **The baselines' test:** the base chain's chunk 2 (5127039, running from 07:16), sealed when it ends; about 3 more after it.

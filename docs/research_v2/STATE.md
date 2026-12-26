@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 06:29 MST, by Ritik.
+**Last updated:** 2026-12-26 07:20 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -776,7 +776,15 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       0.962; 2% of pass 2 at the cap). Job 2's tasks built (912, pass 2 for the 228 kept "relies" records; sha256
       `c4095f13…` on Sol) and job 2 submitted 06:28 (5176761, 1:00, drain 5, `GEN_CHECK`). Then assemble, SFT,
       validation.
-    - **157.31 of 800** (M1 49.50, M3 12.50, E1 22.54, Btest 1.74; B4 20.52).
+    - **06:58: M3b's job 2 on Olmo (5176761) started.**
+    - **07:15: M3b's job 2 done** (0.286 GPU-hours): 912 of 912 saved, 0 lost; **`GEN_CHECK` passed** (9 at the cap).
+      **M3b's Olmo training set assembled** (07:18): 1,082 examples and 120 with no hint, 1,202 (1,082 train, 120
+      validation; a median 8,076 tokens, at most 32,023); `research_v2/sol/m3b_olmo_inputs.json` tracked; copied to
+      Sol, sha256 matching. Its SFT next (`train.sbatch ... --base olmo`, 1-hour chunks, line `M3`).
+    - **07:15: M1's SFT chunk 4 on Olmo stopped by USR1 as designed** (5173342, 0.916 GPU-hours), `latest` at step 220
+      of 310 (the loss 0.203; peak 38.6 GB). Chunk 5 (5174252) started 07:15:32; chunk 6 queued. The baselines' test
+      chunk 2 (5127039) started 07:16:12 and E1's chunk 3 (5109453) 07:18:56; 3 v2 jobs run.
+    - **158.51 of 800** (M1 50.42, M3 12.79, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

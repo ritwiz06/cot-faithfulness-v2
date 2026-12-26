@@ -1,0 +1,15 @@
+{
+ "what": "M3b's olmo training set (research_v2/m3b_build.py assemble)",
+ "files": [
+  {
+   "path": "finetune/data/m3b_olmo/train_examples.jsonl.gz",
+   "bytes": 7186286,
+   "sha256": "ad778a96b830b97342476acb70ca2bf823c1d585362202a0ab639e9aef424b4f"
+  },
+  {
+   "path": "finetune/data/m3b_olmo/validation_examples.jsonl.gz",
+   "bytes": 792534,
+   "sha256": "81f03ec21e30d39e8eba16b37bccad6c77bfab4f3842364923ce2f0024fd220b"
+  }
+ ]
+}
