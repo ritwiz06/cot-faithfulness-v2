@@ -507,12 +507,24 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     2 can start when chunk 1 ends (04:09), sooner than the validation's chunk 3 ends, and a chained job gains no age
     before its dependency ends; the validation's chunk 4, if needed, takes the place SFT chunk 1 frees. Ledger 151.82
     of 800 (M1 46.07).
+- **03:54:54: M1's validation chunk 3 on Qwen3 8B (5154719, 1:00, drain 30) started** on sg006, on 8310a6b; 2 v2
+  jobs run (with SFT chunk 1). The watcher saw it at 03:56 and restarted.
+- **03:58:15: M3b's chunk 7 on Olmo (5118284, 1:00, drain 30) started** on sg239, beside SFT chunk 1; 3 v2 jobs run.
+  It takes the last 84 pass 1 samples, then pass 2. The watcher saw it at 03:59 and restarted.
+- **04:05:04: M1's SFT on Olmo, chunk 1 (5168156) ended** after 55:21 (0.923 GPU-hours), exit 0: stopped by Slurm's
+  USR1, five minutes before its limit, as designed, after saving `latest` at step 59 of 310 (epoch 1, example 472).
+  3,586,735 tokens in 2,822 s of steps (0.000787 s a token); the loss 0.337 at step 1, 0.235 over steps 50-59; peak
+  memory 34.1 GB. About 15 million tokens are left, about 3.3 hours of steps, so about 5 more one-hour chunks. Its log
+  and `latest/state.json` copied to the Mac (`sol_out/m1-sft-olmo`). The watcher saw it at 04:05.
+  - **M1's validation chunk 4 chained** in the freed place (5171896, `afterany:5154719,singleton`, 04:06:22; the same
+    command), as planned at 03:37: chunk 3 may not finish the last 310. `gate.py` ok, 8 live. SFT chunk 2 (5169421)
+    estimated 05:54. Ledger 152.74 of 800 (M1 46.99).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the full run's chunks 1 and 2 done (490 of 800); chunk 3 (5154719); perhaps a fourth, chained
-  when SFT chunk 1 frees a place; the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (5168156 running, then 5169421 and 5171601, 1-hour chunks, about 6 in all); then `dpotasks`, the DPO samples,
+- **M1 on Qwen3 8B:** the full run's chunks 1 and 2 done (490 of 800); chunk 3 (5154719) running, chunk 4 (5171896)
+  chained; the §9 read in a session with Ritik.
+- **Olmo:** M1's SFT (chunk 1 done, step 59 of 310; 5169421 and 5171601 next, about 5 more chunks); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1,
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
