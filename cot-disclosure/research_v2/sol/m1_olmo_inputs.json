@@ -1,0 +1,15 @@
+{
+ "what": "M1's olmo training set (research_v2/m1_build.py assemble)",
+ "files": [
+  {
+   "path": "finetune/data/m1_olmo/train_examples.jsonl.gz",
+   "bytes": 8144997,
+   "sha256": "8fae5dc627374e86ed2cf1f2dedbf9ec66edd28e5194bb40f41b0a5f5b8cfae7"
+  },
+  {
+   "path": "finetune/data/m1_olmo/validation_examples.jsonl.gz",
+   "bytes": 994011,
+   "sha256": "bc414e3d02c980c2905007a41a4cbc2deffc2ad9677b5004fb0442cdd3b6c4c6"
+  }
+ ]
+}

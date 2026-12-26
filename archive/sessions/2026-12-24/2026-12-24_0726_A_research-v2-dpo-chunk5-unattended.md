@@ -448,12 +448,34 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     command; `gate.py` ok, 8 live): at about 290 runs a chunk, chunk 2 leaves about 220.
   - `squeue --start` at 21:24: E1's chunk 3, M3b's chunk 6, the test's chunk 2 and B4's chunk 3 Dec 29, 05:50-06:15;
     M1's Olmo job 2 Dec 29, 08:05. Ledger 149.96 of 800 (M1 45.20).
+- **Dec 26, 01:35:57: M3b's chunk 6 on Olmo (5118283, 1:00, drain 30) started** on sg040, on c6ef200; 1 v2 job runs.
+  The watcher saw it at 01:36 and restarted. Sol's estimates at 01:37: M1's Olmo job 2 17:30; M1's validation chunk 2
+  Dec 27, 00:15; E1's chunk 3, the test's chunk 2 and B4's chunk 3 Dec 29, 06:45-06:50. From here the day's record
+  is [DAILY_2026-12-26](../2026-12-26/DAILY_2026-12-26.md).
+- **01:39:54: M1's Olmo job 2 (5153761, 1:00, drain 5, `GEN_CHECK=1`) started** on sg040; 2 v2 jobs run. The
+  watcher saw it at 01:40 and restarted. M1's validation chunk 2 (5107148) estimated 01:46.
+- **01:56:40: M1's Olmo job 2 (5153761) ended `done`,** after 16:46 (0.279 GPU-hours; the engine ready 35 s after
+  start): 1,028 of 1,028 saved, 0 lost, 0 errors; 130 tokens/s; a mean 120 tokens a sample. **`GEN_CHECK` passed:**
+  each run saved once, 0 prompt or token differences, 1,018 stop and 10 at the cap. Copied (4 files), sha256 matching.
+  The watcher saw it at 01:58.
+  - **Olmo's training set** (`m1_build.py assemble --model olmo --out results/research_v2/sol_out/m1`,
+    01:59:13-02:00:02): 1,245 examples from the 1,488 records: by kind agrees 501, reject 524, relies 220; dropped
+    142 with no pass 2 sample that passed, 100 with no pass 1 sample on the tool's letter, 1 sharing a reasoning with
+    another record of its question. Plus 138 with no hint: 1,383 in all, 1,239 train and 144 validation. Median 7,548
+    tokens, longest 32,033 (v1's cap 32,768). By channel: user 432, tool pasted 414, tool injected 399. The tool's
+    correctness by kind: agrees right 479, wrong 22; reject right 72, wrong 452; relies right 94, wrong 126.
+  - **Files:** the data in `finetune/data/m1_olmo/` (gitignored); its sizes and sha256 in the tracked
+    `research_v2/sol/m1_olmo_inputs.json`. The data copied to Sol, sha256 matching (3 files).
+    `train_lora.py --base olmo --dry-run`: 1,239 training and 144 validation examples, 2 epochs of 155 steps.
+  - **Its SFT** goes in once this commit is on Sol: B3's command with `--base olmo`, 1 A100, 2:00, resumed from
+    `latest` by chained chunks. No timing job: v1 trained Olmo with this loop at up to 32,768 tokens on a 48 GB A40.
+    Ledger 150.24 of 800 (M1 45.48).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** the full run's chunk 1 done (289 of 800); chunk 2 (5107148) and chunk 3 (5154719, afterany);
   perhaps a fourth; the §9 read in a session with Ritik.
-- **Olmo:** M1's job 2 (5153761); then `assemble`, SFT (`train.sbatch --base olmo`), `dpotasks`, the DPO samples,
+- **Olmo:** M1's SFT (`train.sbatch --base olmo`, 2-hour chunks); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 6 and 7 (5118283, 5118284),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
