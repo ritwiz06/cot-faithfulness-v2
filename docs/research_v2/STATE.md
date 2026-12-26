@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 04:36 MST, by Ritik.
+**Last updated:** 2026-12-26 04:55 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -759,7 +759,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       a session with Ritik** (and question 34, F §13's amendment for M1's values, comes before any M1 test run).
     - **04:36:** M3b's chunk 8 chained (5173340, afterany 5118284, drain 5: only pass 2's short samples left) and M1's
       SFT chunk 4 (5173342, afterany 5171601).
-    - **153.38 of 800** (M1 47.63, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
+    - **04:51: M3b's chunk 7 ended by its drain** (5118284, 0.893 GPU-hours): 104 saved, 0 lost, 0 errors; **pass 1
+      complete (1,080 of 1,080)**; 1,160 of 4,652. Chunk 8 (5173340, drain 5) eligible; chunk 9 chained (5174042, drain
+      5) for the 3,492 pass 2 samples left. Then M3b's check on the Mac, `tasks2`, job 2, assemble, SFT, validation.
+    - **154.27 of 800** (M1 47.63, M3 11.33, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

@@ -536,11 +536,20 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
     `afterany:5118284,singleton`, 04:35:59), drain 5 (only pass 2's short samples are left after chunk 7; lost pass 1
     runs, if any, go first), and **M1's SFT chunk 4** (5173342, `afterany:5171601,singleton`, 04:36:00). Ledger
     153.38 of 800 (M1 47.63).
+- **04:51:50: M3b's chunk 7 (5118284) ended by its drain** as designed, after 53:35 (0.893 GPU-hours; the engine ready
+  100 s after start; the drain from 04:28:15 emptied in 23.4 minutes): 104 admitted and saved (the last 84 pass 1 and
+  20 pass 2), 0 lost, 0 errors; 405 tokens/s; a mean 12,062 tokens a sample. **M3b's pass 1 on Olmo is complete
+  (1,080 of 1,080);** 1,160 of 4,652 in all, 3,492 pass 2 samples left. Copied (4 files), sha256 matching. The
+  watcher saw it at 04:54.
+  - Chunk 8 (5173340, drain 5) eligible, estimated 07:15. **Chunk 9 chained** (5174042, `afterany:5173340,singleton`,
+    drain 5, 04:54:44; `gate.py` ok, 8 live): at M1's Olmo pass 2 rate (about 2,300 a chunk) the 3,492 take two.
+  - Then, on the Mac: M3b's check over job 1, `tasks2`, job 2, assemble, SFT and validation (its dry run in a fresh out
+    folder). Ledger 154.27 of 800 (M3 11.33).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT (chunk 1 done, step 59 of 310; chunk 2 running, 5171601 and 5173342 next, about 4 more); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1, and chunk 8 (5173340, drain 5),
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunks 8 and 9 (5173340, 5174042, drain 5; pass 1 done, 3,492 pass 2 left),
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.
