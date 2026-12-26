@@ -570,11 +570,26 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   in 2,846 s of steps; the loss 0.223 over steps 156-165; peak 32.7 GB. Its log and state copied to the Mac.
 - **06:20:13: M1's SFT chunk 4 (5173342) started** on sg025; 2 v2 jobs run. 145 steps, epoch 2's validation and the
   export are left for chunks 4-6. The watcher saw both at 06:21. Ledger 157.09 of 800 (M1 49.50).
+- **06:22:43: M3b's job 1 on Olmo, chunk 9 (5174042) done** after 13:04 (0.218 GPU-hours; the engine ready 105 s after
+  start), exit 0: the last 425 admitted and saved, all pass 2, 0 lost, 0 errors; 184 tokens/s; a mean 282 tokens a
+  sample. **Job 1 complete, 4,652 of 4,652** (pass 1 1,080, pass 2 3,572). Copied (3 files), sha256 matching. The
+  watcher saw it at 06:24.
+  - **Its check passed** (`m1_build.py check --spec results/research_v2/m3b/m3bj1_olmo_spec.jsonl.gz`, 06:27): every
+    task saved once, 0 sha256 or prompt-token differences. Pass 1 kept 228 of 270 "relies" records (0.844; 257
+    samples gave another letter, 17 no answer; 25 of 1,080 at the cap). Pass 2 kept 859 of 893 (0.962, at least 0.75
+    needed; 70 of 3,572 samples at the cap, 0.02, at most 0.25).
+  - **Job 2's tasks** (`m3b_build.py tasks2 --model olmo --out results/research_v2/sol_out/m3b`, 06:27): pass 2 for the
+    228 kept records (42 had no sample on the tool), 912 tasks, 0 over the cap, `m3bj2_olmo.jsonl.gz` (sha256
+    `c4095f13…`, the same on Sol's `in/m3b/`). Task `m3bp2`, as job 1's pass 2, into `out/m3b`: none of its 912 run
+    ids is among job 1's 4,652 saved, so gen.py skips none of them.
+  - **Job 2 submitted** (5176761, `v2-gen-m3bj2-olmo`; 1 A100, 1:00, drain 5, `GEN_CHECK=1`; `--dependency=singleton`;
+    06:28:11 through `gate.py`, line `M3`, ok with 6 live). The watcher restarted with it. Ledger 157.31 of 800 (M3
+    12.50).
 
 ## 9. Next
 
 - **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
 - **Olmo:** M1's SFT (epoch 1 done, validation loss 0.2157; step 165 of 310; chunk 4 running, 5174252 and 5176114 next); then `dpotasks`, the DPO samples,
-  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 9 (5174042, drain 5; the last 425 pass 2),
-  then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
+  `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 complete and checked;
+  job 2 (5176761, 912 tasks, `GEN_CHECK`), then `assemble`, the inputs json, SFT and the validation; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.

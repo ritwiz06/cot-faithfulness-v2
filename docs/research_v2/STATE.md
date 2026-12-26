@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 06:22 MST, by Ritik.
+**Last updated:** 2026-12-26 06:29 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -771,7 +771,12 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
     - **06:09: M3b's chunk 9 (5174042) started,** for the last 425.
     - **06:19: M1's SFT chunk 3 on Olmo ended epoch 1** (validation loss 0.2157) and stopped by USR1 at step 165 of 310
       (5171601, 0.938 GPU-hours). Chunk 4 (5173342) started 06:20:13; chunks 5 and 6 queued for the rest.
-    - **157.09 of 800** (M1 49.50, M3 12.28, E1 22.54, Btest 1.74; B4 20.52).
+    - **06:22: M3b's job 1 on Olmo complete** (chunk 9, 5174042, 0.218 GPU-hours: the last 425 saved, 0 lost, 0
+      errors; 4,652 of 4,652). **Its check passed** on the Mac (pass 1 kept 228 of 270 records; pass 2 859 of 893,
+      0.962; 2% of pass 2 at the cap). Job 2's tasks built (912, pass 2 for the 228 kept "relies" records; sha256
+      `c4095f13…` on Sol) and job 2 submitted 06:28 (5176761, 1:00, drain 5, `GEN_CHECK`). Then assemble, SFT,
+      validation.
+    - **157.31 of 800** (M1 49.50, M3 12.50, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
