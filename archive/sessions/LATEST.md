@@ -481,12 +481,38 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   - Chunk 7 (5118284, drain 30) is eligible for the last 84 pass 1; then pass 2 (3,512) at drain 5.
   - **M1's SFT on Olmo, chunk 2, chained** in the freed place (5169421, `afterany:5168156,singleton`, 02:36:12; the
     same command, resuming from `latest`); `gate.py` ok, 8 live. Ledger 151.23 of 800 (M3 10.44).
+- **02:59:58: M1's validation chunk 2 on Qwen3 8B (5107148, 1:00, drain 30) started** on sg032, on f30615e; 1 v2 job
+  runs. The watcher saw it at 03:00 and restarted.
+- **03:01: M1's SFT chunks on Olmo (5168156, 5169421) shortened from 2:00 to 1:00** (`scontrol update TimeLimit`,
+  guarded to pending `v2-train-m1sft-olmo` jobs at 2:00; their age kept), as M1's Olmo chunks on Dec 24, 18:45: Sol
+  estimated chunk 1 for Dec 29, 08:55 at 2:00 (every 2-hour v2 job sits at Dec 29), and Dec 27, 08:35 at 1:00. v1's
+  loop (`finetune/train.py`) saves `latest` at the next optimizer step after Slurm's USR1, 5 minutes before the limit,
+  so each chunk resumes where the last stopped; about 4-5 one-hour chunks instead of 2. M3b's chunk 7 now estimated
+  Dec 27, 11:05 (11:25 today at 03:00); these estimates swing widely.
+- **03:09:43: M1's SFT on Olmo, chunk 1 (5168156, 1:00) started** on sg239, on f30615e, 9 minutes after the
+  shortening; 2 v2 jobs run. Its inputs check passed (the data's bytes are the Mac's): 1,239 training and 144
+  validation examples, 2 epochs of 155 steps. M3b's chunk 7 estimated 05:20.
+- **03:20: M1's SFT on Olmo is training** (`train_log.jsonl`, counts only): loading and encoding took about 8 minutes;
+  steps 1-3 took 73, 60 and 27 s on 64,280, 69,516 and 39,337 tokens (about 0.0008 s a token); peak memory 32.3 GB
+  (an A100 has 80). At about 10 million tokens an epoch, the 2 epochs need about 4.5 hours of training, so about 6
+  one-hour chunks (about 47 minutes of training each). More are chained as places free.
+- **03:35:30: M1's validation chunk 2 on Qwen3 8B (5107148) ended by its drain** as designed, after 35:32 (0.592
+  GPU-hours; the engine ready 143 s after start; the drain from 03:29:58 emptied in 5.4 minutes), exit 1: FAILED only by
+  its own `GEN_CHECK`, a chunk with runs left. 201 admitted and saved, 0 lost, 0 errors; 852 tokens/s; a mean 8,303
+  tokens a run. The check: 490 of 800 saved once, 310 missing, 0 saved twice, 0 prompt or token differences, 0 model
+  calls, 481 stop and 9 at the cap; every run on adapter `7a248fed…`. Copied (4 files), sha256 matching. The watcher
+  saw it at 03:37. Only counts were looked at.
+  - Chunk 3 (5154719) is eligible (estimated 05:10). 310 runs left at 200-290 a chunk, so perhaps a fourth.
+  - **M1's SFT chunk 3 chained** in the free place (5171601, `afterany:5169421,singleton`, 1:00, 03:37:59): SFT chunk
+    2 can start when chunk 1 ends (04:09), sooner than the validation's chunk 3 ends, and a chained job gains no age
+    before its dependency ends; the validation's chunk 4, if needed, takes the place SFT chunk 1 frees. Ledger 151.82
+    of 800 (M1 46.07).
 
 ## 9. Next
 
-- **M1 on Qwen3 8B:** the full run's chunk 1 done (289 of 800); chunk 2 (5107148) and chunk 3 (5154719, afterany);
-  perhaps a fourth; the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT (5168156, then 5169421, 2-hour chunks); then `dpotasks`, the DPO samples,
+- **M1 on Qwen3 8B:** the full run's chunks 1 and 2 done (490 of 800); chunk 3 (5154719); perhaps a fourth, chained
+  when SFT chunk 1 frees a place; the §9 read in a session with Ritik.
+- **Olmo:** M1's SFT (5168156 running, then 5169421 and 5171601, 1-hour chunks, about 6 in all); then `dpotasks`, the DPO samples,
   `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's job 1 chunk 7 (5118284), the last 84 pass 1,
   then about 2 more at drain 5; E1's chunk 3 (5109453; about 13 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
 - **The baselines' test:** the base chain's chunk 2 (5127039), sealed when it ends; about 3 more after it.

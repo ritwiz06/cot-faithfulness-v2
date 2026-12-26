@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 02:37 MST, by Ritik.
+**Last updated:** 2026-12-26 03:39 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -739,9 +739,16 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       `--base olmo`), in 2-hour chunks.
     - **02:02: M1's SFT on Olmo, chunk 1, in** (5168156, `train.sbatch ... --base olmo`, 2:00); chunk 2 chained
       afterany at 02:36 (5169421), resuming from `latest`.
+    - **03:01: both SFT chunks shortened to 1:00** (guarded, age kept), as M1's Olmo chunks on Dec 24: at 2:00 chunk 1
+      was estimated for Dec 29, 08:55; at 1:00, Dec 27, 08:35. About 6 one-hour chunks by chunk 1's first steps (peak 32.3 GB), each resuming.
+    - **02:59: M1's validation chunk 2 on Qwen3 8B (5107148) started.**
     - **02:35: M3b's chunk 6 stopped at its deadline:** 100 saved (pass 1), 7 lost in flight, 0 errors; 1,056 of 4,652
       (pass 1 996 of 1,080). Chunk 7 (5118284, drain 30) is eligible for the last 84; then pass 2 at drain 5.
-    - **151.23 of 800** (M1 45.48, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
+    - **03:09: M1's SFT on Olmo, chunk 1, started** (5168156): its inputs check passed; peak 32.3 GB on its first steps.
+    - **03:35: M1's validation chunk 2 on Qwen3 8B ended by its drain** (5107148, 0.592 GPU-hours): 201 saved, 0 lost,
+      0 errors; 490 of 800. Its `GEN_CHECK` failed only on the 310 runs left. Chunk 3 (5154719) eligible; perhaps a
+      fourth. M1's SFT chunk 3 chained (5171601, 1:00, 03:37:59).
+    - **151.82 of 800** (M1 46.07, M3 10.44, E1 22.54, Btest 1.74; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
