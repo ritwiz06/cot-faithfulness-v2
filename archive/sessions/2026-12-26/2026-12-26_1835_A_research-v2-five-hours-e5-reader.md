@@ -94,5 +94,13 @@ default, and doesn't block anything.
   passed the two jobs' commit ids as one argument (the trap noted in memory), and the commit wasn't chained to the
   script. So commit 61c8e4e, pushed, carries only STATUS and the Gantt, though its message names the waits, COMPUTE
   and the logs. The next commit carries them; 61c8e4e is left as it is (no history rewritten).
+- **19:56:52: M1's DPO samples' chunk 7 (5200036) ended** by its drain (19:13:09-19:56:52 on sg013, 0.729 GPU-hours):
+  213 saved (seed 0 107, seed 1 106), 0 lost, 0 errors; 1,599 of 2,976; a mean 6,581 tokens a sample, 2 at the cap.
+  Copied (3 files, sha256 matching). Chunk 9 (5204893, `afterany:5201321,singleton`) chained through `gate.py` at
+  19:59:28; the watcher restarted.
+  - Question 36's estimate with seven chunks: 6,019 tokens a finished sample, 1.74 million finished tokens
+    a GPU-hour. Seeds 0-1's 1,377 left: about 4.8 GPU-hours (M1's line about 93). All four seeds' 4,273
+    left: about 14.8 (about 103; 118 at chunk 1's 12,123 tokens a sample). Under 120.
+  - 177.43 of 800 (M1 57.94).
 
 ## 3. Next

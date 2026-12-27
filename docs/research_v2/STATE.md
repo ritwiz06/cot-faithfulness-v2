@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 19:13 MST, by Ritik.
+**Last updated:** 2026-12-26 20:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -242,7 +242,7 @@ below B1 at r = 0.7 and 0.9, 3.8 and 2.2 below B3 at r = 0.1 and 0.3. §8's read
 curve, as the deferral frontier note expected on Dec 22, before M1 on Qwen3 8B was trained (its postscript,
 Dec 26, 17:41: M1 also lands inside the base model's frontier, a_w 6.8 points below it) ([`results/f_validation_m1_qwen3-8b.json`](results/f_validation_m1_qwen3-8b.json);
 `f_verdicts.tsv`). So M1 isn't run on Qwen3 8B's test. M1 on Olmo goes on to its own verdict. The test's reader still
-waits for M1's and M3b's verdicts on Olmo. 176.70 of 800.**
+waits for M1's and M3b's verdicts on Olmo. 177.43 of 800.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -927,7 +927,11 @@ waits for M1's and M3b's verdicts on Olmo. 176.70 of 800.**
       The runs left are long (a median 18,310 tokens, about a whole 1-hour chunk at 64 in flight), so chunks now save
       about 70 and lose about a sixth of their tokens at the deadline; about 5 more chunks. Copied (sha256 matching);
       chunk 5 (5202939) chained at 19:13.
-    - **176.70 of 800** (M1 57.21, M3 20.63, E1 24.52, Btest 3.30; B4 20.52).
+    - **19:13: M1's chunk 7 and M3b's chunk 4 started** (four v2 jobs running at once).
+    - **19:57: M1's DPO samples' chunk 7 ended** (19:13-19:57, 0.729): 213 saved (1,599 of 2,976; a mean 6,581 tokens);
+      with seven chunks, all four seeds about 14.8 more GPU-hours (M1's line about 103), under 120. Copied
+      (sha256 matching); chunk 9 (5204893) chained at 19:59.
+    - **177.43 of 800** (M1 57.94, M3 20.63, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
