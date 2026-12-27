@@ -79,15 +79,5 @@
 
 ## 5. Next
 
-- **M1 on Olmo:** the DPO samples, seeds 0-1:
-  - chunk 5 (5192229) running, chunk 6 (5197813) chained;
-  - about 9 chunks left, then seeds 2-3 if the estimate stays under 120 (question 36);
-  - then `dpo_set`, DPO, and the validation (a fresh out folder for its dry run).
-- **M3b on Olmo:** the validation's chunk 2 (5189453) running, chunk 3 (5197814) chained; about 4 chunks in all. Then
-  its §9 read in a session with Ritik.
-- **M1 on Qwen3 8B:** validation complete; its §9 read in a session with Ritik.
-- **Pending 2-hour jobs:**
-  - E1's chunk 4 (5182212; 832 of 3,000; question 35);
-  - the baselines' test chunk 3 (5181385), sealed when it ends;
-  - B4's α = 4 chunk 3 (5129353).
-- **Open for Ritik:** questions 7, 24, 31, 33, 34, 35 and 36.
+- **Continued in [1708](2026-12-26_1708_A_research-v2-m1-verdict-e5-sheet.md)** (Ritik's prompt of Dec 26, before 17:08: the §9 reads, the open questions'
+  defaults, E5's sheet).
