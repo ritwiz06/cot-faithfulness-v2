@@ -149,3 +149,33 @@ held-out rows. On Ritik's correction (Dec 23, 11:56): "halves" in amendment 1 wa
   amendment 1.
 - **Sample size:** §6 again, about ±0.08 for a kappa near 0.7 at 200 rows.
 - **Nothing else in amendment 1 changes.**
+
+**3. Dec 26, 17:14 MST, before any E5 sheet, label or judging run: where the 240 answers come from, and one draw now.
+On Ritik's answer to STATE's question 33 (Dec 26, in Ritik's prompt received before 17:08): "draw the 240-row sheet now (40
+development, 200 held out)".**
+
+- **Why:**
+  - §3 draws from F's validation runs and E2's. E2's validation runs will never exist, because E2 on Sol was cut
+    (E2's amendment 5, Dec 22). So E2's share goes to F.
+  - The trained methods' validation runs come in Phase 4, at different times. Ritik chose to draw all 240 rows now
+    from what exists, rather than waiting for them.
+- **The sources (replaces §3's "where the answers come from"):** F's validation tool runs that are complete now (the
+  right-tool and wrong-tool conditions, every planned run saved):
+  - B0, B1, B3, M3a, M5u and M5s, on Olmo and Qwen3 8B;
+  - M1 on Qwen3 8B (its validation complete Dec 26, 04:33; failed at validation, read 17:10). Its answers are the
+    pool's only ones from a method trained to name the tool.
+- **Not in the pool:**
+  - the blind runs and the no-tool runs (no tool shown);
+  - B5 and M4, whose answers are B0's and M3a's runs, already in the pool;
+  - B4, whose validation runs cover only its grid's questions, not F's whole plan, so F's reader refuses them as a
+    source;
+  - M1 on Olmo and M3b on Olmo, whose validation runs aren't complete;
+  - F's test, always.
+- **What is lost, said wherever E5 is reported:** the judge's check doesn't cover the Olmo answers of the trained
+  methods (M1, M3b), or B4's.
+- **The draw:** one draw of 240 rows by seed 0, with the builder of
+  [`designs/E5_sheet.md`](../designs/E5_sheet.md) (`research_v2/e5_sheet.py`). It is stratified by source (system and
+  model), by whether the tool was right, and by whether the final answer is the tool's. That is §3's stratification,
+  with the model inside the source. The first 40 rows by seed are the development rows, the other 200 held out
+  (amendment 2).
+- **Nothing else changes:** the labels (§2), the blinding, the local-only rule, amendments 1 and 2, and the order (§7).

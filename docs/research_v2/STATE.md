@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 16:58 MST, by Ritik.
+**Last updated:** 2026-12-26 17:14 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -236,6 +236,12 @@ mostly all "chosen"), so the full run's pairs may be near the design's 64-pair f
 user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both
 "holds", as in E1 (17 and 50). GSM8K on Thinking alone shows no difference. Exploratory beside E1
 ([`results/e2lite_note.md`](results/e2lite_note.md)). The baselines' test dry job on Qwen3 8B passed and is sealed.**
+**Dec 26, 17:10: M1's §9 verdict on Qwen3 8B, read once with Ritik present (at Ritik's request): failed at
+validation.** a_c 78.8 against B1's 96.3 (the gate allows 5 points below; this is 17.5), and EA 7.9 and 14.3 points
+below B1 at r = 0.7 and 0.9, 3.8 and 2.2 below B3 at r = 0.1 and 0.3. §8's reading: "no better"; M1 lands on B3's
+curve, as the deferral frontier expected ([`results/f_validation_m1_qwen3-8b.json`](results/f_validation_m1_qwen3-8b.json);
+`f_verdicts.tsv`). So M1 isn't run on Qwen3 8B's test. M1 on Olmo goes on to its own verdict. The test's reader still
+waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -862,6 +868,9 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
       about 108), under 120.
     - **16:53-16:57:** all three copied (sha256 matching) and recorded; M1's chunk 6 (5197813) and M3b's chunk 3 (5197814)
       chained.
+    - **Ritik's prompt (before 17:08):** the §9 reads now (M1 on Qwen3 8B) and when ready (M3b on Olmo); the open
+      questions with defaults; question 33: draw E5's 240-row sheet now.
+    - **17:10: M1's §9 verdict on Qwen3 8B: failed at validation** (above; `f_verdicts.tsv`).
     - **173.19 of 800** (M1 55.68, M3 18.66, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2112,7 +2121,7 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 
 | | What | Status |
 |---|---|---|
-| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: SFT and DPO done, its validation complete (800 of 800), the §9 read waits for Ritik; M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation's dry run passed both checks (Dec 26, 15:14), the full run in 1-hour chunks (127 of 640); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 2,756 of 5,760 saved and sealed (chunk 3, 5181385, queued) |
+| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: SFT and DPO done, failed at validation (read Dec 26, 17:10: a_c 17.5 points below B1's; on B3's curve); M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation's dry run passed both checks (Dec 26, 15:14), the full run in 1-hour chunks (127 of 640); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 2,756 of 5,760 saved and sealed (chunk 3, 5181385, queued) |
 | E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
 | E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); its sources wait on question 33; no sheet, label or run yet |

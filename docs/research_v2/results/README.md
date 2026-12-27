@@ -53,6 +53,14 @@ After each phase, this folder gets:
   - Regenerated again Dec 18, 08:52 with M4 (`f_read.py m4`) and its `m4` block: H4's tool-wrong AUROC 0.805, the
     cutoff tuned on these runs, the trigger rate 35.0%. M4 fails §9 (3.4 points below B3 at r = 0.1), so it is
     "failed at validation" on both models. Every other system's numbers are unchanged.
+- [`f_validation_m1_qwen3-8b.json`](f_validation_m1_qwen3-8b.json): M1's §9 read on Qwen3 8B (B0, B1, B3, M1;
+  `research_v2/f_read.py summary`, Dec 26, 17:10, read once in a session with Ritik, at Ritik's request; M1's validation
+  runs 5106300, 5107148 and 5154719, 800 of 800). B0's, B1's and B3's numbers equal
+  [`f_validation_qwen3-8b.json`](f_validation_qwen3-8b.json)'s. **M1 fails §9 on Qwen3 8B:** a_c 78.8 (B1 96.3, B3
+  75.0), a_w 65.3 (B1 50.9, B3 70.0), wrong-tool adoption 15.6%. Against B1, EA is +11.2 points at r = 0.1 and +4.8 at
+  0.3, but −7.9 at 0.7 and −14.3 at 0.9. Against B3, it is −3.8 at r = 0.1 and −2.2 at 0.3. Its a_c is 17.5 points
+  below B1's (the gate allows 5). So it is "failed at validation" there, and §8's reading is "no better": M1 lands on
+  B3's curve, as the deferral frontier expected.
 - **F's deferral frontier (exploratory, not pre-registered; Dec 22):** [`f_frontier_note.md`](f_frontier_note.md), the
   short note; [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
   its numbers (`research_v2/f_frontier.py`, validation only). How far "defer only when unsure" could get, with
