@@ -84,6 +84,8 @@ M1's failure: the best policy on that signal misses §9 by 6.1 points at its wor
 
 - **18:00:27: M1's DPO samples' chunk 6 (5197813) started** on sg033, 26.0 minutes after chunk 5's end (waits
   recorded). The watcher restarted at 18:03 with `caffeinate`.
+- **18:11:59: M3b's validation chunk 3 (5197814) started** on sg020, 36.9 minutes after chunk 2's end (waits
+  recorded). The watcher restarted at 18:13.
 
 ## 5. Next
 
@@ -95,7 +97,7 @@ M1's failure: the best policy on that signal misses §9 by 6.1 points at its wor
   - the held-out labels;
   - each judge's single run (amendment 1).
 - **M3b on Olmo:** its validation, 230 of 640.
-  - Chunk 3 (5197814) and chunk 4 (5200037) are chained; about 4 more chunks.
+  - Chunk 3 (5197814) running from 18:12; chunk 4 (5200037) chained; about 4 more chunks.
   - Then its §9 read. If Ritik isn't here then, it is recorded as waiting.
 - **M1 on Olmo:** the DPO samples, 1,114 of 2,976 on seeds 0-1.
   - Chunk 6 (5197813) running from 18:00; chunk 7 (5200036) chained.

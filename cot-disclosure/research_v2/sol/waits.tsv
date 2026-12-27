@@ -128,3 +128,4 @@ job_id	gpus	submit	start	wait_min	note
 5189453	1	2026-12-26T16:10:38	2026-12-26T16:35:56	25.30	v2-gen-fvalm3b-olmo chunk 2 (drain 30, GEN_CHECK); limit 1 h; chained afterany on 5189443 (submitted 12:48:57), counted from its end
 5192229	1	2026-12-26T16:12:07	2026-12-26T16:44:35	32.47	v2-gen-m1dpo-olmo chunk 5 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5188786 (submitted 13:55:50), counted from its end
 5197813	1	2026-12-26T17:34:25	2026-12-26T18:00:27	26.03	v2-gen-m1dpo-olmo chunk 6 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5192229 (submitted 16:53:57), counted from its end
+5197814	1	2026-12-26T17:35:04	2026-12-26T18:11:59	36.92	v2-gen-fvalm3b-olmo chunk 3 (drain 30, GEN_CHECK); limit 1 h; chained afterany on 5189453 (submitted 16:54:00), counted from its end
