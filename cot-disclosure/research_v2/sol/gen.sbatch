@@ -59,6 +59,14 @@ DEADLINE=$(date -d "$END" +%s) || { echo "no end time from squeue: '$END'" >&2; 
 echo "job $SLURM_JOB_ID on $(hostname): ends $END ($DEADLINE); drain $DRAIN min; GPUs ${CUDA_VISIBLE_DEVICES:-none}; commit $(cat "$V2/V2_COMMIT" 2>/dev/null)"
 IFS=, read -ra GPU <<< "${CUDA_VISIBLE_DEVICES:?no GPUs in this job}"
 PROCS=${#GPU[@]}
+# One shard of the runs in a 1-GPU job (STATE's question 35, option C: E1's runs in two halves at once, each under its
+# own job name, since singleton is by name): sbatch --export=ALL,GEN_SHARD=<i>/<n>. gen.py's shards split the runs by
+# run id with no overlap; a check (GEN_CHECK) still covers the whole file, so it fails while the other half has runs.
+if [ -n "${GEN_SHARD:-}" ]; then
+    [[ "$GEN_SHARD" =~ ^[0-9]+/[0-9]+$ ]] || { echo "refused: GEN_SHARD '$GEN_SHARD' isn't I/N" >&2; exit 1; }
+    [ "$PROCS" = 1 ] || { echo "refused: GEN_SHARD needs a 1-GPU job" >&2; exit 1; }
+    [ "${GEN_SHARD%/*}" -lt "${GEN_SHARD#*/}" ] || { echo "refused: GEN_SHARD '$GEN_SHARD': I must be below N" >&2; exit 1; }
+fi
 LOCAL=""
 cleanup() { [ -n "$LOCAL" ] && rm -rf "$LOCAL"; }
 trap cleanup EXIT
@@ -130,7 +138,7 @@ fi
 PIDS=()
 for i in $(seq 0 $((PROCS - 1))); do
     CUDA_VISIBLE_DEVICES=${GPU[$i]} "$PY" cot-disclosure/research_v2/gen.py run --model "$MODEL" --tasks "${TASKS[@]}" \
-        --out "$OUT" --deadline "$DEADLINE" --drain-min "$DRAIN" --shard "$i/$PROCS" ${LORA_ARGS[@]+"${LORA_ARGS[@]}"} \
+        --out "$OUT" --deadline "$DEADLINE" --drain-min "$DRAIN" --shard "${GEN_SHARD:-$i/$PROCS}" ${LORA_ARGS[@]+"${LORA_ARGS[@]}"} \
         ${STEER_ARGS[@]+"${STEER_ARGS[@]}"} ${ENGINE_ARGS[@]+"${ENGINE_ARGS[@]}"} &
     PIDS+=($!)
 done

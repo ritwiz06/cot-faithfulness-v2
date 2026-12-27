@@ -57,5 +57,20 @@ default, and doesn't block anything.
       keywords' labels. The third caught all 16;
   - at the held-out size (200 rows, 20,000 resamples) the four comparisons take about 6.5 seconds;
   - nothing sent to any judge; no label exists yet.
+- **18:50: M1's DPO pairs on Olmo, checked early** (`m1_build.py dpo_set --model olmo --out
+  results/research_v2/sol_out/m1`, read only): "not built: 4486 of 5952 tasks have no output", as it should be. No run
+  is saved twice or outside the plan. 1,466 are saved (seeds 0-1 1,386, seeds 2-3 80), and nothing was written. So the
+  pairs can be built as soon as the last chunk is copied.
+- **18:53-18:53: question 35's option (C) prepared, not used.**
+  - **The finding:** `gen.py` already splits the runs by run id (`--shard I/N`, set from the job's GPUs), so no new
+    task files are needed. `gen.sbatch` now takes `GEN_SHARD=<i>/<n>` in a 1-GPU job.
+  - **Tests first:** 10 new cases, run in bash on the script's own block, failed before the change. 60 of 60 pass;
+    4 mutations, all caught.
+  - **The rule, in [`E1_sol.md`](../../../docs/research_v2/designs/E1_sol.md):**
+    - the halves run as `v2-gen-e1a-olmo` (0/2) and `v2-gen-e1b-olmo` (1/2), each chained by its own name;
+    - they never run at the same time as an unsharded E1 chunk, since both would make the same runs and the reader
+      refuses a run saved twice.
+  - **Nothing submitted this way:** as approved, (C) waits for M3b's validation and M1's Olmo pipeline. Jobs already
+    queued keep the script as submitted (Slurm stores it); the change does nothing without `GEN_SHARD`.
 
 ## 3. Next

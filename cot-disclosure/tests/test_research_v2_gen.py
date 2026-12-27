@@ -257,9 +257,32 @@ def test_count_reports_numbers_only(tmp_path):
 def test_the_job_script_runs_one_engine_a_gpu_one_job_a_task_at_a_time():
     s = (CODE / "research_v2" / "sol" / "gen.sbatch").read_text()
     assert "--dependency=singleton" in s and "-J v2-gen-<task>-<model>" in s
-    assert 'CUDA_VISIBLE_DEVICES=${GPU[$i]}' in s and '--shard "$i/$PROCS"' in s     # Slurm's GPUs, not 0..N-1
+    assert 'CUDA_VISIBLE_DEVICES=${GPU[$i]}' in s and '--shard "${GEN_SHARD:-$i/$PROCS}"' in s   # Slurm's GPUs
     assert "squeue -h -j \"$SLURM_JOB_ID\" -o %e" in s                               # the deadline is the job's end
     assert 'refused: $OUT is outside $V2' in s and "grp_hdavulcu" in s
+
+
+def shard_block():
+    """gen.sbatch's GEN_SHARD check, from its `if` to its `fi`."""
+    lines = (CODE / "research_v2" / "sol" / "gen.sbatch").read_text().splitlines()
+    i = lines.index('if [ -n "${GEN_SHARD:-}" ]; then')
+    j = next(k for k in range(i, len(lines)) if lines[k] == "fi")
+    return "\n".join(lines[i:j + 1])
+
+
+@pytest.mark.parametrize("procs,shard,ok", [
+    ("1", None, True), ("2", None, True), ("1", "0/2", True), ("1", "1/2", True),
+    ("2", "0/2", False),                 # a shard of its own only in a 1-GPU job
+    ("1", "2/2", False), ("1", "a/2", False), ("1", "1", False), ("1", "0/1/2", False)])
+def test_a_one_gpu_job_may_take_one_shard_of_the_runs(procs, shard, ok):
+    # E1 in two halves at once (STATE's question 35, option C): each half its own job name, GEN_SHARD=i/n
+    import os
+    import subprocess
+    env = {k: v for k, v in os.environ.items() if k != "GEN_SHARD"} | {"PROCS": procs}
+    if shard is not None:
+        env["GEN_SHARD"] = shard
+    r = subprocess.run(["bash", "-c", "set -euo pipefail\n" + shard_block()], env=env, capture_output=True, text=True)
+    assert (r.returncode == 0) is ok, r.stderr
 
 
 def test_every_job_script_of_several_gpus_asks_for_one_node():

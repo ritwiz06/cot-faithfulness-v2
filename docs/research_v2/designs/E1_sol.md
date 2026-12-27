@@ -78,6 +78,18 @@ written and tested before any Gemma run.
 - **The full runs** are chained `afterok` on the dry run (no decision; Ritik's rule of Dec 17). A setting longer than
   one job (Olmo: about 3,000 × 11,000 tokens, about 19 GPU-hours) goes on in jobs chained `afterany`, as M1's did.
 - **Patching** comes after the behaviour has been read (§7). Its 16 questions are fixed by §9's rule, later.
+- **Olmo's runs in two halves at once (Dec 26, 18:53; STATE's question 35, option C, approved by Ritik Dec 26, 17:36
+  for after M3b's validation and M1's Olmo pipeline are through).** Prepared now; nothing is submitted this way yet.
+  - **How:** `gen.sbatch`'s `GEN_SHARD=<i>/<n>` gives a 1-GPU job one shard of the runs, split by run id with no
+    overlap (`gen.shard_of`). Half 0 runs as `v2-gen-e1a-olmo` (`GEN_SHARD=0/2`), half 1 as `v2-gen-e1b-olmo`
+    (`GEN_SHARD=1/2`). Each takes the same task file, out folder and `GEN_CHECK=1`, and each is chained `afterany`
+    and `singleton` by its own name, through `gate.py`, line `E1`.
+  - **Never at the same time as an unsharded E1 job** (`v2-gen-e1-olmo`): both would make the same runs, and the
+    reader refuses a run saved twice. So the first chunk of each half is chained `afterany` on the last unsharded
+    chunk, and no unsharded chunk is submitted after that.
+  - **`GEN_CHECK`** covers the whole file, so each half's chunk fails while the other half has runs left, as any
+    chunk with runs left does.
+  - **The read is unchanged:** the two halves' outputs together are the plan's runs, each saved once.
 
 ## The read (written before any Sol rate exists)
 

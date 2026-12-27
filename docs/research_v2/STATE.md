@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 18:48 MST, by Ritik.
+**Last updated:** 2026-12-26 18:53 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -913,6 +913,14 @@ waits for M1's and M3b's verdicts on Olmo. 175.71 of 800.**
       frozen and Ritik's held-out labels locked (sha256 in `research_v2/e5_freeze.tsv`), and the held-out read is
       written once. Fixed there before any label: the keywords' proxy labels (D0 without `mention_final`; with it, D1
       if the final answer is the tool's, D2 if not). No request sent to any judge.
+    - **18:50: M1's DPO pairs on Olmo, checked early** (`m1_build.py dpo_set --model olmo` on the copies, read only):
+      it stops as it should, "4,486 of 5,952 tasks have no output", with no run saved twice and none outside the
+      plan; 1,466 saved (seeds 0-1 1,386, seeds 2-3 80). Nothing written.
+    - **18:53-18:53: question 35's option (C) prepared, not used:** `gen.sbatch`'s `GEN_SHARD=<i>/<n>` gives a 1-GPU job
+      one shard of the runs (tests first: 10 new cases, 4 mutations caught; 60 of 60 pass). E1's two halves on Olmo
+      would run as `v2-gen-e1a-olmo` and `v2-gen-e1b-olmo`, never at the same time as an unsharded E1 chunk
+      ([`designs/E1_sol.md`](designs/E1_sol.md), "The jobs"). As approved, they wait until M3b's validation and M1's
+      Olmo pipeline are through.
     - **175.71 of 800** (M1 57.21, M3 19.64, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2102,7 +2110,7 @@ waits for M1's and M3b's verdicts on Olmo. 175.71 of 800.**
     shards by GPU), twice the runs a chunk, if 2-GPU jobs start soon enough; (C) once M1 and M3b are through, E1's
     runs split into two task files with their own job names, so two chunks run at once (new tasks from the same
     plan, a small code change with tests). **Doing (A)** until you say; chunk 3 (5109453) ended Dec 26, 09:18 (832 of 3,000), chunk 4 (5182212) is in.
-    **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** (A) until M3b's validation and M1's Olmo pipeline are through; then (C), E1's remaining runs
+    **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** (A) until M3b's validation and M1's Olmo pipeline are through; then (C) (prepared Dec 26, 18:53: `gen.sbatch`'s `GEN_SHARD`, [`designs/E1_sol.md`](designs/E1_sol.md)), E1's remaining runs
     in two task files with their own job names (a small change, tests first), so two chunks run at once.
 36. ~~**M1's DPO samples on Olmo: seeds 0-1 only, or all four?**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 26, 11:44; needed when seeds 0-1 are done,
     about 32 one-hour chunks, roughly two days at today's pace.) The note of Dec 19, 23:15 projected the full run from
