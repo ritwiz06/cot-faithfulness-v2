@@ -102,5 +102,12 @@ default, and doesn't block anything.
     a GPU-hour. Seeds 0-1's 1,377 left: about 4.8 GPU-hours (M1's line about 93). All four seeds' 4,273
     left: about 14.8 (about 103; 118 at chunk 1's 12,123 tokens a sample). Under 120.
   - 177.43 of 800 (M1 57.94).
+- **20:07:12: M3b's validation chunk 4 (5200037) ended** (19:13:59-20:07:12 on sg006, 0.887 GPU-hours): ended by its
+  drain (from 19:43:59, emptied in 23.1 minutes), 149 saved, 0 lost, 0 errors; 447 of 640. FAILED only by its own
+  `GEN_CHECK`, on the 193 runs left (0 differences, 0 model calls), by design. Copied (4 files, sha256 matching).
+  - Its runs were shorter than chunk 3's: a mean 9,185 tokens (a median 6,992; 8 at the cap) against 17,591. The
+    estimate of 19:14 ("about 5 more chunks", from chunks 2-3's long runs) was too high: about 2 more.
+  - Chunk 6 (5205650, `afterany:5202939,singleton`) chained through `gate.py` at 20:09:35; the watcher restarted.
+  - 178.32 of 800 (M3 21.52).
 
 ## 3. Next
