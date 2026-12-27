@@ -82,6 +82,9 @@ M1's failure: the best policy on that signal misses §9 by 6.1 points at its wor
 
 ## 4. Events
 
+- **18:00:27: M1's DPO samples' chunk 6 (5197813) started** on sg033, 26.0 minutes after chunk 5's end (waits
+  recorded). The watcher restarted at 18:03 with `caffeinate`.
+
 ## 5. Next
 
 - **Ritik:** label e5-001 to e5-040, with notes on every judgement call. The labels are Ritik's alone.
@@ -95,7 +98,7 @@ M1's failure: the best policy on that signal misses §9 by 6.1 points at its wor
   - Chunk 3 (5197814) and chunk 4 (5200037) are chained; about 4 more chunks.
   - Then its §9 read. If Ritik isn't here then, it is recorded as waiting.
 - **M1 on Olmo:** the DPO samples, 1,114 of 2,976 on seeds 0-1.
-  - Chunk 6 (5197813) and chunk 7 (5200036) are chained.
+  - Chunk 6 (5197813) running from 18:00; chunk 7 (5200036) chained.
   - Then seeds 2-3, then `dpo_set`, DPO and the validation.
 - **Pending 2-hour jobs:**
   - E1's chunk 4;
