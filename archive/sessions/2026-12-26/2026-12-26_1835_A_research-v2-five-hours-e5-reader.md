@@ -75,5 +75,17 @@ default, and doesn't block anything.
 - **18:53:49: the baselines' test chunk 3 (5181385) started** on sg239, 10.0 hours after it was submitted, for
   3,004 runs left (B1 524, blind 1,240, B6 1,240). Its outputs are sealed at once when it ends. The watcher
   restarted at 18:57.
+- **19:11:07: M3b's validation chunk 3 (5197814) ended** (18:11:59-19:11:07 on sg020, 0.986 GPU-hours): stopped at its
+  deadline, its drain not emptied in 29.0 minutes. 89 admitted, 68 saved, 21 lost in flight (229,080 tokens), 0
+  errors; 298 of 640. It FAILED only by its own `GEN_CHECK`, on the 342 runs left: 0 prompt or token differences, 0
+  model calls, 291 stop and 7 at the cap over the 298. Copied (4 files, sha256 matching).
+  - **Why fewer runs a chunk:** its saved runs averaged 17,591 tokens (a median 18,310). At 64 in flight and about
+    350 tokens/s, a run that long takes most of a 1-hour chunk, so runs admitted later are lost at the deadline:
+    27 in chunk 2, 21 here, about a sixth of each chunk's tokens. Chunks 1-3 saved 127, 103 and 68.
+  - **Kept as is:** 1-hour jobs wait far less than 2-hour ones (the Dec 24 reading: a median 2.6 hours against
+    27.7), and M3b's verdict is on the way to the test. At about 70 a chunk, the 342 left take about 5 more chunks,
+    about 5 GPU-hours (M3's line about 26 of 150).
+  - **Chunk 5 (5202939, `afterany:5200037,singleton`) chained through `gate.py` at 19:13:13.** The watcher restarted.
+  - 176.70 of 800 (M3 20.63).
 
 ## 3. Next
