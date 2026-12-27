@@ -87,5 +87,12 @@ default, and doesn't block anything.
     about 5 GPU-hours (M3's line about 26 of 150).
   - **Chunk 5 (5202939, `afterany:5200037,singleton`) chained through `gate.py` at 19:13:13.** The watcher restarted.
   - 176.70 of 800 (M3 20.63).
+- **19:13: M1's chunk 7 (5200036) started** at 19:13:09 on sg013 (30.5 minutes after chunk 6's end), and **M3b's
+  chunk 4 (5200037)** at 19:13:59 on sg006 (2.9 minutes after chunk 3's end). Four v2 jobs running at once (with
+  B4's chunk 3 and the baselines' test chunk 3). The watcher restarted at 19:16.
+- **19:17, a slip, corrected at 19:17:** the script recording those two starts failed before writing anything. zsh
+  passed the two jobs' commit ids as one argument (the trap noted in memory), and the commit wasn't chained to the
+  script. So commit 61c8e4e, pushed, carries only STATUS and the Gantt, though its message names the waits, COMPUTE
+  and the logs. The next commit carries them; 61c8e4e is left as it is (no history rewritten).
 
 ## 3. Next
