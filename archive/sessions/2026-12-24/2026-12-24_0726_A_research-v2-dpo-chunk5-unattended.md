@@ -841,14 +841,11 @@ final answer (the dialogue's `content`) through v1's `finetune/eval.flags` (the 
   (5189438) and its full run's chunks 1 (5189443, afterok) and 2 (5189453); E1's chunk 4 (5182212); the baselines'
   test chunk 3 (5181385); B4's α = 4 chunk 3 (5129353). Not done until Sol answers: copying and recording any job that
   ends, chaining the next chunks, sealing the test chunk.
+- **16:55: corrected: the outage was this Mac's lid sleep, not Sol.** The power log shows "Clamshell Sleep" at
+  14:32:13 on battery (13%), then only dark wakes until the lid opened at 16:48:11; the 14:39 test ran in a dark wake,
+  with the VPN's DNS down. Sol ran on throughout. Ritik's prompt at 16:53 ("Sol is reconnected, continue") ends this
+  log; the work goes on in [1653](../2026-12-26/2026-12-26_1653_A_research-v2-mac-sleep-m3b-dry-passed.md).
 
 ## 9. Next
 
-- **First, when Ritik reconnects Sol:** `sacct` for every v2 job since 13:55; copy and record each that ended (the
-  baselines' test chunk sealed at once); chain M1's next chunks; check M3b's dry run (the serving check, `GEN_CHECK`).
-- **M1 on Qwen3 8B:** validation complete (800 of 800, `GEN_CHECK` passed); the §9 read in a session with Ritik.
-- **Olmo:** M1's SFT complete (epoch 2 chosen, `7118bdf7…`); the DPO samples' dry run passed (`GEN_CHECK`, the serving check);
-  the full run (chunks 1-3 done; seeds 0-1 first, 517 of 2,976, chunk 4, 5188786,
-  eligible, and 5, 5192229, chained, about 9 chunks; then seeds 2-3 if the estimate stays under 120, question 36), `dpo_set`, DPO and the validation (a fresh out folder for its dry run); M3b's jobs 1 and 2 complete and checked,
-  its training set assembled (1,202); its SFT complete (epoch 2 chosen, `ee142320…`); its validation (dry run 5189438 with the serving check, the full run's chunks 1, 5189443, afterok, and 2, 5189453, about 5 chunks), then its §9 read with Ritik; E1's chunk 4 (5182212; 832 of 3,000, about 12 more, question 35), B4's α = 4 chunk 3 (5129353), the last 68.
-- **The baselines' test:** the base chain's chunk 3 (5181385), sealed when it ends; about 1-2 more after it (3,004 runs left).
+- **Continued in [1653](../2026-12-26/2026-12-26_1653_A_research-v2-mac-sleep-m3b-dry-passed.md)** (Ritik's prompt of Dec 26, 16:53).

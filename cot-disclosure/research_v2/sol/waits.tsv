@@ -122,3 +122,8 @@ job_id	gpus	submit	start	wait_min	note
 5186808	1	2026-12-26T11:43:14	2026-12-26T11:45:16	2.03	v2-gen-m1dpo-olmo chunk 2 on the seeds 0-1 file (drain 30); limit 1 h; singleton
 5184895	1	2026-12-26T11:43:24	2026-12-26T11:50:57	7.55	v2-train-m3bsft-olmo chunk 5; limit 1 h; chained afterany on 5182648 (submitted 10:40:26), counted from its end
 5186809	1	2026-12-26T12:30:01	2026-12-26T13:07:34	37.55	v2-gen-m1dpo-olmo chunk 3 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5186808 (submitted 11:43:14), counted from its end
+5189438	1	2026-12-26T12:48:40	2026-12-26T14:42:39	113.98	v2-gen-fdrym3b-olmo (drain 10, LORA_CHECK, GEN_CHECK); limit 1 h; singleton
+5188786	1	2026-12-26T13:54:15	2026-12-26T15:23:11	88.93	v2-gen-m1dpo-olmo chunk 4 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5186809 (submitted 12:31:59), counted from its end
+5189443	1	2026-12-26T15:14:18	2026-12-26T15:23:11	8.88	v2-gen-fvalm3b-olmo chunk 1 (drain 30, GEN_CHECK); limit 1 h; chained afterok on 5189438 (submitted 12:48:46), counted from its end
+5189453	1	2026-12-26T16:10:38	2026-12-26T16:35:56	25.30	v2-gen-fvalm3b-olmo chunk 2 (drain 30, GEN_CHECK); limit 1 h; chained afterany on 5189443 (submitted 12:48:57), counted from its end
+5192229	1	2026-12-26T16:12:07	2026-12-26T16:44:35	32.47	v2-gen-m1dpo-olmo chunk 5 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5188786 (submitted 13:55:50), counted from its end
