@@ -44,5 +44,18 @@ default, and doesn't block anything.
 - **18:42:43: B4's α = 4 chunk 3 (5129353) started** on sg239, 27.1 hours after it was submitted (Dec 25, 15:37:36),
   for its last 68 runs (limit 2:00).
 - The watcher restarted at 18:44. 175.71 of 800 (M1 57.21).
+- **18:38-18:48: E5's judge runner and reader**, before any label:
+  - **the design note first,** [`E5_judge.md`](../../../docs/research_v2/designs/E5_judge.md) (18:38): Ritik's labels
+    read and checked; one row a request at temperature 0 and seed 0; the label read from the final content only
+    (the last "Label: Dn" line, else a bare label, else `none`); the guards; the kappas, their bootstrap clustered
+    by question (F's draw order, 20,000 resamples) and amendment 1's rule; the keywords' proxy labels fixed;
+  - **then tests, then code:**
+    - `research_v2/e5_judge.py`: 32 tests, all 20 mutations caught;
+    - `research_v2/e5_read.py`: 20 tests. The first mutation run caught 14 of 16: a changed bootstrap seed and a
+      shifted percentile index survived, so the interval's test got a larger made-up sample. The second caught 15:
+      the keywords' comparison against Ritik's own labels survived, so the development read's test now checks the
+      keywords' labels. The third caught all 16;
+  - at the held-out size (200 rows, 20,000 resamples) the four comparisons take about 6.5 seconds;
+  - nothing sent to any judge; no label exists yet.
 
 ## 3. Next

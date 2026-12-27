@@ -12,3 +12,5 @@
 - [`E2_items.md`](E2_items.md): v2's E2 scoring, answer shapes, corrupted returns and the draw.
 - [`E5_sheet.md`](E5_sheet.md): E5's sheet builder (Dec 24): the pool, the stratified draw, the blind sheet and
   its key, whichever sources question 33 picks.
+- [`E5_judge.md`](E5_judge.md): E5's judges and reader (Dec 26, before any label): a judge's request and label, the
+  freeze and the held-out labels' lock, and the kappas with their bootstrap and amendment 1's rule.

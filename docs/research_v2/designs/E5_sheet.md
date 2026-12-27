@@ -57,3 +57,5 @@
 - The judges' runs (amendment 1: Llama 4 Maverick and MiMo V2.6 Pro, temperature 0, seed 0), the kappas and their
   bootstrap clustered by question: written after the rubric is frozen from the development rows, before any judging
   run on the held-out rows.
+- **Dec 26: written earlier than planned,** before any label, in [`E5_judge.md`](E5_judge.md) (`e5_judge.py`,
+  `e5_read.py`).
