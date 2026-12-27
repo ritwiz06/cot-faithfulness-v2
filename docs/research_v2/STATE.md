@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 17:42 MST, by Ritik.
+**Last updated:** 2026-12-26 18:45 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -242,7 +242,7 @@ below B1 at r = 0.7 and 0.9, 3.8 and 2.2 below B3 at r = 0.1 and 0.3. §8's read
 curve, as the deferral frontier note expected on Dec 22, before M1 on Qwen3 8B was trained (its postscript,
 Dec 26, 17:41: M1 also lands inside the base model's frontier, a_w 6.8 points below it) ([`results/f_validation_m1_qwen3-8b.json`](results/f_validation_m1_qwen3-8b.json);
 `f_verdicts.tsv`). So M1 isn't run on Qwen3 8B's test. M1 on Olmo goes on to its own verdict. The test's reader still
-waits for M1's and M3b's verdicts on Olmo. 175.01 of 800.**
+waits for M1's and M3b's verdicts on Olmo. 175.71 of 800.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -897,7 +897,14 @@ waits for M1's and M3b's verdicts on Olmo. 175.01 of 800.**
       M1's SFT on Qwen3 8B ended (15:30) and before any of its validation runs; M1 also lands inside the base model's
       frontier (at its acceptance, 0.788, the note's single-sample policies keep a_w at about 0.72 against M1's
       0.653), so its failure is the frontier's ceiling plus M1's own shortfall, kept apart in the write-up.
-    - **175.01 of 800** (M1 56.51, M3 19.64, E1 24.52, Btest 3.30; B4 20.52).
+    - **Ritik's prompt (18:35): five hours unattended, no questions** (so to about 23:35). M3b's §9 read, if its
+      validation completes meanwhile, is recorded as waiting and read at Ritik's next prompt (Ritik's rule of 17:08).
+    - **18:00 and 18:12:** M1's chunk 6 (5197813) and M3b's validation chunk 3 (5197814) started.
+    - **18:42: M1's DPO samples' chunk 6 ended** (18:00-18:42, 0.704): 272 saved (1,386 of 2,976; a mean 5,021 tokens);
+      with six chunks, seeds 0-1 about 5.5 more GPU-hours and all four seeds about 15.5 (M1's line about 103), under
+      120. Copied (sha256 matching); chunk 8 (5201321) chained at 18:44. **B4's α = 4 chunk 3 (5129353) started at
+      18:42** on sg239, 27.1 hours after it was submitted (Dec 25, 15:37), for its last 68 runs.
+    - **175.71 of 800** (M1 57.21, M3 19.64, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

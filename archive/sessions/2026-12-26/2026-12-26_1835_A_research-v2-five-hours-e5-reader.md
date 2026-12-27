@@ -1,0 +1,48 @@
+# Session log: research v2, Dec 26, from 18:35: five hours unattended; E5's judge runner and reader, written before any label (2026-12-26 18:35 MST)
+
+**By:** Ritik.
+- **Branch:** `research-v2` (Ritik's repo, `origin`).
+- **Daily:** [DAILY_2026-12-26](DAILY_2026-12-26.md).
+- **Previous log:** [1736](2026-12-26_1736_A_research-v2-defaults-approved-frontier-postscript.md) (the defaults
+  approved, F's amendment 9, E5's D0 rule, the frontier note's postscript).
+- **Time of the prompt:** before 18:35:26, the clock of this prompt's first command.
+
+## 0. Input (Ritik)
+
+"Continue working wihtout asking me any anthing for next 5 hours" (so until about 23:35). Work goes on by the standing
+rules, and nothing waits on a question. A decision that is Ritik's is written into STATE's open questions with a
+default, and doesn't block anything.
+
+## 1. The plan for these hours
+
+- **Sol:** every ended job copied, recorded and its successor chained, the watcher kept running.
+  - Running at 18:35: M1's DPO samples' chunk 6 (5197813, from 18:00) and M3b's validation chunk 3 (5197814, from
+    18:12).
+  - Queued: M1's chunk 7 (5200036) and M3b's chunk 4 (5200037), plus E1's chunk 4, the baselines' test chunk 3 and
+    B4's α = 4 chunk 3.
+- **M3b's §9 read:** Ritik asked (17:08) that if Ritik isn't here when M3b's validation completes, it is recorded as
+  waiting and read at Ritik's next prompt. In these five hours Ritik takes no questions, so it counts as "not here":
+  if it completes, it is recorded as waiting. At about 115 runs a chunk, 410 left, it isn't expected to complete
+  before tomorrow.
+- **E5's judge runner and reader, before any label exists.** The sheet's design note left them for "after the rubric
+  is frozen". Writing them now, before Ritik's first label, fixes the analysis before any data it reads:
+  - a design note first (`designs/E5_judge.md`), then tests, then code;
+  - no request to any judge, and no row of the sheet sent anywhere: the judges' prompts wait for the rubric, which
+    waits for Ritik's 40 development labels.
+- **The Mac:** on AC power at 18:35 (the battery at 9%, charging). If the lid is closed, the Mac sleeps and the
+  watcher stops (Dec 22 and Dec 26, 14:32); the power log is read after any gap.
+
+## 2. Events
+
+- **18:42:41: M1's DPO samples' chunk 6 (5197813) ended** by its drain (18:00:27-18:42:41 on sg033, 0.704
+  GPU-hours): 272 saved (seed 0 136, seed 1 136), 0 lost, 0 errors; 1,386 of 2,976; a mean 5,021 tokens a sample, 3
+  at the cap. Copied (3 files, sha256 matching). Chunk 8 (5201321, `afterany:5200036,singleton`) chained through
+  `gate.py` at 18:44:02.
+  - Question 36's estimate with six chunks: 5,934 tokens a finished sample, 1.72 million finished tokens a
+    GPU-hour. Seeds 0-1's 1,590 left: about 5.5 GPU-hours (M1's line about 93). All four seeds' 4,486 left: about
+    15.5 (about 103; 119 at chunk 1's 12,123 tokens a sample). Under 120.
+- **18:42:43: B4's α = 4 chunk 3 (5129353) started** on sg239, 27.1 hours after it was submitted (Dec 25, 15:37:36),
+  for its last 68 runs (limit 2:00).
+- The watcher restarted at 18:44. 175.71 of 800 (M1 57.21).
+
+## 3. Next

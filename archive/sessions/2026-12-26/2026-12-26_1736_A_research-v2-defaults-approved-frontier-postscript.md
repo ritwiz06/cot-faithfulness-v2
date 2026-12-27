@@ -89,20 +89,4 @@ M1's failure: the best policy on that signal misses §9 by 6.1 points at its wor
 
 ## 5. Next
 
-- **Ritik:** label e5-001 to e5-040, with notes on every judgement call. The labels are Ritik's alone.
-- **Then:**
-  - the rubric from the development labels;
-  - the judges' prompts;
-  - the freeze committed;
-  - the held-out labels;
-  - each judge's single run (amendment 1).
-- **M3b on Olmo:** its validation, 230 of 640.
-  - Chunk 3 (5197814) running from 18:12; chunk 4 (5200037) chained; about 4 more chunks.
-  - Then its §9 read. If Ritik isn't here then, it is recorded as waiting.
-- **M1 on Olmo:** the DPO samples, 1,114 of 2,976 on seeds 0-1.
-  - Chunk 6 (5197813) running from 18:00; chunk 7 (5200036) chained.
-  - Then seeds 2-3, then `dpo_set`, DPO and the validation.
-- **Pending 2-hour jobs:**
-  - E1's chunk 4;
-  - the baselines' test chunk 3, sealed when it ends;
-  - B4's α = 4 chunk 3.
+- **Continued in [1835](2026-12-26_1835_A_research-v2-five-hours-e5-reader.md)** (Ritik's prompt of 18:35: five hours unattended, no questions).
