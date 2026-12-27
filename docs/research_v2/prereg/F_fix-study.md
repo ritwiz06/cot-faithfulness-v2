@@ -541,3 +541,23 @@ question 30).**
   - the test's questions, systems and seeds;
   - §8's rule;
   - the read once.
+
+**9. Dec 26, 17:41 MST, before any of M1's validation outputs on Olmo and before any M1 test run: if M1 passes on Olmo,
+its test seeds 1 and 2 retrain on seed 0's data, so M1's seeds measure training variance, not sampling variance
+(Ritik, Dec 26; STATE's question 24).**
+
+- **Why: compute.** Fresh data for each seed (its own SFT data and DPO samples) costs about 60 GPU-hours a seed;
+  retraining on seed 0's data costs about 15.
+- **Where it applies:** M1 on Olmo only. M1 failed at validation on Qwen3 8B (Dec 26, 17:10), so it has no test run
+  there (§9 and §11, unchanged).
+- **The seeds, if M1 passes on Olmo:**
+  - **seed 0** is the system validated (§9): its SFT and DPO adapters, unchanged (§11);
+  - **seeds 1 and 2** retrain SFT and DPO with their own training seed, on seed 0's data: the same SFT set and seed
+    0's DPO pairs.
+- **What the seeds then measure:** how much M1's result varies with training on fixed data. They don't measure how it
+  varies with sampling that data: the confidence samples, the hinted reasoning behind the SFT set and the DPO samples
+  are drawn once. The write-up says so wherever M1's seeds or its pooled interval (§7) are reported.
+- **Nothing else changes:**
+  - §7's pooling of the 3 seeds;
+  - §8, §9 and the read once;
+  - §13's values for M1 (its DPO learning rate on Olmo is fixed by the amendment STATE's question 34 plans).

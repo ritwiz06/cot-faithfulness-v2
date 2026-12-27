@@ -111,13 +111,5 @@ Each default is recorded under its question in STATE, applied unless Ritik chang
 
 ## 5. Next
 
-- **Ritik:**
-  - label e5-001 to e5-040;
-  - change any default in section 2 (the rest apply).
-- **Then:** the rubric from the development labels; the judges' prompts; the freeze committed; the held-out labels;
-  each judge's single run (amendment 1).
-- **M3b on Olmo:** its validation (chunk 2 running, chunk 3 chained; about 4 chunks), then its §9 read. If Ritik isn't
-  here then, it is recorded as waiting.
-- **M1 on Olmo:** the DPO samples (754 of 2,976 seeds 0-1; chunk 5 running, chunk 6 chained), seeds 2-3 by question
-  36's default, then `dpo_set`, DPO and the validation.
-- **Pending 2-hour jobs:** E1's chunk 4, the baselines' test chunk 3 (sealed when it ends), B4's α = 4 chunk 3.
+- **Continued in [1736](2026-12-26_1736_A_research-v2-defaults-approved-frontier-postscript.md)** (Ritik's prompt of 17:36: the defaults approved, F's amendment 9, E5's D0
+  rule, the frontier note's postscript).

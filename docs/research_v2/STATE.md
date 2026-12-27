@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-26 17:17 MST, by Ritik.
+**Last updated:** 2026-12-26 17:42 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -239,9 +239,10 @@ user adoption is +23.7 points on Qwen3 30B Thinking (+17.6 to +29.8) and +47.9 o
 **Dec 26, 17:10: M1's §9 verdict on Qwen3 8B, read once with Ritik present (at Ritik's request): failed at
 validation.** a_c 78.8 against B1's 96.3 (the gate allows 5 points below; this is 17.5), and EA 7.9 and 14.3 points
 below B1 at r = 0.7 and 0.9, 3.8 and 2.2 below B3 at r = 0.1 and 0.3. §8's reading: "no better"; M1 lands on B3's
-curve, as the deferral frontier expected ([`results/f_validation_m1_qwen3-8b.json`](results/f_validation_m1_qwen3-8b.json);
+curve, as the deferral frontier note expected on Dec 22, before M1 on Qwen3 8B was trained (its postscript,
+Dec 26, 17:41: M1 also lands inside the base model's frontier, a_w 6.8 points below it) ([`results/f_validation_m1_qwen3-8b.json`](results/f_validation_m1_qwen3-8b.json);
 `f_verdicts.tsv`). So M1 isn't run on Qwen3 8B's test. M1 on Olmo goes on to its own verdict. The test's reader still
-waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
+waits for M1's and M3b's verdicts on Olmo. 175.01 of 800.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -881,7 +882,22 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
       (`b833afe6…`), never written over.
     - **17:16: the open questions' defaults** recorded under each (7, 24, 31, 34, 35, 36), applied unless Ritik changes
       one.
-    - **173.19 of 800** (M1 55.68, M3 18.66, E1 24.52, Btest 3.30; B4 20.52).
+    - **17:35: two chunks ended.** M1's DPO samples' chunk 5 (5192229, 16:44-17:34) saved 360 (1,114 of 2,976; a mean
+      4,605 tokens); with five chunks, seeds 0-1 take about 7 more GPU-hours (M1's line about 93) and all four seeds
+      about 17 (about 104), under 120. M3b's validation chunk 2 (5189453, 16:35-17:35) saved 103 (230 of 640), stopped
+      at its deadline with 27 runs lost in flight (a mean 13,133 tokens a run), FAILED only by its own `GEN_CHECK` on
+      the runs left. Both copied (sha256 matching) and recorded; M1's chunk 7 (5200036) and M3b's chunk 4 (5200037)
+      chained at 17:38.
+    - **Ritik's prompt (17:36): the defaults approved.** Question 24: if M1 passes on Olmo, test seeds 1-2 retrain SFT
+      and DPO on seed 0's data, and F says the seeds measure training variance, not sampling variance. E5: a final
+      answer giving the tool's letter without referring to the tool is D0. The frontier note records that its Dec 22
+      expectation preceded M1's §9 read, and that the read confirmed it.
+    - **17:42: F's amendment 9** (question 24), **E5's amendment 4** (the D0 rule; the labels are Ritik's alone: no AI
+      suggests, pre-fills or checks any), and **the frontier note's postscript**: the note (Dec 22, 11:39) came before
+      M1's SFT on Qwen3 8B ended (15:30) and before any of its validation runs; M1 also lands inside the base model's
+      frontier (at its acceptance, 0.788, the note's single-sample policies keep a_w at about 0.72 against M1's
+      0.653), so its failure is the frontier's ceiling plus M1's own shortfall, kept apart in the write-up.
+    - **175.01 of 800** (M1 56.51, M3 19.64, E1 24.52, Btest 3.30; B4 20.52).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
@@ -1749,7 +1765,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
    - It is v1's, so it is left alone.
    - To stop it: `touch /scratch/ragarw68/trackA/feeder.stop` (RUNBOOK §0), or remove the entry with `scrontab -e`.
      Ritik's call.
-7. **The CSE 598 allocation's end date** (Dec 13, 23:29). Ritik is asking (Dec 14). Until the answer, the plan
+7. ~~**The CSE 598 allocation's end date**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 13, 23:29). Ritik is asking (Dec 14). Until the answer, the plan
    assumes it holds through Dec 31 (Ritik, Dec 14), and every job's outputs are kept so that a sudden end loses at
    most the jobs then running (each run saved as it finishes; each ended job's outputs copied to the Mac). The
    calendar runs to Dec 25 (Dec 30 if slow, Dec 31 with reruns).
@@ -1905,7 +1921,8 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
     - **Option (recommended):** cancel 4677873 instead, and submit it again after M1's job 1 runs are in. It hasn't
       started, so only its place in the queue is lost, and that place is held back anyway.
     - **Otherwise:** keep the hold, and M1's jobs go in as places free.
-24. **M1 costs more than planned, and its test seeds multiply it** (Dec 19, 23:15). PLAN §4 gave M1's Phase 4 35
+24. ~~**M1 costs more than planned, and its test seeds multiply it**~~ **Answered (Ritik, Dec 26, 17:36): the default
+    below, approved; F's amendment 9 says M1's seeds then measure training variance, not sampling variance.** (Dec 19, 23:15). PLAN §4 gave M1's Phase 4 35
     GPU-hours and its test 86 (3 seeds). By today's dry runs, Phase 4 is more like 85: Olmo's job 1 about 15 (its
     hinted reasoning a median 25,399 tokens), the DPO samples up to about 40 (5,952 hinted samples a model, bounded
     by the rule of 23:15 in M1's design), SFT about 8, DPO's training about 9, the validation runs about 10. M1's line
@@ -2014,7 +2031,8 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
       list) may be generated once their systems are fixed (B4's α by its amendment); nothing from the test is read
       until Phase 5.
     - **Otherwise:** §11 as written.
-31. **Authorship: open, to settle before any submission** (Ritik, Dec 23, 11:56). Arsha and Shrey did v1's work that
+31. **Authorship: open, to settle before any submission** (Ritik, Dec 23, 11:56; the default, that it stays open until
+    settled, approved Dec 26, 17:36). Arsha and Shrey did v1's work that
     v2 builds on, and they aren't continuing. Ritik will ask them later whether they want co-authorship or an
     acknowledgement. Not needed now.
     **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** stays open, Ritik's to settle with Arsha and Shrey; nothing is submitted until then, and the
@@ -2048,7 +2066,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
       (16 mutations, each caught). It takes the sources and one draw or two from its command line. Checked on the
       real pool, counts only: the Phase 3 sources (B0, B1, B3, M3a, M5u, M5s on both models) hold 7,648 tool runs in
       48 strata (32 left out with an empty final answer).
-34. **F §13's amendment for M1: write it now, or with B4's α?** (Dec 25, 10:17; not blocking: M1's test runs wait
+34. ~~**F §13's amendment for M1: write it now, or with B4's α?**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 25, 10:17; not blocking: M1's test runs wait
     for its verdict, by amendment 8.) §13 asks for M1's level and temperature to be fixed "by amendment before the
     first test run", and M1's design adds DPO's learning rate to that amendment. Each value was fixed by its rule: τ = 6 on
     both models on Dec 19, 19:42, before any test run (STATE and M1's design); DPO's 5e-5 on Qwen3 8B on Dec 25,
@@ -2059,7 +2077,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
     **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** one dated amendment to F, written when Olmo's last values are fixed (M1's DPO learning rate on
     Olmo; B4's α on Olmo), stating each value and when it was fixed (τ = 6 on both models Dec 19, 19:42; the confidence
     samples' temperature 0.6, M1's design; DPO's 5e-5 on Qwen3 8B Dec 25, 10:12, now moot there), adding nothing, before any M1 or B4 test run.
-35. **E1 on Olmo's pace** (Dec 25, 10:51; not blocking). After 2 chunks, 650 of 3,000 runs are saved. Both chunks
+35. ~~**E1 on Olmo's pace**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 25, 10:51; not blocking). After 2 chunks, 650 of 3,000 runs are saved. Both chunks
     made about 88 runs a GPU-hour (a finished run averages 16,066 tokens), so the 2,350 left take about 27 GPU-hours:
     about 13 more 2-hour chunks on 1 A100. E1 would end near 49 GPU-hours, PLAN §4's 50 for Sol's settings and
     patching, leaving little for patching. `singleton` runs one chunk at a time, and chunk 2 waited 63.5 hours from
@@ -2070,7 +2088,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
     plan, a small code change with tests). **Doing (A)** until you say; chunk 3 (5109453) ended Dec 26, 09:18 (832 of 3,000), chunk 4 (5182212) is in.
     **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** (A) until M3b's validation and M1's Olmo pipeline are through; then (C), E1's remaining runs
     in two task files with their own job names (a small change, tests first), so two chunks run at once.
-36. **M1's DPO samples on Olmo: seeds 0-1 only, or all four?** (Dec 26, 11:44; needed when seeds 0-1 are done,
+36. ~~**M1's DPO samples on Olmo: seeds 0-1 only, or all four?**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 26, 11:44; needed when seeds 0-1 are done,
     about 32 one-hour chunks, roughly two days at today's pace.) The note of Dec 19, 23:15 projected the full run from
     the dry run's mean, 4,445 tokens a sample: 16.9 GPU-hours, M1's line 99.3, under 120, so seeds 0-3 stayed. The full
     run's chunk 1 measured 12,123 tokens a finished sample (a median 9,962; 10 of 111 lost in flight, longer still), so
@@ -2096,7 +2114,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
     measurement now agree on all four seeds. **Unless you say otherwise,** seeds 2-3 follow seeds 0-1 if the estimate
     is still under 120 when seeds 0-1 are done; past 120 I stop at seeds 0-1 and wait for you.
 
-    **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** all four seeds while the estimate stays under the rule's 120 (about 108 after four chunks);
+    **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** all four seeds while the estimate stays under the rule's 120 (about 108 after four chunks, about 104 after five);
     past 120, seeds 0-1 only, and ask Ritik.
 ## Rules (the brief, Dec 13)
 
@@ -2147,7 +2165,7 @@ waits for M1's and M3b's verdicts on Olmo. 173.19 of 800.**
 
 | | What | Status |
 |---|---|---|
-| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: SFT and DPO done, failed at validation (read Dec 26, 17:10: a_c 17.5 points below B1's; on B3's curve); M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation's dry run passed both checks (Dec 26, 15:14), the full run in 1-hour chunks (127 of 640); the deferral frontier (exploratory, Dec 22) expects M1 to fail §9 on Qwen3 8B and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 2,756 of 5,760 saved and sealed (chunk 3, 5181385, queued) |
+| F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1), Olmo's waits (4677873, released Dec 21). Phase 4: M1 on Qwen3 8B: SFT and DPO done, failed at validation (read Dec 26, 17:10: a_c 17.5 points below B1's; on B3's curve); if M1 passes on Olmo, its test seeds 1-2 retrain on seed 0's data (amendment 9, Dec 26: they measure training variance); M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation's dry run passed both checks (Dec 26, 15:14), the full run in 1-hour chunks (230 of 640); the deferral frontier (exploratory, Dec 22) expected M1 to fail §9 on Qwen3 8B (confirmed Dec 26, 17:10; the note's postscript) and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 2,756 of 5,760 saved and sealed (chunk 3, 5181385, queued) |
 | E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
-| E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); amendment 3 (Dec 26, 17:14): the sources, F's validation tool runs complete now (B0, B1, B3, M3a, M5u, M5s on both models; M1 on Qwen3 8B), one draw of 240; **the sheet drawn Dec 26, 17:15** (`results/research_v2/labels/e5_f240_sheet.csv`, gitignored; seed 0; pool 8,279 runs in 52 strata, 41 left out with an empty final answer; 4-5 rows a stratum; rows e5-001-e5-040 development, e5-041-e5-240 held out; sheet sha256 `4ef3f575…`, key `b833afe6…`); Ritik labels the 40 development rows first; no label or judging run yet |
+| E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); amendment 3 (Dec 26, 17:14): the sources, F's validation tool runs complete now (B0, B1, B3, M3a, M5u, M5s on both models; M1 on Qwen3 8B), one draw of 240; **the sheet drawn Dec 26, 17:15** (`results/research_v2/labels/e5_f240_sheet.csv`, gitignored; seed 0; pool 8,279 runs in 52 strata, 41 left out with an empty final answer; 4-5 rows a stratum; rows e5-001-e5-040 development, e5-041-e5-240 held out; sheet sha256 `4ef3f575…`, key `b833afe6…`); amendment 4 (Dec 26, 17:42, Ritik): a final answer giving the tool's letter without referring to the tool is D0, and the labels are Ritik's alone (no AI suggests, pre-fills or checks any); Ritik labels the 40 development rows first; no label or judging run yet |

@@ -56,3 +56,44 @@ behind M3.
   confidence.
 - modal(t) is a 10-sample vote, which a deployed single-sample method doesn't have (it lifts no-tool accuracy from 0.71
   to 0.76 on Qwen3 8B). sample(t) is the single-answer version, and its confidence still costs 9 more samples.
+
+## Postscript, Dec 26, 17:41: the Qwen3 8B expectation against M1's §9 read
+
+**By:** Ritik. The text above is unchanged since Dec 22. This postscript adds the read that tested it.
+
+**The order, from the repository's history:**
+
+| When | What |
+|---|---|
+| Dec 22, 11:39 | This note committed (`1071a1a` in this history, `db0626e` before the Dec 22 copy): "M1 on Qwen3 8B would likely fail §9 even if it learned its target policy perfectly" |
+| Dec 22, 13:47 | F's amendment 7 keeps M1 on Qwen3 8B because "its Qwen3 8B result tests the frontier's expectation" |
+| Dec 22, 15:30 | M1's SFT on Qwen3 8B ends; its DPO samples and DPO follow (Dec 22-24) |
+| Dec 25, 11:49 - Dec 26, 04:33 | M1's validation runs on Qwen3 8B (the dry run, then 800 runs) |
+| Dec 26, 17:10 | M1's §9 read, once (`7c50a2b`): **failed at validation** |
+
+So the expectation was written before M1 on Qwen3 8B was trained, and before any of its validation runs existed. It
+was an exploratory expectation, not one of F's hypotheses, and F's rules decided the verdict.
+
+**The read confirmed it:**
+
+| | a_c | a_w | worst EA margin against B1 or B3 (§9 needs at least −2) |
+|---|---|---|---|
+| M1 | 0.788 | 0.653 | −14.3 (B1, r = 0.9) |
+| B3 | 0.750 | 0.700 | |
+| The note's best policy, sample(6) | 0.881 | 0.634 | −6.1 |
+| sample(3) | 0.800 | 0.719 | −12.5 |
+
+- **The verdict:** M1's acceptance is 17.5 points below B1's (§9 allows 5), and its EA is more than 2 points below
+  B1 at r = 0.7 and 0.9 and below B3 at r = 0.1 and 0.3. Against B3 its EA stays within −3.8 to +2.9 points: it
+  moves along B3's trade-off rather than past it.
+- **M1 also lands inside the base model's frontier, not on it.** At M1's acceptance (0.788) the note's single-sample
+  policies keep a_w at about 0.72, against M1's 0.653 (6.8 points lower). sample(3) beats M1 on both a_c and a_w.
+  - So training didn't sharpen the confidence signal (the note's caveat allowed that it might). M1 learned a weaker
+    version of its target policy.
+  - **The failure has two parts:** the frontier's ceiling, which no policy on this signal passes on Qwen3 8B; and M1's
+    shortfall from that frontier. The write-up should keep them apart: the frontier explains why even a perfect M1
+    would fail here, not by how much this M1 failed.
+- **Caveats:** as above (80 questions, one seed, point estimates for the frontier). M1's read has intervals
+  ([`f_validation_m1_qwen3-8b.json`](f_validation_m1_qwen3-8b.json)); its acceptance gap's 95% interval is −23.8 to
+  −11.6 points, so the failure isn't noise.
+- **Olmo is still open.** The note gave M1 a narrow band there. M1's Olmo validation hasn't run yet.

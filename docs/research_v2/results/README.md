@@ -62,7 +62,8 @@ After each phase, this folder gets:
   below B1's (the gate allows 5). So it is "failed at validation" there, and §8's reading is "no better": M1 lands on
   B3's curve, as the deferral frontier expected.
 - **F's deferral frontier (exploratory, not pre-registered; Dec 22):** [`f_frontier_note.md`](f_frontier_note.md), the
-  short note; [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
+  short note (with a postscript of Dec 26: its Qwen3 8B expectation came before M1 was trained there, and M1's §9
+  read confirmed it; M1 also lands inside the base model's frontier); [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
   its numbers (`research_v2/f_frontier.py`, validation only). How far "defer only when unsure" could get, with
   confidence from each question's 10 no-tool samples, against §9: no setting passes on Qwen3 8B (the best policy's worst
   margin is −6.1 points; the gate allows −2), a narrow band passes on Olmo, and the oracle passes on both.
