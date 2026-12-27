@@ -72,5 +72,8 @@ default, and doesn't block anything.
       refuses a run saved twice.
   - **Nothing submitted this way:** as approved, (C) waits for M3b's validation and M1's Olmo pipeline. Jobs already
     queued keep the script as submitted (Slurm stores it); the change does nothing without `GEN_SHARD`.
+- **18:53:49: the baselines' test chunk 3 (5181385) started** on sg239, 10.0 hours after it was submitted, for
+  3,004 runs left (B1 524, blind 1,240, B6 1,240). Its outputs are sealed at once when it ends. The watcher
+  restarted at 18:57.
 
 ## 3. Next
