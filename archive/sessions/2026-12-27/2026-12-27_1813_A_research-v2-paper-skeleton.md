@@ -345,6 +345,8 @@ A pasted instruction, taken as Ritik's request:
   age: E1's chunk 7 (2,584,914), B3's test chunk 6 (1,854,871) and Olmo's test dry job (1,854,111), against 1,845,529.
   The three held (guarded to pending v2 jobs), to be released once the DPO job starts.
 - 208.68 of 800 (M1 69.99).
+- **11:42: Ritik's next prompt** (question 36's reply pasted again, already applied): its log is
+  [1142](../2026-12-28/2026-12-28_1142_A_research-v2-q36-repaste.md), and later events go there.
 
 ## 5. Next
 
