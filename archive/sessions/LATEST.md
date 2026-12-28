@@ -88,9 +88,23 @@ A pasted instruction, taken as Ritik's request:
   - **The exploratory note:** its post-hoc definition and both qualifications are marked to keep in the final text
     (the note, §0, §5, §10).
   - Placeholders now: 23 `{{TEST}}` (unchanged), 40 `{{PENDING}}` and 7 `{{DECIDE}}`.
+- **Ritik's prompt after 18:39: question 36 changed, seeds 0-1 only, now** (recorded 18:58). The decision is on cost
+  and calendar (chunks 8-10: a mean 7,472, 11,086 and 13,800 tokens a sample), before any pair count is known.
+  - **Seeds 2-3:** no job was queued (`sacct`'s submit lines: 5254000, 5254121 and 5257892 all read
+    `in/m1/m1dpo_olmo_s01.jsonl.gz`), so nothing was cancelled.
+  - **`dpo_set --seeds 0,1`** (tests first; [M1's design](../../docs/research_v2/designs/M1_calibrated-deference.md),
+    note of Dec 27): seeds 0-1's tasks alone, each output still needed once; the 80 seeds 2-3 outputs saved before the
+    switch are left out and counted. 1 new test, 8 of 8 mutations caught; v2's suite 735 passed, 4 xfailed.
+  - **On the copies** (read only): it stops as it should, "964 of 2976 tasks have no output", with nothing written and
+    no pair counted.
+  - **Seeds 0-1's 964 left:** about 4.0 GPU-hours at the running mean, about 9.8 at chunk 10's length; M1's
+    line about 95-101. Under 64 training pairs, M1 on Olmo is its SFT adapter.
+  - Agreed: the paper keeps "landed on or near B3's curve", not "blanket distrust".
 
 ## 4. Next
 
 - **The paper:** the figure scripts, reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
+- **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
+  pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.
 - **Sol:** as in [1727](2026-12-27/2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md) §3.

@@ -277,3 +277,16 @@ them:
 - **A dry run first:** the first 5 questions (50 runs), with the serving check (`LORA_CHECK`: F's keys, the arm named
   `m1`) and `GEN_CHECK`. The full run is chained afterok on it.
 - **The read:** `f_read`/`f_report` as for every method, by F §8 and §9.
+
+## Note of Dec 27, 18:58: the DPO samples on Olmo, seeds 0-1 only (Ritik's decision, before any pair count)
+
+- **The decision** (Ritik, Dec 27, a prompt after 18:39; STATE's question 36): Olmo's DPO samples are seeds 0-1 only,
+  on cost and calendar: the samples lengthen chunk on chunk (chunks 8-10: a mean 7,472, 11,086 and 13,800 tokens), and at chunk 10's length all four seeds would put M1's line past 120. It was made before any pair count is known: the only read of the pairs (Dec 26, 18:50) stopped at "not built" before counting.
+- **What it changes:** the samples' tasks stay as built (seeds 0-3). `m1_build.py dpo_set --seeds 0,1` builds the pairs
+  from seeds 0-1's tasks alone. Every one of them must have its output saved once; the 80 seeds 2-3 outputs saved
+  before the switch are left out and counted (`outside_seeds` in the manifest).
+- **The rule that follows, unchanged** (note of Dec 19, 23:02): under 64 training pairs, DPO isn't run on Olmo, and M1
+  there is its SFT adapter, reported as such.
+- **Qwen3 8B** keeps its four seeds (140 training pairs). The two models' DPO sets differ in seeds, and the write-up
+  says so.
+

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 18:38 MST, by Ritik.
+**Last updated:** 2026-12-27 18:58 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -989,6 +989,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18
         repository and `v1.0.0` as the origin; a double-blind venue needs an anonymized copy;
       - **authorship** stays open (question 31);
       - the exploratory note's post-hoc definition and both qualifications stay in the final text.
+    - **Question 36 changed (Ritik, a prompt after 18:39): M1's DPO samples on Olmo, seeds 0-1 only, now,** on cost and calendar: the samples lengthen chunk on chunk (chunks 8-10: a mean 7,472, 11,086 and 13,800 tokens), and at chunk 10's length all four seeds would put M1's line past 120. It was made before any pair count is known: the only read of the pairs (Dec 26, 18:50) stopped at "not built" before counting.
+      No seeds 2-3 job was queued, so none was cancelled; the 80 seeds 2-3 samples saved before the switch are left out.
+      `dpo_set` gained `--seeds 0,1` (tests first: 1 new test, 8 of 8 mutations caught; v2's suite 735 passed, 4
+      xfailed); on the copies it stops as it should, "964 of 2976 tasks have no output", with nothing written and no
+      pair counted. Seeds 0-1's 964 left: about 4.0 GPU-hours at the running mean, about 9.8 at chunk 10's
+      length (M1's line about 95-101). Under 64 training pairs, M1 on Olmo is its SFT adapter.
+    - Agreed with Ritik: the paper keeps the note's wording, "landed on or near B3's curve", not "blanket distrust".
     - **187.99 of 800** (M1 60.72, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2208,6 +2215,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18
 
     **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** all four seeds while the estimate stays under the rule's 120 (about 108 after four chunks, about 104 after five);
     past 120, seeds 0-1 only, and ask Ritik.
+    **Changed (Ritik, Dec 27, a prompt after 18:39; recorded 18:58): seeds 0-1 only, now.** The decision is on cost and calendar: the samples lengthen chunk on chunk (chunks 8-10: a mean 7,472, 11,086 and 13,800 tokens), and at chunk 10's length all four seeds would put M1's line past 120. It was made before any pair count is known: the only read of the pairs (Dec 26, 18:50) stopped at "not built" before counting.
+    - **Seeds 2-3:** no job was queued for them (M1's three jobs, 5254000, 5254121 and 5257892, all read the seeds 0-1
+      file), so nothing was cancelled. The 80 seeds 2-3 samples saved before the switch are left out:
+      `m1_build.py dpo_set --seeds 0,1` counts them (`outside_seeds`) and builds from seeds 0-1 alone.
+    - **Then:** finish the seeds 0-1 file (964 left at 18:30), then `dpo_set --seeds 0,1`. Under 64 training pairs,
+      DPO isn't run, and M1 on Olmo is its SFT adapter (M1's design, note of Dec 19, 23:02).
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

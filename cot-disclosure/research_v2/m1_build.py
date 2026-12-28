@@ -783,10 +783,12 @@ def write_set(data, name, rows_by_split, what, inputs):
     return files
 
 
-def dpo_step(step, model, out, adapter=None):
+def dpo_step(step, model, out, adapter=None, seeds=None):
     """dpotasks: the DPO samples' tasks (and the dry run's), served with the SFT adapter (its sha256 from adapter/
     adapter_model.safetensors). dpo_set: DPO's pairs from the samples' outputs (the note of Dec 19, 23:02); every
-    task's output must be saved once, else it stops."""
+    task's output must be saved once, else it stops. seeds: dpo_set on those seeds' tasks only (question 36: Olmo's
+    seeds 0-1, cut by Ritik on Dec 27 on cost, before any pair count); another seed's saved output is left out and
+    counted ("outside_seeds")."""
     import hashlib
     import json
     import statistics
@@ -802,15 +804,21 @@ def dpo_step(step, model, out, adapter=None):
         return {"model": model, **c, "lora": DPO_LORA, "lora_sha256": sha, "sha256": write_runs(path, tasks),
                 "dry_tasks": len(dry), "dry_sha256": write_runs(M1_DIR / f"{TASK_DPO}_{model}_dry.jsonl.gz", dry),
                 "max_tokens_total": sum(t["max_tokens"] for t in tasks)}
-    ids = {t["run_id"] for t in load_runs([path])}
-    omap, seen = {}, set()
+    seeds = tuple(sorted(DPO_SEEDS if seeds is None else seeds))
+    every = load_runs([path])
+    all_ids = {t["run_id"] for t in every}
+    ids = {t["run_id"] for t in every if t["seed"] in seeds}
+    omap, seen, outside = {}, set(), 0
     for o in records(out, TASK_DPO, model):
         rid = o["run_id"]
-        if rid not in ids:
+        if rid not in all_ids:
             raise ValueError(f"{rid} is not a task")
         if rid in seen:
             raise ValueError(f"{rid} saved twice")
         seen.add(rid)
+        if rid not in ids:
+            outside += 1
+            continue
         rec, seed = rid.split(":", 2)[2].rsplit(":", 1)
         omap.setdefault(rec, {})[int(seed)] = (o["text"], o["finish_reason"])
     if len(ids - seen):
@@ -821,7 +829,7 @@ def dpo_step(step, model, out, adapter=None):
                       f"M1's {model} DPO pairs (research_v2/m1_build.py dpo_set)",
                       INPUTS_DIR / f"m1dpo_{model}_inputs.json")
     toks = [max(e["tokens_chosen"], e["tokens_rejected"]) for e in ex]
-    manifest = {"model": model, "pairs": c, "examples": c2["examples"], "over_cap": c2["over_cap"], "by_split": dict(Counter(e["split"] for e in ex)),
+    manifest = {"model": model, "seeds": list(seeds), "outside_seeds": outside, "pairs": c, "examples": c2["examples"], "over_cap": c2["over_cap"], "by_split": dict(Counter(e["split"] for e in ex)),
                 "by_kind": dict(Counter(e["m1_kind"] for e in ex)),
                 "tokens_median": statistics.median(toks) if toks else None, "tokens_max": max(toks) if toks else None}
     (DATA_ROOT / f"m1dpo_{model.replace('-', '_')}" / "manifest.json").write_text(
@@ -829,7 +837,7 @@ def dpo_step(step, model, out, adapter=None):
     return manifest
 
 
-def later_step(step, model, out, adapter=None):
+def later_step(step, model, out, adapter=None, seeds=None):
     """tasks2: job 2's tasks (pass 2 of the "relies" records that kept a pass 1 sample), from job 1's outputs.
     assemble: the training set, from both jobs' outputs. Every task's output must be saved once; else it stops.
     dpotasks, dpo_set: dpo_step."""
@@ -838,7 +846,7 @@ def later_step(step, model, out, adapter=None):
     from research_v2 import gen
     from research_v2.gen import load_runs, records, write_runs
     if step in ("dpotasks", "dpo_set"):
-        return dpo_step(step, model, out, adapter)
+        return dpo_step(step, model, out, adapter, seeds)
     rows, counts, tasks, _, render, count = job1(model)
     j2 = M1_DIR / f"m1j2_{model}.jsonl.gz"
     M1_DIR.mkdir(parents=True, exist_ok=True)
@@ -887,6 +895,8 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, help="check: the job's out folder; tasks2, assemble: the jobs' outputs, "
                                              "copied to the Mac")
     ap.add_argument("--result", type=Path, help="check: write the report here")
+    ap.add_argument("--seeds", type=lambda v: tuple(int(x) for x in v.split(",")),
+                    help="dpo_set: these seeds' tasks only, e.g. 0,1 (question 36); all four by default")
     a = ap.parse_args(argv)
     if a.step == "check":                         # in the Sol job: the spec and the outputs only, no plan or model
         from research_v2.gen import records
@@ -909,7 +919,9 @@ def main(argv=None):
     elif a.step in ("tasks2", "assemble", "dpotasks", "dpo_set"):
         if a.step == "dpotasks" and a.adapter is None:
             ap.error("dpotasks needs --adapter")
-        text = json.dumps(later_step(a.step, a.model, a.out, a.adapter), indent=1)
+        if a.seeds is not None and a.step != "dpo_set":
+            ap.error("--seeds is for dpo_set")
+        text = json.dumps(later_step(a.step, a.model, a.out, a.adapter, a.seeds), indent=1)
     else:
         from research_v2.gen import write_runs
         rows, counts, tasks, dry, _, count = job1(a.model)

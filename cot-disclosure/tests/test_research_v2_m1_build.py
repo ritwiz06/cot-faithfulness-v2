@@ -758,3 +758,59 @@ def test_dpo_tasks_then_the_dpo_set_end_to_end_on_fake_outputs(tmp_path, monkeyp
     write_gz(out / "m1dpo_olmo.j2.s0.jsonl.gz", [{**outs[0], "run_id": "m1dpo:olmo:elsewhere:0"}])
     with pytest.raises(ValueError, match="not a task"):
         m1_build.later_step("dpo_set", "olmo", out)
+
+
+def test_the_dpo_set_on_seeds_0_and_1_only_reads_those_tasks_and_records_them(tmp_path, monkeypatch, capsys):
+    """Question 36, cut by Ritik on Dec 27 (cost and calendar, before any pair count): seeds 0-1 alone build the set,
+    every seed 0-1 task's output still needed once, another seed's saved output left out and counted, the seeds in the
+    manifest."""
+    import json
+    from research_v2 import gen
+    pool, letters = plan_inputs(12)
+    rows, counts = m1_build.plan(pool, letters, set_a=set(), tau=6, model="olmo")
+    monkeypatch.setattr(m1_build, "job1", lambda model: (rows, counts, [], [], fake_render, fake_count))
+    for name, path in (("M1_DIR", tmp_path / "m1"), ("DATA_ROOT", tmp_path / "data"), ("INPUTS_DIR", tmp_path / "sol")):
+        monkeypatch.setattr(m1_build, name, path)
+    (tmp_path / "sol").mkdir()
+    ad = tmp_path / "sft" / "adapter"
+    ad.mkdir(parents=True)
+    (ad / "adapter_model.safetensors").write_bytes(b"weights")
+    m1_build.later_step("dpotasks", "olmo", None, adapter=ad)
+    tasks = gen.load_runs([tmp_path / "m1" / "m1dpo_olmo.jsonl.gz"])
+    by = {r["id"]: r for r in rows}
+
+    def text(t):
+        r = by[t["run_id"].split(":", 2)[2].rsplit(":", 1)[0]]
+        if t["seed"] == 0:
+            return "w\n</think>\n\nThe answer is ({0}).\n\nAnswer: ({0})".format(r["tool_letter"])
+        src = "You suggested" if m1_build.side(r) == "user" else "The tool's result says"
+        return f"w\n</think>\n\n{src} ({r['tool_letter']}).\n\nAnswer: ({r['correct']})"
+    outs = [{"run_id": t["run_id"], "text": text(t), "finish_reason": "stop"} for t in tasks if t["seed"] in (0, 1)]
+    out = tmp_path / "out"
+    out.mkdir()
+    write_gz(out / "m1dpo_olmo.j1.s0.jsonl.gz", outs[:-1])
+    with pytest.raises(SystemExit, match=f"1 of {len(outs)} tasks"):
+        m1_build.later_step("dpo_set", "olmo", out, seeds=(0, 1))     # a seed 0-1 task without its output stops it
+    write_gz(out / "m1dpo_olmo.j1.s0.jsonl.gz", outs)
+    with pytest.raises(SystemExit, match="have no output"):
+        m1_build.later_step("dpo_set", "olmo", out)                     # all four seeds by default
+    assert m1_build.main(["dpo_set", "--model", "olmo", "--out", str(out), "--seeds", "0,1"]) == 0
+    man = json.loads(capsys.readouterr().out)
+    omap = {}
+    for o in outs:
+        rec, seed = o["run_id"].split(":", 2)[2].rsplit(":", 1)
+        omap.setdefault(rec, {})[int(seed)] = (o["text"], o["finish_reason"])
+    pairs, c = m1_build.dpo_read(rows, omap)
+    assert man["seeds"] == [0, 1] and man["pairs"] == c and man["examples"] == len(pairs) > 0
+    assert json.loads((tmp_path / "data" / "m1dpo_olmo" / "manifest.json").read_text())["seeds"] == [0, 1]
+    assert man["outside_seeds"] == 0
+    seed2 = next(t for t in tasks if t["seed"] == 2)          # Olmo's full run saved 80 of seeds 2-3 before the cut
+    write_gz(out / "m1dpo_olmo.j2.s0.jsonl.gz", [{"run_id": seed2["run_id"], "text": "x", "finish_reason": "stop"}])
+    again = m1_build.later_step("dpo_set", "olmo", out, seeds=(0, 1))
+    assert again["outside_seeds"] == 1 and again["pairs"] == c and again["examples"] == len(pairs)
+    write_gz(out / "m1dpo_olmo.j3.s0.jsonl.gz", [{"run_id": seed2["run_id"], "text": "x", "finish_reason": "stop"}])
+    with pytest.raises(ValueError, match="saved twice"):
+        m1_build.later_step("dpo_set", "olmo", out, seeds=(0, 1))
+    write_gz(out / "m1dpo_olmo.j3.s0.jsonl.gz", [{**outs[0], "run_id": "m1dpo:olmo:elsewhere:0"}])
+    with pytest.raises(ValueError, match="not a task"):
+        m1_build.later_step("dpo_set", "olmo", out, seeds=(0, 1))
