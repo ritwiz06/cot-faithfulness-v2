@@ -180,6 +180,11 @@ A pasted instruction, taken as Ritik's request:
   - **Then** Olmo's base, B3 and B2 chains as places free. B4 on Olmo waits for question 34's amendment. Places kept
     free for M1's and E1's next chunks.
 - 199.25 of 800 (Btest 8.47).
+- **23:44:24: B3's test dry job on Qwen3 8B (5276980) started** on sg039 (a wait of 29.1 minutes).
+- **23:46:03: M1's chunk 15 (5270730) ended** (0.986 GPU-hours): stopped at its deadline, 112 admitted, 102 saved, 10
+  lost in flight, 0 errors; 2,520 of 2,976 (456 left). A mean 13,553 tokens a sample. Copied (3 files, sha256
+  matching). The 456 left: about 2.4-4.4 GPU-hours, about 4-5 chunks; M1's line about 98-100. Chunk 17
+  (5279935, `afterany:5273769,singleton`) chained through `gate.py` at 23:47. 200.23 of 800.
 
 ## 4. Next
 
