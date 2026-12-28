@@ -160,6 +160,12 @@ A pasted instruction, taken as Ritik's request:
   a seed), 12 lost in flight, 0 errors; 2,418 of 2,976 (558 left). A mean 14,353 tokens a sample. Copied (3 files,
   sha256 matching). The 558 left: about 2.8-5.9 GPU-hours, about 5-6 chunks; M1's line about 97-101. Chunk 16
   (5273769, `afterany:5270730,singleton`) chained through `gate.py` at 22:34. 196.79 of 800.
+- **22:37:27: the baselines' test chunk 7 (5270217) started** on sg239 (a wait of 30.0 minutes); **22:46:54: M1's
+  chunk 15 (5270730)** on sg019 (13.2 minutes).
+- **23:02:57: E1's chunk 6 (5254123) ended** (21:10:02-23:02:57, 1.882 GPU-hours): ended by its drain (emptied in 22.7
+  minutes), 275 saved, 0 lost, 0 errors; 1,589 of 3,000. FAILED only by its own `GEN_CHECK` on the 1,411 runs left (0
+  prompt or token differences, 0 saved twice, no new model calls). Copied (4 files, sha256 matching). Chunk 8 (5276277,
+  `afterany:5266851,singleton`) chained through `gate.py` at 23:05. About 5-6 more 2-hour chunks. 198.67 of 800.
 
 ## 4. Next
 
