@@ -29,6 +29,26 @@ Trade Off".
    confidence-based deferral could pass there even in principle. M1's read confirmed it.
 5. **The test,** read once: {{TEST: the baselines' H2 replication, and H1 for each method that passed validation}}.
 
+## What is new against the closest work (Dec 28, after [RELATED.md](../RELATED.md) §8–§14)
+
+1. **The role finding.** FACE-Eval shows tool-delivered cues are verbalized less, but on preference questions with no
+   right answer and a prefilled call; 2609.05587 compares channels whose content changes with the channel. **New
+   here:** one string in every role on graded items, with correct-hint controls; role crossed with style and authority
+   (E1); claims believed in the reverse of the instruction hierarchy's order in 4 of 5 settings, Gemma 4 the exception
+   (the exploratory note's (d), Figure E); and the tool's pull with the model's own call, not only a prefilled one
+   (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: {{PENDING: E6, added Dec 28}}.
+2. **The provenance gap.** Young finds hints mentioned in thinking and left out of the answer (55.4% of influenced
+   cases), by keywords; FACE-Eval by two LLM judges; neither checks its labels against humans, and Young's own
+   classifiers disagree (κ 0.28). **New here:** the tool role has the lowest mention share among adopting answers in
+   all 5 settings read (E1, keywords); the drop follows the model's own call too (v1); and E5 reads a judge only after
+   it agrees with Ritik's blind labels {{PENDING: E5}}. Which training stage brings it: {{PENDING: E7, added Dec 28}}.
+3. **The fixes.** 2609.05587 finds limited gains from prompts, post-training and steering, and near-perfect probes on
+   corrupted numbers. **New here:** each fix scored over the tool's true reliability (EA(r)) against a pre-registered
+   gate, so a fix that resists by refusing right tools fails; M4's probe at v1's readout layers is no better than the
+   model's own no-tool samples (0.892 against 0.913 on Qwen3 8B, 0.805 against 0.889 on Olmo); and M1's trained
+   openers are formulaic (8 openers in 92.5% of answers) but match its decision in 89% (the note's (b), (c);
+   exploratory).
+
 ## Sections
 
 | § | Section | Its claim | Source | Status |
@@ -37,11 +57,11 @@ Trade Off".
 | 1 | [Introduction](sections/01_introduction.md) | deference to tools is a faithfulness problem, and v1 found that fixes trade | v1's FINDINGS item 7; PLAN §1 | stub |
 | 2 | [Related work](sections/02_related.md) | over-reliance on tools is shown (2609.05587), but not the trade-off measured over reliability, nor a fix built on a signal | RELATED.md | stub |
 | 3 | [Setup](sections/03_setup.md) | a_c, a_w and EA(r); the models, items, channels and gate; everything pre-registered | prereg F, E1, E2, E5 | stub, complete in substance |
-| 4 | [Why tools pull](sections/04_why_tools_pull.md) | position (role) moves adoption most; style and claimed authority little or the other way | E1, E2-lite, the channel split | **read**, except Olmo's E1 and H5 |
+| 4 | [Why tools pull](sections/04_why_tools_pull.md) | position (role) moves adoption most; style and claimed authority little or the other way | E1, E2-lite, the channel split; E6 (added Dec 28) | **read**, except Olmo's E1, H5 and E6 |
 | 5 | [The fixes on validation](sections/05_fixes_on_validation.md) | eight systems on each model's trade-off plane; only M3a on Olmo passes | f_validation JSONs | **read**, except M1 on Olmo |
 | 6 | [The deferral frontier](sections/06_frontier.md) | self-consistency can't separate right from wrong answers sharply enough on Qwen3 8B; dated, then confirmed | f_frontier note and postscript | **read** (exploratory) |
 | 7 | [The test](sections/07_test.md) | H1 per surviving method, H2, H3 | sealed test runs | **all placeholders** |
-| 8 | [Disclosure](sections/08_disclosure.md) | whether each fix's answers say they used or rejected the tool | E5 (judges against Ritik's labels) | {{PENDING: E5}}; keyword counts until a judge passes |
+| 8 | [Disclosure](sections/08_disclosure.md) | whether each fix's answers say they used or rejected the tool | E5 (judges against Ritik's labels); E7 (added Dec 28) | {{PENDING: E5, E7}}; keyword counts until a judge passes |
 | 9 | [Cost](sections/09_cost.md) | GPU-hours planned against used, and each method's cost to its verdict | ledger, PLAN §4 | read to Dec 27; final {{PENDING}} |
 | 10 | [Discussion](sections/10_discussion.md) | why fixes trade; what a passing fix would need | §4-§9; the exploratory note | stub |
 | 11 | [Limitations](sections/11_limitations.md) | 80 validation questions, one seed, two 7-8B models, cuts by budget | F's amendments 2, 7; E2's 5 | stub |
@@ -53,6 +73,9 @@ Trade Off".
 - {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
   before any M1 or B4 test run.
 - {{PENDING: E1 on Olmo}}: 1,064 of 3,000 runs saved at Dec 27, 17:30. Then E1's patching (H5).
+- {{PENDING: E6}} (added Dec 28, after the original pre-registrations): its dry run, Ritik's confirmation of the primary
+  claim wording, the full run on Voyager (3,200 runs) and one read.
+- {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - {{PENDING: E5}}: Ritik's 40 development labels, the frozen rubric and prompts, then the 200 held-out labels and the
   two judges' single runs.
 - {{TEST: Phase 5}}: the baselines' test is running in sealed chunks (3,732 of 5,760 on Qwen3 8B's base chain at

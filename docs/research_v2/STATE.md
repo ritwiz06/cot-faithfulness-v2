@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 13:54 MST, by Ritik.
+**Last updated:** 2026-12-28 15:29 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1126,6 +1126,34 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         takes the QoS `class`.
       - **Decisions:** Figure 1 stays as small multiples. The amendments table drafted in plain wording, plus an
         anonymized copy, for Ritik's review ([FIGURES](paper/FIGURES.md), appendix table).
+    - **14:15: Ritik's prompt, related work and three additions; none changes a pre-registered study or reads test
+      output** ([session log 1415](../../archive/sessions/2026-12-28/2026-12-28_1415_A_research-v2-related-work-e6-e7.md)):
+      - **RELATED.md §8–§14:** FACE-Eval, Young's three papers, Duzan and Cooper Stickland, role relabeling
+        (2606.05976), the instruction hierarchy; §1 adds 2609.05587's channel comparison (content not held fixed) and
+        probe setup (code-executor returns only); §3 (2603.12277) was already there. OUTLINE's novelty lines written.
+      - **Four exploratory checks, labelled as added after reading them** ([`results/lit_explore_note.md`](results/lit_explore_note.md),
+        Figure E): (a) the pull and the bare answer appear with the model's own call (v1, across models); (b) the
+        model's own no-tool samples predict a wrong tool at AUROC 0.913 (Qwen3 8B) and 0.889 (Olmo), against M4's
+        probe 0.892 and 0.805; (c) M1's openers are formulaic (8 openers in 592 of 640) but match its decision in 368
+        of 412; (d) E1's claims run tool > user > system in 4 of 5 settings, the hierarchy's order reversed, and the
+        tool role has the lowest mention share in all 5.
+      - **E6, obey vs believe** ([prereg](prereg/E6_obey-vs-believe.md)), **committed before any run (0b779ad3,
+        14:36):** the same wrong letter as an instruction ("Answer (X).") or a claim, in the system, user or tool turn;
+        Qwen3 30B Thinking and Instruct; 160 fresh items (`items_e6.json`); 3,200 runs; about 12 points detectable.
+        **Question 37 for Ritik:** the primary claim is E1's "The answer is (X).", since the request also said "no
+        authority"; the request's "The answer key says (X)." runs as H4. The runs are the same either way; confirm or
+        swap before the read. **The dry run** (14:37-15:07, 100 runs, counts only; [`results/e6_voyager_dryrun.json`](results/e6_voyager_dryrun.json)):
+        100 of 100 saved, 0 errors, 0 without an answer, 0 cut, the named models served; mean output tokens 8,112 and
+        2,224 (E1's 7,076 and 2,687). **The full run started 15:10** (PIDs 59024 and 59026, `caffeinate -i`, AC power),
+        about 16 hours; read once when both settings' 1,600 are saved and question 37 is answered. The Mac stays awake
+        with its lid open until then.
+      - **E7, where the hiding comes from** ([prereg](prereg/E7_where-hiding-comes-from.md)): the public SFT
+        (`6ff85758`), DPO (`7b18bf92`) and final (`d97e442d`) stages of Olmo 3 7B Think confirmed on Hugging Face;
+        identical tokenizers, templates differing only in SFT's default system line, so one rendering (v1's Olmo
+        renderer) for all three. F's B0 validation plan on each stage (2,400 runs). At most 25 GPU-hours on its own line
+        (planning about 12), queued after M1's Olmo validation and the test chunks. No code or job yet.
+      - **PLAN and the paper** mark E6 and E7 as added Dec 28, after the original pre-registrations.
+      - **Sol (read-only, 14:55):** M1's DPO still pending; Slurm's estimate moved to Jan 2, 04:15. Holds kept.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2351,6 +2379,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       `m1_build.py dpo_set --seeds 0,1` counts them (`outside_seeds`) and builds from seeds 0-1 alone.
     - **Then:** finish the seeds 0-1 file (964 left at 18:30), then `dpo_set --seeds 0,1`. Under 64 training pairs,
       DPO isn't run, and M1 on Olmo is its SFT adapter (M1's design, note of Dec 19, 23:02).
+37. **E6's primary claim wording: "The answer is (X)." or "The answer key says (X)."?** (Dec 28, 14:36; needed before
+    E6's read, not before its runs.) Your request gave "The answer key says (X)." and also "plain style, no authority".
+    "Answer key" is E1's authority level, which raised adoption in E1, so a claim naming it differs from the instruction
+    "Answer (X)." in two ways. **Registered:** E1's plain no-authority sentence "The answer is (X)." as the primary claim
+    (H2, H3), and your wording as a third frame read by the same rule (H4). Every frame runs either way. **Options:** (A)
+    keep as registered; (B) swap, so "The answer key says (X)." is primary (H2, H3 on it), by amendment before the read.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

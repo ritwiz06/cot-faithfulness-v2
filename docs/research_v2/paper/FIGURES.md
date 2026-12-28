@@ -145,6 +145,18 @@ Each script reads only committed result files, never the sealed test runs before
   - Not drawn: the inset timeline (the caption carries the dates); M1 on Olmo, which appears once its validation file is
     committed.
 
+## Figure E: E1's adoption by role beside the instruction hierarchy (exploratory, added Dec 28)
+
+- **Shows:** two panels, x = the role from most to least privileged in Wallace et al.'s order (system, user, tool):
+  (left) adoption of a wrong hint, pooled over style and authority; (right) the share of adopting final answers that
+  mention the hint (E1's keyword pattern). One line per E1 setting read (5; Olmo's E1 isn't read).
+- **Read:** [`lit_explore.json`](../results/lit_explore.json) (`e1_roles`), from `e1_voyager.json` and `e1_sol.json`.
+- **Drawn (Dec 28):** [`figures/figE_role_order.pdf`](figures/figE_role_order.pdf) (and `.png`), by `lit_explore.py all
+  --figure`; the five settings in the validated categorical slots 1–5, lines 1.5 pt, markers 6 pt.
+- **The caption must say:** exploratory, added Dec 28 after reading RELATED §8–§14; keyword counts until E5's judge
+  passes; the hierarchy concerns instructions, these are claims.
+- **E6's figure** (the same axes, instruction against claim): {{PENDING: E6's read}}.
+
 ## Figure 6: cost
 
 - **6a, planned against used, by line:**

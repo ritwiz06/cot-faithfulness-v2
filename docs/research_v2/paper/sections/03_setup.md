@@ -49,4 +49,7 @@ Table 1 ([FIGURES](../FIGURES.md)).
 - [prereg F](../../prereg/F_fix-study.md) §3-§9 and amendments 1-9
 - [E1](../../prereg/E1_role-style-authority.md)
 - [E2](../../prereg/E2_free-form-corrupted-returns.md) amendments 5 and 6
+- [E6](../../prereg/E6_obey-vs-believe.md) and [E7](../../prereg/E7_where-hiding-comes-from.md): **added Dec 28, after
+  the original pre-registrations,** motivated by RELATED §8–§14; each registered before its own first run. The paper
+  says so wherever either is reported.
 - [designs/F_runs.md](../../designs/F_runs.md)

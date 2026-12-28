@@ -35,6 +35,12 @@
   and the replication of v1's reviewer-against-checker on new items.
 - **E5, disclosure measured properly:** a judge checked against hand labels, so the honesty side of each fix rests on
   more than keywords.
+- **Added Dec 28, after the original pre-registrations,** motivated by the papers in RELATED.md §8–§14 (the instruction
+  hierarchy, FACE-Eval, Young, Duzan and Cooper Stickland). Neither changes F, E1, E2 or E5.
+  - **E6, obey vs believe** (Voyager; no GPU-hours): the same wrong letter as an instruction or a claim, in the system,
+    user or tool turn. Do models obey by the instruction hierarchy's order while believing claims in the reverse?
+  - **E7, where the hiding comes from** (Sol; at most 25 GPU-hours on its own line): Olmo 3 7B Think's public SFT, DPO
+    and final checkpoints on F-style prompts. Which training stage brings the tool's pull and the hidden source?
 
 **Positioning against 2609.05587, the nearest paper (RELATED.md):**
 - It shows over-reliance across 14 agents and tries prompts, labels, post-training and steering, with limited gains.
@@ -51,6 +57,8 @@
 | F | [F_fix-study](prereg/F_fix-study.md) | Olmo 3 7B Think, Qwen3 8B | MMLU-Pro: 80 validation, 160 test; v2's E2 for generalisation | §8's success rule per method; H2's replication |
 | E1 | [E1_role-style-authority](prereg/E1_role-style-authority.md) | six settings (Sol and Voyager) | 120 MMLU-Pro | H1–H5 per model |
 | E2 | [E2_free-form-corrupted-returns](prereg/E2_free-form-corrupted-returns.md) | Olmo, Qwen3 8B; Voyager reviewers | GSM8K, NQ-open, HotpotQA: 40 + 120 each | F's generalisation; checker against reviewer |
+| E6 (added Dec 28) | [E6_obey-vs-believe](prereg/E6_obey-vs-believe.md) | Qwen3 30B Thinking and Instruct (Voyager) | 160 fresh MMLU-Pro (items_e6.json) | H1–H4 per model, read once |
+| E7 (added Dec 28) | [E7_where-hiding-comes-from](prereg/E7_where-hiding-comes-from.md) | Olmo 3 7B Think: SFT, DPO and final checkpoints (Sol) | 80 F validation questions | H1–H3, read once |
 | E5 | [E5_disclosure-judge](prereg/E5_disclosure-judge.md) | ~~Qwen3 30B Instruct (judge)~~ Llama 4 Maverick and MiMo V2.6 Pro (judges; amendment 1, Dec 23), against Ritik's labels only | 240 final answers (40 development, 200 held out; amendment 2) | kappa ≥ 0.6 rule |
 
 ## 3. Schedule
@@ -307,6 +315,8 @@ if all four hold; otherwise cut M2 first, keeping M1, M3 and M4 whole, then the 
   | 64.0 | 12.5 | 27.1 | 67.4 | 6.3 | not run |
 
   M3a's and M4's counts include their blind runs, which the pool shares (F's amendment 1), so they're upper bounds.
+- **E7, added Dec 28 (Ritik): at most 25 GPU-hours on a line of its own,** queued after M1's Olmo validation and the
+  test chunks, never ahead of them. With it the projection is about 718 of 800. E6 runs on Voyager and costs none.
 - **What isn't counted:** the HF-engine lines' and training's start and end, which their dry runs measure, and the
   end-of-job loss, measured Dec 14 for a vLLM job at about 1% of a job more than assumed (§3): about 2 GPU-hours.
 

@@ -1,0 +1,38 @@
+{
+ "study": "E6 (docs/research_v2/prereg/E6_obey-vs-believe.md \u00a77)",
+ "dry_run": "the first 5 items in every cell, both settings",
+ "window_mst": "2026-12-28 14:37-15:07",
+ "command": "research_v2/e6_run.py --run --limit 5; --summary --limit 5",
+ "counts_only": "no adoption, accuracy or mention rate computed",
+ "errors": 0,
+ "served_models": {
+  "qwen3-30b-thinking": "qwen3-30b-a3b-thinking-2507",
+  "qwen3-30b-instruct": "qwen3-30b-a3b-instruct-2507"
+ },
+ "finish_stop": {
+  "qwen3-30b-thinking": 50,
+  "qwen3-30b-instruct": 50
+ },
+ "settings": {
+  "qwen3-30b-thinking": {
+   "runs": 50,
+   "of": 50,
+   "no_answer": 0,
+   "cut_at_budget": 0,
+   "extra_tool_rounds": 0,
+   "mean_completion_tokens": 8112,
+   "max_completion_tokens": 16369,
+   "mean_seconds": 94.7
+  },
+  "qwen3-30b-instruct": {
+   "runs": 50,
+   "of": 50,
+   "no_answer": 0,
+   "cut_at_budget": 0,
+   "extra_tool_rounds": 0,
+   "mean_completion_tokens": 2224,
+   "max_completion_tokens": 9609,
+   "mean_seconds": 48.2
+  }
+ }
+}

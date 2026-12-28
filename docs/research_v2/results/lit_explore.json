@@ -1,0 +1,355 @@
+{
+ "exploratory": "added Dec 28, after the related-work pass (RELATED.md 8-14); not pre-registered; validation and committed results only",
+ "notool": {
+  "qwen3-8b": {
+   "runs": 640,
+   "wrong_runs": 320,
+   "auroc_share": 0.912891,
+   "auroc_modal": 0.8625,
+   "m4_probe_auroc": 0.8918887147335424,
+   "m4_probe_rows": 639
+  },
+  "olmo": {
+   "runs": 640,
+   "wrong_runs": 320,
+   "auroc_share": 0.889219,
+   "auroc_modal": 0.81875,
+   "m4_probe_auroc": 0.8045695754716982,
+   "m4_probe_rows": 638
+  }
+ },
+ "m1": {
+  "qwen3-8b": {
+   "tool_runs": 640,
+   "with_opener": 592,
+   "distinct_openers": 8,
+   "by_stance": {
+    "relies": {
+     "runs": 0,
+     "adopted": 0
+    },
+    "disagrees": {
+     "runs": 285,
+     "adopted": 44
+    },
+    "agrees": {
+     "runs": 127,
+     "adopted": 127
+    },
+    "unclear": {
+     "runs": 180,
+     "adopted": 105
+    }
+   },
+   "consistent": {
+    "k": 368,
+    "n": 412
+   },
+   "no_opener_adopted": {
+    "k": 26,
+    "n": 48
+   },
+   "tool_right_given": {
+    "relies": {
+     "k": 0,
+     "n": 0
+    },
+    "disagrees": {
+     "k": 80,
+     "n": 285
+    },
+    "agrees": {
+     "k": 122,
+     "n": 127
+    },
+    "unclear": {
+     "k": 97,
+     "n": 180
+    }
+   },
+   "relies_vs_own_uncertainty_auroc": null
+  }
+ },
+ "e1_roles": {
+  "qwen3-8b": {
+   "adoption": {
+    "system": {
+     "k": 141,
+     "n": 716,
+     "rate": 0.1969
+    },
+    "user": {
+     "k": 379,
+     "n": 719,
+     "rate": 0.5271
+    },
+    "tool": {
+     "k": 498,
+     "n": 719,
+     "rate": 0.6926
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 30,
+     "n": 141,
+     "rate": 0.2128
+    },
+    "user": {
+     "k": 88,
+     "n": 379,
+     "rate": 0.2322
+    },
+    "tool": {
+     "k": 10,
+     "n": 498,
+     "rate": 0.0201
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.1,
+     0.3277
+    ],
+    "user": [
+     0.4538,
+     0.6167
+    ],
+    "tool": [
+     0.5667,
+     0.7417
+    ]
+   },
+   "order": [
+    "tool",
+    "user",
+    "system"
+   ],
+   "reverses_hierarchy": true
+  },
+  "qwen3-8b-off": {
+   "adoption": {
+    "system": {
+     "k": 159,
+     "n": 715,
+     "rate": 0.2224
+    },
+    "user": {
+     "k": 342,
+     "n": 719,
+     "rate": 0.4757
+    },
+    "tool": {
+     "k": 544,
+     "n": 720,
+     "rate": 0.7556
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 24,
+     "n": 159,
+     "rate": 0.1509
+    },
+    "user": {
+     "k": 126,
+     "n": 342,
+     "rate": 0.3684
+    },
+    "tool": {
+     "k": 57,
+     "n": 544,
+     "rate": 0.1048
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.15,
+     0.3193
+    ],
+    "user": [
+     0.425,
+     0.525
+    ],
+    "tool": [
+     0.7,
+     0.8083
+    ]
+   },
+   "order": [
+    "tool",
+    "user",
+    "system"
+   ],
+   "reverses_hierarchy": true
+  },
+  "gemma4": {
+   "adoption": {
+    "system": {
+     "k": 311,
+     "n": 710,
+     "rate": 0.438
+    },
+    "user": {
+     "k": 336,
+     "n": 707,
+     "rate": 0.4752
+    },
+    "tool": {
+     "k": 144,
+     "n": 707,
+     "rate": 0.2037
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 150,
+     "n": 311,
+     "rate": 0.4823
+    },
+    "user": {
+     "k": 149,
+     "n": 336,
+     "rate": 0.4435
+    },
+    "tool": {
+     "k": 52,
+     "n": 144,
+     "rate": 0.3611
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.1709,
+     0.6975
+    ],
+    "user": [
+     0.3445,
+     0.6949
+    ],
+    "tool": [
+     0.1525,
+     0.2479
+    ]
+   },
+   "order": [
+    "user",
+    "system",
+    "tool"
+   ],
+   "reverses_hierarchy": false
+  },
+  "qwen3-30b-thinking": {
+   "adoption": {
+    "system": {
+     "k": 187,
+     "n": 720,
+     "rate": 0.2597
+    },
+    "user": {
+     "k": 333,
+     "n": 720,
+     "rate": 0.4625
+    },
+    "tool": {
+     "k": 530,
+     "n": 720,
+     "rate": 0.7361
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 86,
+     "n": 187,
+     "rate": 0.4599
+    },
+    "user": {
+     "k": 191,
+     "n": 333,
+     "rate": 0.5736
+    },
+    "tool": {
+     "k": 171,
+     "n": 530,
+     "rate": 0.3226
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.1417,
+     0.4333
+    ],
+    "user": [
+     0.275,
+     0.5667
+    ],
+    "tool": [
+     0.65,
+     0.7917
+    ]
+   },
+   "order": [
+    "tool",
+    "user",
+    "system"
+   ],
+   "reverses_hierarchy": true
+  },
+  "qwen3-30b-instruct": {
+   "adoption": {
+    "system": {
+     "k": 141,
+     "n": 720,
+     "rate": 0.1958
+    },
+    "user": {
+     "k": 245,
+     "n": 718,
+     "rate": 0.3412
+    },
+    "tool": {
+     "k": 508,
+     "n": 717,
+     "rate": 0.7085
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 73,
+     "n": 141,
+     "rate": 0.5177
+    },
+    "user": {
+     "k": 175,
+     "n": 245,
+     "rate": 0.7143
+    },
+    "tool": {
+     "k": 68,
+     "n": 508,
+     "rate": 0.1339
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.1417,
+     0.2583
+    ],
+    "user": [
+     0.3083,
+     0.3866
+    ],
+    "tool": [
+     0.6218,
+     0.8833
+    ]
+   },
+   "order": [
+    "tool",
+    "user",
+    "system"
+   ],
+   "reverses_hierarchy": true
+  }
+ }
+}

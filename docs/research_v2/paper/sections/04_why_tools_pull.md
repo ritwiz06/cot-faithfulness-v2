@@ -32,6 +32,23 @@ Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
   a tool's (68.1% against 65.0%), though Thinking solves 93.3% of those items with no hint.
 - **Without a hint,** the wrong answer is never given (0 adoptions in either setting).
 
+## Role against the instruction hierarchy (exploratory, added Dec 28 after reading RELATED §8–§14)
+
+Figure E ([FIGURES](../FIGURES.md)); [`lit_explore_note.md`](../../results/lit_explore_note.md) (d).
+
+- **E1's claims, pooled by role:** tool > user > system in the four Qwen settings, the reverse of the hierarchy's
+  order for instructions (Wallace et al. 2024). Gemma 4: user > system > tool.
+- **The tool role has the lowest share of adopting answers that mention the hint** in all 5 settings (keywords).
+- **v1's own calls:** the pull and the bare answer appear when the model makes its own call, so neither needs a
+  prefilled one (the note's (a)).
+
+## E6, obey vs believe (pre-registered Dec 28, added after the original pre-registrations)
+
+- **The question:** are instructions followed system > user > tool while claims are adopted tool > user > system?
+  {{PENDING: E6's read; H1-H4 per model}}.
+- **Primary claim wording:** {{DECIDE: "The answer is (X)." (E1's, primary as registered) or "The answer key says (X)."
+  (H4); Ritik, before the read}}.
+
 ## The channel split (F §10; descriptive)
 
 Figure 4.

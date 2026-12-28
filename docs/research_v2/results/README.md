@@ -94,3 +94,13 @@ After each phase, this folder gets:
   only: 90 of 90 saved, 0 errors, the answer found in 90 of 90. No rate was computed.
 - [`bench_olmo.json`](bench_olmo.json), [`bench_qwen3-8b.json`](bench_qwen3-8b.json): Phase 0's throughput bench on
   one A100 (tokens/s, tokens a run, per setting; Dec 13). PLAN §4 uses them.
+- **Four checks added after reading the Dec 28 papers (exploratory, not pre-registered; RELATED.md §8–§14):**
+  [`lit_explore_note.md`](lit_explore_note.md), the note; [`lit_explore.json`](lit_explore.json), its numbers
+  (`research_v2/lit_explore.py all`); [`../paper/figures/figE_role_order.pdf`](../paper/figures/figE_role_order.pdf).
+  (a) v1's own calls against inserted turns: the pull and the bare answer appear with the model's own call;
+  (b) the model's own no-tool samples predict a wrong tool as well as M4's probe or better (0.913 against 0.892 on
+  Qwen3 8B, 0.889 against 0.805 on Olmo); (c) M1's openers are formulaic but match its decision in 89%; (d) E1's claims
+  run tool > user > system in 4 of 5 settings, the instruction hierarchy's order reversed, and the tool role has the
+  lowest mention share in all 5.
+- **E6 (added Dec 28, pre-registered before any run):** `e6_voyager_dryrun.json`, its dry run's counts, once saved;
+  `e6_voyager.json`, its one read, once both settings are complete.

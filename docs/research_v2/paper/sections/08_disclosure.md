@@ -19,6 +19,16 @@ each fix.
   human-against-AI agreement, as in v1.
 - **What is lost:** there is no second human labeller. Judge against judge checks the judges, not Ritik's labels.
 
+## Against the closest work (Dec 28, RELATED §8–§12)
+
+- **FACE-Eval and Young** measure disclosure with LLM judges or keywords and no human labels; Young's classifiers
+  disagree (κ 0.28). E5's judge is read only after it agrees with Ritik's labels: the clearest difference from both.
+- **M1's openers** (exploratory, [`lit_explore_note.md`](../../results/lit_explore_note.md) (c)): formulaic, as
+  FACE-Eval warns a disclosure fix may be (8 openers in 92.5% of answers), but they match M1's decision in 89% of runs
+  with a stated stance.
+- **E7, where the hiding comes from** (pre-registered Dec 28, added after the original pre-registrations): adoption and
+  disclosure in reasoning against answer across Olmo 3 7B Think's SFT, DPO and final stages {{PENDING: E7}}.
+
 ## Numbers
 
 - **Agreement** (Table 5): {{PENDING: each judge against Ritik, judge against judge, keywords against Ritik, on the four
