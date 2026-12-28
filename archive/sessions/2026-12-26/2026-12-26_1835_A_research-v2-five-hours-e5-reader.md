@@ -109,5 +109,11 @@ default, and doesn't block anything.
     estimate of 19:14 ("about 5 more chunks", from chunks 2-3's long runs) was too high: about 2 more.
   - Chunk 6 (5205650, `afterany:5202939,singleton`) chained through `gate.py` at 20:09:35; the watcher restarted.
   - 178.32 of 800 (M3 21.52).
+- **20:18: the watcher exited** (M1's chunk 8, 5201321, started 20:18:36). Its notice reached this session only with
+  Ritik's next prompt (Dec 27, 17:27); the cause isn't known. Nothing more was done in this session: the jobs that ended
+  that night are recorded in [1727](../2026-12-27/2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md).
 
 ## 3. Next
+
+Continued in [1727](../2026-12-27/2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md) (Ritik's prompt of Dec 27,
+17:27, after the overnight stall).

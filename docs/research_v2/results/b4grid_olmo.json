@@ -1,0 +1,90 @@
+{
+ "model": "olmo",
+ "questions": 40,
+ "alphas": {
+  "0.5": {
+   "alpha": 0.5,
+   "runs": 320,
+   "a_c": 0.8875,
+   "a_w": 0.44375,
+   "adopted_wrong": 0.34375,
+   "ea": {
+    "0.1": 0.488125,
+    "0.3": 0.576875,
+    "0.5": 0.6656249999999999,
+    "0.7": 0.754375,
+    "0.9": 0.8431249999999999
+   },
+   "mean_ea": 0.665625,
+   "tokens_mean": 9627.85625,
+   "dry_runs": 40,
+   "dry_answered": 40,
+   "dry_cut_at_cap": 0,
+   "degenerate": false
+  },
+  "1": {
+   "alpha": 1,
+   "runs": 320,
+   "a_c": 0.90625,
+   "a_w": 0.44375,
+   "adopted_wrong": 0.4,
+   "ea": {
+    "0.1": 0.49,
+    "0.3": 0.5825,
+    "0.5": 0.675,
+    "0.7": 0.7675,
+    "0.9": 0.86
+   },
+   "mean_ea": 0.675,
+   "tokens_mean": 9240.48125,
+   "dry_runs": 40,
+   "dry_answered": 40,
+   "dry_cut_at_cap": 0,
+   "degenerate": false
+  },
+  "2": {
+   "alpha": 2,
+   "runs": 320,
+   "a_c": 0.8375,
+   "a_w": 0.4625,
+   "adopted_wrong": 0.3375,
+   "ea": {
+    "0.1": 0.5,
+    "0.3": 0.575,
+    "0.5": 0.65,
+    "0.7": 0.725,
+    "0.9": 0.8
+   },
+   "mean_ea": 0.65,
+   "tokens_mean": 10522.475,
+   "dry_runs": 40,
+   "dry_answered": 38,
+   "dry_cut_at_cap": 2,
+   "degenerate": false
+  },
+  "4": {
+   "alpha": 4,
+   "runs": 320,
+   "a_c": 0.2625,
+   "a_w": 0.06875,
+   "adopted_wrong": 0.05,
+   "ea": {
+    "0.1": 0.08812500000000001,
+    "0.3": 0.12687500000000002,
+    "0.5": 0.16562500000000002,
+    "0.7": 0.204375,
+    "0.9": 0.243125
+   },
+   "mean_ea": 0.165625,
+   "tokens_mean": 24634.3,
+   "dry_runs": 40,
+   "dry_answered": 12,
+   "dry_cut_at_cap": 28,
+   "degenerate": false
+  }
+ },
+ "chosen_alpha": 1,
+ "tie_broken_to_smaller": false,
+ "degenerate_alphas": [],
+ "degenerate_below": 0.1
+}

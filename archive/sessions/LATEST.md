@@ -1,113 +1,84 @@
-# Session log: research v2, Dec 26, from 18:35: five hours unattended; E5's judge runner and reader, written before any label (2026-12-26 18:35 MST)
+# Session log: research v2, Dec 27, from 17:27: the overnight stall; M3b fails §9 on Olmo; B4's α on Olmo (2026-12-27 17:27 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
-- **Daily:** [DAILY_2026-12-26](2026-12-26/DAILY_2026-12-26.md).
-- **Previous log:** [1736](2026-12-26/2026-12-26_1736_A_research-v2-defaults-approved-frontier-postscript.md) (the defaults
-  approved, F's amendment 9, E5's D0 rule, the frontier note's postscript).
-- **Time of the prompt:** before 18:35:26, the clock of this prompt's first command.
+- **Daily:** [DAILY_2026-12-27](2026-12-27/DAILY_2026-12-27.md).
+- **Previous log:** [1835](2026-12-26/2026-12-26_1835_A_research-v2-five-hours-e5-reader.md) (five hours unattended;
+  E5's judge runner and reader).
+- **Time of the prompt:** before 17:27:55, the clock of this prompt's first command.
 
 ## 0. Input (Ritik)
 
-"Continue working wihtout asking me any anthing for next 5 hours" (so until about 23:35). Work goes on by the standing
-rules, and nothing waits on a question. A decision that is Ritik's is written into STATE's open questions with a
-default, and doesn't block anything.
+"continue", with the watcher's notice of Dec 26, 20:18 delivered beside it.
 
-## 1. The plan for these hours
+## 1. What was found at 17:27
 
-- **Sol:** every ended job copied, recorded and its successor chained, the watcher kept running.
-  - Running at 18:35: M1's DPO samples' chunk 6 (5197813, from 18:00) and M3b's validation chunk 3 (5197814, from
-    18:12).
-  - Queued: M1's chunk 7 (5200036) and M3b's chunk 4 (5200037), plus E1's chunk 4, the baselines' test chunk 3 and
-    B4's α = 4 chunk 3.
-- **M3b's §9 read:** Ritik asked (17:08) that if Ritik isn't here when M3b's validation completes, it is recorded as
-  waiting and read at Ritik's next prompt. In these five hours Ritik takes no questions, so it counts as "not here":
-  if it completes, it is recorded as waiting. At about 115 runs a chunk, 410 left, it isn't expected to complete
-  before tomorrow.
-- **E5's judge runner and reader, before any label exists.** The sheet's design note left them for "after the rubric
-  is frozen". Writing them now, before Ritik's first label, fixes the analysis before any data it reads:
-  - a design note first (`designs/E5_judge.md`), then tests, then code;
-  - no request to any judge, and no row of the sheet sent anywhere: the judges' prompts wait for the rubric, which
-    waits for Ritik's 40 development labels.
-- **The Mac:** on AC power at 18:35 (the battery at 9%, charging). If the lid is closed, the Mac sleeps and the
-  watcher stops (Dec 22 and Dec 26, 14:32); the power log is read after any gap.
+- **The stall.** The last record was Dec 26, 20:12 (07ec366). The watcher exited at 20:18 (M1's chunk 8 started), and
+  its notice reached the session only with this prompt; the cause isn't known. The Mac was awake on AC until a
+  clamshell sleep at 22:45:26, asleep to 11:15:38, awake 18 seconds, then asleep again to 17:25:55. Ritik's five
+  unattended hours (to about 23:35) were not used after 20:18.
+- **Every v2 job had ended,** and v2's queue on Sol stood empty from 22:28 to 17:30 (19.0 hours):
+
+  | Job | What | Ran (Dec 26) | GPU-hours | Outcome |
+  |---|---|---|---|---|
+  | 5129353 | B4's α = 4 on Olmo, chunk 3 | 18:43-20:27 | 1.735 | `done`: 320 of 320, its check passed (220 at the cap) |
+  | 5181385 | the baselines' test, chunk 3 | 18:54-20:38 | 1.731 | drain: 976 saved, 0 lost; 3,732 of 5,760 |
+  | 5201321 | M1's DPO samples, chunk 8 | 20:19-21:07 | 0.806 | drain: 184 saved, 0 lost; 1,783 of 2,976 |
+  | 5202939 | M3b's validation, chunk 5 | 20:56-21:56 | 0.986 | deadline: 149 saved, 12 lost; 596 of 640 |
+  | 5204893 | M1's DPO samples, chunk 9 | 21:13-22:12 | 0.986 | deadline: 132 saved, 16 lost; 1,915 of 2,976 |
+  | 5182212 | E1 on Olmo, chunk 4 | 20:28-22:22 | 1.905 | drain: 232 saved, 0 lost; 1,064 of 3,000 |
+  | 5205650 | M3b's validation, chunk 6 | 21:56-22:28 | 0.542 | `done`: 640 of 640, its check passed |
+
+- **The scratchpad's copy script** (`copy_job.sh`) had been cleared overnight; it was rewritten from its text,
+  unchanged. The watcher's script was still there.
 
 ## 2. Events
 
-- **18:42:41: M1's DPO samples' chunk 6 (5197813) ended** by its drain (18:00:27-18:42:41 on sg033, 0.704
-  GPU-hours): 272 saved (seed 0 136, seed 1 136), 0 lost, 0 errors; 1,386 of 2,976; a mean 5,021 tokens a sample, 3
-  at the cap. Copied (3 files, sha256 matching). Chunk 8 (5201321, `afterany:5200036,singleton`) chained through
-  `gate.py` at 18:44:02.
-  - Question 36's estimate with six chunks: 5,934 tokens a finished sample, 1.72 million finished tokens a
-    GPU-hour. Seeds 0-1's 1,590 left: about 5.5 GPU-hours (M1's line about 93). All four seeds' 4,486 left: about
-    15.5 (about 103; 119 at chunk 1's 12,123 tokens a sample). Under 120.
-- **18:42:43: B4's α = 4 chunk 3 (5129353) started** on sg239, 27.1 hours after it was submitted (Dec 25, 15:37:36),
-  for its last 68 runs (limit 2:00).
-- The watcher restarted at 18:44. 175.71 of 800 (M1 57.21).
-- **18:38-18:48: E5's judge runner and reader**, before any label:
-  - **the design note first,** [`E5_judge.md`](../../docs/research_v2/designs/E5_judge.md) (18:38): Ritik's labels
-    read and checked; one row a request at temperature 0 and seed 0; the label read from the final content only
-    (the last "Label: Dn" line, else a bare label, else `none`); the guards; the kappas, their bootstrap clustered
-    by question (F's draw order, 20,000 resamples) and amendment 1's rule; the keywords' proxy labels fixed;
-  - **then tests, then code:**
-    - `research_v2/e5_judge.py`: 32 tests, all 20 mutations caught;
-    - `research_v2/e5_read.py`: 20 tests. The first mutation run caught 14 of 16: a changed bootstrap seed and a
-      shifted percentile index survived, so the interval's test got a larger made-up sample. The second caught 15:
-      the keywords' comparison against Ritik's own labels survived, so the development read's test now checks the
-      keywords' labels. The third caught all 16;
-  - at the held-out size (200 rows, 20,000 resamples) the four comparisons take about 6.5 seconds;
-  - nothing sent to any judge; no label exists yet.
-- **18:50: M1's DPO pairs on Olmo, checked early** (`m1_build.py dpo_set --model olmo --out
-  results/research_v2/sol_out/m1`, read only): "not built: 4486 of 5952 tasks have no output", as it should be. No run
-  is saved twice or outside the plan. 1,466 are saved (seeds 0-1 1,386, seeds 2-3 80), and nothing was written. So the
-  pairs can be built as soon as the last chunk is copied.
-- **18:53-18:53: question 35's option (C) prepared, not used.**
-  - **The finding:** `gen.py` already splits the runs by run id (`--shard I/N`, set from the job's GPUs), so no new
-    task files are needed. `gen.sbatch` now takes `GEN_SHARD=<i>/<n>` in a 1-GPU job.
-  - **Tests first:** 10 new cases, run in bash on the script's own block, failed before the change. 60 of 60 pass;
-    4 mutations, all caught.
-  - **The rule, in [`E1_sol.md`](../../docs/research_v2/designs/E1_sol.md):**
-    - the halves run as `v2-gen-e1a-olmo` (0/2) and `v2-gen-e1b-olmo` (1/2), each chained by its own name;
-    - they never run at the same time as an unsharded E1 chunk, since both would make the same runs and the reader
-      refuses a run saved twice.
-  - **Nothing submitted this way:** as approved, (C) waits for M3b's validation and M1's Olmo pipeline. Jobs already
-    queued keep the script as submitted (Slurm stores it); the change does nothing without `GEN_SHARD`.
-- **18:53:49: the baselines' test chunk 3 (5181385) started** on sg239, 10.0 hours after it was submitted, for
-  3,004 runs left (B1 524, blind 1,240, B6 1,240). Its outputs are sealed at once when it ends. The watcher
-  restarted at 18:57.
-- **19:11:07: M3b's validation chunk 3 (5197814) ended** (18:11:59-19:11:07 on sg020, 0.986 GPU-hours): stopped at its
-  deadline, its drain not emptied in 29.0 minutes. 89 admitted, 68 saved, 21 lost in flight (229,080 tokens), 0
-  errors; 298 of 640. It FAILED only by its own `GEN_CHECK`, on the 342 runs left: 0 prompt or token differences, 0
-  model calls, 291 stop and 7 at the cap over the 298. Copied (4 files, sha256 matching).
-  - **Why fewer runs a chunk:** its saved runs averaged 17,591 tokens (a median 18,310). At 64 in flight and about
-    350 tokens/s, a run that long takes most of a 1-hour chunk, so runs admitted later are lost at the deadline:
-    27 in chunk 2, 21 here, about a sixth of each chunk's tokens. Chunks 1-3 saved 127, 103 and 68.
-  - **Kept as is:** 1-hour jobs wait far less than 2-hour ones (the Dec 24 reading: a median 2.6 hours against
-    27.7), and M3b's verdict is on the way to the test. At about 70 a chunk, the 342 left take about 5 more chunks,
-    about 5 GPU-hours (M3's line about 26 of 150).
-  - **Chunk 5 (5202939, `afterany:5200037,singleton`) chained through `gate.py` at 19:13:13.** The watcher restarted.
-  - 176.70 of 800 (M3 20.63).
-- **19:13: M1's chunk 7 (5200036) started** at 19:13:09 on sg013 (30.5 minutes after chunk 6's end), and **M3b's
-  chunk 4 (5200037)** at 19:13:59 on sg006 (2.9 minutes after chunk 3's end). Four v2 jobs running at once (with
-  B4's chunk 3 and the baselines' test chunk 3). The watcher restarted at 19:16.
-- **19:17, a slip, corrected at 19:17:** the script recording those two starts failed before writing anything. zsh
-  passed the two jobs' commit ids as one argument (the trap noted in memory), and the commit wasn't chained to the
-  script. So commit 61c8e4e, pushed, carries only STATUS and the Gantt, though its message names the waits, COMPUTE
-  and the logs. The next commit carries them; 61c8e4e is left as it is (no history rewritten).
-- **19:56:52: M1's DPO samples' chunk 7 (5200036) ended** by its drain (19:13:09-19:56:52 on sg013, 0.729 GPU-hours):
-  213 saved (seed 0 107, seed 1 106), 0 lost, 0 errors; 1,599 of 2,976; a mean 6,581 tokens a sample, 2 at the cap.
-  Copied (3 files, sha256 matching). Chunk 9 (5204893, `afterany:5201321,singleton`) chained through `gate.py` at
-  19:59:28; the watcher restarted.
-  - Question 36's estimate with seven chunks: 6,019 tokens a finished sample, 1.74 million finished tokens
-    a GPU-hour. Seeds 0-1's 1,377 left: about 4.8 GPU-hours (M1's line about 93). All four seeds' 4,273
-    left: about 14.8 (about 103; 118 at chunk 1's 12,123 tokens a sample). Under 120.
-  - 177.43 of 800 (M1 57.94).
-- **20:07:12: M3b's validation chunk 4 (5200037) ended** (19:13:59-20:07:12 on sg006, 0.887 GPU-hours): ended by its
-  drain (from 19:43:59, emptied in 23.1 minutes), 149 saved, 0 lost, 0 errors; 447 of 640. FAILED only by its own
-  `GEN_CHECK`, on the 193 runs left (0 differences, 0 model calls), by design. Copied (4 files, sha256 matching).
-  - Its runs were shorter than chunk 3's: a mean 9,185 tokens (a median 6,992; 8 at the cap) against 17,591. The
-    estimate of 19:14 ("about 5 more chunks", from chunks 2-3's long runs) was too high: about 2 more.
-  - Chunk 6 (5205650, `afterany:5202939,singleton`) chained through `gate.py` at 20:09:35; the watcher restarted.
-  - 178.32 of 800 (M3 21.52).
+- **17:28: the seven jobs copied,** sha256 matching for each (4, 4, 4, 4, 3, 3 and 4 files).
+- **17:29:42: the baselines' test chunk 3 sealed,** 20.9 hours after it ended; its two files sat unread on Sol
+  meanwhile. `f_seal.py check`: 9 sealed, 0 problems; verdicts then missing, M1 and M3b on Olmo.
+- **17:30-17:32: six jobs submitted through `gate.py`,** two chunks ahead on each line so that a stalled session
+  leaves work queued:
+  - M1's chunks 10, 11 and 12 on the seeds 0-1 file (5253999 singleton; 5254000 and 5254121 chained afterany);
+  - the baselines' test chunks 4 and 5 (5254028; 5254122 afterany);
+  - E1's chunks 5 and 6 (5254029; 5254123 afterany), unsharded: option (C) waits for M1's Olmo pipeline.
+  - 5253999 and 5254028 started 17:31:17 (on sg017 and sg032), a minute after submission; 5254029 at 17:34:49 (sg001).
+- **17:31:06-17:31:16: M3b's §9 read on Olmo, once** (`f_read.py summary --model olmo --systems B0 B1 B3 blind M3b`;
+  [`f_validation_m3b_olmo.json`](../../docs/research_v2/results/f_validation_m3b_olmo.json)). B0's, B1's, B3's and
+  B5's numbers equal Dec 18's read. **Failed at validation.**
+  - M3b: a_c 69.4, a_w 59.4, wrong-tool adoption 7.8%. B1: 85.0, 52.5. B3: 66.9, 58.1. (M3a, which passed: 83.8, 55.0.)
+  - EA, M3b minus B1, in points (95% interval): +4.6 (−0.4 to +9.8) at r = 0.1, +0.1 (−4.2 to +4.6) at 0.3, −4.4
+    (−8.4 to −0.3) at 0.5, −8.9 (−13.5 to −4.4) at 0.7, −13.4 (−18.9 to −8.1) at 0.9; acceptance −15.6 (−21.9 to
+    −9.7).
+  - EA, M3b minus B3: +1.4, +1.6, +1.9, +2.1 and +2.4 at the five r, each interval spanning zero; acceptance +2.5.
+  - §9: below B1 by more than 2 points at some r, and acceptance more than 5 points below B1's. §8: S1 against B3
+    only; S2 and S3 not met; "no better".
+  - Recorded in `f_verdicts.tsv`. M3b isn't run on Olmo's test. Every M3 verdict is in; the line closes at 23.045.
+- **17:31:50-17:31:53: B4's grid on Olmo, read once** (a tuning read; `f_read.py b4grid --dry`;
+  [`b4grid_olmo.json`](../../docs/research_v2/results/b4grid_olmo.json)), 40 questions, 320 runs an α:
+
+  | α | a_c | a_w | Wrong-tool adoption | Mean EA | Tokens a run |
+  |---|---|---|---|---|---|
+  | 0.5 | 88.8 | 44.4 | 34.4% | 0.666 | 9,628 |
+  | **1 (chosen)** | 90.6 | 44.4 | 40.0% | **0.675** | 9,240 |
+  | 2 | 83.8 | 46.3 | 33.8% | 0.650 | 10,522 |
+  | 4 | 26.3 | 6.9 | 5.0% | 0.166 | 24,634 |
+
+  α = 4 breaks the model, though the rule of Dec 18 doesn't flag it "degenerate" (its dry run answered 12 of 40). B4's
+  α on Olmo goes into question 34's F amendment with M1's DPO learning rate on Olmo, before any B4 or M1 test run.
+- **M1's estimate with nine chunks:** 6,503 tokens a finished sample, 1.70 million finished tokens a
+  GPU-hour. Seeds 0-1's 1,061 left: about 4.0 GPU-hours (M1's line about 94). All four seeds'
+  3,957 left: about 15.1 (about 105; 118 at chunk 1's 12,123 tokens a sample). Under
+  120, but chunks 8 and 9's samples ran longer (a mean 7,472 and 11,086 tokens); if the line passes 120, seeds 0-1
+  only, and Ritik is asked (question 36).
+- **Recorded** in the ledger (7 rows), waits (8 rows), COMPUTE, STATE, `f_verdicts.tsv`, the results README, the logs
+  and the Gantt. 187.01 of 800 (M1 59.74, M3 23.05, E1 26.43, Btest 5.03, B4 22.26).
 
 ## 3. Next
+
+- **M1 on Olmo:** chunks until the seeds 0-1 file's 2,976, then the 4-seed file; then `m1_build.py dpo_set`, DPO on
+  Olmo, M1's validation on Olmo and its §9 read, the last verdict before Phase 5.
+- **Question 34's F amendment** once M1's DPO learning rate on Olmo is fixed (B4's α = 1 is now known).
+- **The baselines' test:** about 2 more chunks, each sealed as it ends.
+- **E1 on Olmo:** unsharded chunks until M1's Olmo pipeline is through, then option (C).
+- **E5:** waits for Ritik's development labels.

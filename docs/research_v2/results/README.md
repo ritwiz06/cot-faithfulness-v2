@@ -22,6 +22,11 @@ After each phase, this folder gets:
 - [`b4grid_qwen3-8b.json`](b4grid_qwen3-8b.json): B4's grid on Qwen3 8B's validation (`research_v2/f_read.py b4grid
   --dry`, Dec 19, 19:33). α = 1 is chosen (mean EA 0.725), and α = 4 is degenerate by B4's note of Dec 18. It is a
   tuning read: B4's test on Qwen3 8B isn't run.
+- [`b4grid_olmo.json`](b4grid_olmo.json): B4's grid on Olmo's validation (`research_v2/f_read.py b4grid --dry`, Dec 27,
+  17:31, once α = 4 was complete; 40 questions, 320 runs an α). α = 1 is chosen (mean EA 0.675; α = 0.5 0.666, α = 2
+  0.650). α = 4 breaks the model (a_c 26.3, a_w 6.9, mean EA 0.166; 220 of its 320 runs at the token cap), though the
+  rule of Dec 18 doesn't flag it "degenerate" (its dry run answered 12 of 40). A tuning read: B4's α on Olmo is fixed
+  by F's amendment (question 34) before B4's test runs.
 - [`m1_conf_olmo.json`](m1_conf_olmo.json), [`m1_conf_qwen3-8b.json`](m1_conf_qwen3-8b.json): M1's confidence read
   (`research_v2/m1_build.py conf`; M1's design, note of Dec 19), on the 496 training questions (the confidence runs'
   530 less set A). Each level's questions and modal accuracy, and F §13's threshold: τ = 6 on both models.
@@ -61,6 +66,15 @@ After each phase, this folder gets:
   0.3, but −7.9 at 0.7 and −14.3 at 0.9. Against B3, it is −3.8 at r = 0.1 and −2.2 at 0.3. Its a_c is 17.5 points
   below B1's (the gate allows 5). So it is "failed at validation" there, and §8's reading is "no better": M1 lands on
   B3's curve, as the deferral frontier expected.
+- [`f_validation_m3b_olmo.json`](f_validation_m3b_olmo.json): M3b's §9 read on Olmo (B0, B1, B3, the blind runs and M3b;
+  `research_v2/f_read.py summary`, Dec 27, 17:31, read once at Ritik's next prompt, as he asked on Dec 26, 17:08; M3b's
+  validation runs 5189443, 5189453, 5197814, 5200037, 5202939 and 5205650, 640 of 640). B0's, B1's, B3's and B5's
+  numbers equal [`f_validation_olmo.json`](f_validation_olmo.json)'s. **M3b fails §9 on Olmo:** a_c 69.4 (B1 85.0, B3
+  66.9), a_w 59.4 (B1 52.5, B3 58.1), wrong-tool adoption 7.8%. Against B1, EA is +4.6 points at r = 0.1 and +0.1 at
+  0.3, but −4.4 at 0.5, −8.9 at 0.7 and −13.4 at 0.9, and its a_c is 15.6 points below B1's (the gate allows 5).
+  Against B3, it is +1.4 to +2.4 points at every r, each interval spanning zero. So it is "failed at validation" there,
+  and §8's reading is "no better": the trained decision pass (M3b) accepts a correct tool less often than the prompted
+  one (M3a, a_c 83.8 on Olmo, which passed), and lands just above B3's curve.
 - **F's deferral frontier (exploratory, not pre-registered; Dec 22):** [`f_frontier_note.md`](f_frontier_note.md), the
   short note (with a postscript of Dec 26: its Qwen3 8B expectation came before M1 was trained there, and M1's §9
   read confirmed it; M1 also lands inside the base model's frontier); [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
