@@ -150,6 +150,12 @@ A pasted instruction, taken as Ritik's request:
   sha256 matching). The 652 left: about 3.2-6.3 GPU-hours, about 6 chunks; M1's line about 97-100. Chunk 15
   (5270730, `afterany:5266849,singleton`) chained through `gate.py` at 21:33.
 - **21:32:33: the baselines' test chunk 6 (5260835) started** on sg046 (a wait of 13.2 minutes). 195.22 of 800.
+- **21:34:33: M1's chunk 14 (5266849) started** on sg236 (a wait of 3.7 minutes).
+- **22:07:30: the baselines' test chunk 6 (5260835) ended** (21:32:33-22:07:30, 0.583 GPU-hours): ended by its drain
+  (emptied in 4.7 minutes), 396 saved (B6), 0 lost, 0 errors; 5,342 of 5,760 (418 left). Copied (3 files, sha256
+  matching) and sealed at 22:09:53, 2.4 minutes after it ended; only counts looked at (13 sealed, 0 problems). Chunk 8
+  (5272248, 1:00, `afterany:5270217,singleton`) chained through `gate.py` at 22:10, in case chunk 7 leaves runs.
+  195.80 of 800 (Btest 7.89).
 
 ## 4. Next
 

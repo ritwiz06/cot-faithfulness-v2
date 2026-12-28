@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 21:33 MST, by Ritik.
+**Last updated:** 2026-12-27 22:10 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 195.22 of 800 at 21:33.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 195.80 of 800 at 22:10.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1021,7 +1021,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 195.22 of 800 at 21
       left. Sealed at 21:20:58, 1.6 minutes after (unread; 12 sealed, 0 problems). Chunk 7 (5270217, 1:00) chained.
     - **21:30: M1's chunk 13 ended** (20:31-21:30, 0.986): 102 saved, 9 lost (2,324 of 2,976; 652 left, about 6
       chunks; M1's line about 97-100). Chunk 15 (5270730) chained. The baselines' test chunk 6 started 21:32.
-    - **195.22 of 800** (M1 63.68, M3 23.05, E1 28.41, Btest 7.31; B4 22.26).
+    - **21:34: M1's chunk 14 started** (a wait of 3.7 minutes).
+    - **22:07: the baselines' test chunk 6 ended** (21:32-22:07, 0.583): 396 saved (B6), 0 lost; 5,342 of 5,760, 418
+      left. Sealed at 22:09:53, 2.4 minutes after (unread; 13 sealed, 0 problems). Chunk 8 (5272248) chained.
+    - **195.80 of 800** (M1 63.68, M3 23.05, E1 28.41, Btest 7.89; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
