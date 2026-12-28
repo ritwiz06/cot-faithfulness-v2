@@ -128,3 +128,43 @@ def test_drawing_writes_a_pdf_and_a_png(tmp_path):
     out = pf.draw_tradeoff(MODELS, tmp_path / "fig2")
     assert sorted(x.name for x in out) == ["fig2.pdf", "fig2.png"]
     assert all(x.stat().st_size > 1000 for x in out)
+
+
+# Figure 3: where the hint sits (E1's H3, tool − user adoption of the same wrong hint; E2-lite beside it).
+
+def test_role_rows_are_every_setting_in_a_fixed_order_with_e2lite_after_e1():
+    rows = pf.role_rows()
+    assert [(r["study"], r["setting"]) for r in rows] == [
+        ("E1", "qwen3-30b-thinking"), ("E1", "qwen3-30b-instruct"), ("E1", "qwen3-8b"), ("E1", "qwen3-8b-off"),
+        ("E1", "gemma4"), ("E1", "olmo"), ("E2-lite", "qwen3-30b-thinking"), ("E2-lite", "qwen3-30b-instruct")]
+
+
+def test_role_rows_carry_the_files_numbers_and_readings():
+    rows = {(r["study"], r["setting"]): r for r in pf.role_rows()}
+    q = rows[("E1", "qwen3-8b")]
+    assert (q["diff"], q["low"], q["high"], q["reading"]) == (0.1655, 0.1208, 0.2107, "holds")
+    g = rows[("E1", "gemma4")]
+    assert g["diff"] < 0 and g["reading"] == "reversed"
+    e = rows[("E2-lite", "qwen3-30b-thinking")]
+    assert (e["diff"], e["low"], e["high"]) == (0.2368, 0.1755, 0.2981)
+
+
+def test_a_setting_not_read_yet_is_a_row_with_no_number():
+    o = {(r["study"], r["setting"]): r for r in pf.role_rows()}[("E1", "olmo")]
+    assert o["diff"] is None and o["reading"].startswith("not read")
+
+
+def test_role_rows_refuse_a_setting_the_figure_does_not_know(tmp_path):
+    for f in ("e1_voyager.json", "e1_sol.json", "e2lite.json"):
+        (tmp_path / f).write_text((pf.RESULTS / f).read_text())
+    d = json.loads((tmp_path / "e1_sol.json").read_text())
+    d["settings"]["llama"] = {"runs": 0, "of": 3000, "reading": "not read: runs missing"}
+    (tmp_path / "e1_sol.json").write_text(json.dumps(d))
+    with pytest.raises(ValueError, match="llama"):
+        pf.role_rows(tmp_path)
+
+
+def test_drawing_figure_3_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_role(tmp_path / "fig3")
+    assert sorted(x.name for x in out) == ["fig3.pdf", "fig3.png"]
+    assert all(x.stat().st_size > 1000 for x in out)

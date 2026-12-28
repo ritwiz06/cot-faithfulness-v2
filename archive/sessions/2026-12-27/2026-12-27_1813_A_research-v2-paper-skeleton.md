@@ -214,6 +214,11 @@ A pasted instruction, taken as Ritik's request:
   - Files: [`figures/fig2_tradeoff_validation.pdf`](../../../docs/research_v2/paper/figures/fig2_tradeoff_validation.pdf)
     and `.png`; [FIGURES](../../../docs/research_v2/paper/FIGURES.md)'s Figure 2 entry says what is drawn and what isn't
     yet (the frontier's policies; M1 on Olmo, which appears once its validation file is committed).
+- **03:02-03:06: Figure 3 drawn** (`paper_figs.py --figure 3`; tests first, 5 tests, 5 of 5 mutations caught): E1's
+  H3, tool − user adoption of the same wrong hint, one row per setting with its 95% interval, number and reading;
+  E2-lite's two pooled rows after E1's. Olmo's row reads "not read yet" until E1 on Olmo is read. A setting the figure
+  doesn't name is refused. The numbers drawn match FIGURES.md's table. Two draws byte-identical; v2's suite 753 passed,
+  4 xfailed. Committed as 746b1e3 (Figure 2), then this.
 
 ## 5. Next
 

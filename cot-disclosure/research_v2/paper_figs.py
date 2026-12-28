@@ -7,7 +7,11 @@ region shaded. That region is where a system's point estimates are no more than 
 every r and its a_c no more than 5 points below B1's (research_v2/ea.py's VAL_FLOOR, VAL_ACCEPT). §9 also asks for
 more than 0 at two or more r; the shading leaves that condition out, and the caption says so.
 
+Figure 3: where the hint sits. E1's H3, tool − user adoption of the same wrong hint, per setting (e1_voyager.json,
+e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting not read yet is a row marked pending.
+
   python research_v2/paper_figs.py --out ../docs/research_v2/paper/figures/fig2_tradeoff_validation
+  python research_v2/paper_figs.py --figure 3 --out ../docs/research_v2/paper/figures/fig3_role
 """
 import argparse
 import json
@@ -176,12 +180,111 @@ def draw_tradeoff(models, out_stem, results=RESULTS):
     return [pdf, png]
 
 
+# Figure 3: where the hint sits. E1's H3 (tool − user adoption of the same wrong hint, pooled over style and
+# authority) per setting, with E2-lite's free-form rows after E1's; 95% intervals clustered by question.
+ROLE_ROWS = (("E1", "e1_voyager.json", "qwen3-30b-thinking", "Qwen3 30B Thinking (Voyager)"),
+             ("E1", "e1_voyager.json", "qwen3-30b-instruct", "Qwen3 30B Instruct (Voyager)"),
+             ("E1", "e1_sol.json", "qwen3-8b", "Qwen3 8B, thinking on"),
+             ("E1", "e1_sol.json", "qwen3-8b-off", "Qwen3 8B, thinking off"),
+             ("E1", "e1_sol.json", "gemma4", "Gemma 4 26B-A4B"),
+             ("E1", "e1_sol.json", "olmo", "Olmo 3 7B Think"),
+             ("E2-lite", "e2lite.json", "qwen3-30b-thinking", "Qwen3 30B Thinking"),
+             ("E2-lite", "e2lite.json", "qwen3-30b-instruct", "Qwen3 30B Instruct"))
+ROLE_KEY = {"E1": "H3_role", "E2-lite": "role_tool_minus_user"}
+
+
+def role_rows(results=RESULTS):
+    """[{study, setting, label, diff, low, high, reading, questions}] in ROLE_ROWS' order; diff None for a setting not
+    read yet. A setting in a file that ROLE_ROWS doesn't name is refused, so nothing is dropped unseen."""
+    results = Path(results)
+    files = {f: _read(results / f)["settings"] for f in {r[1] for r in ROLE_ROWS}}
+    known = {(f, s) for _, f, s, _ in ROLE_ROWS}
+    extra = sorted(f"{s} in {f}" for f, ss in files.items() for s in ss if (f, s) not in known)
+    if extra:
+        raise ValueError(f"refused: {extra[0]} isn't a row of Figure 3")
+    out = []
+    for study, f, s, label in ROLE_ROWS:
+        v = files[f][s]
+        h = v.get(ROLE_KEY[study])
+        out.append({"study": study, "setting": s, "label": label,
+                    "diff": h["diff"] if h else None, "low": h["interval"][0] if h else None,
+                    "high": h["interval"][1] if h else None, "reading": h["reading"] if h else v["reading"],
+                    "questions": h["questions"] if h else None})
+    return out
+
+
+def _style(plt):
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.edgecolor": AXIS, "axes.linewidth": 1,
+                         "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2, "text.color": INK})
+
+
+def _save(fig, plt, out_stem):
+    out_stem = Path(out_stem)
+    out_stem.parent.mkdir(parents=True, exist_ok=True)
+    pdf, png = out_stem.with_suffix(".pdf"), out_stem.with_suffix(".png")
+    fig.savefig(pdf, bbox_inches="tight", pad_inches=0.05,
+                metadata={"CreationDate": None, "Producer": None, "Creator": None})
+    fig.savefig(png, dpi=200, bbox_inches="tight", pad_inches=0.05, metadata={"Software": None})
+    plt.close(fig)
+    return [pdf, png]
+
+
+def draw_role(out_stem, results=RESULTS):
+    """Figure 3 to <out_stem>.pdf and .png: one row per setting, the point and its 95% interval, in points; the study
+    (E1, multiple choice; E2-lite, free form) by colour and by its group label; each row's number at the right."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    _style(plt)
+    rows = role_rows(results)
+    colour = {"E1": COLOUR["trained"], "E2-lite": COLOUR["prompted"]}
+    ys, y, prev = [], 0, None
+    for r in rows:
+        y += 1.6 if prev and r["study"] != prev else 1
+        ys.append(y)
+        prev = r["study"]
+    fig, ax = plt.subplots(figsize=(6.4, 0.3 * ys[-1] + 0.9))
+    lo, hi = -40, 55
+    ax.axvline(0, color=INK2, lw=1.5, ls=(0, (6, 4)), zorder=1)
+    for r, y in zip(rows, ys):
+        if r["diff"] is None:
+            text = "not read yet"
+        else:
+            c = colour[r["study"]]
+            ax.plot([100 * r["low"], 100 * r["high"]], [y, y], color=c, lw=2, solid_capstyle="round", zorder=2)
+            ax.scatter(100 * r["diff"], y, s=42, color=c, edgecolors="white", linewidths=1, zorder=3)
+            text = (f"{100 * r['diff']:+.1f} ({100 * r['low']:+.1f} to {100 * r['high']:+.1f}), "
+                    f"{r['reading']}").replace("-", "\u2212")
+        ax.text(hi + 2, y, text, va="center", ha="left", fontsize=7.5, color=INK if r["diff"] is not None else INK2)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r["label"] for r in rows], color=INK)
+    ax.set_ylim(ys[-1] + 0.8, 0.2)
+    ax.set_xlim(lo, hi)
+    ax.set_xlabel("tool − user adoption of the same wrong hint (points; 95% interval clustered by question)")
+    ax.grid(axis="x", color=GRID, lw=1)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    handles = [Line2D([], [], color=colour["E1"], lw=2, marker="o", markeredgecolor="white",
+                      label="E1: multiple choice, pooled over style and authority"),
+               Line2D([], [], color=colour["E2-lite"], lw=2, marker="o", markeredgecolor="white",
+                      label="E2-lite: free form (GSM8K, NQ-open, HotpotQA)")]
+    fig.legend(handles=handles, loc="lower left", ncol=1, frameon=False, fontsize=7.5, labelcolor=INK2,
+               bbox_to_anchor=(0.0, -0.12))
+    fig.tight_layout()
+    return _save(fig, plt, out_stem)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--figure", choices=("2", "3"), default="2")
     ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
-    ap.add_argument("--models", default="qwen3-8b,olmo")
+    ap.add_argument("--models", default="qwen3-8b,olmo", help="Figure 2's panels")
     a = ap.parse_args(argv)
-    for f in draw_tradeoff(a.models.split(","), a.out):
+    for f in draw_tradeoff(a.models.split(","), a.out) if a.figure == "2" else draw_role(a.out):
         print(f)
 
 

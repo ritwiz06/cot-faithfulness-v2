@@ -1,8 +1,8 @@
 # Figures and tables
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
-says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels
-(Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
+says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels and
+Figure 3 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -79,6 +79,12 @@ Each script reads only committed result files, never the sealed test runs before
   - by dataset, GSM8K on Thinking shows no difference (−2.5, −13.5 to +8.4).
   - **Compare it with E1's matching cell** (the plain hint, no authority): 17 points on Thinking and 50 on Instruct.
     That is E2's amendment 6, not E1's pooled H3 above.
+- **Drawn (Dec 28):** [`figures/fig3_role.pdf`](figures/fig3_role.pdf) (and `.png`), by `paper_figs.py --figure 3` (tests
+  first, 5 tests, 5 of 5 mutations caught). One row per setting in a fixed order, E1's then E2-lite's pooled rows, each
+  with its number and reading at the right.
+  - A setting in a file that the figure doesn't name is refused, so nothing is dropped unseen.
+  - Olmo's row reads "not read yet" until `e1_sol.json` has it; a redraw then fills it.
+  - E2-lite's by-dataset rows (GSM8K shows no difference on Thinking) aren't drawn; they stay in the text and the table.
 
 ## Figure 4: the channel split (F §10; descriptive, no verdict)
 

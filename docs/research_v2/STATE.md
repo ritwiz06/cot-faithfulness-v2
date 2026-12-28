@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 03:02 MST, by Ritik.
+**Last updated:** 2026-12-28 03:06 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1047,6 +1047,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23
       first): the trade-off plane on both models, every system with a validation point placed, the B1-B3 line, and §9's
       point region shaded and tested against `f_frontier.gate`. On validation only M3a on Olmo sits inside it. Committed
       result files only; no test output read.
+    - **Figure 3 drawn** (`paper_figs.py --figure 3`, tests first): tool − user adoption per setting with its interval,
+      E1's six rows (Olmo "not read yet") and E2-lite's two.
     - **200.35 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
