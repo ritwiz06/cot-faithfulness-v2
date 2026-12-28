@@ -285,11 +285,17 @@ A pasted instruction, taken as Ritik's request:
   - **not yet the paper's wording:** the headings name people and STATE's questions. The paper's appendix needs wording
     for outside readers, anonymized for a double-blind venue (noted in FIGURES).
   - v2's suite: 794 passed, 4 xfailed.
+- **05:31: Table 1, the systems, written by hand** ([`tables/table1_systems.md`](../../docs/research_v2/paper/tables/table1_systems.md)),
+  from F §2, §3, §11, §12 and amendments 2, 3 and 7: what each system does, its signal, whether the model's weights
+  are trained (B2, B3, M1, M2, M3b; B4's direction and M4's probe are fitted, the model unchanged), its role in F
+  (§8's references, H1-H4) and where it runs. Not generated: it holds no result. Checked against the result files: B2
+  and B6 have no validation runs (B6's block is empty in both validation files), so both rows say "on the test only";
+  B4's grid ran on both models.
 
 ## 5. Next
 
-- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 1, 4 and 5 (Tables 2
-  and 3 and the appendix's amendments table built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
+- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 4 and 5 once the test
+  and E5 are read (Tables 1-3 and the appendix's amendments table built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.

@@ -3,7 +3,7 @@
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
 Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
-**Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)); Tables 1, 4 and 5 are still to build.
+**Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)), and Table 1 by hand; Tables 4 and 5 wait for the test and E5.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -184,6 +184,12 @@ Each script reads only committed result files, never the sealed test runs before
 ## Tables
 
 - **Table 1, the systems:** each one's signal, whether it is trained, and its pre-registered role (F §3).
+  - **Written by hand (Dec 28):** [`tables/table1_systems.md`](tables/table1_systems.md), from F §2, §3, §11, §12 and
+    amendments 2, 3 and 7; not generated, since it holds no result.
+    - "Trained" means the model's weights change: B2, B3, M1, M2 and M3b. B4's direction and M4's probe are fitted, but
+      the model is unchanged. This matches the exploratory note's trained fixes (B3, M1, M3b), the ones with validation
+      points.
+    - B2 and B6 have no validation runs (§11: "B0–B6 on validation where needed"); they run on the test only.
 - **Table 2, the validation verdicts:** each method on each model, with its §8 reading, §9 pass or fail and the reasons
   (f_validation JSONs, `methods.<M>`); M1 on Olmo {{PENDING}}.
   - **Built (Dec 28):** [`tables/table2_validation.md`](tables/table2_validation.md), by

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 05:29 MST, by Ritik.
+**Last updated:** 2026-12-28 05:31 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1075,6 +1075,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 202.11 of 800 at De
       amendments (F 9, E1 7, E2 6, E5 4) from their headings in prereg/, numbering and date order checked. Its wording
       names people and STATE's questions: the paper's appendix needs outside-reader wording, anonymized for a
       double-blind venue.
+    - **05:31: Table 1, the systems, written by hand** from F §2, §3, §11, §12 and amendments 2, 3 and 7: each system's
+      signal, whether its weights are trained, its role in F and where it runs. Tables 4 and 5 wait for the test and E5.
     - **202.11 of 800** (M1 66.64, M3 23.05, E1 30.29, Btest 9.35; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
