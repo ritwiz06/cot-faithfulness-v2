@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 03:46 MST, by Ritik.
+**Last updated:** 2026-12-28 05:25 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1062,6 +1062,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 202.11 of 800 at De
       (about 4.5 GPU-hours). Chunk 3 (5304532) chained.
     - **03:43: M1's chunk 16 ended** (02:44-03:43, 0.987): 100 saved, 12 lost (2,620 of 2,976; 356 left, about 4 chunks;
       M1's line about 99-100). Chunk 18 (5304527) chained.
+    - **05:12: M1's chunk 17 and B3's test chunk 2 on Qwen3 8B started** (waits of 88.9 and 90.8 minutes); M1's chunk 19
+      (5313813) and B3's chunk 4 (5313822) chained at 05:14, so each line has two chunks queued behind the running one.
+      8 places submitted (2 running).
+    - **05:15-05:24: Tables 2 and 3 built** ([`paper/tables/`](paper/tables/), by `research_v2/paper_tables.py`, tests
+      first for Table 3): Table 2 the methods' validation verdicts, Table 3 E1's H1-H4 per setting, each from committed
+      result files, with every recorded reading and verdict recomputed from its own numbers. Their numbers agree with
+      §4's and §5's hand-typed ones. A flaw in the mutation checks found and fixed: Python's cached bytecode can hide a
+      same-length edit written within a second of the last. Every figure's mutation count rechecked with the cache off,
+      and every count reported tonight holds.
     - **202.11 of 800** (M1 66.64, M3 23.05, E1 30.29, Btest 9.35; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

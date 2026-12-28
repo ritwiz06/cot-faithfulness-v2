@@ -3,6 +3,7 @@
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
 Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
+**Built so far:** Tables 2 and 3 (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)); Tables 1, 4 and 5 and the appendix table are still to build.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -185,7 +186,20 @@ Each script reads only committed result files, never the sealed test runs before
 - **Table 1, the systems:** each one's signal, whether it is trained, and its pre-registered role (F §3).
 - **Table 2, the validation verdicts:** each method on each model, with its §8 reading, §9 pass or fail and the reasons
   (f_validation JSONs, `methods.<M>`); M1 on Olmo {{PENDING}}.
+  - **Built (Dec 28):** [`tables/table2_validation.md`](tables/table2_validation.md), by
+    `paper_tables.py --table 2` (11 tests; 10 of 10 mutations caught).
+    - Each row gives the worst point difference against B1 and B3 and its r, the r ahead of each, a_c's gap to B1's,
+      the reading, the verdict and its reasons. M2, M3b on Qwen3 8B and M3c name the amendment that cut them.
+    - The recorded reading and verdict are recomputed from the stored differences (`ea.py`), and a file that disagrees
+      with its own numbers is refused.
+    - Its numbers agree with §5's hand-typed verdicts and with the cost table above.
 - **Table 3, E1's H1-H4 per setting** (e1_voyager.json, e1_sol.json; Olmo {{PENDING}}).
+  - **Built (Dec 28):** [`tables/table3_e1.md`](tables/table3_e1.md), by `paper_tables.py --table 3` (10 tests; 9 of 9
+    mutations caught).
+    - Each contrast's difference, 95% interval and reading, with a last row counting the settings each holds in.
+    - Every reading is recomputed from its interval by E1's rules (`e1_report.py`), and a mismatch is refused.
+    - H3 holds in 4 of the 5 settings read (Gemma 4 reversed); H2 is reversed in all 5; H4 is reversed in 4 (role moves
+      adoption more than style) and "holds, larger" on Gemma 4.
 - **Table 4, the test:** H1's reading per surviving method and model, H2's replication, H3's average
   {{TEST: every cell}}.
 - **Table 5, E5's agreement:** each judge against Ritik, judge against judge, and the keywords against Ritik, on the four

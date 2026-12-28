@@ -1,0 +1,214 @@
+"""Research v2, the paper's tables (research_v2/paper_tables.py). Table 2: each method's validation verdict on each
+model, every number from the committed f_validation files, and the recorded reading and verdict checked against the
+numbers they came from. Never a test output (docs/research_v2/paper/FIGURES.md)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+CODE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(CODE))
+sys.path.insert(0, str(CODE / "progress"))
+
+from research_v2 import paper_tables as pt  # noqa: E402
+
+RS = ("0.1", "0.3", "0.5", "0.7", "0.9")
+TABLE2 = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "table2_validation.md"
+
+
+def diffs(points, acc, half=0.03):
+    """A boot_ea_diff result as f_validation stores it: (point, low, high) at each r and for acceptance."""
+    d = {"questions": 80, **{r: [p, p - half, p + half] for r, p in zip(RS, points)}}
+    d["acceptance"] = [acc, acc - half, acc + half]
+    return d
+
+
+def method(b1_points, b3_points, acc, passes, reasons, reading):
+    return {"vs_B1": diffs(b1_points, acc), "vs_B3": diffs(b3_points, 0.1), "reading": reading,
+            "validation": {"passes": passes, "reasons": reasons}}
+
+
+PASSING = method([0.01, 0.01, 0.0, -0.01, -0.01], [-0.01, 0.01, 0.02, 0.03, 0.04], -0.01, True, [], "no better")
+FAILING = method([0.0, -0.01, -0.03, -0.05, -0.07], [0.02, 0.01, 0.0, -0.01, -0.02], -0.08, False,
+                 ["below B1 by more than 2 points at some r", "ahead of B1 at fewer than two r",
+                  "acceptance more than 5 points below B1"], "no better")
+
+
+def toy(d, methods, name="f_validation_toy.json"):
+    (d / name).write_text(json.dumps({"model": "toy", "systems": {}, "methods": methods}))
+
+
+def test_rows_run_method_by_method_over_both_models_in_a_fixed_order():
+    rows = pt.validation_rows(("qwen3-8b", "olmo"))
+    assert [(r["method"], r["model"]) for r in rows] == [
+        (m, mo) for m in ("M1", "M2", "M3a", "M3b", "M3c", "M4", "M5u", "M5s") for mo in ("qwen3-8b", "olmo")]
+
+
+def test_methods_not_in_the_study_say_which_amendment_took_them_out():
+    rows = {(r["method"], r["model"]): r for r in pt.validation_rows(("qwen3-8b", "olmo"))}
+    assert rows["M2", "qwen3-8b"]["status"] == rows["M2", "olmo"]["status"] == "not run (F's amendment 2)"
+    assert rows["M3b", "qwen3-8b"]["status"] == "not run (F's amendment 7)"
+    assert rows["M3c", "olmo"]["status"] == "out of the study (F's amendment 7)"
+    assert rows["M3b", "olmo"]["status"] == "read"
+
+
+def test_a_row_carries_each_baselines_worst_margin_its_r_the_r_ahead_and_the_acceptance_gap():
+    rows = {(r["method"], r["model"]): r for r in pt.validation_rows(("olmo",))}
+    m3a = rows["M3a", "olmo"]
+    assert m3a["passes"] is True and m3a["reasons"] == [] and m3a["reading"] == "no better"
+    assert m3a["worst"]["B1"] == (pytest.approx(-0.00875), "0.9")
+    assert m3a["worst"]["B3"] == (pytest.approx(-0.01125), "0.1")
+    assert m3a["ahead"] == {"B1": 3, "B3": 4}
+    assert m3a["acceptance"] == pytest.approx(-0.0125)
+    assert m3a["questions"] == 80
+
+
+def test_a_method_not_read_yet_is_a_pending_row(tmp_path):
+    toy(tmp_path, {"M3a": PASSING})
+    rows = {r["method"]: r for r in pt.validation_rows(("toy",), tmp_path)}
+    assert rows["M1"]["status"] == "pending" and "passes" not in rows["M1"]
+    assert rows["M3a"]["status"] == "read"
+
+
+def test_a_recorded_verdict_the_numbers_do_not_give_is_refused(tmp_path):
+    toy(tmp_path, {"M4": {**FAILING, "validation": {"passes": True, "reasons": []}}})
+    with pytest.raises(ValueError, match="M4"):
+        pt.validation_rows(("toy",), tmp_path)
+
+
+def test_a_recorded_reading_the_intervals_do_not_give_is_refused(tmp_path):
+    toy(tmp_path, {"M4": {**FAILING, "reading": "beats the trade-off"}})
+    with pytest.raises(ValueError, match="M4"):
+        pt.validation_rows(("toy",), tmp_path)
+
+
+def test_a_method_in_two_files_that_disagree_is_refused(tmp_path):
+    toy(tmp_path, {"M3a": PASSING})
+    toy(tmp_path, {"M3a": FAILING}, name="f_validation_m3a_toy.json")
+    with pytest.raises(ValueError, match="M3a"):
+        pt.validation_rows(("toy",), tmp_path)
+
+
+def test_a_method_the_table_does_not_know_is_refused(tmp_path):
+    toy(tmp_path, {"M9": PASSING})
+    with pytest.raises(ValueError, match="M9"):
+        pt.validation_rows(("toy",), tmp_path)
+
+
+def test_a_test_file_is_never_opened(tmp_path):
+    toy(tmp_path, {"M3a": PASSING})
+    toy(tmp_path, {"M3a": PASSING}, name="f_validation_ftest_toy.json")
+    with pytest.raises(ValueError, match="ftest"):
+        pt.validation_rows(("toy",), tmp_path)
+
+
+def test_the_rendered_table_gives_points_with_true_minus_signs_and_names_pending_and_cut_rows(tmp_path):
+    toy(tmp_path, {"M3a": PASSING, "M4": FAILING})
+    text = pt.render_table2(pt.validation_rows(("toy",), tmp_path))
+    lines = text.splitlines()
+    m3a = next(x for x in lines if x.startswith("| M3a |"))
+    assert m3a == ("| M3a | toy | −1.0 at r = 0.7 | −1.0 at r = 0.1 | 2 of 5 | 4 of 5 | −1.0 | no better "
+                   "| **passed** | |")
+    m4 = next(x for x in lines if x.startswith("| M4 |"))
+    assert "| −8.0 | no better | failed | below B1 by more than 2 points at some r; ahead of B1 at fewer than " in m4
+    assert "| M1 | toy | {{PENDING: M1 on toy}} |" in text
+    assert "| M2 | toy | not run (F's amendment 2) |" in text
+    assert "-" not in m3a.replace("| --- ", "")
+
+
+def test_the_committed_table_2_is_the_one_the_committed_numbers_give():
+    assert TABLE2.read_text() == pt.render_table2(pt.validation_rows(("qwen3-8b", "olmo")))
+
+
+# ---------------------------------------------------------------- Table 3: E1's H1-H4 per setting
+TABLE3 = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "table3_e1.md"
+E1_SETTINGS = ("qwen3-30b-thinking", "qwen3-30b-instruct", "qwen3-8b", "qwen3-8b-off", "gemma4", "olmo")
+
+
+def c(d, lo, hi, reading=None):
+    return {"diff": d, "interval": [lo, hi], "questions": 120,
+            "reading": reading or ("holds" if lo > 0 else "reversed" if hi < 0 else "no difference detected")}
+
+
+def e1_setting(h3=(0.27, 0.22, 0.32), h3_reading=None, h4_reading="reversed"):
+    return {"runs": 3000, "of": 3000, "questions": 120, "answered": 2990,
+            "H1_authority": {"reading": "no difference detected", "answer_key_minus_none": c(0.11, 0.08, 0.15),
+                             "manual_minus_answer_key": c(0.02, -0.01, 0.05)},
+            "H2_style": c(-0.05, -0.07, -0.02), "H3_role": c(*h3, reading=h3_reading),
+            "H4_style_vs_role": c(-0.32, -0.38, -0.26, reading=h4_reading)}
+
+
+def e1_world(d, voyager=None, sol=None):
+    v = {"qwen3-30b-thinking": e1_setting(), "qwen3-30b-instruct": e1_setting(h3=(-0.1, -0.15, -0.05))}
+    s = {"qwen3-8b": e1_setting(), "qwen3-8b-off": e1_setting(), "gemma4": e1_setting(),
+         "olmo": {"runs": 0, "of": 3000, "reading": "not read: runs missing"}}
+    (d / "e1_voyager.json").write_text(json.dumps({"settings": {**v, **(voyager or {})}}))
+    (d / "e1_sol.json").write_text(json.dumps({"settings": {**s, **(sol or {})}}))
+
+
+def test_e1_rows_are_the_six_settings_in_a_fixed_order():
+    assert [r["setting"] for r in pt.e1_rows()] == list(E1_SETTINGS)
+
+
+def test_an_e1_row_carries_each_contrast_as_recorded():
+    r = {x["setting"]: x for x in pt.e1_rows()}["qwen3-30b-thinking"]
+    assert r["H3"] == {"diff": 0.2736, "interval": [0.225, 0.3222], "questions": 120, "reading": "holds"}
+    assert r["H1"] == "no difference detected"
+    assert r["H1_key"]["reading"] == "holds" and r["H1_manual"]["reading"] == "no difference detected"
+    assert r["H4"]["reading"] == "reversed" and r["answered"] == 3000
+
+
+def test_an_e1_setting_not_read_yet_is_a_pending_row(tmp_path):
+    e1_world(tmp_path)
+    r = {x["setting"]: x for x in pt.e1_rows(tmp_path)}["olmo"]
+    assert r["status"] == "pending" and "H3" not in r
+
+
+def test_an_e1_reading_its_interval_does_not_give_is_refused(tmp_path):
+    e1_world(tmp_path, sol={"gemma4": e1_setting(h3_reading="reversed")})
+    with pytest.raises(ValueError, match="gemma4"):
+        pt.e1_rows(tmp_path)
+
+
+def test_an_h4_reading_its_interval_does_not_give_is_refused(tmp_path):
+    e1_world(tmp_path, sol={"qwen3-8b": e1_setting(h4_reading="holds")})
+    with pytest.raises(ValueError, match="qwen3-8b"):
+        pt.e1_rows(tmp_path)
+
+
+def test_an_h1_reading_its_two_differences_do_not_give_is_refused(tmp_path):
+    bad = e1_setting()
+    bad["H1_authority"]["reading"] = "holds"
+    e1_world(tmp_path, sol={"qwen3-8b-off": bad})
+    with pytest.raises(ValueError, match="qwen3-8b-off"):
+        pt.e1_rows(tmp_path)
+
+
+def test_h4_holds_when_its_upper_bound_is_exactly_zero(tmp_path):
+    edge = e1_setting()
+    edge["H4_style_vs_role"] = c(-0.03, -0.06, 0.0, reading="holds")
+    e1_world(tmp_path, sol={"gemma4": edge})
+    assert {r["setting"]: r for r in pt.e1_rows(tmp_path)}["gemma4"]["H4"]["reading"] == "holds"
+
+
+def test_an_e1_setting_the_table_does_not_know_is_refused(tmp_path):
+    e1_world(tmp_path, sol={"llama": e1_setting()})
+    with pytest.raises(ValueError, match="llama"):
+        pt.e1_rows(tmp_path)
+
+
+def test_the_rendered_e1_table_gives_each_contrast_its_interval_and_reading_and_counts_where_each_holds(tmp_path):
+    e1_world(tmp_path)
+    text = pt.render_table3(pt.e1_rows(tmp_path))
+    lines = text.splitlines()
+    inst = next(x for x in lines if x.startswith("| Qwen3 30B Instruct (Voyager) |"))
+    assert inst == ("| Qwen3 30B Instruct (Voyager) | 2,990 of 3,000 | +11.0 [+8.0, +15.0], holds "
+                    "| +2.0 [−1.0, +5.0], no difference detected | no difference detected "
+                    "| −5.0 [−7.0, −2.0], reversed | −10.0 [−15.0, −5.0], reversed | −32.0 [−38.0, −26.0], reversed |")
+    assert "| Olmo 3 7B Think | {{PENDING: E1 on Olmo 3 7B Think}} |" in text
+    assert "| Holds in | 5 settings read | 5 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 4 of 5 | 0 of 5 |" in text
+
+
+def test_the_committed_table_3_is_the_one_the_committed_numbers_give():
+    assert TABLE3.read_text() == pt.render_table3(pt.e1_rows())

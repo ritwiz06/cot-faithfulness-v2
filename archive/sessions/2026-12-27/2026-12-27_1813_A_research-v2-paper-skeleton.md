@@ -249,11 +249,36 @@ A pasted instruction, taken as Ritik's request:
   the cap). Copied (3 files, sha256 matching). The 356 left: about 1.9-3.5 GPU-hours, about 4 chunks; M1's
   line about 99-100. Chunk 18 (5304527, `afterany:5279935,singleton`) chained through `gate.py` at 03:44.
 - 202.11 of 800 (M1 66.64, Btest 9.35).
+- **05:12:06: M1's chunk 17 (5279935, sg019) and B3's test chunk 2 on Qwen3 8B (5280519, sg012) started**, waits of
+  88.9 and 90.8 minutes from their dependencies met. At 05:14 M1's chunk 19 (5313813, `afterany:5304527,singleton`)
+  and B3's chunk 4 (5313822, `afterany:5304532,singleton`) chained through `gate.py`, so each line keeps two chunks
+  queued behind the running one: 8 places submitted, 2 running.
+- **05:15-05:24: Tables 2 and 3 built** (`research_v2/paper_tables.py`, [`paper/tables/`](../../../docs/research_v2/paper/tables/);
+  21 tests):
+  - **Table 2, the methods' validation verdicts:** per method and model, the worst point EA difference against B1 and
+    B3 and its r, the r ahead of each, a_c's gap to B1's, the §8 reading, §9's verdict and its reasons; M2, M3b on Qwen3
+    8B and M3c name the amendment that cut them, and M1 on Olmo is pending. The recorded reading and verdict are
+    recomputed from the stored differences (`ea.py`) and a file that disagrees with its own numbers is refused (11
+    tests, 10 of 10 mutations caught). **Its numbers agree with §5's hand-typed table and FIGURES' cost table.**
+  - **Table 3, E1's H1-H4 per setting:** each contrast's difference, interval and reading, and a row counting where each
+    holds; every reading recomputed from its interval by E1's rules (`e1_report.py`), a mismatch refused (10 tests,
+    tests first, 9 of 9 mutations caught). H3 holds in 4 of the 5 settings read (Gemma 4 reversed); H2 is reversed in
+    all 5; H4 reversed in 4 and "holds, larger" on Gemma 4. Its H3 numbers agree with §4's.
+  - **Table 2's tests were written before its code but not run red first** (the module didn't exist yet); its mutation
+    check stands in for that. Two of Table 3's mutations first went uncaught, so two tests were added (H1's combined
+    reading, and H4 at an upper bound of exactly 0).
+  - **A flaw in the mutation checks, found and fixed:** Python's cached bytecode (`__pycache__`) is keyed on the
+    source's modification second and size, so a mutation the same length as the one before it, written within the same
+    second, ran the previous mutation's code. One mutation of Table 3 read "caught" that way and was really missed.
+    The checks now delete the cache and write none (`-B`, `PYTHONDONTWRITEBYTECODE`). **Every figure's mutations rerun
+    so (Figures 1-5): every count reported tonight holds** (Figure 2 8 of 9 with its known equivalent miss; Figures 3, 4,
+    5 and 1 5 of 5, 5 of 5, 4 of 4 and 5 of 5).
+  - v2's suite: 786 passed, 4 xfailed.
 
 ## 5. Next
 
-- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28), reading only committed result
-  files; prose once M1 on Olmo is read; the test
+- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 1, 4 and 5 and the
+  appendix table (Tables 2 and 3 built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.

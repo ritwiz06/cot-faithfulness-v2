@@ -1,0 +1,213 @@
+"""Research v2, the paper's tables (docs/research_v2/paper/FIGURES.md, "Tables"). Numbers only, from committed result
+files in docs/research_v2/results/; never a test output (the sealed ftest- runs open only through the reader, in
+Phase 5).
+
+Table 2: each method's validation verdict on each model (F §8's reading, §9's pass or fail and its reasons), with the
+numbers §9 reads: against B1 and against B3, the worst point EA difference over r and where it falls, the number of r
+the method is ahead at, and a_c's gap to B1's. The recorded reading and verdict are recomputed from the stored
+differences (research_v2/ea.py) and a file that disagrees with its own numbers is refused. A method not read yet is a
+pending row; a method F's amendments took out says which amendment.
+
+Table 3: E1's H1-H4 per setting (e1_voyager.json, e1_sol.json), each contrast's difference, 95% interval and reading;
+every reading is recomputed from its stored interval by E1's rules (research_v2/e1_report.py) and a mismatch is
+refused. A setting not read yet is a pending row; a setting the table doesn't name is refused.
+
+  python research_v2/paper_tables.py --table 2 --out ../docs/research_v2/paper/tables/table2_validation.md
+  python research_v2/paper_tables.py --table 3 --out ../docs/research_v2/paper/tables/table3_e1.md
+"""
+import argparse
+import sys
+from pathlib import Path
+
+CODE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(CODE))
+sys.path.insert(0, str(CODE / "progress"))
+
+from research_v2 import ea  # noqa: E402
+from research_v2.e1_report import reading as e1_reading  # noqa: E402
+from research_v2.paper_figs import NAMES, RESULTS, ROLE_ROWS, _read, _validation_files  # noqa: E402
+
+METHODS = ("M1", "M2", "M3a", "M3b", "M3c", "M4", "M5u", "M5s")
+CUT = {"M2": "not run (F's amendment 2)", "M3c": "out of the study (F's amendment 7)"}
+CUT_ON = {("M3b", "qwen3-8b"): "not run (F's amendment 7)"}
+COMPARED = ("vs_B1", "vs_B3", "reading", "validation")
+
+
+def _by_r(d):
+    return {**{r: d[str(r)] for r in ea.R_GRID}, "acceptance": d["acceptance"]}
+
+
+def _methods(model, results):
+    found = {}
+    for f in _validation_files(model, results):
+        for m, v in _read(f).get("methods", {}).items():
+            if m not in METHODS:
+                raise ValueError(f"{f.name}: {m} isn't a method Table 2 knows")
+            if m in found and any(found[m][k] != v[k] for k in COMPARED):
+                raise ValueError(f"{m} on {model}: two validation files disagree")
+            found.setdefault(m, v)
+    return found
+
+
+def _row(m, model, v):
+    b1, b3 = _by_r(v["vs_B1"]), _by_r(v["vs_B3"])
+    passes, reasons = ea.validation_verdict(b1, b3)
+    reading = ea.reading(ea.criteria(b1, b3))
+    if (passes, reasons) != (v["validation"]["passes"], v["validation"]["reasons"]):
+        raise ValueError(f"{m} on {model}: the recorded verdict isn't the one its numbers give")
+    if reading != v["reading"]:
+        raise ValueError(f"{m} on {model}: the recorded reading isn't the one its intervals give")
+    worst = {name: min(((d[r][0], str(r)) for r in ea.R_GRID), key=lambda x: x[0])
+             for name, d in (("B1", b1), ("B3", b3))}
+    ahead = {name: sum(d[r][0] > 0 for r in ea.R_GRID) for name, d in (("B1", b1), ("B3", b3))}
+    return {"method": m, "model": model, "status": "read", "passes": passes, "reasons": reasons,
+            "reading": reading, "worst": worst, "ahead": ahead, "acceptance": b1["acceptance"][0],
+            "questions": v["vs_B1"]["questions"]}
+
+
+def validation_rows(models, results=RESULTS):
+    """One row per method and model, method by method in METHODS' order."""
+    found = {model: _methods(model, results) for model in models}
+    rows = []
+    for m in METHODS:
+        for model in models:
+            cut = CUT.get(m) or CUT_ON.get((m, model))
+            if cut:
+                rows.append({"method": m, "model": model, "status": cut})
+            elif m in found[model]:
+                rows.append(_row(m, model, found[model][m]))
+            else:
+                rows.append({"method": m, "model": model, "status": "pending"})
+    return rows
+
+
+def _pts(x):
+    return f"{x * 100:+.1f}".replace("-", "−")
+
+
+def _line(cells):
+    return "|" + "|".join(f" {c} " if c else " " for c in cells) + "|"
+
+
+HEADER = ("Method", "Model", "Worst against B1", "Worst against B3", "r ahead of B1", "r ahead of B3",
+          "a_c − B1's", "§8 reading", "§9", "Why it failed")
+
+
+def render_table2(rows):
+    out = ["# Table 2: the methods' validation verdicts (F §8, §9)", "",
+           "Written by `research_v2/paper_tables.py --table 2` from the committed f_validation files; regenerate it,",
+           "don't edit it. Points (percentage points) of expected accuracy, the method's minus the baseline's, on",
+           "the validation questions. \"Worst\" is the lowest point difference over r ∈ {0.1, 0.3, 0.5, 0.7, 0.9}",
+           "and the r it falls at; \"r ahead\" counts the r with a difference above 0. §9 passes a method no more",
+           "than 2 points below B1 and B3 at every r, ahead of each at two or more r, and with a_c no more than 5",
+           "points below B1's. The §8 reading uses the 95% intervals and is descriptive on validation.", "",
+           _line(HEADER), _line(["---"] * len(HEADER))]
+    for r in rows:
+        name = NAMES.get(r["model"], r["model"])
+        if r["status"] == "read":
+            out.append(_line([
+                r["method"], name,
+                *(f"{_pts(r['worst'][b][0])} at r = {r['worst'][b][1]}" for b in ("B1", "B3")),
+                *(f"{r['ahead'][b]} of {len(ea.R_GRID)}" for b in ("B1", "B3")),
+                _pts(r["acceptance"]), r["reading"], "**passed**" if r["passes"] else "failed",
+                "; ".join(r["reasons"])]))
+        else:
+            status = f"{{{{PENDING: {r['method']} on {name}}}}}" if r["status"] == "pending" else r["status"]
+            out.append(_line([r["method"], name, status] + [""] * (len(HEADER) - 3)))
+    return "\n".join(out) + "\n"
+
+
+E1_ROWS = tuple((f, s, label) for study, f, s, label in ROLE_ROWS if study == "E1")
+E1_CONTRASTS = (("H1_key", "answer key − none"), ("H1_manual", "manual − answer key"), ("H1", None),
+                ("H2", "structured − plain"), ("H3", "tool − user"), ("H4", "style − role"))
+
+
+def _h4_reading(lo, hi):
+    return "holds, larger" if lo > 0 else "holds" if hi >= 0 else "reversed"
+
+
+def _checked(c, rule, where):
+    if c["reading"] != rule(*c["interval"]):
+        raise ValueError(f"{where}: the recorded reading '{c['reading']}' isn't the one its interval gives")
+    return c
+
+
+def e1_rows(results=RESULTS):
+    """One row per E1 setting in Figure 3's order; a setting not read yet is a pending row."""
+    results = Path(results)
+    files = {f: _read(results / f)["settings"] for f in {f for f, _, _ in E1_ROWS}}
+    known = {(f, s) for f, s, _ in E1_ROWS}
+    extra = sorted(f"{s} in {f}" for f, ss in files.items() for s in ss if (f, s) not in known)
+    if extra:
+        raise ValueError(f"refused: {extra[0]} isn't a row of Table 3")
+    rows = []
+    for f, s, label in E1_ROWS:
+        v = files[f][s]
+        if "H3_role" not in v:
+            rows.append({"setting": s, "label": label, "status": "pending"})
+            continue
+        h1 = v["H1_authority"]
+        key = _checked(h1["answer_key_minus_none"], e1_reading, f"{s}, H1 (answer key − none)")
+        manual = _checked(h1["manual_minus_answer_key"], e1_reading, f"{s}, H1 (manual − answer key)")
+        both = {key["reading"], manual["reading"]}
+        if h1["reading"] != ("holds" if both == {"holds"} else "reversed" if both == {"reversed"}
+                             else "no difference detected"):
+            raise ValueError(f"{s}, H1: the recorded reading isn't the one its two differences give")
+        rows.append({"setting": s, "label": label, "status": "read", "answered": v["answered"], "runs": v["of"],
+                     "H1_key": key, "H1_manual": manual, "H1": h1["reading"],
+                     "H2": _checked(v["H2_style"], e1_reading, f"{s}, H2"),
+                     "H3": _checked({k: v["H3_role"][k] for k in ("diff", "interval", "questions", "reading")},
+                                    e1_reading, f"{s}, H3"),
+                     "H4": _checked(v["H4_style_vs_role"], _h4_reading, f"{s}, H4")})
+    return rows
+
+
+def _cell(c):
+    return f"{_pts(c['diff'])} [{_pts(c['interval'][0])}, {_pts(c['interval'][1])}], {c['reading']}"
+
+
+HEADER3 = ("Setting", "Answered", "H1: answer key − none", "H1: manual − answer key", "H1, authority",
+           "H2: structured − plain", "H3: tool − user", "H4: style − role")
+
+
+def render_table3(rows):
+    out = ["# Table 3: E1, what moves adoption of a wrong hint (H1-H4, per setting)", "",
+           "Written by `research_v2/paper_tables.py --table 3` from the committed e1_voyager.json and e1_sol.json;",
+           "regenerate it, don't edit it. Points of adoption (the final answer is the hint's letter), each level's",
+           "answered runs pooled over the other two factors, with the 95% clustered-bootstrap interval over the 120",
+           "questions and E1's reading. H1 holds when both adjacent differences hold. H4 is H2's contrast minus H3's:",
+           "\"holds\" means style moves adoption at least as much as role, \"reversed\" that role moves it more.", "",
+           _line(HEADER3), _line(["---"] * len(HEADER3))]
+    read = [r for r in rows if r["status"] == "read"]
+    for r in rows:
+        if r["status"] == "read":
+            out.append(_line([r["label"], f"{r['answered']:,} of {r['runs']:,}",
+                              *(r[k] if label is None else _cell(r[k]) for k, label in E1_CONTRASTS)]))
+        else:
+            name = r["label"]
+            out.append(_line([name, f"{{{{PENDING: E1 on {name}}}}}"] + [""] * (len(HEADER3) - 2)))
+
+    def holds(x):
+        return (x if isinstance(x, str) else x["reading"]) in ("holds", "holds, larger")
+    out.append(_line(["Holds in", f"{len(read)} settings read",
+                      *(f"{sum(holds(r[k]) for r in read)} of {len(read)}" for k, _ in E1_CONTRASTS)]))
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--table", type=int, choices=(2, 3), default=2)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--models", default="qwen3-8b,olmo")
+    a = ap.parse_args(argv)
+    if a.table == 2:
+        text = render_table2(validation_rows(tuple(a.models.split(","))))
+    else:
+        text = render_table3(e1_rows())
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(text)
+    print(f"wrote {a.out}")
+
+
+if __name__ == "__main__":
+    main()
