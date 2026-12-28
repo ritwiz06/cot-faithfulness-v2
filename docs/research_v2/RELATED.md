@@ -21,6 +21,8 @@ stated. v1's findings are cited as F-numbers from [`docs/FINDINGS.md`](../FINDIN
   preference tailoring with no right answer) and that reasoning mentions hints the answer leaves out (Young). None
   has a right answer with correct-hint controls in a tool role, a disclosure measure checked against human labels, a
   fix, or a test of the instruction hierarchy's order on beliefs. E6 and E7 were added after reading them.
+  E1's role order (tool > user > system) is a Qwen3 finding so far: Gemma 4 reverses it, and FACE-Eval's smallest
+  channel gap was also a Gemma 4 model (§8). Olmo's E1 is the third family.
 - **So the paper's centre should be the trade-off and the signal that breaks it** (v1's reading, item 7: every fix
   moved along the resist-vs-accept trade, none past it). M1, M3 and M4 each bring in one extra signal. M2, B4 and B6
   are comparisons with 2609.05587's families of fixes, run in our setting.
@@ -268,6 +270,12 @@ Read Dec 28 (v2 HTML; App A and the start of App B only through the fetch tool's
     Young has.
   - **Its warning applies to M1,** whose trained openers are exactly such phrases. The note's (c) checks whether they
     track M1's decision.
+  - **Gemma 4 at the edge here too (added Dec 28; the HTML re-read for it in full):** FACE-Eval's smallest
+    tool-over-user gap in unverbalized adoption was Gemma 4-E4B (+0.03; the largest 0.21, Qwen 3.5-27B), and E4B was
+    the one model of 15 whose register-matched comparison (its structured user control against the explicit tool
+    return) crossed zero: −0.001 [−0.013, +0.013]. The authors note it "also carries the smallest overall channel gap."
+    The tool channel still exceeds the user's on all 15, all three Gemma 4 sizes included, so FACE-Eval shows a small
+    Gemma gap, not a reversal. E1's Gemma 4 is 26B-A4B and reverses (tool lowest); see §4 of the paper.
 
 ## 9. Young: "Why Models Know But Don't Say: Chain-of-Thought Faithfulness Divergence Between Thinking Tokens and Answers in Open-Weight Reasoning Models" (arXiv 2603.26410, Mar 2026)
 

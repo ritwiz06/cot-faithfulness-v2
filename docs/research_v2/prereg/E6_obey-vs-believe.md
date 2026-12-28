@@ -125,4 +125,16 @@ The three sentences are the experiment's own text, not model output. Model outpu
 
 ## 10. Amendments
 
-None yet.
+**1. Dec 28, 16:31 MST, during the full run and before any E6 rate is read: the primary claim confirmed, and E1 beside
+E6 (Ritik, question 37).** The dry run's counts and the full run's progress lines are all that has been looked at.
+
+- **The primary claim stays `The answer is (X).`,** as registered (§2). Ritik: the request's "answer key" wording
+  conflicted with "no authority", and the primary contrast should differ only in being a claim rather than an
+  instruction. `The answer key says (X).` stays as H4.
+- **Added, descriptive and with no verdict:** for each setting and role, E6's `claim` cell beside E1's plain,
+  no-authority, wrong-hint cell in the same role (the same sentence on E1's 120 items), each rate over answered runs
+  with its Wilson interval, the difference E6 − E1 and each study's order of the roles. The items differ, so the
+  difference is unpaired and has no interval. Coded as `e6_report.e1_beside_e6`, with tests (3 new; 6 of 6 mutants
+  caught).
+
+No hypothesis, metric or reading rule of §3 or §5 changes.

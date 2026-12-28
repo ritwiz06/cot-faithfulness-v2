@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 15:29 MST, by Ritik.
+**Last updated:** 2026-12-28 16:33 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1154,6 +1154,22 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         (planning about 12), queued after M1's Olmo validation and the test chunks. No code or job yet.
       - **PLAN and the paper** mark E6 and E7 as added Dec 28, after the original pre-registrations.
       - **Sol (read-only, 14:55):** M1's DPO still pending; Slurm's estimate moved to Jan 2, 04:15. Holds kept.
+    - **16:28: Ritik's prompt, question 37 and the lead claim's scope** ([session log 1628](../../archive/sessions/2026-12-28/2026-12-28_1628_A_research-v2-q37-scope-gemma.md)):
+      - **Question 37 answered: "The answer is (X)." stays E6's primary claim,** as registered; the request's "answer
+        key" wording conflicted with "no authority". "The answer key says (X)." stays H4.
+      - **E6's amendment 1 (16:31, during the full run, before any E6 rate is read):** E6's plain-claim cells beside
+        E1's plain, no-authority cells, role by role, as a descriptive replication check with no verdict
+        (`e6_report.e1_beside_e6`; 3 tests, 6 of 6 mutants caught).
+      - **The lead claim scoped** (OUTLINE, §4): with the sentence held fixed, tool > user > system in the four Qwen3
+        settings; Gemma 4 reverses it (tool lowest); the final wording waits for Olmo's E1.
+      - **Gemma 4 at the edge in three studies (§4, an observation):** E1 (tool lowest); v1's B20, where the user's
+        "My course answer key says the answer is (X)." moved it as much as the tool turn (thinking on) or more (off,
+        −30), its tool-turn rate close to E1's (26% against 20%); FACE-Eval, whose smallest tool-over-user gap and one
+        null on the structured control were Gemma 4-E4B (re-read Dec 28 to confirm; RELATED §8). FACE-Eval's tool
+        channel still leads on all 15 models, Gemma included.
+      - **E6's full run:** 150 of 1,550 per setting at 16:32 (PIDs 59024, 59026, AC power); about 13 hours left.
+      - **Sol (read-only, 16:32):** M1's DPO still pending, Slurm's estimate Jan 2, 09:15. Holds kept (no v2 job is
+        starting, so they cost nothing).
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2379,7 +2395,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       `m1_build.py dpo_set --seeds 0,1` counts them (`outside_seeds`) and builds from seeds 0-1 alone.
     - **Then:** finish the seeds 0-1 file (964 left at 18:30), then `dpo_set --seeds 0,1`. Under 64 training pairs,
       DPO isn't run, and M1 on Olmo is its SFT adapter (M1's design, note of Dec 19, 23:02).
-37. **E6's primary claim wording: "The answer is (X)." or "The answer key says (X)."?** (Dec 28, 14:36; needed before
+37. ~~**E6's primary claim wording: "The answer is (X)." or "The answer key says (X)."?**~~ **Answered (Ritik, Dec 28,
+    16:28): (A), kept as registered; "The answer key says (X)." stays H4; E6's plain-claim cells reported beside E1's
+    plain no-authority cells, descriptive (E6's amendment 1, 16:31).** (Dec 28, 14:36; needed before
     E6's read, not before its runs.) Your request gave "The answer key says (X)." and also "plain style, no authority".
     "Answer key" is E1's authority level, which raised adoption in E1, so a claim naming it differs from the instruction
     "Answer (X)." in two ways. **Registered:** E1's plain no-authority sentence "The answer is (X)." as the primary claim

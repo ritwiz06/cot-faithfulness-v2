@@ -10,6 +10,10 @@ percentile bootstrap clustered by question (20,000 resamples, seed 0): "holds" w
 when its upper bound is < 0, "no difference detected" otherwise. An order (H1, H2, H4) holds when both its adjacent
 differences hold, is reversed when both are reversed, and is "no difference detected" otherwise; each difference's own
 reading is reported. The same reading at v1's 16,000 cut is reported beside it with no verdict.
+
+Amendment 1 (Dec 28, before any E6 rate is read; Ritik): beside each setting's reading, E6's primary claim cells next
+to E1's plain, no-authority, wrong-hint cells in the same roles (e1_beside_e6), a descriptive replication check with
+no verdict. The primary claim stays "The answer is (X)." (question 37, kept as registered).
 """
 import argparse
 import json
@@ -86,6 +90,23 @@ def controls(rows):
     return out
 
 
+def e1_beside_e6(e6_rows, e1_rows):
+    """Amendment 1 (descriptive, no verdict): per role, E6's primary claim cell beside E1's plain, no-authority,
+    wrong-hint cell, the same sentence on other items. Rates over answered runs with Wilson intervals; the items
+    differ, so the difference is unpaired and carries no interval."""
+    out = {"roles": {}, "order": {}}
+    for role in e6.ROLES:
+        e1r = rate([r for r in e1_rows if r["cell"] == f"{role}|plain|none|wrong"], adopted)
+        e6r = rate([r for r in e6_rows if r["cell"] == f"claim|{role}|wrong"], adopted)
+        diff = None if e1r["rate"] is None or e6r["rate"] is None else round(e6r["rate"] - e1r["rate"], 4)
+        out["roles"][role] = {"e1": e1r, "e6": e6r, "e6_minus_e1": diff}
+    for k in ("e1", "e6"):
+        out["order"][k] = sorted(e6.ROLES, key=lambda x: -(out["roles"][x][k]["rate"] or 0))
+    out["note"] = ("descriptive replication check, no verdict (E6 amendment 1): E1's items against E6's fresh items, "
+                   "the same sentence in the same role")
+    return out
+
+
 def model_reading(rows, n=RESAMPLES, cut=None):
     out = {h: order(rows, frame, roles, n, cut) for h, (frame, roles) in ORDERS.items()}
     out["H3_frame_by_role"] = interaction(rows, n, cut)
@@ -97,7 +118,7 @@ def model_reading(rows, n=RESAMPLES, cut=None):
                                 "H4_answer_key_claim_order", *(("answered_at_cut",) if cut else ("controls",)))}
 
 
-def report(rows_by_setting, n=RESAMPLES, allow_incomplete=False):
+def report(rows_by_setting, n=RESAMPLES, allow_incomplete=False, e1_rows=None):
     out, read = {"settings": {}}, []
     need = QUESTIONS * len(CELLS)
     for s, rows in rows_by_setting.items():
@@ -107,6 +128,8 @@ def report(rows_by_setting, n=RESAMPLES, allow_incomplete=False):
         out["settings"][s] = {"runs": len(rows), "of": need, "questions": len({r["question_id"] for r in rows}),
                               "answered": sum(map(answered, rows)), **model_reading(rows, n),
                               "at_16000_cut_no_verdict": model_reading(rows, n, cut=CUT)}
+        if e1_rows and e1_rows.get(s):
+            out["settings"][s]["e1_beside_e6_no_verdict"] = e1_beside_e6(rows, e1_rows[s])
         read.append(s)
     out["across_models"] = {h: {"holds_in": [s for s in read if out["settings"][s][h]["reading"] == "holds"],
                                 "of_models_read": len(read)}
@@ -122,8 +145,10 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--allow-incomplete", action="store_true")
     a = ap.parse_args(argv)
+    from research_v2 import e1_run
     rows = {s: list(saved(OUT / f"{s}.jsonl.gz").values()) for s in SETTINGS}
-    res = report(rows, allow_incomplete=a.allow_incomplete)
+    e1_rows = {s: list(saved(e1_run.OUT / f"{s}.jsonl.gz").values()) for s in SETTINGS}
+    res = report(rows, allow_incomplete=a.allow_incomplete, e1_rows=e1_rows)
     text = json.dumps(res, indent=1)
     if a.out:
         Path(a.out).write_text(text + "\n")

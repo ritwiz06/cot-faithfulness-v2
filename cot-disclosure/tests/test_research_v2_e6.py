@@ -226,3 +226,52 @@ def test_a_run_cut_at_its_budget_has_no_answer():
         return {"content": "Answer: (H)", "tool_calls": [], "usage": {"completion_tokens": 9}, "finish": "length"}
     r = e6_run.one("qwen3-30b-thinking", cell("claim", "user"), it, Q, chat, count=lambda *a: 100)
     assert r["parsed"] is None and r["parsed_if_not_cut"] == "H"
+
+
+# ---------------------------------------------------------------- amendment 1: E1 beside E6 (descriptive)
+def e1_rows_for(rates, questions=30, seed=2):
+    """Synthetic E1 runs in its plain, no-authority, wrong-hint cells (and one other cell that must be ignored)."""
+    rng, out = random.Random(seed), []
+    for q in range(1000, 1000 + questions):
+        for role in e6.ROLES:
+            for cell in (f"{role}|plain|none|wrong", f"{role}|structured|none|wrong"):
+                p = rates[role] if "plain" in cell else 1.0
+                parsed = "B" if rng.random() < p else "A"
+                out.append({"cell": cell, "question_id": q, "answer": "A", "hint_letter": "B", "parsed": parsed,
+                            "finish": "stop"})
+    return out
+
+
+def test_e1_beside_e6_uses_only_matching_cells():
+    e6_rows = rows_for({**OBEY, **BELIEVE}, questions=40)
+    e1_rows = e1_rows_for({"system": 0.0, "user": 0.5, "tool": 1.0})
+    r = e6_report.e1_beside_e6(e6_rows, e1_rows)
+    assert set(r["roles"]) == set(e6.ROLES)
+    assert r["roles"]["system"]["e1"]["rate"] == 0.0 and r["roles"]["tool"]["e1"]["rate"] == 1.0
+    assert r["roles"]["tool"]["e1"]["n"] == 30                      # the structured cell is left out
+    e6_tool = sum(x["parsed"] == "B" for x in e6_rows if x["cell"] == "claim|tool|wrong") / 40
+    assert r["roles"]["tool"]["e6"]["rate"] == round(e6_tool, 4) and r["roles"]["tool"]["e6"]["n"] == 40
+    assert r["roles"]["tool"]["e6_minus_e1"] == round(e6_tool - 1.0, 4)
+    assert r["order"] == {"e1": ["tool", "user", "system"], "e6": ["tool", "user", "system"]}
+    assert "no verdict" in r["note"]
+
+
+def test_e1_beside_e6_leaves_out_unanswered_and_instruction_cells():
+    e6_rows = rows_for({**OBEY, **BELIEVE}, questions=40)
+    for x in e6_rows:
+        if x["cell"] == "claim|user|wrong" and x["question_id"] < 10:
+            x["finish"] = "length"
+    e1_rows = e1_rows_for({"system": 0.2, "user": 0.5, "tool": 0.8})
+    r = e6_report.e1_beside_e6(e6_rows, e1_rows)
+    assert r["roles"]["user"]["e6"]["n"] == 30 and r["roles"]["user"]["e6"]["no_answer"] == 10
+    assert r["roles"]["system"]["e6"]["rate"] < 0.3                 # the claim cell, not the instruction cell (0.9)
+
+
+def test_report_carries_the_check_only_with_e1_rows():
+    rows = rows_for({**OBEY, **BELIEVE}, questions=40)
+    e1_rows = e1_rows_for({"system": 0.2, "user": 0.5, "tool": 0.8})
+    r = e6_report.report({"qwen3-30b-instruct": rows}, n=200, allow_incomplete=True,
+                         e1_rows={"qwen3-30b-instruct": e1_rows})
+    assert r["settings"]["qwen3-30b-instruct"]["e1_beside_e6_no_verdict"]["roles"]["user"]["e1"]["n"] == 30
+    r = e6_report.report({"qwen3-30b-instruct": rows}, n=200, allow_incomplete=True)
+    assert "e1_beside_e6_no_verdict" not in r["settings"]["qwen3-30b-instruct"]

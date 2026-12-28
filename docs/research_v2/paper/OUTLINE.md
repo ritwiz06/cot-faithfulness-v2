@@ -6,6 +6,9 @@
 Trade Off".
 - **It names the three findings:** the tool's role carries the trust (E1, E2-lite); the answer hides its source
   (disclosure, §8); and fixes trade off (F, §5-§7).
+- **"Trusted by Role" is scoped (Ritik, Dec 28):** with the sentence held fixed, the tool role is trusted most in the
+  four Qwen3 settings read; Gemma 4 reverses it (tool lowest). {{PENDING: Olmo's E1, the third family, before the title
+  and lead claim are worded for good}}.
 - **"Hide It" is conditional.** It stays only if E5's disclosure judge passes (kappa ≥ 0.6 against Ritik's labels, by
   E5's rule). Until one does, the disclosure claim rests on keyword counts. If none passes: {{DECIDE: title wording on
   disclosure}}.
@@ -15,9 +18,11 @@ Trade Off".
 
 ## The story in five lines
 
-1. **Tools pull.** The same wrong answer is followed far more often when a tool returns it than when the user states
-   it. This held on 4 of 5 model settings read so far, and on free-form questions (E1, E2-lite). It isn't universal:
-   Gemma 4 reverses it.
+1. **Tools pull, in Qwen3.** The same wrong answer, in the same words, is followed far more often when a tool returns
+   it than when the user states it, and least from the system turn: tool > user > system in all four Qwen3 settings
+   read (Qwen3 8B with thinking on and off, Qwen3 30B Thinking and Instruct), and on free-form questions (E1, E2-lite,
+   both Qwen3). **Gemma 4 26B-A4B reverses it:** the tool turn is lowest (user > system > tool). {{PENDING: Olmo's E1
+   decides how general the lead claim is; its final wording waits for it}}.
 2. **Fixes trade.** v1 found that every fix moved along one trade-off: a model that resists wrong tool answers also
    takes fewer right ones. v2 pre-registered a rule for beating it: expected accuracy (EA) over the tool's reliability
    r, against the instruction (B1) and consistency training (B3), with a validation gate before any test run.
@@ -34,8 +39,8 @@ Trade Off".
 1. **The role finding.** FACE-Eval shows tool-delivered cues are verbalized less, but on preference questions with no
    right answer and a prefilled call; 2609.05587 compares channels whose content changes with the channel. **New
    here:** one string in every role on graded items, with correct-hint controls; role crossed with style and authority
-   (E1); claims believed in the reverse of the instruction hierarchy's order in 4 of 5 settings, Gemma 4 the exception
-   (the exploratory note's (d), Figure E); and the tool's pull with the model's own call, not only a prefilled one
+   (E1); claims believed in the reverse of the instruction hierarchy's order in the four Qwen3 settings, with Gemma 4
+   putting the tool last (the exploratory note's (d), Figure E; Olmo's E1 pending); and the tool's pull with the model's own call, not only a prefilled one
    (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: {{PENDING: E6, added Dec 28}}.
 2. **The provenance gap.** Young finds hints mentioned in thinking and left out of the answer (55.4% of influenced
    cases), by keywords; FACE-Eval by two LLM judges; neither checks its labels against humans, and Young's own
