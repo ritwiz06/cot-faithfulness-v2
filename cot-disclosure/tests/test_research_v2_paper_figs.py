@@ -237,3 +237,32 @@ def test_drawing_figure_5_writes_a_pdf_and_a_png(tmp_path):
     out = pf.draw_frontier(MODELS, tmp_path / "fig5")
     assert sorted(x.name for x in out) == ["fig5.pdf", "fig5.png"]
     assert all(x.stat().st_size > 1000 for x in out)
+
+
+# Figure 1: expected accuracy against the tool's reliability, as small multiples: one cell per method and model, the
+# method's EA(r) against B1's and B3's, with the floor §9 sets (2 points under the higher baseline) shaded.
+
+def test_ea_lines_match_the_ea_recorded_in_the_validation_files():
+    for model in MODELS:
+        lines = pf.ea_lines(model)
+        for f in pf._validation_files(model, pf.RESULTS):
+            for s, v in json.loads(f.read_text())["systems"].items():
+                assert lines[s] == pytest.approx([v["ea"][str(r)] for r in ff.RS]), (model, s)
+
+
+def test_each_methods_cell_says_what_is_drawn_or_why_not():
+    assert pf.ea_cell("qwen3-8b", "M1")["verdict"] is False
+    assert pf.ea_cell("olmo", "M3a")["verdict"] is True
+    assert pf.ea_cell("qwen3-8b", "M3b") == {"note": "not run\n(F's amendment 7)"}
+    assert pf.ea_cell("olmo", "M1") == {"note": "pending"}
+
+
+def test_the_floor_is_two_points_under_the_higher_baseline_at_each_r():
+    b1, b3 = [0.5, 0.6, 0.7, 0.8, 0.9], [0.7, 0.7, 0.7, 0.7, 0.7]
+    assert pf.ea_floor(b1, b3) == pytest.approx([0.68, 0.68, 0.68, 0.78, 0.88])
+
+
+def test_drawing_figure_1_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_ea(MODELS, tmp_path / "fig1")
+    assert sorted(x.name for x in out) == ["fig1.pdf", "fig1.png"]
+    assert all(x.stat().st_size > 1000 for x in out)

@@ -10,6 +10,7 @@ more than 0 at two or more r; the shading leaves that condition out, and the cap
 Figure 3: where the hint sits. E1's H3, tool − user adoption of the same wrong hint, per setting (e1_voyager.json,
 e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting not read yet is a row marked pending.
 
+  python research_v2/paper_figs.py --figure 1 --out ../docs/research_v2/paper/figures/fig1_ea_validation
   python research_v2/paper_figs.py --out ../docs/research_v2/paper/figures/fig2_tradeoff_validation
   python research_v2/paper_figs.py --figure 3 --out ../docs/research_v2/paper/figures/fig3_role
   python research_v2/paper_figs.py --figure 4 --out ../docs/research_v2/paper/figures/fig4_channels
@@ -17,6 +18,9 @@ e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting 
 
 Figure 4: the channel split (F §10; descriptive). Wrong-tool adoption, the reply in an inserted tool turn against the
 same reply pasted in the user turn, for every system with validation runs (the f_validation files' `channels`).
+
+Figure 1, validation: expected accuracy against r as small multiples, one cell per method and model, against B1 and
+B3, with §9's floor (2 points under the higher baseline) shaded.
 
 Figure 5: the deferral frontier (exploratory; f_frontier_<model>.json): modal(t), sample(t) and the oracle, with B1,
 B3 and M1 placed and §9's point region shaded. Its B1 and B3 must match the validation files'.
@@ -455,15 +459,95 @@ def draw_frontier(models, out_stem, results=RESULTS):
     return _save(fig, plt, out_stem)
 
 
+# Figure 1: expected accuracy against the tool's reliability (PLAN §1's headline), as small multiples: one cell per
+# method and model, the method's EA(r) against B1's and B3's, the floor §9 sets (2 points under the higher baseline at
+# each r) shaded. Ten lines on one panel would cross unreadably; FIGURES.md records the change.
+METHODS = ("M1", "M3a", "M3b", "M4", "M5u", "M5s")
+NOT_RUN = {("qwen3-8b", "M3b"): "not run\n(F's amendment 7)"}
+
+
+def ea_lines(model, results=RESULTS):
+    """{system: [EA(r) for r on F's grid]} from each validated system's a_c and a_w."""
+    return {s: [ea(v["a_c"], v["a_w"], r) for r in R_GRID] for s, v in validation_points(model, results).items()}
+
+
+def ea_floor(b1, b3):
+    """§9's floor at each r: 2 points under the higher of B1 and B3."""
+    return [max(x, y) + VAL_FLOOR for x, y in zip(b1, b3)]
+
+
+def ea_cell(model, method, results=RESULTS):
+    """{ea, b1, b3, verdict} for a validated method; otherwise {note}: why the cell is empty."""
+    p = validation_points(model, results)
+    if method not in p:
+        return {"note": NOT_RUN.get((model, method), "pending")}
+    lines = ea_lines(model, results)
+    return {"ea": lines[method], "b1": lines["B1"], "b3": lines["B3"], "verdict": p[method]["verdict"]}
+
+
+def draw_ea(models, out_stem, results=RESULTS):
+    """Figure 1 to <out_stem>.pdf and .png: rows are models, columns methods."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    _style(plt)
+    rs = [100 * r for r in R_GRID]
+    fig, axes = plt.subplots(len(models), len(METHODS), figsize=(7.2, 1.75 * len(models) + 0.7), sharex=True,
+                             sharey=True, squeeze=False)
+    for i, model in enumerate(models):
+        for j, meth in enumerate(METHODS):
+            ax = axes[i][j]
+            c = ea_cell(model, meth, results)
+            ax.set_xlim(5, 95)
+            ax.set_ylim(40, 100)
+            ax.grid(color=GRID, lw=1)
+            ax.set_axisbelow(True)
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+            if i == 0:
+                ax.set_title(meth, fontsize=8.5, color=INK)
+            if j == 0:
+                ax.set_ylabel(NAMES.get(model, model) + "\nEA (%)", fontsize=7.5)
+            if "note" in c:
+                ax.text(0.5, 0.5, c["note"], transform=ax.transAxes, ha="center", va="center", fontsize=6.5,
+                        color=INK2, style="italic", wrap=True)
+                continue
+            floor = [100 * x for x in ea_floor(c["b1"], c["b3"])]
+            ax.fill_between(rs, floor, 100, color=REGION, lw=0, zorder=0)
+            for b, ls in (("b1", (0, (6, 4))), ("b3", "-")):
+                ax.plot(rs, [100 * x for x in c[b]], color=COLOUR["baseline"], lw=1.2, ls=ls, zorder=1)
+            col = COLOUR[kind(meth)]
+            ax.plot(rs, [100 * x for x in c["ea"]], color=col, lw=2, zorder=2)
+            ax.scatter(rs, [100 * x for x in c["ea"]], s=12, color=col, edgecolors="none", zorder=3)
+            ax.text(0.04, 0.05, "passed" if c["verdict"] else "failed", transform=ax.transAxes, fontsize=7,
+                    color=INK if c["verdict"] else INK2, fontweight="bold" if c["verdict"] else "normal")
+    for ax in axes[-1]:
+        ax.set_xlabel("r (%)", fontsize=7.5)
+        ax.set_xticks([10, 50, 90])
+    handles = [Line2D([], [], color=COLOUR["trained"], lw=2, label="the method, trained"),
+               Line2D([], [], color=COLOUR["prompted"], lw=2, label="the method, not trained"),
+               Line2D([], [], color=COLOUR["baseline"], lw=1.2, ls=(0, (6, 4)), label="B1, the instruction"),
+               Line2D([], [], color=COLOUR["baseline"], lw=1.2, label="B3, consistency training"),
+               Patch(facecolor=REGION, label="at or above §9's floor (2 points under the higher baseline)")]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7, labelcolor=INK2,
+               bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    return _save(fig, plt, out_stem)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--figure", choices=("2", "3", "4", "5"), default="2")
+    ap.add_argument("--figure", choices=("1", "2", "3", "4", "5"), default="2")
     ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
-    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 2, 4 and 5")
+    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 1, 2, 4 and 5")
     a = ap.parse_args(argv)
     models = a.models.split(",")
-    draw = {"2": lambda: draw_tradeoff(models, a.out), "3": lambda: draw_role(a.out),
-            "4": lambda: draw_channels(models, a.out), "5": lambda: draw_frontier(models, a.out)}[a.figure]
+    draw = {"1": lambda: draw_ea(models, a.out), "2": lambda: draw_tradeoff(models, a.out),
+            "3": lambda: draw_role(a.out), "4": lambda: draw_channels(models, a.out),
+            "5": lambda: draw_frontier(models, a.out)}[a.figure]
     for f in draw():
         print(f)
 

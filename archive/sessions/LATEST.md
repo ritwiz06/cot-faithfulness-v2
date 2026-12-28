@@ -231,10 +231,18 @@ A pasted instruction, taken as Ritik's request:
   best policy ringed: sample(6) fails on Qwen3 8B (−6.1), modal(7) passes on Olmo (+0.25). One fault found by the first
   draw: M1 was looked up on Olmo, where it isn't validated yet (fixed; the drawing test caught it). Figures 2-4
   redrawn byte-identical; v2's suite 761 passed, 4 xfailed. Left: Figure 1 (EA against r) and Figure 6 (cost).
+- **03:14-03:18: Figure 1's validation panels drawn** (`paper_figs.py --figure 1`; 4 tests, 5 of 5 mutations caught):
+  **as small multiples, not one panel per model as FIGURES planned,** because ten EA lines on one panel cross
+  unreadably near r = 0.9. One cell per method and model: the method's EA(r) against B1's and B3's, §9's floor (2
+  points under the higher baseline) shaded, the verdict in the corner; M3b on Qwen3 8B "not run (F's amendment 7)",
+  M1 on Olmo "pending". Each line computed from a_c and a_w and tested against the EA in the validation files. A
+  `{{DECIDE}}` placeholder in FIGURES for Ritik (small multiples or the planned panel). Figures 2-5 redrawn
+  byte-identical; v2's suite 765 passed, 4 xfailed. Left: Figure 6 (cost).
 
 ## 5. Next
 
-- **The paper:** Figures 1 and 6's scripts (Figures 2-5 drawn Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
+- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28), reading only committed result
+  files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.

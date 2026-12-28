@@ -1,8 +1,8 @@
 # Figures and tables
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
-says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels,
-Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
+says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
+Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -15,6 +15,15 @@ Each script reads only committed result files, never the sealed test runs before
   [`f_validation_m3b_olmo.json`](../results/f_validation_m3b_olmo.json) (`systems.<S>.ea`).
 - **Test panel:** {{TEST: EA(r) for B0, B1, B3, B5, B6 (r ∈ {0.1, 0.5, 0.9}) on both models; B2 and B4 on Olmo; each
   method that passed validation}}.
+- **Drawn (the validation panels, Dec 28):** [`figures/fig1_ea_validation.pdf`](figures/fig1_ea_validation.pdf) (and
+  `.png`), by `paper_figs.py --figure 1` (4 tests, 5 of 5 mutations caught).
+  - **Drawn as small multiples, not one panel per model:** one cell per method and model, the method's EA(r) against
+    B1's and B3's, with §9's floor shaded (2 points under the higher baseline at each r) and the verdict in the corner.
+    Ten lines on one panel cross unreadably near r = 0.9. {{DECIDE: Figure 1 as small multiples (drawn), or one panel
+    per model as planned}}
+  - Each line is computed from a_c and a_w and tested against the EA recorded in the validation files.
+  - Empty cells say why: M3b on Qwen3 8B "not run (F's amendment 7)"; M1 on Olmo "pending" until its validation file is
+    committed, when a redraw fills it.
 
 ## Figure 2: the trade-off plane, every system placed (PLAN §1's second figure)
 
