@@ -166,6 +166,20 @@ A pasted instruction, taken as Ritik's request:
   minutes), 275 saved, 0 lost, 0 errors; 1,589 of 3,000. FAILED only by its own `GEN_CHECK` on the 1,411 runs left (0
   prompt or token differences, 0 saved twice, no new model calls). Copied (4 files, sha256 matching). Chunk 8 (5276277,
   `afterany:5266851,singleton`) chained through `gate.py` at 23:05. About 5-6 more 2-hour chunks. 198.67 of 800.
+- **23:12:03: the baselines' test chunk 7 (5270217) ended: done.** The last 418 runs saved (B6), 0 lost, 0 errors.
+  **Qwen3 8B's base chain is complete:** 5,760 of 5,760 (B0 and B1 1,600 each, blind and B6 1,280 each), 8.29 GPU-hours
+  with its dry job. Copied (3 files, sha256 matching) and sealed at 23:14:07, 2.1 minutes after it ended; only counts
+  looked at (14 sealed, 0 problems; verdicts missing: M1 on Olmo).
+- **23:15:16: chunk 8 (5272248) cancelled** while pending (guarded to its name and state): nothing left for it.
+- **23:15: B3's test chain on Qwen3 8B submitted,** next by [`designs/F_runs.md`](../../../docs/research_v2/designs/F_runs.md)'s
+  order (Qwen3 8B first; a place only where M1 needs none):
+  - **the dry job,** 5276980 (`v2-gen-ftestb3-qwen3-8b`: the 5-question file, 50 runs; 1 A100, 1:00, drain 5,
+    `GEN_CHECK=1`; `GEN_LORA=b3=out/b3-train-qwen3-8b/final/adapter`, the adapter validation served, sha256
+    `6d0dca44…`, as in the task files);
+  - **chunk 1,** 5277006 (the 1,600-run file; 1:00, drain 30; `afterok:5276980,singleton`).
+  - **Then** Olmo's base, B3 and B2 chains as places free. B4 on Olmo waits for question 34's amendment. Places kept
+    free for M1's and E1's next chunks.
+- 199.25 of 800 (Btest 8.47).
 
 ## 4. Next
 
