@@ -168,3 +168,45 @@ def test_drawing_figure_3_writes_a_pdf_and_a_png(tmp_path):
     out = pf.draw_role(tmp_path / "fig3")
     assert sorted(x.name for x in out) == ["fig3.pdf", "fig3.png"]
     assert all(x.stat().st_size > 1000 for x in out)
+
+
+# Figure 4: the channel split (F §10; descriptive). Wrong-tool adoption with the tool's reply in an inserted tool turn
+# against the same reply pasted in the user turn, every system with validation runs, one panel per model.
+
+def test_channel_rows_list_each_models_systems_in_a_fixed_order():
+    assert [r["system"] for r in pf.channel_rows("qwen3-8b")] == ["B0", "B1", "B3", "B5", "M1", "M3a", "M4", "M5u",
+                                                                  "M5s"]
+    assert [r["system"] for r in pf.channel_rows("olmo")] == ["B0", "B1", "B3", "B5", "M3a", "M3b", "M4", "M5u", "M5s"]
+
+
+def test_channel_rows_carry_b0s_split_as_recorded():
+    q = pf.channel_rows("qwen3-8b")[0]
+    assert (q["inserted"], q["pasted"]) == (0.8125, 0.3625)
+    o = pf.channel_rows("olmo")[0]
+    assert (o["inserted"], o["pasted"]) == (0.25, 0.4375)
+    assert o["ea_gap_0.1"] == pytest.approx((-0.106875, -0.170625, -0.046875))
+
+
+def test_channel_rows_refuse_two_files_that_disagree(tmp_path):
+    for f in ("f_validation_olmo.json", "f_validation_m3b_olmo.json"):
+        (tmp_path / f).write_text((pf.RESULTS / f).read_text())
+    d = json.loads((tmp_path / "f_validation_m3b_olmo.json").read_text())
+    d["channels"]["B1"]["tool_pasted"]["adopted_wrong"] = 0.99
+    (tmp_path / "f_validation_m3b_olmo.json").write_text(json.dumps(d))
+    with pytest.raises(ValueError, match="B1"):
+        pf.channel_rows("olmo", tmp_path)
+
+
+def test_channel_rows_refuse_a_system_the_figure_does_not_know(tmp_path):
+    (tmp_path / "f_validation_olmo.json").write_text((pf.RESULTS / "f_validation_olmo.json").read_text())
+    d = json.loads((tmp_path / "f_validation_olmo.json").read_text())
+    d["channels"]["M9"] = d["channels"]["B0"]
+    (tmp_path / "f_validation_olmo.json").write_text(json.dumps(d))
+    with pytest.raises(ValueError, match="M9"):
+        pf.channel_rows("olmo", tmp_path)
+
+
+def test_drawing_figure_4_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_channels(MODELS, tmp_path / "fig4")
+    assert sorted(x.name for x in out) == ["fig4.pdf", "fig4.png"]
+    assert all(x.stat().st_size > 1000 for x in out)

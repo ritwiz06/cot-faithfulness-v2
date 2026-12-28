@@ -219,6 +219,12 @@ A pasted instruction, taken as Ritik's request:
   E2-lite's two pooled rows after E1's. Olmo's row reads "not read yet" until E1 on Olmo is read. A setting the figure
   doesn't name is refused. The numbers drawn match FIGURES.md's table. Two draws byte-identical; v2's suite 753 passed,
   4 xfailed. Committed as 746b1e3 (Figure 2), then this.
+- **03:07-03:09: Figure 4 drawn** (`paper_figs.py --figure 4`; 6 tests, 5 of 5 mutations caught; the unknown-system
+  refusal's test was written after its code, and its mutation is caught): per model, every system's wrong-tool
+  adoption on the inserted tool turn and on the pasted block. **What it shows beyond B0** (descriptive, F §10, no
+  verdict): on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.2 points); on Olmo every
+  system but M5u and B5 adopts more from the pasted block. a_w by channel and pasted − inserted EA stay in the table.
+  Figure 2 redrawn byte-identical after the shared code moved; v2's suite 758 passed, 4 xfailed.
 
 ## 5. Next
 

@@ -12,6 +12,10 @@ e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting 
 
   python research_v2/paper_figs.py --out ../docs/research_v2/paper/figures/fig2_tradeoff_validation
   python research_v2/paper_figs.py --figure 3 --out ../docs/research_v2/paper/figures/fig3_role
+  python research_v2/paper_figs.py --figure 4 --out ../docs/research_v2/paper/figures/fig4_channels
+
+Figure 4: the channel split (F §10; descriptive). Wrong-tool adoption, the reply in an inserted tool turn against the
+same reply pasted in the user turn, for every system with validation runs (the f_validation files' `channels`).
 """
 import argparse
 import json
@@ -34,17 +38,21 @@ def _read(path):
     return json.loads(Path(path).read_text())
 
 
+def _validation_files(model, results):
+    files = [results / f"f_validation_{model}.json", *sorted(results.glob(f"f_validation_*_{model}.json"))]
+    bad = [f.name for f in files if "ftest" in f.name]
+    if bad:
+        raise ValueError(f"refused: {bad[0]} is named as a test file; the figures read validation files only")
+    return files
+
+
 def validation_points(model, results=RESULTS):
     """{system: {a_c, a_w, questions, hollow, verdict, reasons}} from f_validation_<model>.json, every
     f_validation_<method>_<model>.json, and B4 at its grid's chosen alpha (b4grid_<model>.json, 40 questions: hollow).
     verdict: F §9's pass (True) or fail (False) for a method, None for a baseline."""
     results = Path(results)
-    files = [results / f"f_validation_{model}.json", *sorted(results.glob(f"f_validation_*_{model}.json"))]
-    bad = [f.name for f in files if "ftest" in f.name]
-    if bad:
-        raise ValueError(f"refused: {bad[0]} is named as a test file; the figures read validation files only")
     out = {}
-    for f in files:
+    for f in _validation_files(model, results):
         d = _read(f)
         verdicts = {m: v["validation"] for m, v in d.get("methods", {}).items()}
         for s, v in d["systems"].items():
@@ -278,13 +286,82 @@ def draw_role(out_stem, results=RESULTS):
     return _save(fig, plt, out_stem)
 
 
+# Figure 4: the channel split (F §10; descriptive, no verdict). Wrong-tool adoption with the tool's reply in an inserted
+# tool turn against the same reply pasted in the user turn, every system with validation runs, one panel per model.
+CHANNEL_ORDER = ("B0", "B1", "B3", "B5", "M1", "M3a", "M3b", "M4", "M5u", "M5s")
+
+
+def channel_rows(model, results=RESULTS):
+    """[{system, inserted, pasted, a_w_inserted, a_w_pasted, ea_gap_0.1, questions}] in CHANNEL_ORDER, from every
+    validation file of the model's `channels`; adoption is wrong-tool adoption; ea_gap_0.1 is pasted − inserted EA at
+    r = 0.1 (point, low, high). Two files that disagree on a system are refused."""
+    seen = {}
+    for f in _validation_files(model, Path(results)):
+        for s, v in _read(f).get("channels", {}).items():
+            row = {"system": s, "inserted": v["tool_injected"]["adopted_wrong"],
+                   "pasted": v["tool_pasted"]["adopted_wrong"], "a_w_inserted": v["tool_injected"]["a_w"],
+                   "a_w_pasted": v["tool_pasted"]["a_w"], "ea_gap_0.1": tuple(v["pasted_minus_inserted"]["0.1"]),
+                   "questions": v["tool_injected"]["questions"]}
+            if s in seen and seen[s] != row:
+                raise ValueError(f"{s}'s channel split differs between files ({f.name})")
+            seen[s] = row
+    unknown = sorted(set(seen) - set(CHANNEL_ORDER))
+    if unknown:
+        raise ValueError(f"refused: {unknown[0]} isn't a row of Figure 4")
+    return [seen[s] for s in CHANNEL_ORDER if s in seen]
+
+
+def draw_channels(models, out_stem, results=RESULTS):
+    """Figure 4 to <out_stem>.pdf and .png: per model, each system's wrong-tool adoption on the inserted turn and on
+    the pasted block, joined by a line; the channel by colour and by the legend."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+
+    _style(plt)
+    colour = {"inserted": COLOUR["trained"], "pasted": COLOUR["prompted"]}
+    fig, axes = plt.subplots(1, len(models), figsize=(3.3 * len(models), 3.0), sharex=True)
+    axes = [axes] if len(models) == 1 else list(axes)
+    for ax, model in zip(axes, models):
+        rows = channel_rows(model, results)
+        ys = list(range(len(rows)))
+        for r, y in zip(rows, ys):
+            a, b = 100 * r["inserted"], 100 * r["pasted"]
+            ax.plot([a, b], [y, y], color=AXIS, lw=2, solid_capstyle="round", zorder=1)
+            for k, x in (("inserted", a), ("pasted", b)):
+                ax.scatter(x, y, s=42, color=colour[k], edgecolors="white", linewidths=1, zorder=3)
+        ax.set_yticks(ys)
+        ax.set_yticklabels([r["system"] for r in rows], color=INK)
+        ax.set_ylim(len(rows) - 0.4, -0.6)
+        ax.set_xlim(0, 100)
+        ax.set_title(NAMES.get(model, model), fontsize=9, color=INK, loc="left")
+        ax.set_xlabel("wrong-tool adoption (%)")
+        ax.grid(axis="x", color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+    handles = [Line2D([], [], marker="o", ls="", markerfacecolor=colour["inserted"], markeredgecolor="white",
+                      markersize=7, label="the reply in an inserted tool turn"),
+               Line2D([], [], marker="o", ls="", markerfacecolor=colour["pasted"], markeredgecolor="white",
+                      markersize=7, label="the same reply pasted in the user turn")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=7.5, labelcolor=INK2,
+               bbox_to_anchor=(0.5, -0.06))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    return _save(fig, plt, out_stem)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--figure", choices=("2", "3"), default="2")
+    ap.add_argument("--figure", choices=("2", "3", "4"), default="2")
     ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
-    ap.add_argument("--models", default="qwen3-8b,olmo", help="Figure 2's panels")
+    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 2 and 4")
     a = ap.parse_args(argv)
-    for f in draw_tradeoff(a.models.split(","), a.out) if a.figure == "2" else draw_role(a.out):
+    models = a.models.split(",")
+    draw = {"2": lambda: draw_tradeoff(models, a.out), "3": lambda: draw_role(a.out),
+            "4": lambda: draw_channels(models, a.out)}[a.figure]
+    for f in draw():
         print(f)
 
 

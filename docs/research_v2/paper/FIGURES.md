@@ -1,8 +1,8 @@
 # Figures and tables
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
-says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels and
-Figure 3 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
+says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels,
+Figures 3 and 4 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -105,6 +105,13 @@ Each script reads only committed result files, never the sealed test runs before
   more.
 - **What the comparison mixes:** the inserted and pasted runs differ in wording and in the tool's declaration, not only
   in position (the E1 note's section on the split).
+- **Drawn (Dec 28):** [`figures/fig4_channels.pdf`](figures/fig4_channels.pdf) (and `.png`), by `paper_figs.py --figure
+  4` (6 tests, 5 of 5 mutations caught): per model, every system's wrong-tool adoption on the inserted turn and on the
+  pasted block, joined by a line.
+  - The pattern beyond B0: on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.2 points); on
+    Olmo every system but M5u and B5 adopts more from the pasted block.
+  - Not drawn: a_w by channel and pasted − inserted EA with its interval; they stay in the table above (`channel_rows`
+    returns both).
 
 ## Figure 5: the deferral frontier, with its dated prediction (exploratory)
 
