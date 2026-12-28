@@ -82,3 +82,5 @@
 - **The baselines' test:** about 2 more chunks, each sealed as it ends.
 - **E1 on Olmo:** unsharded chunks until M1's Olmo pipeline is through, then option (C).
 - **E5:** waits for Ritik's development labels.
+
+Continued in [1813](2026-12-27_1813_A_research-v2-paper-skeleton.md) (Ritik's prompt: the paper's skeleton).

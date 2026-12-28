@@ -81,6 +81,10 @@ After each phase, this folder gets:
   its numbers (`research_v2/f_frontier.py`, validation only). How far "defer only when unsure" could get, with
   confidence from each question's 10 no-tool samples, against §9: no setting passes on Qwen3 8B (the best policy's worst
   margin is −6.1 points; the gate allows −2), a narrow band passes on Olmo, and the oracle passes on both.
+- **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
+  [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
+  (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is
+  prompted. Untrained systems reach B3's curve too (M5s and B5 on Olmo). Written before M1's Olmo verdict.
 - [`e1_voyager_dryrun.json`](e1_voyager_dryrun.json): E1's Voyager dry run, plumbing numbers only.
 - **E2-lite (E2's amendments 5 and 6; secondary and exploratory beside E1; read once Dec 23, 10:46):**
   [`e2lite_note.md`](e2lite_note.md), the note; [`e2lite.json`](e2lite.json), its numbers. E1's role contrast on E2's

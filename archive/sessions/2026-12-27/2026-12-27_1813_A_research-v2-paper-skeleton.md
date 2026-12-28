@@ -1,0 +1,72 @@
+# Session log: research v2, Dec 27, from 18:13: the paper's skeleton, from what is already read (2026-12-27 18:13 MST)
+
+**By:** Ritik.
+- **Branch:** `research-v2` (Ritik's repo, `origin`).
+- **Daily:** [DAILY_2026-12-27](DAILY_2026-12-27.md).
+- **Previous log:** [1727](2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md) (the overnight stall; M3b fails §9
+  on Olmo; B4's α on Olmo).
+- **Time of the prompt:** before 18:13:52, the clock of this prompt's first command.
+
+## 0. Input (Ritik)
+
+A pasted instruction, taken as Ritik's request:
+- while M1 on Olmo finishes, draft the paper's skeleton in `docs/research_v2/paper/` (the outline, section stubs and a
+  figure list), from what is already read:
+  - E1 and E2-lite (the role effect);
+  - the channel split;
+  - the validation trade-off plane, with every system placed on it;
+  - the frontier note, with its dated prediction;
+  - the cost figure.
+- Every test number is a placeholder, and no test output is read.
+- Add a descriptive note, labelled exploratory: on both models, every trained fix (B3, M1 on Qwen3 8B, M3b on Olmo)
+  landed on or near B3's curve, while the only method to pass (M3a on Olmo) is prompted, not trained.
+- Continue from STATE.md.
+
+## 1. What was written (18:14-18:23)
+
+- **`docs/research_v2/paper/`:**
+  - `README.md`: the placeholder rules, `{{TEST: …}}`, `{{PENDING: …}}` and `{{DECIDE: …}}`;
+  - `OUTLINE.md`: the story in five lines, and each section's claim, source and status;
+  - `FIGURES.md`: six figures and the tables, with every system's validation (a_c, a_w) on both models;
+  - `sections/00`-`12`: one stub each;
+  - `exploratory_trained_vs_prompted.md`: the note.
+  - At the commit: 23 test placeholders, 39 pending and 8 for Ritik to decide.
+- **Read for it:** only committed result files (the f_validation, f_frontier, e1, e2lite and b4grid JSONs and notes),
+  the pre-registrations, PLAN §4 and the ledger. **No test output, sealed or not, was opened.**
+- **Checked:** every number against its JSON (a script); 112 relative links, 0 missing; the repo's hygiene and link
+  tests (13 passed).
+- **Pointers:** `docs/research_v2/README.md` (the paper folder); `results/README.md` (the exploratory note).
+
+## 2. What the drafting found (no new data; arithmetic on read numbers)
+
+- **The exploratory note holds as stated, with a definition and two qualifications:**
+  - **The definition:** "on or near B3's curve" here means EA within 4 points of B3's at every r. The line was set
+    after looking.
+    - M1 on Qwen3 8B is within 3.8 points; M3b on Olmo within 2.4.
+  - **"Trained"** means the model's weights change. M4 trains only a probe, and its answers are M3a's, so it counts as
+    untrained. B4 steers.
+  - **Not specific to training:** untrained systems reach B3's curve too. M5s on Olmo is within 2.5 and B5 on Olmo
+    within 3.8 (B5 on Qwen3 8B within 4.7).
+  - **Prompted isn't enough:** M3a fails on Qwen3 8B, and M4 and M5 fail on both models.
+  - **The cleanest contrast:** M3a against M3b on Olmo. They share the blind runs and the tool runs, and differ only
+    in whether the second pass is prompted or trained. Training moved it from (83.8, 55.0) to (69.4, 59.4), and from
+    passing to failing.
+- **Above the B1-B3 line isn't the same as passing §9.**
+  - On Qwen3 8B, M3a, M4, M5u and M5s sit 4.2 to 6.1 points of a_w above the straight line, yet fail.
+  - §9 needs about B1's a_c and B3's a_w at once (EA is linear in r, so r = 0.1 and 0.9 bind).
+  - Qwen3 8B's baselines are 19.1 points of a_w apart, Olmo's 5.6.
+  - The region test from B1's and B3's points reproduces every §9 verdict: only M3a on Olmo falls inside. Figure 2
+    shades that region.
+- **E2-lite's "17 and 50 points" comparison** is E1's plain, no-authority cell (E2's amendment 6), not E1's pooled H3
+  (27.4 and 36.7). The stubs say which.
+
+## 3. Sol (the watcher)
+
+- Running at 18:23: M1's chunk 10 (5253999), the baselines' test chunk 4 (5254028) and E1's chunk 5 (5254029).
+- Chained: M1's 11 and 12, the test's 5, and E1's 6.
+
+## 4. Next
+
+- **The paper:** the figure scripts, reading only committed result files; prose once M1 on Olmo is read; the test
+  section only from the reader's single output.
+- **Sol:** as in [1727](2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md) §3.

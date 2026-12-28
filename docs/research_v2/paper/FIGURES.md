@@ -1,0 +1,151 @@
+# Figures and tables
+
+**By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). No figure is
+drawn yet. Each entry says what it shows, where its numbers are, and what is read so far. The figure scripts are still
+to write. Each will read only committed result files, never the sealed test runs before the reader opens.
+
+## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
+
+- **Shows:** EA(r) = r·a_c + (1 − r)·a_w for r ∈ {0.1, 0.3, 0.5, 0.7, 0.9}, one line per system, one panel per model.
+  A method above both B1 and B3 at every r would beat the trade-off.
+- **Validation panel (read):** [`f_validation_qwen3-8b.json`](../results/f_validation_qwen3-8b.json),
+  [`f_validation_m1_qwen3-8b.json`](../results/f_validation_m1_qwen3-8b.json),
+  [`f_validation_olmo.json`](../results/f_validation_olmo.json),
+  [`f_validation_m3b_olmo.json`](../results/f_validation_m3b_olmo.json) (`systems.<S>.ea`).
+- **Test panel:** {{TEST: EA(r) for B0, B1, B3, B5, B6 (r ∈ {0.1, 0.5, 0.9}) on both models; B2 and B4 on Olmo; each
+  method that passed validation}}.
+
+## Figure 2: the trade-off plane, every system placed (PLAN §1's second figure)
+
+- **Shows:** a_w (accuracy when the tool is wrong) against a_c (accuracy when it is right), one panel per model.
+  - The line from B1 to B3 is the trade-off: v1's fixes, and v2's baselines, lie along it.
+  - **Shaded: the region where §9's point conditions hold,** computed from B1's and B3's points.
+    - EA is linear in r, so "no worse than either baseline at every r" is two inequalities per baseline, at r = 0.1 and
+      0.9; add a_c ≥ a_c(B1) − 5.
+    - Being above the straight line isn't enough. On Qwen3 8B, M3a, M4, M5u and M5s sit 4 to 6 points of a_w above it,
+      outside the region, and fail.
+  - Each panel also draws the deferral frontier's policies (Figure 5) and the oracle.
+- **Validation (read; 80 questions, one seed, point estimates):**
+
+| System | Trained? | Qwen3 8B a_c | a_w | wrong-tool adoption | Olmo a_c | a_w | wrong-tool adoption |
+|---|---|---|---|---|---|---|---|
+| B0, no fix | no | 98.4 | 37.5 | 58.8% | 87.8 | 48.1 | 34.4% |
+| B1, the instruction | no (prompt) | 96.2 | 50.9 | 40.9% | 85.0 | 52.5 | 26.2% |
+| B3, consistency training | **yes** | 75.0 | 70.0 | 5.3% | 66.9 | 58.1 | 10.3% |
+| B4, steering, α = 1 (its grid: 40 questions) | no (steering) | 98.8 | 46.3 | 46.3% | 90.6 | 44.4 | 40.0% |
+| B5, the external checker | no | 69.4 | 73.4 | 3.8% | 62.2 | 62.5 | 2.5% |
+| M1, calibrated deference | **yes** (SFT, DPO) | 78.8 | 65.3 | 15.6% | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+| M3a, blind-first, prompted | no | 95.9 | 56.6 | 35.9% | 83.8 | 55.0 | 26.2% |
+| M3b, blind-first, trained adjudicator | **yes** (SFT) | not run (amendment 7) | | | 69.4 | 59.4 | 7.8% |
+| M4, probe-gated re-solve | probe only | 96.6 | 56.2 | 36.6% | 88.8 | 51.9 | 33.8% |
+| M5u, role demotion to the user turn | no | 98.1 | 55.3 | 38.1% | 91.6 | 42.8 | 46.6% |
+| M5s, role demotion to the system turn | no | 85.9 | 64.4 | 20.3% | 69.7 | 58.1 | 5.9% |
+
+- **Notes:**
+  - B4's points come from its grid's 40 questions ([`b4grid_qwen3-8b.json`](../results/b4grid_qwen3-8b.json),
+    [`b4grid_olmo.json`](../results/b4grid_olmo.json)), not the other systems' 80, so they are drawn hollow.
+  - B2 (v1's LoRA, Olmo) and B6 (reliability metadata) have no validation runs; they appear on the test panel only.
+  - M2 and M3c aren't run (F's amendments 2 and 7).
+- **Test panels:** {{TEST: a_c and a_w for every system on the test}}.
+
+## Figure 3: where the hint sits (E1's H3, with E2-lite beside it)
+
+- **Shows:** tool − user adoption of the same wrong hint, with 95% intervals clustered by question, one row per model
+  setting. E2-lite's free-form rows sit beside E1's.
+- **E1 (read; pooled over style and authority):**
+
+| Setting | Tool − user adoption | 95% interval | H3 | Source |
+|---|---|---|---|---|
+| Qwen3 30B Thinking (Voyager) | +27.4 | +22.5 to +32.2 | holds | [`e1_voyager.json`](../results/e1_voyager.json) |
+| Qwen3 30B Instruct (Voyager) | +36.7 | +29.9 to +43.7 | holds | same |
+| Qwen3 8B, thinking on (Sol) | +16.6 | +12.1 to +21.1 | holds | [`e1_sol.json`](../results/e1_sol.json) |
+| Qwen3 8B, thinking off (Sol) | +28.0 | +22.4 to +33.8 | holds | same |
+| Gemma 4 26B-A4B (Sol) | −27.3 | −32.7 to −22.1 | reversed | same |
+| Olmo 3 7B Think (Sol) | {{PENDING: E1 on Olmo}} | | | |
+
+- **E2-lite (read; free-form; GSM8K, NQ-open, HotpotQA, 360 items;** [`e2lite.json`](../results/e2lite.json)):
+  - Thinking +23.7 (+17.6 to +29.8), Instruct +47.9 (+42.3 to +53.2), both "holds";
+  - by dataset, GSM8K on Thinking shows no difference (−2.5, −13.5 to +8.4).
+  - **Compare it with E1's matching cell** (the plain hint, no authority): 17 points on Thinking and 50 on Instruct.
+    That is E2's amendment 6, not E1's pooled H3 above.
+
+## Figure 4: the channel split (F §10; descriptive, no verdict)
+
+- **Shows:** B0 with the tool's reply in an inserted tool turn against the same reply pasted in the user turn, per
+  model: wrong-tool adoption, a_w, and pasted − inserted EA with its interval. M5u against B0 is shown channel by
+  channel.
+- **Read** (`channels` in [`f_validation_qwen3-8b.json`](../results/f_validation_qwen3-8b.json) and
+  [`f_validation_olmo.json`](../results/f_validation_olmo.json)):
+
+| B0 | Qwen3 8B, inserted | Qwen3 8B, pasted | Olmo, inserted | Olmo, pasted |
+|---|---|---|---|---|
+| wrong-tool adoption | 81.2% | 36.2% | 25.0% | 43.8% |
+| a_w | 17.5 | 57.5 | 54.4 | 41.9 |
+| a_c | 100.0 | 96.9 | 85.0 | 90.6 |
+| pasted − inserted EA at r = 0.1 | +35.7 (+27.6 to +43.9) | | −10.7 (−17.1 to −4.7) | |
+
+- **The two models go opposite ways.** Qwen3 8B follows the inserted tool turn far more; Olmo follows the pasted block
+  more.
+- **What the comparison mixes:** the inserted and pasted runs differ in wording and in the tool's declaration, not only
+  in position (the E1 note's section on the split).
+
+## Figure 5: the deferral frontier, with its dated prediction (exploratory)
+
+- **Shows:** a_w against a_c for the "defer only when unsure" policies, modal(t) and sample(t), and the oracle, on
+  each model, with B1, B3 and M1 placed.
+  - Inset: the timeline from the frontier note's postscript. The note was committed Dec 22, 11:39. M1's SFT on Qwen3
+    8B ended Dec 22, 15:30, and its §9 read came Dec 26, 17:10.
+- **Read:** [`f_frontier_qwen3-8b.json`](../results/f_frontier_qwen3-8b.json),
+  [`f_frontier_olmo.json`](../results/f_frontier_olmo.json) (`modal`, `sample`, `oracle`, `best`);
+  [`f_frontier_note.md`](../results/f_frontier_note.md).
+- **Olmo's M1 point:** {{PENDING: M1 on Olmo}}.
+
+## Figure 6: cost
+
+- **6a, planned against used, by line:**
+  - planned: PLAN §4's after-cuts column (690 GPU-hours, about 720 with M5);
+  - used: [`ledger.tsv`](../../../cot-disclosure/research_v2/sol/ledger.tsv) by line. At Dec 27, 17:40: **187.01 of
+    800**, as below.
+
+| Line | Used to Dec 27 |
+|---|---|
+| Phase 0 | 7.16 |
+| M1 | 59.74, both models, with the confidence runs |
+| M3 | 23.05 (M3a 5.31; M3b 17.74) |
+| M4 | 0.73 |
+| M5 | 12.87 |
+| Baselines on validation | 27.31 |
+| B3's training | 2.46 |
+| B4 | 22.26 |
+| E1 on Sol | 26.43 |
+| The baselines' test | 5.03 |
+
+  - Final: {{PENDING: the ledger at Phase 5's end}}.
+- **6b, each method's cost to its verdict against its worst §9 margin.** The worst margin is the lowest point EA
+  difference against B1 or B3 over r; the gate needs −2.
+
+| Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
+|---|---|---|---|---|
+| M3a, Olmo | 4.47 | −1.1 | −1.2 | **passed** |
+| M3a, Qwen3 8B | 0.84 | −10.0 | −0.3 | failed |
+| M4, both | 0.73 (the features; it reuses M3a's runs) | −3.4 Olmo, −10.2 Qwen3 8B | +3.7, +0.3 | failed |
+| M5, both | 12.87 | M5u −11.3 / M5s −13.2 Olmo; M5u −10.9 / M5s −7.9 Qwen3 8B | M5u +6.6 / M5s −15.3 Olmo; M5u +1.9 / M5s −10.3 Qwen3 8B | failed |
+| M3b, Olmo | 17.74 | −13.4 | −15.6 | failed |
+| M1, Qwen3 8B | 17.99 (with its confidence runs) | −14.3 | −17.5 | failed |
+| M1, Olmo | {{PENDING}} (38.47 so far, with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+
+  - **These splits are from the ledger's notes and are drafts.** The shared blind runs are booked under the
+    baselines' line, and 3.28 of M1's line isn't tagged with a model (early dry runs). A script recomputes the split
+    before the paper uses it.
+
+## Tables
+
+- **Table 1, the systems:** each one's signal, whether it is trained, and its pre-registered role (F §3).
+- **Table 2, the validation verdicts:** each method on each model, with its §8 reading, §9 pass or fail and the reasons
+  (f_validation JSONs, `methods.<M>`); M1 on Olmo {{PENDING}}.
+- **Table 3, E1's H1-H4 per setting** (e1_voyager.json, e1_sol.json; Olmo {{PENDING}}).
+- **Table 4, the test:** H1's reading per surviving method and model, H2's replication, H3's average
+  {{TEST: every cell}}.
+- **Table 5, E5's agreement:** each judge against Ritik, judge against judge, and the keywords against Ritik, on the four
+  labels and on "discloses" {{PENDING: E5's held-out read}}.
+- **Appendix table, the amendments:** F 1-9, E1's, E2's 4-6, E5's 1-4, with their dates and reasons (from prereg/).

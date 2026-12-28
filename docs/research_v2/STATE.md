@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 17:38 MST, by Ritik.
+**Last updated:** 2026-12-27 18:23 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -970,6 +970,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.01 of 800.**
     - **M1's estimate with nine chunks:** all four seeds' 3,957 left about 15.1 GPU-hours (M1's line about
       105; 118 at chunk 1's tokens a sample), under 120; chunks 8 and 9's samples ran longer (7,472
       and 11,086 tokens).
+    - **18:13: Ritik's prompt: the paper's skeleton** ([`paper/`](paper/)): the outline, 13 section stubs, the
+      figure list (every system placed on the validation plane) and the placeholder rules (`{{TEST}}`, `{{PENDING}}`,
+      `{{DECIDE}}`). No test output read. The exploratory note on trained against prompted fixes
+      ([`paper/exploratory_trained_vs_prompted.md`](paper/exploratory_trained_vs_prompted.md)) holds with its definition
+      (within 4 points of B3's EA at every r) and two qualifications (untrained systems reach B3's curve too; prompting
+      alone doesn't pass). Found while drafting: above the B1-B3 line isn't passing §9 (Figure 2 shades §9's region).
     - **187.01 of 800** (M1 59.74, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

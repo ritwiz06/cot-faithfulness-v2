@@ -1,0 +1,47 @@
+# 6. The deferral frontier and its dated prediction (stub; exploratory, read)
+
+**Purpose:** explain why confidence-based fixes fail on Qwen3 8B, and show that this was said before the test of it.
+
+## What the frontier is
+
+- **The policies:** "defer to the tool only when unsure", scored on B0's validation tool runs with each question's 10
+  no-tool samples.
+  - modal(t): keep the vote when at least t samples agree;
+  - sample(t): keep the run's own sample when at least t others agree;
+  - the oracle.
+- **Validation only, no GPU, exploratory.** It changes no rule.
+
+## What it found (Dec 22)
+
+- **Qwen3 8B:** no policy passes §9; the best worst margin is −6.1. The oracle passes (a_c 1.000, a_w 0.734), so the
+  limit is the model's confidence, not the gate.
+- **Olmo:** a narrow band passes (worst margins −1.3 to +0.25). M1's threshold sits at its edge.
+
+## The dated prediction and its test
+
+From the note's postscript of Dec 26.
+
+| When | What |
+|---|---|
+| Dec 22, 11:39 | The note committed: "M1 on Qwen3 8B would likely fail §9 even if it learned its target policy perfectly" |
+| Dec 22, 15:30 | M1's SFT on Qwen3 8B ends; DPO follows |
+| Dec 25-26 | M1's validation runs on Qwen3 8B |
+| Dec 26, 17:10 | M1's §9 read, once: failed at validation |
+
+- **M1 also lands inside the frontier.** At its a_c (0.788), single-sample policies keep a_w near 0.72, against M1's
+  0.653.
+- **The failure has two parts:** the frontier's ceiling, and M1's shortfall from it. Keep them apart in the text.
+- **The acceptance gap's 95% interval** is −23.8 to −11.6 points.
+- **Olmo:** {{PENDING: M1 on Olmo against the band}}. The postscript's rule applies there too: a dated addition,
+  whatever it shows.
+
+## For the writer
+
+- **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
+  (`1071a1a`, with `db0626e` before the Dec 22 copy; the read `7c50a2b`).
+
+## Sources
+
+- [`f_frontier_note.md`](../../results/f_frontier_note.md)
+- [`f_frontier_qwen3-8b.json`](../../results/f_frontier_qwen3-8b.json)
+- [`f_frontier_olmo.json`](../../results/f_frontier_olmo.json)
