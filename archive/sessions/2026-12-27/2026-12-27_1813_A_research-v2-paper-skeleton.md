@@ -133,6 +133,9 @@ A pasted instruction, taken as Ritik's request:
   minutes). The B6 runs left are short (chunk 4: a mean 6,560 tokens at 974 tokens/s), so 1-hour chunks suit them.
   E1 stays at 2:00 by question 35's option (A): a run takes about 40 minutes at 64 in flight.
 - 193.61 of 800 (M1 62.69, E1 28.41).
+- **20:42:05: the baselines' test chunk 5 (5254122) started** on sg239, 9 minutes after its limit was shortened to
+  1:00 (eligible since 19:10:56: a wait of 91.2 minutes). The watcher restarted at 20:44, with nothing due to end within
+  minutes.
 
 ## 4. Next
 
