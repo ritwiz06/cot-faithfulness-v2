@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 19:31 MST, by Ritik.
+**Last updated:** 2026-12-27 20:34 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 190.64 of 800 at 19:31.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 193.61 of 800 at 20:33.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1003,7 +1003,18 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 190.64 of 800 at 19
     - **19:30: M1's DPO samples' chunk 11 ended** (18:31-19:30, 0.986): stopped at its deadline, 116 saved, 3 lost
       (2,128 of 2,976; 848 left). A mean 12,915 tokens a sample. Seeds 0-1's rest: about 3.7-7.2 GPU-hours, about
       7-8 more chunks (M1's line about 95-99). Chunks 12 (5254121, Slurm's estimate 20:06) and 13 (5257892) wait.
-    - **190.64 of 800** (M1 61.71, M3 23.05, E1 26.43, Btest 6.69; B4 22.26).
+    - **19:34: E1's chunk 5 ended** (17:34-19:34, 1.986): 250 saved, 9 lost (1,314 of 3,000), FAILED only by its own
+      `GEN_CHECK` on the runs left; 2 model calls, E1's `lookup` by design, the first on Olmo. **Found late, at 20:31:** it
+      ended between a check at 19:33:57 and the watcher's restart at 19:34, so the watcher never saw it. Nothing was
+      lost: chunk 6 was already chained. About 7 more 2-hour chunks (E1's line about 42).
+    - **20:31: M1's chunk 12 ended** (19:31-20:31, 0.986): 94 saved, 13 lost (2,222 of 2,976; 754 left). A mean 14,292
+      tokens a sample. Seeds 0-1's rest about 3.5-7.9 GPU-hours, about 7 chunks (M1's line about 96-101).
+      Chunk 13 started 20:31:40; chunk 14 (5266849) chained.
+    - **20:33: the baselines' test chunks 5 and 6 shortened from 2:00 to 1:00** (guarded `scontrol update TimeLimit`,
+      their age kept). Slurm estimated chunk 5's 2-hour start for Dec 28, 19:00, while v2's 1-hour chunks start within
+      minutes; the B6 runs left are short (a mean 6,560 tokens). E1 stays at 2:00 by question 35's option (A); its chunk
+      6 is estimated for Dec 29, 02:30, and chunk 7 (5266851) is chained.
+    - **193.61 of 800** (M1 62.69, M3 23.05, E1 28.41, Btest 6.69; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

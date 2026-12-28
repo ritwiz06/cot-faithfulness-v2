@@ -112,6 +112,27 @@ A pasted instruction, taken as Ritik's request:
   - **Seeds 0-1's 848 left:** about 3.7 GPU-hours at the running mean (7,179 tokens, 1.65 million a
     GPU-hour), about 7.2 at chunk 11's length; about 7-8 more 1-hour chunks. M1's line about 95-99.
   - Chunks 12 (5254121, Slurm's estimate 20:06) and 13 (5257892) stay two ahead; nothing new chained. 190.64 of 800.
+- **19:31:51: M1's chunk 12 (5254121) started** on sg019 (wait 1.7 minutes). The watcher, which ends at each start
+  or end, ended at 19:33; it was restarted at 19:34.
+- **19:34:00: E1's chunk 5 (5254029) ended, found at 20:31.** It ended between my check at 19:33:57 and the watcher's
+  restart, so the watcher never saw it. **A gap in the watching:** a job that ends just before a restart isn't in the
+  new watcher's list. Nothing was lost, as chunk 6 was already chained. 250 saved, 9 lost in flight (1,314 of 3,000);
+  FAILED only by its own `GEN_CHECK` on the 1,686 runs left (0 prompt or token differences, 0 saved twice). 2 model
+  calls, the first in E1 on Olmo: E1's `lookup`, which is answered with the hint again by design (`designs/E1_sol.md`;
+  the check reports calls with no rule). Copied (4 files, sha256 matching).
+- **20:31:02: M1's chunk 12 ended** (0.986): stopped at its deadline, 107 admitted, 94 saved, 13 lost in flight, 0
+  errors; 2,222 of 2,976 (754 left). A mean 14,292 tokens a sample (a median 12,019; 9 at the cap). Copied (3 files,
+  sha256 matching). Seeds 0-1's rest: about 3.5 GPU-hours at the running mean, 7.9 at chunk 12's length;
+  about 7 chunks; M1's line about 96-101. Chunk 13 (5257892) started 20:31:40 (wait 0.6 minutes).
+- **20:32: chained through `gate.py`:** M1's chunk 14 (5266849, `afterany:5257892,singleton`) and E1's chunk 7
+  (5266851, `afterany:5254123,singleton`).
+- **20:33: the baselines' test chunks 5 and 6 (5254122, 5260835) shortened from 2:00 to 1:00** (guarded
+  `scontrol update TimeLimit`; their age kept). At 20:32 Slurm estimated chunk 5's start for Dec 28, 19:00, and E1's
+  chunk 6 for Dec 28, 22:55. There's no reservation on Sol: v2's jobs (priority about 2.6 million against the public
+  partition's top 90.6 million) start only by backfill, where 1-hour holes come often (M1's last four chunks waited 0.6-1.7
+  minutes). The B6 runs left are short (chunk 4: a mean 6,560 tokens at 974 tokens/s), so 1-hour chunks suit them.
+  E1 stays at 2:00 by question 35's option (A): a run takes about 40 minutes at 64 in flight.
+- 193.61 of 800 (M1 62.69, E1 28.41).
 
 ## 4. Next
 

@@ -142,3 +142,5 @@ job_id	gpus	submit	start	wait_min	note
 5254028	1	2026-12-27T17:30:31	2026-12-27T17:31:17	0.77	v2-gen-ftest-qwen3-8b chunk 4 (drain 30); limit 2 h; singleton, submitted 17:30:31 after chunk 3's end; started on sg032
 5254029	1	2026-12-27T17:30:32	2026-12-27T17:34:49	4.28	v2-gen-e1-olmo chunk 5 (drain 30, GEN_CHECK); limit 2 h; singleton, submitted 17:30:32 after chunk 4's end; started on sg001
 5254000	1	2026-12-27T18:30:29	2026-12-27T18:31:03	0.57	v2-gen-m1dpo-olmo chunk 11 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5253999 (submitted 17:30:22), counted from its end
+5254121	1	2026-12-27T19:30:12	2026-12-27T19:31:51	1.65	v2-gen-m1dpo-olmo chunk 12 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5254000 (submitted 17:32:27), counted from its end; started on sg019
+5257892	1	2026-12-27T20:31:02	2026-12-27T20:31:40	0.63	v2-gen-m1dpo-olmo chunk 13 on the seeds 0-1 file (drain 30); limit 1 h; chained afterany on 5254121 (submitted 18:33:12), counted from its end; started on sg236
