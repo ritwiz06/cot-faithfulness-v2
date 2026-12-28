@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 03:09 MST, by Ritik.
+**Last updated:** 2026-12-28 03:13 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1052,6 +1052,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23
     - **Figure 4 drawn** (`--figure 4`, tests first): wrong-tool adoption by channel, every system, both models. Beyond
       B0: on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.2 points); on Olmo every system
       but M5u and B5 more from the pasted block. Descriptive (F §10), no verdict.
+    - **Figure 5 drawn** (`--figure 5`, tests first): the deferral frontier (exploratory) on both models, B1, B3 and M1
+      placed; the best policy ringed (Qwen3 8B sample(6) fails, Olmo modal(7) passes). Figure 1 (EA against r) and
+      Figure 6 (cost) are the scripts left.
     - **200.35 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

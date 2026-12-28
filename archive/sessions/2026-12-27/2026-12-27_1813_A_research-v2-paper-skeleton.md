@@ -225,11 +225,16 @@ A pasted instruction, taken as Ritik's request:
   verdict): on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.2 points); on Olmo every
   system but M5u and B5 adopts more from the pasted block. a_w by channel and pasted − inserted EA stay in the table.
   Figure 2 redrawn byte-identical after the shared code moved; v2's suite 758 passed, 4 xfailed.
+- **03:10-03:13: Figure 5 drawn** (`paper_figs.py --figure 5`; 3 tests, 4 of 4 mutations caught): the deferral
+  frontier (exploratory), modal(t) and sample(t) over their thresholds, the oracle, B1, B3 and M1 (Qwen3 8B; Olmo's not
+  validated yet), the B1-B3 line and §9's region; the frontier file's B1 and B3 must match the validation files'. The
+  best policy ringed: sample(6) fails on Qwen3 8B (−6.1), modal(7) passes on Olmo (+0.25). One fault found by the first
+  draw: M1 was looked up on Olmo, where it isn't validated yet (fixed; the drawing test caught it). Figures 2-4
+  redrawn byte-identical; v2's suite 761 passed, 4 xfailed. Left: Figure 1 (EA against r) and Figure 6 (cost).
 
 ## 5. Next
 
-- **The paper:** the other figure scripts (Figure 2's validation panels drawn Dec 28), reading only committed result
-  files; prose once M1 on Olmo is read; the test
+- **The paper:** Figures 1 and 6's scripts (Figures 2-5 drawn Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.

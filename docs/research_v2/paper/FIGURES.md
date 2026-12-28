@@ -2,7 +2,7 @@
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels,
-Figures 3 and 4 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
+Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -123,6 +123,15 @@ Each script reads only committed result files, never the sealed test runs before
   [`f_frontier_olmo.json`](../results/f_frontier_olmo.json) (`modal`, `sample`, `oracle`, `best`);
   [`f_frontier_note.md`](../results/f_frontier_note.md).
 - **Olmo's M1 point:** {{PENDING: M1 on Olmo}}.
+- **Drawn (Dec 28):** [`figures/fig5_frontier.pdf`](figures/fig5_frontier.pdf) (and `.png`), by `paper_figs.py --figure
+  5` (3 tests, 4 of 4 mutations caught): per model, modal(t) and sample(t) over their thresholds, the oracle, B1, B3 and
+  M1 where validated, the B1-B3 line and §9's point region.
+  - The frontier file's B1 and B3 must match the validation files' (refused otherwise).
+  - The best policy is ringed and named: sample(6) fails on Qwen3 8B (worst margin −6.1 points), modal(7) passes on
+    Olmo (+0.25).
+  - **The caption must say:** exploratory, not pre-registered, validation only.
+  - Not drawn: the inset timeline (the caption carries the dates); M1 on Olmo, which appears once its validation file is
+    committed.
 
 ## Figure 6: cost
 

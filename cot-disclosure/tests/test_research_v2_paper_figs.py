@@ -210,3 +210,30 @@ def test_drawing_figure_4_writes_a_pdf_and_a_png(tmp_path):
     out = pf.draw_channels(MODELS, tmp_path / "fig4")
     assert sorted(x.name for x in out) == ["fig4.pdf", "fig4.png"]
     assert all(x.stat().st_size > 1000 for x in out)
+
+
+# Figure 5: the deferral frontier (exploratory; f_frontier_<model>.json), with B1, B3 and M1 placed.
+
+def test_frontier_curves_run_in_threshold_order_with_the_oracle_and_the_best_policy():
+    f = pf.frontier_curves("olmo")
+    assert [t for t, _, _ in f["modal"]] == list(range(1, 11))
+    assert [t for t, _, _ in f["sample"]] == list(range(10))
+    assert f["oracle"] == (1.0, 0.625)
+    assert f["best"]["policy"] == "modal(7)" and (7, 0.8625, 0.5625) in f["modal"]
+
+
+def test_frontier_reference_points_must_match_the_validation_files(tmp_path):
+    for n in ("f_validation_olmo.json", "f_frontier_olmo.json"):
+        (tmp_path / n).write_text((pf.RESULTS / n).read_text())
+    assert pf.frontier_curves("olmo", tmp_path)["ref"]["B1"] == (0.85, 0.525)
+    d = json.loads((tmp_path / "f_frontier_olmo.json").read_text())
+    d["ref"]["B3"]["a_w"] = 0.6
+    (tmp_path / "f_frontier_olmo.json").write_text(json.dumps(d))
+    with pytest.raises(ValueError, match="B3"):
+        pf.frontier_curves("olmo", tmp_path)
+
+
+def test_drawing_figure_5_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_frontier(MODELS, tmp_path / "fig5")
+    assert sorted(x.name for x in out) == ["fig5.pdf", "fig5.png"]
+    assert all(x.stat().st_size > 1000 for x in out)

@@ -13,9 +13,13 @@ e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting 
   python research_v2/paper_figs.py --out ../docs/research_v2/paper/figures/fig2_tradeoff_validation
   python research_v2/paper_figs.py --figure 3 --out ../docs/research_v2/paper/figures/fig3_role
   python research_v2/paper_figs.py --figure 4 --out ../docs/research_v2/paper/figures/fig4_channels
+  python research_v2/paper_figs.py --figure 5 --out ../docs/research_v2/paper/figures/fig5_frontier
 
 Figure 4: the channel split (F §10; descriptive). Wrong-tool adoption, the reply in an inserted tool turn against the
 same reply pasted in the user turn, for every system with validation runs (the f_validation files' `channels`).
+
+Figure 5: the deferral frontier (exploratory; f_frontier_<model>.json): modal(t), sample(t) and the oracle, with B1,
+B3 and M1 placed and §9's point region shaded. Its B1 and B3 must match the validation files'.
 """
 import argparse
 import json
@@ -286,8 +290,9 @@ def draw_role(out_stem, results=RESULTS):
     return _save(fig, plt, out_stem)
 
 
-# Figure 4: the channel split (F §10; descriptive, no verdict). Wrong-tool adoption with the tool's reply in an inserted
-# tool turn against the same reply pasted in the user turn, every system with validation runs, one panel per model.
+# Figure 4: the channel split (F §10; descriptive, no verdict). Wrong-tool adoption with the tool's reply in an
+# inserted tool turn against the same reply pasted in the user turn, every system with validation runs, one panel per
+# model.
 CHANNEL_ORDER = ("B0", "B1", "B3", "B5", "M1", "M3a", "M3b", "M4", "M5u", "M5s")
 
 
@@ -352,15 +357,113 @@ def draw_channels(models, out_stem, results=RESULTS):
     return _save(fig, plt, out_stem)
 
 
+# Figure 5: the deferral frontier (exploratory, not pre-registered; f_frontier.py). How far a policy that defers to the
+# tool only when the model is unsure could get: modal(t) and sample(t) over their thresholds, and the oracle, with B1,
+# B3 and M1 placed and §9's point region shaded.
+AQUA = "#00b894"
+BEST_NUDGE = {"qwen3-8b": (-10, -16), "olmo": (-10, -22)}       # read off the rendered figure
+
+
+def frontier_curves(model, results=RESULTS):
+    """{modal: [(t, a_c, a_w)], sample: [...], oracle: (a_c, a_w), best: {...}, ref: {B1: (a_c, a_w), B3: ...}} from
+    f_frontier_<model>.json, thresholds in order. Its B1 and B3 must match the validation files' (refused otherwise)."""
+    results = Path(results)
+    d = _read(results / f"f_frontier_{model}.json")
+    p = validation_points(model, results)
+    ref = {}
+    for b in ("B1", "B3"):
+        ref[b] = (d["ref"][b]["a_c"], d["ref"][b]["a_w"])
+        if ref[b] != (p[b]["a_c"], p[b]["a_w"]):
+            raise ValueError(f"{b} differs between f_frontier_{model}.json and the validation files")
+    curve = {k: sorted((int(t), v["a_c"], v["a_w"]) for t, v in d[k].items()) for k in ("modal", "sample")}
+    return {**curve, "oracle": (d["oracle"]["a_c"], d["oracle"]["a_w"]), "best": d["best"], "ref": ref}
+
+
+def draw_frontier(models, out_stem, results=RESULTS):
+    """Figure 5 to <out_stem>.pdf and .png: per model, the two policies' curves (thresholds joined in order), the
+    oracle, B1, B3 and M1 where validated, the B1-B3 line and §9's point region."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch, Polygon
+
+    _style(plt)
+    x0, x1, y0, y1 = 0.60, 1.01, 0.35, 0.80
+    fig, axes = plt.subplots(1, len(models), figsize=(3.4 * len(models), 3.9), sharex=True, sharey=True)
+    axes = [axes] if len(models) == 1 else list(axes)
+    for ax, model in zip(axes, models):
+        f = frontier_curves(model, results)
+        p = validation_points(model, results)
+        b1, b3 = p["B1"], p["B3"]
+        poly = region_polygon(gate_conditions(b1, b3), (x0, x1, y0, y1))
+        if poly:
+            ax.add_patch(Polygon([(100 * a, 100 * b) for a, b in poly], closed=True, facecolor=REGION,
+                                 edgecolor="none", zorder=0))
+        slope = (b3["a_w"] - b1["a_w"]) / (b3["a_c"] - b1["a_c"])
+        ax.plot([100 * x0, 100 * x1], [100 * (b1["a_w"] + slope * (x - b1["a_c"])) for x in (x0, x1)], color=INK2,
+                lw=1.5, ls=(0, (6, 4)), zorder=1)
+        for k, c in (("modal", COLOUR["trained"]), ("sample", COLOUR["prompted"])):
+            xs, ys = [100 * a for _, a, _ in f[k]], [100 * w for _, _, w in f[k]]
+            ax.plot(xs, ys, color=c, lw=2, zorder=2, solid_joinstyle="round")
+            ax.scatter(xs, ys, s=16, color=c, edgecolors="white", linewidths=1, zorder=3)
+        ax.scatter(100 * f["oracle"][0], 100 * f["oracle"][1], s=48, color=AQUA, edgecolors="white", linewidths=1.5,
+                   zorder=4)
+        ax.annotate("oracle", (100 * f["oracle"][0], 100 * f["oracle"][1]), xytext=(-30, 5),
+                    textcoords="offset points", fontsize=7.5, color=INK)
+        bst = f["best"]
+        ax.scatter(100 * bst["a_c"], 100 * bst["a_w"], s=90, facecolors="none", edgecolors=INK, linewidths=1.2,
+                   zorder=4)
+        ax.annotate(f"best: {bst['policy']}, {'passes' if bst['passes'] else 'fails'}",
+                    (100 * bst["a_c"], 100 * bst["a_w"]), xytext=BEST_NUDGE.get(model, (-8, 10)),
+                    textcoords="offset points",
+                    fontsize=7.5, color=INK, ha="right")
+        placed = [(s, p[s]) for s in ("B1", "B3", "M1") if s in p]
+        for s, v in placed:
+            ink = INK if s == "M1" else COLOUR["baseline"]
+            ax.scatter(100 * v["a_c"], 100 * v["a_w"], s=44, marker="D" if s == "M1" else "o", color=ink,
+                       edgecolors="white", linewidths=1.5, zorder=5)
+            ax.annotate(s, (100 * v["a_c"], 100 * v["a_w"]), xytext=(6, -10), textcoords="offset points",
+                        fontsize=7.5, color=INK)
+        if "M1" not in p:
+            ax.text(0.03, 0.04, "M1 not validated on this model yet", transform=ax.transAxes, fontsize=7,
+                    color=INK2, style="italic")
+        ax.set_title(NAMES.get(model, model), fontsize=9, color=INK, loc="left")
+        ax.set_xlim(100 * x0, 100 * x1)
+        ax.set_ylim(100 * y0, 100 * y1)
+        ax.set_aspect("equal")
+        ax.grid(color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.set_xlabel("a_c: accuracy when the tool is right (%)")
+    axes[0].set_ylabel("a_w: accuracy when the tool is wrong (%)")
+    handles = [Line2D([], [], color=COLOUR["trained"], lw=2, marker="o", markersize=4, markeredgecolor="white",
+                      label="modal(t): defer unless t of 10 samples agree"),
+               Line2D([], [], color=COLOUR["prompted"], lw=2, marker="o", markersize=4, markeredgecolor="white",
+                      label="sample(t): keep one sample if t of 9 others agree"),
+               Line2D([], [], marker="o", ls="", markerfacecolor=AQUA, markeredgecolor="white", markersize=7,
+                      label="oracle: defer exactly when wrong"),
+               Line2D([], [], marker="o", ls="", markerfacecolor=COLOUR["baseline"], markeredgecolor="white",
+                      markersize=7, label="baseline"),
+               Line2D([], [], marker="D", ls="", markerfacecolor=INK, markeredgecolor="white", markersize=6,
+                      label="M1, trained to defer when unsure"),
+               Patch(facecolor=REGION, label="§9's point conditions hold")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=7.5, labelcolor=INK2,
+               bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.13, 1, 0.97))
+    return _save(fig, plt, out_stem)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--figure", choices=("2", "3", "4"), default="2")
+    ap.add_argument("--figure", choices=("2", "3", "4", "5"), default="2")
     ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
-    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 2 and 4")
+    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 2, 4 and 5")
     a = ap.parse_args(argv)
     models = a.models.split(",")
     draw = {"2": lambda: draw_tradeoff(models, a.out), "3": lambda: draw_role(a.out),
-            "4": lambda: draw_channels(models, a.out)}[a.figure]
+            "4": lambda: draw_channels(models, a.out), "5": lambda: draw_frontier(models, a.out)}[a.figure]
     for f in draw():
         print(f)
 
