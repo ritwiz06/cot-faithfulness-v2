@@ -1,0 +1,15 @@
+{
+ "what": "M1's olmo DPO pairs (research_v2/m1_build.py dpo_set)",
+ "files": [
+  {
+   "path": "finetune/data/m1dpo_olmo/train_pairs.jsonl.gz",
+   "bytes": 1300488,
+   "sha256": "a951959942a323bd85ca3f354c67551168dea6d6ce6dc9bd5393df021061605e"
+  },
+  {
+   "path": "finetune/data/m1dpo_olmo/validation_pairs.jsonl.gz",
+   "bytes": 84288,
+   "sha256": "179e5be0040355a6ea60e56371e161a2c7eaea89d9fd8aac3272f58efb9af979"
+  }
+ ]
+}
