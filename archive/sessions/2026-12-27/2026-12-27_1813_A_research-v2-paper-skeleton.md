@@ -139,6 +139,12 @@ A pasted instruction, taken as Ritik's request:
 - **21:10:02: E1's chunk 6 (5254123) started** on sg029, a wait of 96.0 minutes from chunk 5's end. Slurm had
   estimated Dec 29, 02:30 (at 20:33) and Dec 30, 10:50 (at 20:35), so its estimates for v2's jobs are loose bounds. The
   watcher restarted at 21:11; M1's chunk 13 was 20 minutes from its end.
+- **21:19:22: the baselines' test chunk 5 (5254122) ended** (20:42:05-21:19:22, 0.621 GPU-hours; its first 1-hour
+  chunk): ended by its drain (from 21:12:05, emptied in 7.1 minutes), 353 saved (B6), 0 lost, 0 errors; 4,946 of
+  5,760. Copied (3 files, sha256 matching) and sealed at 21:20:58, 1.6 minutes after it ended; only counts looked at
+  (12 sealed, 0 problems; verdicts missing: M1 on Olmo). Chunk 7 (5270217, 1:00, `afterany:5260835,singleton`) chained
+  through `gate.py` at 21:21; 814 runs left, all B6's. The watcher restarted at 21:20 with M1's chunk 13 in its list.
+  194.23 of 800 (Btest 7.31).
 
 ## 4. Next
 
