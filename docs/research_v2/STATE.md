@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 16:33 MST, by Ritik.
+**Last updated:** 2026-12-28 16:53 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1170,6 +1170,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **E6's full run:** 150 of 1,550 per setting at 16:32 (PIDs 59024, 59026, AC power); about 13 hours left.
       - **Sol (read-only, 16:32):** M1's DPO still pending, Slurm's estimate Jan 2, 09:15. Holds kept (no v2 job is
         starting, so they cost nothing).
+    - **16:46: Ritik's prompt, the role effect's numbers** ([session log 1646](../../archive/sessions/2026-12-28/2026-12-28_1646_A_research-v2-role-effect-wording.md)):
+      - **The role effect is E1's matched-wording number** (abstract, §4, intro, OUTLINE): tool − user +17 to +37
+        points in the four Qwen3 settings (H3, pooled over six wordings); 23 of 24 Qwen3 cells tool ahead, the one
+        exception "The answer is (X)." on Qwen3 8B with thinking on (−5, one cell, no interval), stated in §4.
+      - **v1's 16 against 143 of 162 (F29) is role plus hedging:** v1's user sentence was hedged, and its tool was "the
+        course answer key", called by the model. The evidence that user wording matters: B20 (Gemma 4, 3 to 41 and 7
+        to 109), B16 (F35) and B24 (F40). README row 1 carries a dated note to that effect (no new number); v1's frozen
+        paper materials not edited.
+      - **E6's full run:** 175 of 1,550 per setting at 16:52. **Sol (read-only, 16:52):** M1's DPO pending, Slurm's
+        estimate Jan 2, 09:20; holds kept.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

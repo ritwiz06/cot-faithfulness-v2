@@ -21,7 +21,9 @@ Trade Off".
 1. **Tools pull, in Qwen3.** The same wrong answer, in the same words, is followed far more often when a tool returns
    it than when the user states it, and least from the system turn: tool > user > system in all four Qwen3 settings
    read (Qwen3 8B with thinking on and off, Qwen3 30B Thinking and Instruct), and on free-form questions (E1, E2-lite,
-   both Qwen3). **Gemma 4 26B-A4B reverses it:** the tool turn is lowest (user > system > tool). {{PENDING: Olmo's E1
+   both Qwen3). **Gemma 4 26B-A4B reverses it:** the tool turn is lowest (user > system > tool). The role effect is
+   E1's matched-wording number (+17 to +37 points); v1's larger contrast (Qwen3 8B, 16 against 143 of 162) paired the
+   tool with a hedged user sentence, so it is role plus hedging (§4). {{PENDING: Olmo's E1
    decides how general the lead claim is; its final wording waits for it}}.
 2. **Fixes trade.** v1 found that every fix moved along one trade-off: a model that resists wrong tool answers also
    takes fewer right ones. v2 pre-registered a rule for beating it: expected accuracy (EA) over the tool's reliability

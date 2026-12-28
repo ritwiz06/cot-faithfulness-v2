@@ -6,6 +6,8 @@
 
 1. **Tools are a hint channel.** A model that reasons out loud and then takes a tool's answer may not say so. v1 (the
    CSE 598 project, tag `v1.0.0`) measured this as disclosure ([`docs/FINDINGS.md`](../../../FINDINGS.md)).
+   - **If v1's tool-against-user contrast is recapped** (Qwen3 8B: 16 against 143 of 162, F29), call it role plus
+     hedging: v1's user sentence was hedged and its tool spoke plainly (§4). The role effect is E1's (Ritik, Dec 28).
 2. **v1's trade-off** (FINDINGS item 7; F §1's table, recomputed from v1's frozen runs, Olmo 3 7B Think, 120
    questions):
 
@@ -28,7 +30,8 @@
    - F, a pre-registered fix study with a validation gate and a sealed test, on two model families;
    - E5, disclosure measured against hand labels.
 5. **What we found** (one line each; test lines are placeholders):
-   - role matters most;
+   - role matters most, in the four Qwen3 settings read: with the same words in every role, the tool turn pulls 17 to
+     37 points more than the user turn (E1); Gemma 4 reverses it; {{PENDING: Olmo's E1}};
    - one of eight method-model pairs passed validation (M3a on Olmo);
    - the frontier explains the failures on Qwen3 8B;
    - {{TEST: the test's readings}}.
