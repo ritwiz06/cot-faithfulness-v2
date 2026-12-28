@@ -106,6 +106,12 @@ A pasted instruction, taken as Ritik's request:
   (`f_seal.py check`: 11 sealed, 0 problems; verdicts missing: M1 on Olmo). The watcher, which ends at each job's end,
   was restarted. Chunk 6 (5260835, `afterany:5254122,singleton`) chained through `gate.py` at 19:13:30; the 1,167
   runs left are all B6's. 189.65 of 800 (Btest 6.69).
+- **19:30:12: M1's chunk 11 (5254000) ended** (18:31:03-19:30:12 on sg236, 0.986 GPU-hours): stopped at its
+  deadline, 119 admitted, 116 saved (58 a seed), 3 lost in flight, 0 errors; 2,128 of 2,976 (848 left). A mean 12,915
+  tokens a sample (a median 11,975; 2 at the cap). Copied (3 files, sha256 matching); the watcher restarted.
+  - **Seeds 0-1's 848 left:** about 3.7 GPU-hours at the running mean (7,179 tokens, 1.65 million a
+    GPU-hour), about 7.2 at chunk 11's length; about 7-8 more 1-hour chunks. M1's line about 95-99.
+  - Chunks 12 (5254121, Slurm's estimate 20:06) and 13 (5257892) stay two ahead; nothing new chained. 190.64 of 800.
 
 ## 4. Next
 
