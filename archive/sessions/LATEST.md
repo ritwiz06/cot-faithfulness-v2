@@ -145,6 +145,11 @@ A pasted instruction, taken as Ritik's request:
   (12 sealed, 0 problems; verdicts missing: M1 on Olmo). Chunk 7 (5270217, 1:00, `afterany:5260835,singleton`) chained
   through `gate.py` at 21:21; 814 runs left, all B6's. The watcher restarted at 21:20 with M1's chunk 13 in its list.
   194.23 of 800 (Btest 7.31).
+- **21:30:49: M1's chunk 13 (5257892) ended** (0.986 GPU-hours): stopped at its deadline, 111 admitted, 102 saved (51
+  a seed), 9 lost in flight, 0 errors; 2,324 of 2,976 (652 left). A mean 12,872 tokens a sample. Copied (3 files,
+  sha256 matching). The 652 left: about 3.2-6.3 GPU-hours, about 6 chunks; M1's line about 97-100. Chunk 15
+  (5270730, `afterany:5266849,singleton`) chained through `gate.py` at 21:33.
+- **21:32:33: the baselines' test chunk 6 (5260835) started** on sg046 (a wait of 13.2 minutes). 195.22 of 800.
 
 ## 4. Next
 
