@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 18:36 MST, by Ritik.
+**Last updated:** 2026-12-27 18:38 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -981,6 +981,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18
       36's projection (the running mean) keeps all four seeds at about 107 on M1's line, under 120; at chunk 10's
       own length and rate it would be about 130. Recomputed at every chunk; past 120 by the rule, seeds 0-1 only,
       and Ritik is asked. Chunk 11 (5254000) started 18:31; chunk 13 (5257892) chained at 18:33.
+    - **18:36: Ritik's decisions on the skeleton** (applied 18:38, [`paper/README.md`](paper/README.md)):
+      - **working title** "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off";
+        "Hide It" only if E5's judge passes, else a `{{DECIDE}}` on the wording;
+      - **queue waits not in the paper:** the appendix's compute line gives GPU-hours and hardware only;
+      - **the repository:** a tag of ritwiz06/cot-faithfulness-v2 made at submission (Ritik makes it), with v1's team
+        repository and `v1.0.0` as the origin; a double-blind venue needs an anonymized copy;
+      - **authorship** stays open (question 31);
+      - the exploratory note's post-hoc definition and both qualifications stay in the final text.
     - **187.99 of 800** (M1 60.72, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

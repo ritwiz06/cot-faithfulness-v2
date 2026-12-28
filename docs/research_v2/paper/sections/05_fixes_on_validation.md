@@ -47,6 +47,8 @@ Figure 2's table, every system placed.
   landed on or near B3's curve, and the only pass is prompted.
 - M3a against M3b on Olmo, identical but for training the second pass, is the cleanest contrast. Label it
   exploratory in the text.
+- **Keep its post-hoc definition and both qualifications** (Ritik, Dec 27): untrained systems land near B3's curve
+  too, and prompting alone doesn't pass.
 
 ## Sources
 

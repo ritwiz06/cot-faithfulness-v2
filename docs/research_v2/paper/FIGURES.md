@@ -148,4 +148,5 @@ to write. Each will read only committed result files, never the sealed test runs
   {{TEST: every cell}}.
 - **Table 5, E5's agreement:** each judge against Ritik, judge against judge, and the keywords against Ritik, on the four
   labels and on "discloses" {{PENDING: E5's held-out read}}.
+- **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
 - **Appendix table, the amendments:** F 1-9, E1's, E2's 4-6, E5's 1-4, with their dates and reasons (from prereg/).

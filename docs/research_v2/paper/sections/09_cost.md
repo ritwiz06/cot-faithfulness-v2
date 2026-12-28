@@ -13,9 +13,9 @@
   - **The trained ones cost more:** M1 on Qwen3 8B 17.99, with its confidence runs; M3b on Olmo 17.74; M1 on Olmo
     38.47 so far {{PENDING}}.
   - **The only pass so far, M3a on Olmo, is among the cheapest.**
-- **What drove the time:** Sol's queue more than the GPU-hours. For example, E1 on Olmo's chunk 2 waited 63.5 hours,
-  and a stall left the queue empty 19 hours on Dec 26-27 (COMPUTE.md). {{DECIDE: whether waits go in the paper or only
-  the repo}}
+- **Queue waits aren't in the paper** (Ritik, Dec 27, 18:38): they are operational, not scientific. The appendix's
+  compute line gives GPU-hours and hardware only (§12). The waits stay in the repository's records (`waits.tsv`,
+  COMPUTE.md).
 
 ## For the writer
 
@@ -29,4 +29,3 @@
 - [`ledger.tsv`](../../../../cot-disclosure/research_v2/sol/ledger.tsv)
 - [`COMPUTE.md`](../../COMPUTE.md)
 - [PLAN §4](../../PLAN.md)
-- [`waits.tsv`](../../../../cot-disclosure/research_v2/sol/waits.tsv)

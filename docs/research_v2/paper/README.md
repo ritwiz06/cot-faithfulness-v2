@@ -35,6 +35,36 @@ Each placeholder is in double braces, so `grep -rn '{{' docs/research_v2/paper/`
   - the final GPU-hours.
 - **`{{DECIDE: …}}`:** a choice that is Ritik's, such as the title, the venue or authorship (STATE, question 31).
 
+## Ritik's decisions on the skeleton (Dec 27, 18:38)
+
+- **Working title:** "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off".
+  - "Hide It" stays only if E5's disclosure judge passes. Until then, the disclosure claim rests on keyword counts.
+  - If no judge passes, the wording is Ritik's to choose (a DECIDE placeholder in [OUTLINE](OUTLINE.md)).
+- **Queue waits:** not in the paper. The appendix's compute line gives GPU-hours and hardware only, and the waits stay
+  in the repository's records ([§9](sections/09_cost.md), [§12](sections/12_reproducibility.md)).
+- **The repository:** cite a tag of `ritwiz06/cot-faithfulness-v2` made at submission (the tag is a DECIDE placeholder;
+  Ritik makes it). v1's team repository and its tag `v1.0.0` are cited as the origin.
+- **Authorship:** still open (STATE, question 31).
+- **The exploratory note:** the final text keeps its post-hoc definition (the 4-point line, drawn after looking) and
+  both qualifications:
+  - untrained systems land near B3's curve too;
+  - prompting alone doesn't pass.
+
+## For a double-blind venue
+
+Most ML venues review double-blind. Check the target venue's rules before submission.
+- **The links:** at submission, the paper links an anonymized copy of the repository (a service such as
+  anonymous.4open.science), not `ritwiz06/cot-faithfulness-v2` or v1's team repository. The real links go in after
+  acceptance.
+- **The repository names its authors throughout:**
+  - the `By:` lines;
+  - the session logs (`archive/sessions/`);
+  - `cot-disclosure/configs/team_identities.txt`;
+  - the course and the cluster (CSE 598, ASU's Sol), which give the affiliation.
+
+  An anonymized copy has to redact these. Check the copy itself before linking it.
+- **v1 is cited in the third person,** like any prior work.
+
 ## Rules this folder keeps
 
 - **Numbers come from committed result files** (`docs/research_v2/results/`), the ledger, or the pre-registrations.

@@ -2,10 +2,16 @@
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}`, `{{DECIDE: …}}` ([README](README.md)).
 
-**Working title:** {{DECIDE: title}}. A candidate: "Tools pull, fixes trade: tool deference in thinking models, and
-what a pre-registered fix study found".
+**Working title** (Ritik, Dec 27, 18:38): "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes
+Trade Off".
+- **It names the three findings:** the tool's role carries the trust (E1, E2-lite); the answer hides its source
+  (disclosure, §8); and fixes trade off (F, §5-§7).
+- **"Hide It" is conditional.** It stays only if E5's disclosure judge passes (kappa ≥ 0.6 against Ritik's labels, by
+  E5's rule). Until one does, the disclosure claim rests on keyword counts. If none passes: {{DECIDE: title wording on
+  disclosure}}.
+- v1's question, "Do thinking modes make chain-of-thought more honest?", is no longer the paper's centre.
 
-**Authors:** {{DECIDE: authorship, STATE question 31; settled before any submission}}.
+**Authors:** {{DECIDE: authorship, STATE question 31; settled before any submission}}. Still open (Ritik, Dec 27).
 
 ## The story in five lines
 

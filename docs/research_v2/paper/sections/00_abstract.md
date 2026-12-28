@@ -10,7 +10,8 @@
 - **The fix study:** pre-registered, scored as expected accuracy over the tool's reliability r ∈ [0.1, 0.9], against
   the instruction (B1) and consistency training (B3), with a validation gate.
   - Of eight method-model pairs read, one passed: M3a on Olmo, a prompted blind-first self-check.
-  - Every trained fix landed on or near B3's curve (exploratory).
+  - Every trained fix landed on or near B3's curve (exploratory, post hoc; untrained systems landed there too, and
+    prompting alone didn't pass).
   - {{PENDING: M1 on Olmo}}.
 - **A dated prediction:** a deferral frontier, written before M1 was trained on Qwen3 8B, said no confidence-based
   deferral could pass there. M1's read confirmed it.

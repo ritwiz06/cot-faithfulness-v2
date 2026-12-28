@@ -64,6 +64,9 @@ On the plane (a_c, a_w):
 
 ## What it doesn't show
 
+**In the final text** (Ritik, Dec 27, 18:38): keep the post-hoc definition (the 4-point line, drawn after looking) and the
+first two qualifications below.
+
 - **Being near B3's curve isn't special to training.** Untrained systems land there too: M5s on Olmo (within 2.5), B5
   on Olmo (3.8), and B5 on Qwen3 8B (4.7). What stands out is that no trained fix landed anywhere else.
 - **Being prompted isn't enough to pass.** M3a fails on Qwen3 8B, M5 fails on both models, and M4 fails on both.

@@ -74,6 +74,20 @@ A pasted instruction, taken as Ritik's request:
   - **At chunk 10's own length and rate** it would be about 130, past 120. Recomputed at every chunk. If the
     rule's projection passes 120: seeds 0-1 only, and Ritik is asked.
   - 187.99 of 800 (M1 60.72). (The running total was 187.006, shown as 187.01.)
+- **18:36: Ritik's decisions on the skeleton** (a pasted reply, taken as Ritik's), applied at 18:38:
+  - **The working title:** "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off"
+    ([OUTLINE](../../docs/research_v2/paper/OUTLINE.md)). "Hide It" stays only if E5's judge passes; otherwise
+    `{{DECIDE: title wording on disclosure}}`.
+  - **Queue waits aren't in the paper.** §9's waits bullet and its `{{DECIDE}}` are gone; §12 and FIGURES give the
+    appendix's compute line, GPU-hours and hardware only (A100 80 GB; the final GPU-hours a `{{PENDING}}`).
+  - **The repository:** §12 cites a tag of ritwiz06/cot-faithfulness-v2 made at submission (`{{DECIDE: tag}}`,
+    Ritik's to make), with shrey-Bish/cse598-cot-faithfulness at `v1.0.0` as the origin. The paper's README gained
+    "For a double-blind venue": an anonymized copy at submission, and what in the repository names its authors (the
+    `By:` lines, the session logs, `team_identities.txt`, the course and the cluster).
+  - **Authorship** stays open (question 31).
+  - **The exploratory note:** its post-hoc definition and both qualifications are marked to keep in the final text
+    (the note, §0, §5, §10).
+  - Placeholders now: 23 `{{TEST}}` (unchanged), 40 `{{PENDING}}` and 7 `{{DECIDE}}`.
 
 ## 4. Next
 

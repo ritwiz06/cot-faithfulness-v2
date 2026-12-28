@@ -17,6 +17,9 @@ the writer's interpretation apart.
    - Training M3's second pass moved it from passing to failing on Olmo
      ([`../exploratory_trained_vs_prompted.md`](../exploratory_trained_vs_prompted.md)).
    - Present it as a pattern to test, not a finding. {{PENDING: M1 on Olmo, added as a dated postscript}}
+   - **Keep, in the final text** (Ritik, Dec 27): the post-hoc definition (within 4 points of B3's EA, a line drawn
+     after looking) and both qualifications: untrained systems land near B3's curve too, and prompting alone doesn't
+     pass.
 4. **What tools pull means for deployment:**
    - position matters most (E1, E2-lite), and wording or claimed authority little;
    - demoting the tool's reply (M5) moved adoption but didn't pass §9;
