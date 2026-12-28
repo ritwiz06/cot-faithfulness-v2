@@ -322,12 +322,35 @@ A pasted instruction, taken as Ritik's request:
   `v2-gen-ftest-olmo`, the four `_dry5` files, 1:00, drain 5, `GEN_CHECK=1`), as F_runs plans once Qwen3 8B's chains
   are nearly done; its full files follow afterok.
 - 208.29 of 800 (M1 69.60, Btest 12.58).
+- **11:22:05: Olmo's base test chain's chunk 1** (5356438: the four full files, 5,760 runs; 1:00; drain 30;
+  `afterok:5356161,singleton`) chained through `gate.py`, a no-decision successor.
+- **11:25:20: M1's chunk 20 (5319922) ended, done** (11:01:42-11:25:20, 0.394 GPU-hours): the last 40 admitted and saved
+  (20 a seed), 0 lost, 0 errors; **the seeds 0-1 file complete, 2,976 of 2,976** (`to_do` 0). Copied, sha256
+  matching. The safety chunk 21 (5356074) cancelled at 11:28:45 before it started, after a guarded check.
+- **11:29: `m1_build.py dpo_set --model olmo --out results/research_v2/sol_out/m1 --seeds 0,1`**, as Ritik's Q36 paste
+  says ("Finish the seeds 0-1 file, then dpo_set"):
+  - 1,487 records; **97 pairs: 92 training, 5 validation**; by kind agrees 52, relies 23, reject 22; no chosen 174, no
+    rejected 776, neither 440, cut 87; none over the cap; the longer side a median 11,692 tokens, at most 24,799;
+  - seeds 2-3's 80 saved samples left out and counted (`outside_seeds`);
+  - **92 ≥ 64: M1 on Olmo is trained with DPO**, not left at its SFT adapter (the pre-registered rule). Qwen3 8B had
+    140 and 16;
+  - **a caveat for the read:** only 5 validation pairs choose DPO's learning rate (5e-6 or 5e-5, the lower validation
+    DPO loss). The rule is fixed in advance, so nothing is decided here, but the choice rests on 5 pairs.
+  - The inputs file (`research_v2/sol/m1dpo_olmo_inputs.json`: paths, sizes, sha256) committed as c1cc041 and synced;
+    the pairs (model text, gitignored) copied to Sol, sha256 matching.
+- **11:30:47: M1's DPO on Olmo submitted** through `gate.py` (5357317, `v2-dpo-olmo`: `dpo.sbatch
+  finetune/data/m1dpo_olmo research_v2/sol/m1dpo_olmo_inputs.json out/m1-sft-olmo/final/adapter out/m1-dpo-olmo
+  --base olmo`; 1 A100; 1:00; singleton), with a resume chunk (5357318, afterany). Qwen3 8B's took one 44-minute chunk.
+- **11:31:02: M1 first (Ritik, Dec 19).** Slurm's priorities (`sprio`) put three older jobs ahead of the DPO job by
+  age: E1's chunk 7 (2,584,914), B3's test chunk 6 (1,854,871) and Olmo's test dry job (1,854,111), against 1,845,529.
+  The three held (guarded to pending v2 jobs), to be released once the DPO job starts.
+- 208.68 of 800 (M1 69.99).
 
 ## 5. Next
 
 - **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 4 and 5 once the test
   and E5 are read (Tables 1-3 and the appendix's amendments table built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
-- **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
-  pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.
+- **M1 on Olmo:** DPO (submitted 11:30; release the three held jobs once it starts), then its validation (dry run,
+  then the full run, as on Qwen3 8B), then the §9 read with Ritik: the last verdict before the test's reader opens.
 - **Sol:** as in [1727](2026-12-27/2026-12-27_1727_A_research-v2-m3b-fails-b4-olmo-alpha.md) §3.

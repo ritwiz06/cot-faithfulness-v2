@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 11:21 MST, by Ritik.
+**Last updated:** 2026-12-28 11:31 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.29 of 800 at Dec 28, 11:21.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at Dec 28, 11:31.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1092,7 +1092,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.29 of 800 at De
       chunk 20 started at 11:01 with the last 40.
     - **11:18-11:19:** B3's chunk 6 (5356073), likely the last; M1's chunk 21 (5356074), a safety chunk after 20 (no
       engine if nothing is left); and **Olmo's base test chain's dry job** (5356161, `GEN_CHECK=1`), per F_runs.
-    - **208.29 of 800** (M1 69.60, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
+    - **11:22:** Olmo's base test chain's chunk 1 (5356438) chained afterok on its dry job.
+    - **11:25: M1's chunk 20 ended, done: the seeds 0-1 file is complete, 2,976 of 2,976.** The safety chunk 21 cancelled
+      before it started (11:28:45).
+    - **11:29: `dpo_set --model olmo --seeds 0,1`: 97 pairs, 92 training and 5 validation.** 92 ≥ 64, so **M1 on Olmo is
+      trained with DPO** (the pre-registered rule; Ritik's Q36 paste). Seeds 2-3's 80 saved samples left out and counted.
+      Only 5 validation pairs choose DPO's learning rate (Qwen3 8B had 16): the rule is fixed, but the choice is noisy.
+    - **11:30: M1's DPO on Olmo submitted** (5357317, `v2-dpo-olmo`, `--base olmo`, 1:00) with a resume chunk (5357318).
+      **M1 first:** B3's test chunk 6, Olmo's test dry job and E1's chunk 7, older and so ahead of it by Slurm's age
+      priority, held at 11:31:02 until it starts.
+    - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
