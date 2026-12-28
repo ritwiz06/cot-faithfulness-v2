@@ -1,43 +1,35 @@
-# Session log: research v2, Dec 28, from 12:10: "continue from STATE.md", M1's DPO on Olmo waiting for its start (2026-12-28 12:10 MST)
+# Session log: research v2, Dec 28, from 12:56: "continue from STATE.md", Sol's A100 queue busy, M1's DPO still waiting (2026-12-28 12:56 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-28](2026-12-28/DAILY_2026-12-28.md).
-- **Previous log:** [1142](2026-12-28/2026-12-28_1142_A_research-v2-q36-repaste.md) (question 36's reply pasted again; already
-  applied and carried through).
-- **Time of the prompt:** before 12:10:31, the clock of this prompt's first command.
+- **Previous log:** [1210](2026-12-28/2026-12-28_1210_A_research-v2-continue.md) (M1's DPO on Olmo waiting for its start).
+- **Time of the prompt:** before 12:56:00, the clock of this prompt's first command.
 
 ## 0. Input (Ritik)
 
 "continue from STATE.md".
 
-## 1. State at 12:10
+## 1. State at 12:56
 
-- **Sol:** nothing has started since 11:32; nothing is running.
-  - **M1's DPO on Olmo** (5357317) is pending on priority, with its resume chunk (5357318) behind it. Slurm's estimate
-    is Dec 29, 06:26, but that is its worst case: v2's 1-hour jobs started 4 to 141 minutes after they were eligible
-    today.
-  - **Held so that M1 goes first** (Ritik, Dec 19): B3's test chunk 6 (5356073), Olmo's test dry job (5356161) and
-    E1's chunk 7 (5266851). Behind them: Olmo's base test chunk 1 (5356438, afterok) and E1's chunk 8 (5276277).
-  - The holds stay until the DPO job starts. Releasing them now would let the older test and E1 jobs take the next
-    free place ahead of M1.
-- **The Mac** has been awake on AC since 11:12, with no sleep since. The watcher has been running since 11:32.
-- **No new work is open that doesn't wait on Sol or Ritik:**
-  - M1's validation tasks on Olmo need the DPO adapter's sha256 (`f_tasks.py --system M1 --model olmo --split
-    f_validation --lora m1=<adapter>`, with the 5-question dry file and the LoRA serving-check file, as on Qwen3 8B);
-  - question 34's amendment needs DPO's chosen learning rate;
-  - Figure 6 and Tables 4-5 need the test and E5;
-  - the rest (E5's labels, Figure 1's layout, the amendments table's wording) is Ritik's.
+- **Nothing of v2's has started since 11:32.** M1's DPO on Olmo (5357317) is still pending on priority; Slurm's estimate
+  moved from Dec 29, 06:26 to Dec 30, 06:15. Its resume chunk, the three held jobs and the two chained behind them are
+  unchanged.
+- **Sol's public partition is busy** (read-only `sinfo`/`squeue` at 12:56): 279 A100 jobs pending against 75 running;
+  of the 4-GPU A100 nodes, 45 are mixed and planned by the backfill scheduler for higher-priority jobs, 3 drained and
+  1 down. Other users' A100 jobs started at 12:47-12:51. v2's priority (about 1.85 million) is far under the
+  partition's top (about 90 million, Dec 27's reading), so v2 starts only by backfill.
+- **The holds have cost nothing so far:** no free place has reached any v2 job since 11:32. They stay until M1's DPO
+  starts, so that M1 goes first (Ritik, Dec 19).
+- **The Mac:** awake on AC since 11:12, with no sleep since; the watcher has run since 11:32.
 - 208.68 of 800.
 
 ## 2. Sol (the watcher)
 
-- (events from 12:10 go here)
+- (events from 12:56 go here)
 
 ## 3. Next
 
-- **When M1's DPO starts:** release the three held jobs.
-- **When it ends:** read its log (the learning rate chosen and both validation DPO losses), copy the adapter, build
-  M1's validation tasks on Olmo, then run the dry job (with `LORA_CHECK`) and the full run, as on Qwen3 8B.
-- **Then:** the §9 read with Ritik, the last verdict before the test's reader opens; question 34's amendment before
-  any M1 or B4 test run.
+- As in [1210](2026-12-28/2026-12-28_1210_A_research-v2-continue.md) §3: release the held jobs when M1's DPO starts; when it ends,
+  read its learning rate and losses, copy the adapter, build M1's validation tasks on Olmo, then its dry run and full
+  run; then the §9 read with Ritik.

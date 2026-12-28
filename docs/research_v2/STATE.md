@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 12:11 MST, by Ritik.
+**Last updated:** 2026-12-28 12:56 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1106,6 +1106,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       ([session log 1142](../../archive/sessions/2026-12-28/2026-12-28_1142_A_research-v2-q36-repaste.md)).
     - **12:10: Ritik's prompt, "continue from STATE.md"** ([session log 1210](../../archive/sessions/2026-12-28/2026-12-28_1210_A_research-v2-continue.md)):
       M1's DPO on Olmo still pending (nothing running since 11:32); the held jobs stay held until it starts.
+    - **12:56: Ritik's prompt, "continue from STATE.md"** ([session log 1256](../../archive/sessions/2026-12-28/2026-12-28_1256_A_research-v2-continue-queue.md)):
+      Sol's public partition busy (279 A100 jobs pending, 75 running); M1's DPO still pending (Slurm's estimate Dec 30,
+      06:15); nothing of v2's started since 11:32, so the holds have cost nothing.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
