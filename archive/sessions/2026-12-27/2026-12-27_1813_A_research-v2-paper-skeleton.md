@@ -100,6 +100,12 @@ A pasted instruction, taken as Ritik's request:
   - **Seeds 0-1's 964 left:** about 4.0 GPU-hours at the running mean, about 9.8 at chunk 10's length; M1's
     line about 95-101. Under 64 training pairs, M1 on Olmo is its SFT adapter.
   - Agreed: the paper keeps "landed on or near B3's curve", not "blanket distrust".
+- **19:10:56: the baselines' test chunk 4 (5254028) ended** (17:31:17-19:10:56 on sg032, 1.661 GPU-hours): ended by
+  its drain (emptied in 9.4 minutes), 861 admitted, 861 saved (blind 788, B6 73), 0 lost, 0 errors; 4,593 of 5,760.
+  Copied (4 files, sha256 matching) and sealed at 19:12:46, 1.8 minutes after it ended; only counts looked at
+  (`f_seal.py check`: 11 sealed, 0 problems; verdicts missing: M1 on Olmo). The watcher, which ends at each job's end,
+  was restarted. Chunk 6 (5260835, `afterany:5254122,singleton`) chained through `gate.py` at 19:13:30; the 1,167
+  runs left are all B6's. 189.65 of 800 (Btest 6.69).
 
 ## 4. Next
 

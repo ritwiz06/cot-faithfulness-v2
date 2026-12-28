@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 18:58 MST, by Ritik.
+**Last updated:** 2026-12-27 19:14 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18:33.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 189.65 of 800 at 19:13.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -996,7 +996,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18
       pair counted. Seeds 0-1's 964 left: about 4.0 GPU-hours at the running mean, about 9.8 at chunk 10's
       length (M1's line about 95-101). Under 64 training pairs, M1 on Olmo is its SFT adapter.
     - Agreed with Ritik: the paper keeps the note's wording, "landed on or near B3's curve", not "blanket distrust".
-    - **187.99 of 800** (M1 60.72, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
+    - **19:10: the baselines' test chunk 4 ended** (17:31-19:10, 1.661): ended by its drain, 861 saved (blind 788, B6
+      73), 0 lost; 4,593 of 5,760, the 1,167 left all B6's. Copied and sealed at 19:12:46, 1.8 minutes after (unread;
+      11 sealed, 0 problems). Chunk 5 (5254122) waits on priority (Slurm's estimate 19:35); chunk 6 (5260835) chained
+      at 19:13.
+    - **189.65 of 800** (M1 60.72, M3 23.05, E1 26.43, Btest 6.69; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
