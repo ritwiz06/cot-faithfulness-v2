@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 18:23 MST, by Ritik.
+**Last updated:** 2026-12-27 18:36 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.01 of 800.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.99 of 800 at 18:33.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -976,7 +976,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 187.01 of 800.**
       ([`paper/exploratory_trained_vs_prompted.md`](paper/exploratory_trained_vs_prompted.md)) holds with its definition
       (within 4 points of B3's EA at every r) and two qualifications (untrained systems reach B3's curve too; prompting
       alone doesn't pass). Found while drafting: above the B1-B3 line isn't passing §9 (Figure 2 shades §9's region).
-    - **187.01 of 800** (M1 59.74, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
+    - **18:30: M1's DPO samples' chunk 10 ended** (17:31-18:30, 0.987): stopped at its deadline, 97 saved, 11 lost
+      (2,012 of 2,976). The samples are lengthening (chunks 8-10: a mean 7,472, 11,086 and 13,800 tokens). Question
+      36's projection (the running mean) keeps all four seeds at about 107 on M1's line, under 120; at chunk 10's
+      own length and rate it would be about 130. Recomputed at every chunk; past 120 by the rule, seeds 0-1 only,
+      and Ritik is asked. Chunk 11 (5254000) started 18:31; chunk 13 (5257892) chained at 18:33.
+    - **187.99 of 800** (M1 60.72, M3 23.05, E1 26.43, Btest 5.03; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

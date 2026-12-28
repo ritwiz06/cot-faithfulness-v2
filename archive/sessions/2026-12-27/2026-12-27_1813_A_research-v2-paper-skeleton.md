@@ -64,6 +64,16 @@ A pasted instruction, taken as Ritik's request:
 
 - Running at 18:23: M1's chunk 10 (5253999), the baselines' test chunk 4 (5254028) and E1's chunk 5 (5254029).
 - Chained: M1's 11 and 12, the test's 5, and E1's 6.
+- **18:30:29: M1's chunk 10 (5253999) ended** (17:31:17-18:30:29 on sg017, 0.987 GPU-hours): stopped at its
+  deadline, 108 admitted, 97 saved, 11 lost in flight (144,962 tokens), 0 errors; 2,012 of 2,976. Copied (3 files,
+  sha256 matching). Chunk 11 (5254000) started 18:31:03 on sg236; chunk 13 (5257892, `afterany:5254121,singleton`)
+  chained through `gate.py` at 18:33:12, keeping two chunks ahead.
+  - **The samples are lengthening:** chunks 8, 9 and 10 averaged 7,472, 11,086 and 13,800 tokens.
+  - **Question 36's projection** with the running mean (6,852 tokens a sample, 1.66 million a GPU-hour):
+    the 3,860 left on all four seeds take about 15.9 GPU-hours, so M1's line is about 107, under 120.
+  - **At chunk 10's own length and rate** it would be about 130, past 120. Recomputed at every chunk. If the
+    rule's projection passes 120: seeds 0-1 only, and Ritik is asked.
+  - 187.99 of 800 (M1 60.72). (The running total was 187.006, shown as 187.01.)
 
 ## 4. Next
 
