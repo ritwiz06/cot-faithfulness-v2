@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 23:49 MST, by Ritik.
+**Last updated:** 2026-12-27 23:55 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.23 of 800 at 23:48.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23:55.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1038,7 +1038,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.23 of 800 at 23
     - **23:44: B3's test dry job on Qwen3 8B started.**
     - **23:46: M1's chunk 15 ended** (22:46-23:46, 0.986): 102 saved, 10 lost (2,520 of 2,976; 456 left, about 4-5
       chunks; M1's line about 98-100). Chunk 17 (5279935) chained.
-    - **200.23 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.47; B4 22.26).
+    - **23:51: B3's test dry job on Qwen3 8B passed** (`GEN_CHECK` 50 of 50, 0 differences, every run on B3's
+      adapter); sealed, unread. Chunk 1 (5277006) is free to start; chunk 2 (5280519) chained.
+    - **200.35 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

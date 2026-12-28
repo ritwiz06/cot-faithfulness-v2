@@ -185,6 +185,11 @@ A pasted instruction, taken as Ritik's request:
   lost in flight, 0 errors; 2,520 of 2,976 (456 left). A mean 13,553 tokens a sample. Copied (3 files, sha256
   matching). The 456 left: about 2.4-4.4 GPU-hours, about 4-5 chunks; M1's line about 98-100. Chunk 17
   (5279935, `afterany:5273769,singleton`) chained through `gate.py` at 23:47. 200.23 of 800.
+- **23:51:04: B3's test dry job on Qwen3 8B (5276980) passed** (6:40, 0.111 GPU-hours): `GEN_CHECK` 50 of 50 saved
+  once, 0 prompt or token differences, 0 model calls, all stop, every run on B3's adapter `6d0dca44…`. Copied (4 files,
+  sha256 matching) and sealed at 23:54:11 (15 sealed, 0 problems); only counts looked at. Its chunk 1 (5277006,
+  afterok) is free to start; chunk 2 (5280519, `afterany:5277006,singleton`) chained through `gate.py` at 23:54.
+  200.35 of 800 (Btest 8.58).
 
 ## 4. Next
 
