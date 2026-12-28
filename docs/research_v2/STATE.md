@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 03:18 MST, by Ritik.
+**Last updated:** 2026-12-28 03:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23:55.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 202.11 of 800 at Dec 28, 03:46.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1057,7 +1057,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23
     - **Figure 1's validation panels drawn** (`--figure 1`, tests first), as small multiples (one cell per method and
       model against B1 and B3, §9's floor shaded), not one panel per model as planned: ten lines cross unreadably. A
       DECIDE placeholder for Ritik in FIGURES. Figure 6 (cost) is the script left.
-    - **200.35 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.58; B4 22.26).
+    - **03:41: B3's test chunk 1 on Qwen3 8B ended** (02:54-03:41, 0.773): ended by its drain, 228 saved, 0 lost (278 of
+      1,600), every run on B3's adapter; sealed at 03:44:00, unread (16 sealed, 0 problems). About 6 more 1-hour chunks
+      (about 4.5 GPU-hours). Chunk 3 (5304532) chained.
+    - **03:43: M1's chunk 16 ended** (02:44-03:43, 0.987): 100 saved, 12 lost (2,620 of 2,976; 356 left, about 4 chunks;
+      M1's line about 99-100). Chunk 18 (5304527) chained.
+    - **202.11 of 800** (M1 66.64, M3 23.05, E1 30.29, Btest 9.35; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

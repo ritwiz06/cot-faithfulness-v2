@@ -238,6 +238,17 @@ A pasted instruction, taken as Ritik's request:
   M1 on Olmo "pending". Each line computed from a_c and a_w and tested against the EA in the validation files. A
   `{{DECIDE}}` placeholder in FIGURES for Ritik (small multiples or the planned panel). Figures 2-5 redrawn
   byte-identical; v2's suite 765 passed, 4 xfailed. Left: Figure 6 (cost).
+- **03:41:18: B3's test chunk 1 on Qwen3 8B (5277006) ended** (02:54:55-03:41:18, 0.773 GPU-hours): ended by its drain
+  (emptied in 16.2 minutes), 228 saved, 0 lost, 0 errors, every run on B3's adapter `6d0dca44…`; 278 of 1,600 (1,322
+  left). A mean 8,565 tokens a run at 739 tokens/s. Copied (3 files, sha256 matching) and sealed at 03:44:00, 2.7
+  minutes after it ended; only counts looked at (16 sealed, 0 problems; verdicts missing: M1 on Olmo). At about 228 a
+  1-hour chunk, about 6 more chunks (about 4.5 GPU-hours). Chunk 3 (5304532, `afterany:5280519,singleton`) chained
+  through `gate.py` at 03:44.
+- **03:43:13: M1's chunk 16 (5273769) ended** (0.987 GPU-hours): stopped at its deadline, 112 admitted, 100 saved (50 a
+  seed), 12 lost in flight, 0 errors; 2,620 of 2,976 (356 left). A mean 13,414 tokens a sample (a median 12,405; 5 at
+  the cap). Copied (3 files, sha256 matching). The 356 left: about 1.9-3.5 GPU-hours, about 4 chunks; M1's
+  line about 99-100. Chunk 18 (5304527, `afterany:5279935,singleton`) chained through `gate.py` at 03:44.
+- 202.11 of 800 (M1 66.64, Btest 9.35).
 
 ## 5. Next
 
