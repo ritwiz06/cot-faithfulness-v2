@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 20:44 MST, by Ritik.
+**Last updated:** 2026-12-27 21:11 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1015,6 +1015,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 193.61 of 800 at 20
       minutes; the B6 runs left are short (a mean 6,560 tokens). E1 stays at 2:00 by question 35's option (A); its chunk
       6 is estimated for Dec 29, 02:30, and chunk 7 (5266851) is chained.
     - **20:42: the baselines' test chunk 5 started,** 9 minutes after its limit was shortened to 1:00.
+    - **21:10: E1's chunk 6 started** (a wait of 96 minutes; Slurm had estimated Dec 30). Slurm's start estimates for
+      v2's jobs are loose bounds, not forecasts.
     - **193.61 of 800** (M1 62.69, M3 23.05, E1 28.41, Btest 6.69; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

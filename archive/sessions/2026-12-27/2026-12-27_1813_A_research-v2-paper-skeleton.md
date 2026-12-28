@@ -136,6 +136,9 @@ A pasted instruction, taken as Ritik's request:
 - **20:42:05: the baselines' test chunk 5 (5254122) started** on sg239, 9 minutes after its limit was shortened to
   1:00 (eligible since 19:10:56: a wait of 91.2 minutes). The watcher restarted at 20:44, with nothing due to end within
   minutes.
+- **21:10:02: E1's chunk 6 (5254123) started** on sg029, a wait of 96.0 minutes from chunk 5's end. Slurm had
+  estimated Dec 29, 02:30 (at 20:33) and Dec 30, 10:50 (at 20:35), so its estimates for v2's jobs are loose bounds. The
+  watcher restarted at 21:11; M1's chunk 13 was 20 minutes from its end.
 
 ## 4. Next
 
