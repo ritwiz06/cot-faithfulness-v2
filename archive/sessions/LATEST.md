@@ -302,6 +302,26 @@ A pasted instruction, taken as Ritik's request:
   chunks; M1's line about 99-100. Chunk 20 (5319922, `afterany:5313813,singleton`) chained through `gate.py`
   at 06:13, so chunks 18-20 are queued.
 - 203.84 of 800 (M1 67.63, Btest 10.10).
+- **06:38:01: M1's chunk 18 (5304527) and B3's test chunk 3 (5304532) started** on sg015, waits of 26.8 and 41.1
+  minutes.
+- **06:58:28-11:12:26: the Mac slept with its lid closed on battery, and the watcher with it** (`pmset -g log`:
+  "Clamshell Sleep", then only dark wakes until a full wake on AC at 11:12:26). The third time (Dec 22, Dec 26). The
+  watcher's last poll before it was 06:39; it reported at 11:17. Sol ran on:
+  - **B3's test on Qwen3 8B, chunks 3-5:** 5304532 (06:38:01-07:30:22, 0.873, by its drain, 228 saved), 5313822
+    (07:39:55-08:17:15, 0.622, by its drain, 353 saved) and 5318249 (09:43:54-10:43:05, 0.986, at its deadline, 349
+    saved, 1 lost); 0 errors, every run on B3's adapter; **1,443 of 1,600**. Copied and sealed at 11:17:32-35, **3 h 47
+    min, 3 h 0 min and 34.5 min after they ended**: late, because nothing could copy them while the Mac slept. They sat
+    on Sol, unread, until the copy; only their counts were looked at (20 sealed, 0 problems).
+  - **M1's chunks 18-19:** 5304527 (06:38:01-07:37:12, 0.986: 115 saved, seed 0 61 and seed 1 54, 4 lost) and 5313813
+    (07:41:34-08:40:43, 0.986: 110 saved, 54 and 56, 4 lost), both at their deadlines, 0 errors; **2,936 of 2,976**.
+    Copied, sha256 matching, at 11:18.
+  - M1's chunk 20 (5319922) started at 11:01:42 with the last 40. B3's chain had nothing queued from 10:43 to 11:18.
+- **11:18-11:19, chained through `gate.py`:** B3's chunk 6 (5356073, singleton), likely the last (157 left); M1's chunk
+  21 (5356074, `afterany:5319922,singleton`), a safety chunk in case chunk 20 loses any of the 40 in flight (gen.py
+  ends it in seconds, with no engine, if nothing is left); and **Olmo's base test chain's dry job** (5356161,
+  `v2-gen-ftest-olmo`, the four `_dry5` files, 1:00, drain 5, `GEN_CHECK=1`), as F_runs plans once Qwen3 8B's chains
+  are nearly done; its full files follow afterok.
+- 208.29 of 800 (M1 69.60, Btest 12.58).
 
 ## 5. Next
 

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 06:14 MST, by Ritik.
+**Last updated:** 2026-12-28 11:21 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -250,7 +250,7 @@ reading: "no better" ([`results/f_validation_m3b_olmo.json`](results/f_validatio
 So M3b isn't run on Olmo's test, and every M3 verdict is in (the line closes at 23.05). B4's grid on Olmo, read once
 (tuning): α = 1 ([`results/b4grid_olmo.json`](results/b4grid_olmo.json)). The test's reader now waits for M1's verdict
 on Olmo only. Overnight the session stalled: from Dec 26, 20:18 to Dec 27, 17:27 nothing was copied or chained, and
-Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 203.84 of 800 at Dec 28, 06:14.**
+Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.29 of 800 at Dec 28, 11:21.**
 
 - **Phase 0, done locally:**
   - the branch, pushed;
@@ -1082,7 +1082,17 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 203.84 of 800 at De
       (5318249) chained.
     - **06:11: M1's chunk 17 ended** (05:12-06:11, 0.986): 91 saved, 10 lost (2,711 of 2,976; 265 left, about 3 chunks;
       M1's line about 99-100). Chunk 20 (5319922) chained.
-    - **203.84 of 800** (M1 67.63, M3 23.05, E1 30.29, Btest 10.10; B4 22.26).
+    - **06:38: M1's chunk 18 and B3's test chunk 3 started** (waits of 26.8 and 41.1 minutes).
+    - **06:58-11:12: the Mac slept with its lid closed on battery, and the watcher with it** (a third time: Dec 22, Dec
+      26; `pmset -g log`: "Clamshell Sleep" at 06:58:28, full wake on AC at 11:12:26). Sol ran on: five jobs ended
+      unrecorded, and **B3's test chunks 3-5 sat on Sol uncopied, so they were sealed late** (11:17:32-35: 3 h 47 min,
+      3 h 0 min and 34.5 min after they ended), unread throughout. B3's chain had nothing queued from 10:43.
+    - **Ended in that time:** B3's test chunks 3-5 on Qwen3 8B (07:30, 08:17, 10:43: 228, 353 and 349 saved, 1 lost;
+      **1,443 of 1,600**) and M1's chunks 18-19 (07:37, 08:40: 115 and 110 saved, 8 lost; **2,936 of 2,976**). M1's
+      chunk 20 started at 11:01 with the last 40.
+    - **11:18-11:19:** B3's chunk 6 (5356073), likely the last; M1's chunk 21 (5356074), a safety chunk after 20 (no
+      engine if nothing is left); and **Olmo's base test chain's dry job** (5356161, `GEN_CHECK=1`), per F_runs.
+    - **208.29 of 800** (M1 69.60, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
