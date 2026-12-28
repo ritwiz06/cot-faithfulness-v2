@@ -191,9 +191,34 @@ A pasted instruction, taken as Ritik's request:
   afterok) is free to start; chunk 2 (5280519, `afterany:5277006,singleton`) chained through `gate.py` at 23:54.
   200.35 of 800 (Btest 8.58).
 
-## 4. Next
+## 4. Dec 28 (no new prompt; the work continues)
 
-- **The paper:** the figure scripts, reading only committed result files; prose once M1 on Olmo is read; the test
+- **02:44:01: M1's chunk 16 (5273769) started** on sg006 (a wait of 178.0 minutes from chunk 15's end). The Mac stayed
+  awake through the night (`caffeinate` held from 23:54 to 02:45 without a break).
+- **02:54:55: B3's test chunk 1 on Qwen3 8B (5277006) started** on sg006 (183.8 minutes from its dry job's end). E1's
+  chunk 7 (5266851; 2:00, kept by question 35's option (A)) is estimated for Dec 30, 02:05.
+- **02:56-03:02: Figure 2's validation panels drawn,** the first figure script
+  ([`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py); the dataviz method's palette and mark specs):
+  - the trade-off plane, a_w against a_c, on both models: every system with a validation point, B4 hollow (its grid's
+    40 questions), the B1-B3 line dashed, and §9's point region shaded;
+  - colour by role only: baselines grey, trained fixes blue, untrained methods orange; each point named, and the pass
+    marked "(passed)";
+  - **tests first** (13): the region against `f_frontier.gate`'s point estimates on every placed system and a 41 × 41
+    grid; a recorded pass inside and a failure on the floor or on acceptance outside; files that disagree refused; a
+    file named as a test file refused. 6 of 9 mutations caught at first. Two misses were real: a redundant override,
+    removed; and a region with no area (a corner or an edge) gave a polygon, now none (tested; its mutation now caught). The third (`>` for `>=`
+    on a polygon corner exactly on a boundary) changes no figure. v2's suite: 748 passed, 4 xfailed.
+  - Two draws are byte-identical. Labels placed by eye after the first render (Olmo's B3, M5s, B4 and M5u had crossed).
+  - **On validation only M3a on Olmo sits inside the region,** and it passed; nothing inside failed. The caption must
+    say the shading leaves out "more than 0 at two or more r".
+  - Files: [`figures/fig2_tradeoff_validation.pdf`](../../../docs/research_v2/paper/figures/fig2_tradeoff_validation.pdf)
+    and `.png`; [FIGURES](../../../docs/research_v2/paper/FIGURES.md)'s Figure 2 entry says what is drawn and what isn't
+    yet (the frontier's policies; M1 on Olmo, which appears once its validation file is committed).
+
+## 5. Next
+
+- **The paper:** the other figure scripts (Figure 2's validation panels drawn Dec 28), reading only committed result
+  files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.

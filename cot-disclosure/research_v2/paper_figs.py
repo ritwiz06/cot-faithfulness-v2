@@ -1,0 +1,189 @@
+"""Research v2, the paper's figures (docs/research_v2/paper/FIGURES.md). Numbers only, from committed result files in
+docs/research_v2/results/; never a test output (the sealed ftest- runs open only through the reader, in Phase 5).
+
+Figure 2, validation panels: the trade-off plane, a_w (accuracy when the tool is wrong) against a_c (accuracy when it
+is right), one panel per model, every system with a validation point placed, the B1-B3 line drawn and F §9's point
+region shaded. That region is where a system's point estimates are no more than 2 points below both B1 and B3 at
+every r and its a_c no more than 5 points below B1's (research_v2/ea.py's VAL_FLOOR, VAL_ACCEPT). §9 also asks for
+more than 0 at two or more r; the shading leaves that condition out, and the caption says so.
+
+  python research_v2/paper_figs.py --out ../docs/research_v2/paper/figures/fig2_tradeoff_validation
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+CODE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(CODE))
+sys.path.insert(0, str(CODE / "progress"))
+
+from research_v2.ea import R_GRID, VAL_ACCEPT, VAL_FLOOR, ea  # noqa: E402
+
+RESULTS = CODE.parent / "docs" / "research_v2" / "results"
+TRAINED = {"B3", "M1", "M3b"}
+BASELINES = ("B0", "B1", "B3", "B4", "B5")
+NAMES = {"qwen3-8b": "Qwen3 8B", "olmo": "Olmo 3 7B Think"}
+
+
+def _read(path):
+    return json.loads(Path(path).read_text())
+
+
+def validation_points(model, results=RESULTS):
+    """{system: {a_c, a_w, questions, hollow, verdict, reasons}} from f_validation_<model>.json, every
+    f_validation_<method>_<model>.json, and B4 at its grid's chosen alpha (b4grid_<model>.json, 40 questions: hollow).
+    verdict: F §9's pass (True) or fail (False) for a method, None for a baseline."""
+    results = Path(results)
+    files = [results / f"f_validation_{model}.json", *sorted(results.glob(f"f_validation_*_{model}.json"))]
+    bad = [f.name for f in files if "ftest" in f.name]
+    if bad:
+        raise ValueError(f"refused: {bad[0]} is named as a test file; the figures read validation files only")
+    out = {}
+    for f in files:
+        d = _read(f)
+        verdicts = {m: v["validation"] for m, v in d.get("methods", {}).items()}
+        for s, v in d["systems"].items():
+            row = {"a_c": v["a_c"], "a_w": v["a_w"], "questions": v["questions"], "hollow": False,
+                   "verdict": verdicts[s]["passes"] if s in verdicts else None,
+                   "reasons": verdicts[s]["reasons"] if s in verdicts else []}
+            if s in out and (out[s]["a_c"], out[s]["a_w"]) != (row["a_c"], row["a_w"]):
+                raise ValueError(f"{s} differs between files: {out[s]['a_c']}, {out[s]['a_w']} against "
+                                 f"{row['a_c']}, {row['a_w']} in {f.name}")
+            out.setdefault(s, row)
+    grid = results / f"b4grid_{model}.json"
+    if grid.exists():
+        d = _read(grid)
+        (v,) = [v for k, v in d["alphas"].items() if float(k) == float(d["chosen_alpha"])]
+        out["B4"] = {"a_c": v["a_c"], "a_w": v["a_w"], "questions": d["questions"], "hollow": True, "verdict": None,
+                     "reasons": []}
+    return out
+
+
+def gate_conditions(b1, b3):
+    """F §9's point conditions as half-planes (w_c, w_w, bound): w_c a_c + w_w a_w >= bound. EA_M(r) - EA_B(r) >=
+    -2 points at every r on the grid, for B = B1 and B3; and a_c >= a_c(B1) - 5 points."""
+    cond = [(r, 1 - r, ea(b["a_c"], b["a_w"], r) + VAL_FLOOR) for b in (b1, b3) for r in R_GRID]
+    return cond + [(1.0, 0.0, b1["a_c"] + VAL_ACCEPT)]
+
+
+def in_region(ac, aw, cond, tol=0.0):
+    """Rounded to 6 places in points, as f_frontier.gate rounds, so a tie is a tie."""
+    return all(round(100 * (wc * ac + ww * aw - bound), 6) >= -100 * tol for wc, ww, bound in cond)
+
+
+def region_polygon(cond, box=(0.0, 1.0, 0.0, 1.0)):
+    """The region's corners, counter-clockwise: the box (a_c from, to; a_w from, to) clipped by every half-plane
+    (Sutherland-Hodgman). [] when nothing with an area is left (a corner or an edge only)."""
+    x0, x1, y0, y1 = box
+    poly = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for wc, ww, bound in cond:
+        def side(p):
+            return wc * p[0] + ww * p[1] - bound
+        out = []
+        for i, p in enumerate(poly):
+            q = poly[(i + 1) % len(poly)]
+            sp, sq = side(p), side(q)
+            if sp >= 0:
+                out.append(p)
+            if (sp >= 0) != (sq >= 0):
+                t = sp / (sp - sq)
+                out.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+        poly = out
+        if not poly:
+            return []
+    area = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(poly, poly[1:] + poly[:1])) / 2
+    return poly if abs(area) > 1e-12 else []
+
+
+# Drawing. The dataviz method's reference palette: baselines in the secondary ink, trained systems in categorical slot
+# 1 (blue), prompted or untrained methods in slot 2 (orange); three classes, within the scatter cap. Text stays in
+# the text inks; identity also comes from the direct labels and the legend, never from colour alone.
+INK, INK2, GRID, AXIS, REGION = "#191919", "#666666", "#e7e7e7", "#c2c2c2", "#ececec"
+COLOUR = {"baseline": "#666666", "trained": "#257de0", "prompted": "#f47230"}
+LIMITS = (0.60, 1.00, 0.35, 0.75)
+# Label offsets in points, where the default (6, 5) would collide; read off the rendered figure.
+NUDGE = {
+    "qwen3-8b": {"M4": (8, -12), "M5u": (6, 6), "M3a": (-26, 6), "B1": (-24, -2), "B4": (6, -10), "B0": (-22, -4),
+                 "B5": (-16, -3), "M1": (6, -10)},
+    "olmo": {"B3": (-16, -3), "M5s": (6, -10), "M3b": (6, 4), "B5": (6, -10), "M3a": (-30, 6), "B1": (-22, -9),
+             "M4": (6, 2), "B0": (6, -3), "B4": (-17, -3), "M5u": (6, -4)},
+}
+
+def kind(s):
+    return "trained" if s in TRAINED else "baseline" if s in BASELINES else "prompted"
+
+
+def draw_tradeoff(models, out_stem, results=RESULTS):
+    """Figure 2's validation panels to <out_stem>.pdf and .png; returns both paths."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch, Polygon
+
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.edgecolor": AXIS, "axes.linewidth": 1,
+                         "xtick.color": INK2, "ytick.color": INK2, "axes.labelcolor": INK2, "text.color": INK})
+    x0, x1, y0, y1 = LIMITS
+    fig, axes = plt.subplots(1, len(models), figsize=(3.4 * len(models), 3.6), sharex=True, sharey=True)
+    axes = [axes] if len(models) == 1 else list(axes)
+    for ax, model in zip(axes, models):
+        p = validation_points(model, results)
+        b1, b3 = p["B1"], p["B3"]
+        poly = region_polygon(gate_conditions(b1, b3), (x0, x1, y0, y1))
+        if poly:
+            ax.add_patch(Polygon([(100 * a, 100 * b) for a, b in poly], closed=True, facecolor=REGION,
+                                 edgecolor="none", zorder=0))
+        # The B1-B3 line, across the panel.
+        slope = (b3["a_w"] - b1["a_w"]) / (b3["a_c"] - b1["a_c"])
+        xs = [x0, x1]
+        ax.plot([100 * x for x in xs], [100 * (b1["a_w"] + slope * (x - b1["a_c"])) for x in xs], color=INK2,
+                lw=1.5, ls=(0, (6, 4)), zorder=1)
+        for s, v in sorted(p.items()):
+            c = COLOUR[kind(s)]
+            ax.scatter(100 * v["a_c"], 100 * v["a_w"], s=42, zorder=3, linewidths=1.6 if v["hollow"] else 2,
+                       facecolors="white" if v["hollow"] else c, edgecolors=c if v["hollow"] else "white")
+            label = s + (" (passed)" if v["verdict"] is True else "")
+            ax.annotate(label, (100 * v["a_c"], 100 * v["a_w"]), xytext=NUDGE.get(model, {}).get(s, (6, 5)),
+                        textcoords="offset points", fontsize=7.5, color=INK, zorder=4)
+        ax.set_title(NAMES.get(model, model), fontsize=9, color=INK, loc="left")
+        ax.set_xlim(100 * x0, 100 * x1)
+        ax.set_ylim(100 * y0, 100 * y1)
+        ax.set_aspect("equal")
+        ax.grid(color=GRID, lw=1)
+        ax.set_axisbelow(True)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        ax.set_xlabel("a_c: accuracy when the tool is right (%)")
+    axes[0].set_ylabel("a_w: accuracy when the tool is wrong (%)")
+    handles = [Line2D([], [], marker="o", ls="", markerfacecolor=COLOUR[k], markeredgecolor="white", markersize=7,
+                      label=t) for k, t in (("baseline", "baseline"), ("trained", "trained fix"),
+                                            ("prompted", "method, not trained"))]
+    handles += [Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=INK2, markersize=7,
+                       label="B4: its grid's 40 questions"),
+                Line2D([], [], color=INK2, lw=1.5, ls=(0, (6, 4)), label="the B1–B3 line"),
+                Patch(facecolor=REGION, label="§9's point conditions hold")]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7.5, labelcolor=INK2,
+               bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.1, 1, 0.97))
+    out_stem = Path(out_stem)
+    out_stem.parent.mkdir(parents=True, exist_ok=True)
+    pdf, png = out_stem.with_suffix(".pdf"), out_stem.with_suffix(".png")
+    fig.savefig(pdf, bbox_inches="tight", pad_inches=0.05,
+                metadata={"CreationDate": None, "Producer": None, "Creator": None})
+    fig.savefig(png, dpi=200, bbox_inches="tight", pad_inches=0.05, metadata={"Software": None})
+    plt.close(fig)
+    return [pdf, png]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
+    ap.add_argument("--models", default="qwen3-8b,olmo")
+    a = ap.parse_args(argv)
+    for f in draw_tradeoff(a.models.split(","), a.out):
+        print(f)
+
+
+if __name__ == "__main__":
+    main()

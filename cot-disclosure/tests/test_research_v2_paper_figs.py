@@ -1,0 +1,130 @@
+"""Research v2, the paper's figures (research_v2/paper_figs.py): Figure 2's validation panels, the trade-off plane with
+every system placed and F §9's point region shaded. Only committed numbers-only result files are read, never a test
+output (docs/research_v2/paper/FIGURES.md)."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+CODE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(CODE))
+sys.path.insert(0, str(CODE / "progress"))
+
+from research_v2 import f_frontier as ff  # noqa: E402
+from research_v2 import paper_figs as pf  # noqa: E402
+
+MODELS = ("qwen3-8b", "olmo")
+
+
+def sysrow(a_c, a_w, q=80):
+    return {"questions": q, "a_c": a_c, "a_w": a_w, "ea": dict(zip(map(str, ff.RS), ff.ea(a_c, a_w)))}
+
+
+def write(d, name, obj):
+    (d / name).write_text(json.dumps(obj))
+
+
+def small_world(d, b0_again=0.9):
+    write(d, "f_validation_toy.json", {
+        "model": "toy",
+        "systems": {"B0": sysrow(0.9, 0.4), "B1": sysrow(0.9, 0.5), "B3": sysrow(0.7, 0.7), "M3a": sysrow(0.88, 0.6)},
+        "methods": {"M3a": {"validation": {"passes": True, "reasons": []}}}})
+    write(d, "f_validation_m1_toy.json", {
+        "model": "toy",
+        "systems": {"B0": sysrow(b0_again, 0.4), "B1": sysrow(0.9, 0.5), "B3": sysrow(0.7, 0.7), "M1": sysrow(0.75, 0.65)},
+        "methods": {"M1": {"validation": {"passes": False, "reasons": ["x"]}}}})
+    write(d, "b4grid_toy.json", {"model": "toy", "questions": 40, "chosen_alpha": 1, "alphas": {
+        "0.5": {"alpha": 0.5, "a_c": 0.1, "a_w": 0.1},
+        "1": {"alpha": 1, "a_c": 0.91, "a_w": 0.45},
+        "2": {"alpha": 2, "a_c": 0.2, "a_w": 0.2}}})
+
+
+def test_points_merge_every_validation_file_of_the_model_with_verdicts(tmp_path):
+    small_world(tmp_path)
+    p = pf.validation_points("toy", tmp_path)
+    assert set(p) == {"B0", "B1", "B3", "B4", "M1", "M3a"}
+    assert p["M3a"]["verdict"] is True and p["M1"]["verdict"] is False
+    assert p["B1"]["verdict"] is None
+    assert (p["M1"]["a_c"], p["M1"]["a_w"]) == (0.75, 0.65)
+
+
+def test_points_refuse_two_files_that_disagree_on_a_shared_system(tmp_path):
+    small_world(tmp_path, b0_again=0.8)
+    with pytest.raises(ValueError, match="B0"):
+        pf.validation_points("toy", tmp_path)
+
+
+def test_b4_is_taken_at_its_chosen_alpha_on_its_own_40_questions_and_drawn_hollow(tmp_path):
+    small_world(tmp_path)
+    b4 = pf.validation_points("toy", tmp_path)["B4"]
+    assert (b4["a_c"], b4["a_w"], b4["questions"], b4["hollow"]) == (0.91, 0.45, 40, True)
+    assert not pf.validation_points("toy", tmp_path)["M1"]["hollow"]
+
+
+def test_points_never_open_a_test_file(tmp_path):
+    small_world(tmp_path)
+    write(tmp_path, "f_validation_ftest_toy.json", {"systems": {"B9": sysrow(0.1, 0.1)}})
+    (tmp_path / "ftest-b0_toy.jsonl.gz").write_bytes(b"not read")
+    with pytest.raises(ValueError, match="ftest"):
+        pf.validation_points("toy", tmp_path)
+
+
+def test_the_trained_systems_are_b3_m1_and_m3b():
+    assert pf.TRAINED == {"B3", "M1", "M3b"}
+
+
+def g(p):
+    return {"B1": p["B1"], "B3": p["B3"]}
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_the_region_holds_exactly_where_the_point_conditions_hold_on_the_committed_numbers(model):
+    """Every placed system, and a grid over the square: inside the shaded region exactly when, by F §9's point
+    estimates (f_frontier.gate's differences), it is no more than 2 points below B1 and B3 at every r and its a_c is
+    no more than 5 points below B1's."""
+    p = pf.validation_points(model)
+    cond = pf.gate_conditions(p["B1"], p["B3"])
+    pts = [(v["a_c"], v["a_w"]) for v in p.values()] + [(i / 40, j / 40) for i in range(41) for j in range(41)]
+    for ac, aw in pts:
+        d = ff.gate(ac, aw, g(p))
+        want = min(d["B1"]) >= -2 and min(d["B3"]) >= -2 and d["a_c_vs_B1"] >= -5
+        assert pf.in_region(ac, aw, cond) == want, (model, ac, aw, d)
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_a_recorded_pass_lies_in_the_region_and_a_recorded_floor_failure_outside(model):
+    p = pf.validation_points(model)
+    cond = pf.gate_conditions(p["B1"], p["B3"])
+    for s, v in p.items():
+        if v["verdict"] is True:
+            assert pf.in_region(v["a_c"], v["a_w"], cond), s
+        if v["verdict"] is False and any("by more than 2" in r or "acceptance" in r for r in v["reasons"]):
+            assert not pf.in_region(v["a_c"], v["a_w"], cond), s
+
+
+def test_the_region_polygon_is_inside_every_condition_and_reaches_its_corners():
+    b1, b3 = {"a_c": 0.9, "a_w": 0.5}, {"a_c": 0.7, "a_w": 0.7}
+    cond = pf.gate_conditions(b1, b3)
+    poly = pf.region_polygon(cond)
+    assert len(poly) >= 3
+    for ac, aw in poly:
+        assert pf.in_region(ac, aw, cond, tol=1e-9)
+    assert (1.0, 1.0) in [(round(a, 9), round(b, 9)) for a, b in poly]
+    assert min(a for a, _ in poly) == pytest.approx(0.85)          # a_c >= a_c(B1) - 5 points
+
+
+def test_an_empty_region_gives_no_polygon():
+    cond = pf.gate_conditions({"a_c": 1.0, "a_w": 1.0}, {"a_c": 1.0, "a_w": 1.0}) + [(1.0, 0.0, 1.5)]
+    assert pf.region_polygon(cond) == []
+
+
+def test_a_region_that_is_only_a_corner_or_an_edge_gives_no_polygon():
+    assert pf.region_polygon([(1.0, 0.0, 1.0), (0.0, 1.0, 1.0)]) == []          # the corner (1, 1) only
+    assert pf.region_polygon([(1.0, 0.0, 1.0)]) == []                            # the edge a_c = 1 only
+
+
+def test_drawing_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_tradeoff(MODELS, tmp_path / "fig2")
+    assert sorted(x.name for x in out) == ["fig2.pdf", "fig2.png"]
+    assert all(x.stat().st_size > 1000 for x in out)

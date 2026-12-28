@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-27 23:55 MST, by Ritik.
+**Last updated:** 2026-12-28 03:02 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1040,6 +1040,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 200.35 of 800 at 23
       chunks; M1's line about 98-100). Chunk 17 (5279935) chained.
     - **23:51: B3's test dry job on Qwen3 8B passed** (`GEN_CHECK` 50 of 50, 0 differences, every run on B3's
       adapter); sealed, unread. Chunk 1 (5277006) is free to start; chunk 2 (5280519) chained.
+    - **Dec 28 (no new prompt; the work continues). 02:44: M1's chunk 16 started** (a wait of 178.0 minutes from
+      chunk 15's end); **02:54: B3's test chunk 1 on Qwen3 8B started** (183.8 minutes from its dry job's end). E1's
+      chunk 7 (2:00, kept by question 35's option (A)) is estimated for Dec 30, 02:05.
+    - **Figure 2's validation panels drawn** ([`paper/figures/`](paper/figures/), by `research_v2/paper_figs.py`, tests
+      first): the trade-off plane on both models, every system with a validation point placed, the B1-B3 line, and §9's
+      point region shaded and tested against `f_frontier.gate`. On validation only M3a on Olmo sits inside it. Committed
+      result files only; no test output read.
     - **200.35 of 800** (M1 65.65, M3 23.05, E1 30.29, Btest 8.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

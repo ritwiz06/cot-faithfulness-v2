@@ -1,8 +1,9 @@
 # Figures and tables
 
-**By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). No figure is
-drawn yet. Each entry says what it shows, where its numbers are, and what is read so far. The figure scripts are still
-to write. Each will read only committed result files, never the sealed test runs before the reader opens.
+**By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
+says what it shows, where its numbers are, and what is read so far. **Drawn so far:** Figure 2's validation panels
+(Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); the other scripts are still to write.
+Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
 
@@ -46,6 +47,16 @@ to write. Each will read only committed result files, never the sealed test runs
     [`b4grid_olmo.json`](../results/b4grid_olmo.json)), not the other systems' 80, so they are drawn hollow.
   - B2 (v1's LoRA, Olmo) and B6 (reliability metadata) have no validation runs; they appear on the test panel only.
   - M2 and M3c aren't run (F's amendments 2 and 7).
+- **Drawn (the validation panels, Dec 28):** [`figures/fig2_tradeoff_validation.pdf`](figures/fig2_tradeoff_validation.pdf)
+  (and `.png`), by `research_v2/paper_figs.py` (tests first, 13 tests).
+  - It reads the `f_validation_*` and `b4grid_*` files only, refuses a file named as a test file, and refuses two files
+    that disagree on a system they share.
+  - The shaded region is tested against `f_frontier.gate`'s point estimates, on every placed system and a 41 × 41 grid;
+    each recorded pass lies inside it, and each failure on the floor or on acceptance outside.
+  - **The caption must say:** the shading leaves out §9's "more than 0 at two or more r", so a point inside could still
+    fail. On validation the only system inside is M3a on Olmo, which passed.
+  - **Not drawn yet:** the frontier's policies and the oracle (Figure 5's), and M1 on Olmo, which appears by itself once
+    `f_validation_m1_olmo.json` is committed.
 - **Test panels:** {{TEST: a_c and a_w for every system on the test}}.
 
 ## Figure 3: where the hint sits (E1's H3, with E2-lite beside it)
