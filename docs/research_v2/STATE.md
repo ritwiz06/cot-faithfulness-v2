@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 12:56 MST, by Ritik.
+**Last updated:** 2026-12-28 13:54 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1109,6 +1109,23 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     - **12:56: Ritik's prompt, "continue from STATE.md"** ([session log 1256](../../archive/sessions/2026-12-28/2026-12-28_1256_A_research-v2-continue-queue.md)):
       Sol's public partition busy (279 A100 jobs pending, 75 running); M1's DPO still pending (Slurm's estimate Dec 30,
       06:15); nothing of v2's started since 11:32, so the holds have cost nothing.
+    - **13:46: Ritik's prompt, three checks while M1's DPO waits, and two decisions** ([session log 1346](../../archive/sessions/2026-12-28/2026-12-28_1346_A_research-v2-job-shape-holds-gpus.md)):
+      - **Job shape: DPO asks for no more than the jobs that started quickly, so nothing was cut or resubmitted.**
+        5357317 asks for 1 A100 (`gres/gpu:a100=1`), 8 CPUs, 64 GB and 1 hour, in `public` under the QoS `class`. Since
+        Dec 19, 43 of v2's 85 one-hour, one-GPU jobs started within 30 minutes of becoming eligible: 32 asked for 74 GB
+        and 11 for 64 GB, with the same GPU, CPUs, partition and QoS. 11 of the 12 jobs shaped exactly like DPO started
+        within 30 minutes, the DPO on Qwen3 8B among them (10.4 minutes). The day decides the wait: v2's median wait was 22
+        minutes on Dec 26, 13 on Dec 27 and 89 today. Measured: DPO on Qwen3 8B peaked at 14.9 GiB of RAM (MaxRSS) and
+        37.6 GB of GPU memory. At 13:48 no working A100 in `public` was free, and no node had a free A100 blocked by CPUs
+        or memory, so a smaller request would have fitted no gap.
+      - **Holds: all three kept.** Each held job asks for at least as much as DPO: B3's test chunk 6 (5356073) and
+        Olmo's test dry job (5356161) 1 A100, 8 CPUs, 74 GB, 1 hour; E1's chunk 7 (5266851) the same for 2 hours. So
+        any gap one of them could use also fits DPO, and holding them keeps M1 first. None released.
+      - **Other GPUs (read-only; nothing moved):** the CSE 598 accounts run only in `public` (COMPUTE.md, Accounts).
+        Its smaller GPUs (A30 24 GB, A100 MIG slices of 20 GB) are under DPO's 37.6 GB peak. No other partition
+        takes the QoS `class`.
+      - **Decisions:** Figure 1 stays as small multiples. The amendments table drafted in plain wording, plus an
+        anonymized copy, for Ritik's review ([FIGURES](paper/FIGURES.md), appendix table).
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

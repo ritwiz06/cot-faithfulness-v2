@@ -153,6 +153,21 @@ record says only what is true.
 - 960 running GPU-minutes (`MaxTRESRunMinsPU`): the sum over running jobs of GPUs × time left;
 - per job: 24 h, 4 GPUs, 32 CPUs, 320 GB (`MaxWall`, `MaxTRES`).
 
+**Where the CSE 598 accounts may run (read-only, Dec 28, 13:46-13:48; `sacctmgr show assoc`, `scontrol show
+partition`, `sinfo`, `scontrol show node`):**
+- **One partition, `public`.** Both CSE 598 associations carry the QoS `class` only, and `public` is the only
+  partition whose `AllowQos` lists `class`. `general` and `highmem` (private and group QoS), `htc` and `lightwork`
+  (`public`, `debug`), `arm` (GH200), `fpga` and `gaudi` (`public`, `class_gaudi`) don't take it, and neither account
+  holds `class_gaudi`. Sol adds the feature `class` to every job under the QoS (`Features=class`), and all 166 of
+  `public`'s nodes carry it, so it excludes nothing there.
+- **GPU types in `public`:** A100 80 GB (208 GPUs on 52 nodes), A100 MIG slices of 20 GB (32 on 2 nodes) and A30 24 GB
+  (15 on 5 nodes).
+- **None of the smaller ones fits M1's DPO:** its measured peak on Qwen3 8B was 37.6 GB of GPU memory (5101204's
+  `memory_check`), over the A30's 24 GB and a MIG slice's 20 GB. At 13:48 all 15 A30s were allocated and 5 MIG slices
+  were free.
+- **At 13:48 no working A100 in `public` was free:** the only A100 nodes with a free GPU were drained (3) or down (1).
+  No node had a free A100 blocked only by its CPUs or memory, so a smaller request would have fitted no gap.
+
 **So more course accounts add no concurrency.**
 - At most 2 jobs run at once, below the brief's 4.
 - The 960 GPU-minutes bound what those jobs may hold: for example, two 1-GPU jobs of 8 hours, or two 4-GPU jobs of

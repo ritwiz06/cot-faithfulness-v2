@@ -20,8 +20,10 @@ Each script reads only committed result files, never the sealed test runs before
   `.png`), by `paper_figs.py --figure 1` (4 tests, 5 of 5 mutations caught).
   - **Drawn as small multiples, not one panel per model:** one cell per method and model, the method's EA(r) against
     B1's and B3's, with §9's floor shaded (2 points under the higher baseline at each r) and the verdict in the corner.
-    Ten lines on one panel cross unreadably near r = 0.9. {{DECIDE: Figure 1 as small multiples (drawn), or one panel
-    per model as planned}}
+    Ten lines on one panel cross unreadably near r = 0.9.
+  - **Decided (Ritik, Dec 28, prompt before 13:46): small multiples, as drawn.** They show both models on the same
+    scales: one grid, a row per model and a column per method, every cell on shared axes (r from 5% to 95%, EA from 40% to 100%;
+    `paper_figs.py`, `sharex`/`sharey`).
   - Each line is computed from a_c and a_w and tested against the EA recorded in the validation files.
   - Empty cells say why: M3b on Qwen3 8B "not run (F's amendment 7)"; M1 on Olmo "pending" until its validation file is
     committed, when a redraw fills it.
@@ -221,3 +223,16 @@ Each script reads only committed result files, never the sealed test runs before
       refused.
     - **Not yet the paper's wording.** The headings name people and STATE's question numbers; the paper's appendix needs
       wording for outside readers, without names for a double-blind venue (as the repo link, [README](README.md)).
+  - **Drafted for outside readers (Dec 28, 13:46-14:00; Ritik's decision, for Ritik's review), by hand from each
+    amendment's full text:**
+    - [`tables/appendix_amendments_plain.md`](tables/appendix_amendments_plain.md): the 26 rows in plain wording, with
+      "made before", "what changed" and "why" (what each cut or choice used, and what it loses), and no internal
+      references (STATE's questions, PLAN, phases, job ids, paths).
+    - [`tables/appendix_amendments_plain_anon.md`](tables/appendix_amendments_plain_anon.md): the same rows with the
+      names, institution, cluster, hosted service and time zone removed, and times in UTC ("MST" in December points to
+      Arizona). Made from the plain draft by fixed substitutions, each checked to apply once.
+    - **Checked:** both list the same 26 amendments as the generated table, with the same numbers and dates (the anonymized
+      copy's shifted by 7 hours). A scan of the anonymized copy finds no names, institution, course, cluster, service,
+      repository, time zone or internal reference.
+    - The generated table stays the record. Once the wording is approved, the plain rows could move into
+      `paper_tables.py`, so that a new amendment (question 34's) fails the check until it has a plain row.
