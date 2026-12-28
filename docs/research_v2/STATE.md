@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 11:43 MST, by Ritik.
+**Last updated:** 2026-12-28 12:11 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1104,6 +1104,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     - **11:42: Ritik's prompt:** question 36's reply pasted again, word for word. Already applied (c8bb325) and carried
       through above; no seeds 2-3 job pending, and "blanket distrust" nowhere in the paper. Nothing new decided
       ([session log 1142](../../archive/sessions/2026-12-28/2026-12-28_1142_A_research-v2-q36-repaste.md)).
+    - **12:10: Ritik's prompt, "continue from STATE.md"** ([session log 1210](../../archive/sessions/2026-12-28/2026-12-28_1210_A_research-v2-continue.md)):
+      M1's DPO on Olmo still pending (nothing running since 11:32); the held jobs stay held until it starts.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
