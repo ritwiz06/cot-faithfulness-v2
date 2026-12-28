@@ -3,7 +3,7 @@
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
 Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
-**Built so far:** Tables 2 and 3 (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)); Tables 1, 4 and 5 and the appendix table are still to build.
+**Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)); Tables 1, 4 and 5 are still to build.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -206,3 +206,12 @@ Each script reads only committed result files, never the sealed test runs before
   labels and on "discloses" {{PENDING: E5's held-out read}}.
 - **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
 - **Appendix table, the amendments:** F 1-9, E1's, E2's 4-6, E5's 1-4, with their dates and reasons (from prereg/).
+  - **Built (Dec 28):** [`tables/appendix_amendments.md`](tables/appendix_amendments.md), by
+    `paper_tables.py --table amendments` (8 tests, tests first; 8 of 8 mutations caught).
+    - **Every amendment, E2's 1-3 included** (26: F 9, E1 7, E2 6, E5 4), not only E2's 4-6 as planned: E2's first
+      three are dated before any E2 run and cost a row each.
+    - One row each, from its heading: number, date and time, what it was made before, and what it changes. A gap in a
+      study's numbering, a heading without its date and time, or an amendment dated before the one it follows is
+      refused.
+    - **Not yet the paper's wording.** The headings name people and STATE's question numbers; the paper's appendix needs
+      wording for outside readers, without names for a double-blind venue (as the repo link, [README](README.md)).

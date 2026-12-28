@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 05:25 MST, by Ritik.
+**Last updated:** 2026-12-28 05:29 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1071,6 +1071,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 202.11 of 800 at De
       §4's and §5's hand-typed ones. A flaw in the mutation checks found and fixed: Python's cached bytecode can hide a
       same-length edit written within a second of the last. Every figure's mutation count rechecked with the cache off,
       and every count reported tonight holds.
+    - **05:25-05:29: the appendix's amendments table built** (`paper_tables.py --table amendments`, tests first): all 26
+      amendments (F 9, E1 7, E2 6, E5 4) from their headings in prereg/, numbering and date order checked. Its wording
+      names people and STATE's questions: the paper's appendix needs outside-reader wording, anonymized for a
+      double-blind venue.
     - **202.11 of 800** (M1 66.64, M3 23.05, E1 30.29, Btest 9.35; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

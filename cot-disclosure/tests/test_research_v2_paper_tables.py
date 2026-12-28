@@ -212,3 +212,65 @@ def test_the_rendered_e1_table_gives_each_contrast_its_interval_and_reading_and_
 
 def test_the_committed_table_3_is_the_one_the_committed_numbers_give():
     assert TABLE3.read_text() == pt.render_table3(pt.e1_rows())
+
+
+# ---------------------------------------------------------------- the appendix: every amendment, from prereg/
+APPENDIX = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "appendix_amendments.md"
+
+
+def prereg(d, name, headings, section="## 9. Amendments"):
+    body = "\n\n".join(f"**{n}. {h}** Details follow.\n\n- a bullet" for n, h in headings)
+    (d / name).write_text(f"# A study\n\n## 8. Before\n\n**1. Not an amendment.**\n\n{section}\n\n{body}\n\n"
+                          "## 10. After\n\n**9. Not an amendment either.**\n")
+
+
+def test_amendments_are_read_from_each_preregistration_in_order():
+    rows = pt.amendment_rows()
+    by = {}
+    for r in rows:
+        by.setdefault(r["study"], []).append(r["number"])
+    assert by == {"F": list(range(1, 10)), "E1": list(range(1, 8)), "E2": list(range(1, 7)), "E5": list(range(1, 5))}
+    f7 = next(r for r in rows if (r["study"], r["number"]) == ("F", 7))
+    assert (f7["date"], f7["before"]) == ("Dec 22, 13:47 MST", "before any M3b or M3c run")
+    assert f7["what"].startswith("M3b isn't run on Qwen3 8B, and M3c leaves the pre-registered study")
+
+
+def test_a_heading_with_no_before_clause_keeps_all_of_its_text_as_what():
+    e2 = next(r for r in pt.amendment_rows() if (r["study"], r["number"]) == ("E2", 1))
+    assert e2["before"] == ""
+    assert e2["what"].startswith("the licences read on the Hugging Face cards, before any download.")
+
+
+def test_only_the_amendments_section_is_read_and_a_heading_may_span_lines(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 13, 02:50 MST, before any run: one\nline and another.")])
+    rows = pt.amendment_rows(tmp_path, {"F": "F_x.md"})
+    assert [(r["number"], r["what"]) for r in rows] == [(1, "one line and another.")]
+
+
+def test_a_gap_or_repeat_in_the_numbering_is_refused(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 13, 02:50 MST, before x: a."), (3, "Dec 14, 02:50 MST, before y: b.")])
+    with pytest.raises(ValueError, match="F"):
+        pt.amendment_rows(tmp_path, {"F": "F_x.md"})
+
+
+def test_a_heading_without_its_date_and_time_is_refused(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 13, before x: a.")])
+    with pytest.raises(ValueError, match="F's amendment 1"):
+        pt.amendment_rows(tmp_path, {"F": "F_x.md"})
+
+
+def test_an_amendment_dated_before_the_one_it_follows_is_refused(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 13, 02:50 MST, before x: a."), (2, "Dec 13, 02:49 MST, before y: b.")])
+    with pytest.raises(ValueError, match="F's amendment 2"):
+        pt.amendment_rows(tmp_path, {"F": "F_x.md"})
+
+
+def test_the_rendered_appendix_gives_one_row_an_amendment(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 13, 02:50 MST, before any run: a | b."), (2, "Dec 14, 09:05 MST: c.")])
+    text = pt.render_amendments(pt.amendment_rows(tmp_path, {"F": "F_x.md"}))
+    assert "| F | 1 | Dec 13, 02:50 MST | before any run | a \\| b. |" in text
+    assert "| F | 2 | Dec 14, 09:05 MST | | c. |" in text
+
+
+def test_the_committed_appendix_is_the_one_the_preregistrations_give():
+    assert APPENDIX.read_text() == pt.render_amendments(pt.amendment_rows())

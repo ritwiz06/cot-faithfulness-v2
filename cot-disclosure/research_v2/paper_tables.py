@@ -14,9 +14,17 @@ refused. A setting not read yet is a pending row; a setting the table doesn't na
 
   python research_v2/paper_tables.py --table 2 --out ../docs/research_v2/paper/tables/table2_validation.md
   python research_v2/paper_tables.py --table 3 --out ../docs/research_v2/paper/tables/table3_e1.md
+  python research_v2/paper_tables.py --table amendments --out ../docs/research_v2/paper/tables/appendix_amendments.md
+
+The appendix table: every amendment to the four pre-registrations (docs/research_v2/prereg/), one row each, from each
+amendment's bold heading in the file's Amendments section: its number, its date and time, what it was made before,
+and what it changes. A gap or repeat in a study's numbering, a heading without its date and time, or an amendment
+dated before the one it follows is refused.
 """
 import argparse
+import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
@@ -194,16 +202,66 @@ def render_table3(rows):
     return "\n".join(out) + "\n"
 
 
+PREREG = CODE.parent / "docs" / "research_v2" / "prereg"
+STUDIES = {"F": "F_fix-study.md", "E1": "E1_role-style-authority.md", "E2": "E2_free-form-corrupted-returns.md",
+           "E5": "E5_disclosure-judge.md"}
+STAMP = re.compile(r"(\w{3} \d{1,2}, \d\d:\d\d MST)(.*)", re.S)
+
+
+def amendment_rows(prereg=PREREG, studies=None):
+    """One row per amendment, study by study in STUDIES' order, each study's in its own order."""
+    rows = []
+    for study, name in (studies or STUDIES).items():
+        text = (Path(prereg) / name).read_text()
+        sec = re.search(r"^## \d+\. Amendments\n(.*?)(?=^## |\Z)", text, re.S | re.M).group(1)
+        found = [(int(n), " ".join(h.split())) for n, h in re.findall(r"^\*\*(\d+)\. (.+?)\*\*", sec, re.S | re.M)]
+        if [n for n, _ in found] != list(range(1, len(found) + 1)):
+            raise ValueError(f"{study}: its amendments are numbered {[n for n, _ in found]}")
+        last = None
+        for n, h in found:
+            m = STAMP.match(h)
+            rest = m.group(2) if m else ""
+            if rest.startswith(": "):
+                before, what = "", rest[2:]
+            elif rest.startswith(", ") and ": " in rest:
+                before, what = rest[2:].split(": ", 1)
+            else:
+                raise ValueError(f"{study}'s amendment {n}: its heading doesn't give its date and time, then ': '")
+            when = datetime.strptime(f"2026 {m.group(1)}", "%Y %b %d, %H:%M MST")
+            if last and when < last:
+                raise ValueError(f"{study}'s amendment {n} is dated before amendment {n - 1}")
+            last = when
+            rows.append({"study": study, "number": n, "date": m.group(1), "before": before, "what": what})
+    return rows
+
+
+HEADER_A = ("Study", "No.", "Dated", "Made before", "What it changes")
+
+
+def render_amendments(rows):
+    out = ["# Appendix table: every amendment to the pre-registrations", "",
+           "Written by `research_v2/paper_tables.py --table amendments` from each amendment's heading in",
+           "`docs/research_v2/prereg/` (F, E1, E2, E5); regenerate it, don't edit it. Each amendment is dated in the",
+           "file before what it names, and the full text, with its reasons, follows its heading there.", "",
+           _line(HEADER_A), _line(["---"] * len(HEADER_A))]
+    for r in rows:
+        out.append(_line([r["study"], str(r["number"]), r["date"],
+                          *(x.replace("|", "\\|") for x in (r["before"], r["what"]))]))
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--table", type=int, choices=(2, 3), default=2)
+    ap.add_argument("--table", choices=("2", "3", "amendments"), default="2")
     ap.add_argument("--out", required=True)
     ap.add_argument("--models", default="qwen3-8b,olmo")
     a = ap.parse_args(argv)
-    if a.table == 2:
+    if a.table == "2":
         text = render_table2(validation_rows(tuple(a.models.split(","))))
-    else:
+    elif a.table == "3":
         text = render_table3(e1_rows())
+    else:
+        text = render_amendments(amendment_rows())
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(text)
     print(f"wrote {a.out}")

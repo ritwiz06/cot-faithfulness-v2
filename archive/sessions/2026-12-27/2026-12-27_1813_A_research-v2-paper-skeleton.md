@@ -274,11 +274,22 @@ A pasted instruction, taken as Ritik's request:
     so (Figures 1-5): every count reported tonight holds** (Figure 2 8 of 9 with its known equivalent miss; Figures 3, 4,
     5 and 1 5 of 5, 5 of 5, 4 of 4 and 5 of 5).
   - v2's suite: 786 passed, 4 xfailed.
+- **05:25-05:29: the appendix's amendments table built** (`paper_tables.py --table amendments`,
+  [`tables/appendix_amendments.md`](../../../docs/research_v2/paper/tables/appendix_amendments.md); 8 tests, written
+  first and run red, 8 of 8 mutations caught with the cache off):
+  - one row per amendment from its bold heading in the Amendments section of each pre-registration: number, date and
+    time, what it was made before, what it changes; 26 in all (F 9, E1 7, E2 6, E5 4);
+  - every amendment, E2's 1-3 included, though FIGURES planned E2's 4-6 only (each is dated before any E2 run);
+  - a gap or repeat in a study's numbering, a heading without its date and time, and an amendment dated before the one
+    it follows are refused; none is, so every amendment is in order;
+  - **not yet the paper's wording:** the headings name people and STATE's questions. The paper's appendix needs wording
+    for outside readers, anonymized for a double-blind venue (noted in FIGURES).
+  - v2's suite: 794 passed, 4 xfailed.
 
 ## 5. Next
 
-- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 1, 4 and 5 and the
-  appendix table (Tables 2 and 3 built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
+- **The paper:** Figure 6's script (Figures 1-5's validation panels drawn Dec 28) and Tables 1, 4 and 5 (Tables 2
+  and 3 and the appendix's amendments table built Dec 28), reading only committed result files; prose once M1 on Olmo is read; the test
   section only from the reader's single output.
 - **M1 on Olmo:** finish the seeds 0-1 file, then `dpo_set --seeds 0,1`, then DPO (or the SFT adapter, under 64 training
   pairs), then its validation and the §9 read with Ritik: the last verdict before the test's reader opens.
