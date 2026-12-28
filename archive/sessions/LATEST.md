@@ -291,6 +291,17 @@ A pasted instruction, taken as Ritik's request:
   (§8's references, H1-H4) and where it runs. Not generated: it holds no result. Checked against the result files: B2
   and B6 have no validation runs (B6's block is empty in both validation files), so both rows say "on the test only";
   B4's grid ran on both models.
+- **05:56:53: B3's test chunk 2 on Qwen3 8B (5280519) ended** (05:12:06-05:56:53, 0.746 GPU-hours): ended by its drain
+  (emptied in 14.6 minutes), 235 saved, 0 lost, 0 errors, every run on B3's adapter `6d0dca44…`; 513 of 1,600 (1,087
+  left). A mean 8,841 tokens a run at 824 tokens/s. Copied (3 files, sha256 matching) and sealed at 05:57:17, 24
+  seconds after it ended; only counts looked at (17 sealed, 0 problems; verdicts missing: M1 on Olmo). About 5 more
+  chunks. Chunk 5 (5318249, `afterany:5313822,singleton`) chained through `gate.py` at 05:57.
+- **06:11:16: M1's chunk 17 (5279935) ended** (0.986 GPU-hours): stopped at its deadline, 101 admitted, 91 saved (seed 0
+  42, seed 1 49), 10 lost in flight, 0 errors; 2,711 of 2,976 (265 left). A mean 14,267 tokens a sample (a median
+  12,448; 8 at the cap). Copied (3 files, sha256 matching). The 265 left: about 1.5-2.9 GPU-hours, about 3
+  chunks; M1's line about 99-100. Chunk 20 (5319922, `afterany:5313813,singleton`) chained through `gate.py`
+  at 06:13, so chunks 18-20 are queued.
+- 203.84 of 800 (M1 67.63, Btest 10.10).
 
 ## 5. Next
 
