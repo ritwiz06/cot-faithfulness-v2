@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 08:52 MST, by Ritik.
+**Last updated:** 2026-12-29 09:49 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1205,7 +1205,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **E6 resumed detached at 08:43** (nohup): 663 and 801 of 1,600 rows at 08:51, 0 errors.
       - **E8 "Bayes-distilled deference" pre-registered (f689d9a1)** ([prereg](prereg/E8_bayes-distilled-deference.md)):
         an exploratory pilot on the Mac, no GPU-hours. MLX runs held until the disk session clears memory use.
-    - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
+    - **Dec 29 09:33-09:50: "start E8"; M1's validation on Olmo submitted** ([session log 0933](../../archive/sessions/2026-12-29/2026-12-29_0933_A_research-v2-e8-run-m1-olmo-validation.md)):
+      - **E8 running** (amendment 1, 250c0e69, 09:36: memory floor 30% → 15%; an empty string for a tool-call turn's
+        content): started 09:36:30, detached; blind 400 of 400, B0 316 of 1,120 at 09:47, about a row a second, so
+        done about 12:30-13:00. Its reader (`e8_read.py`, 8 tests, 8 of 8 mutants) written before any row was read.
+      - **M1's validation on Olmo:** dry run 5471505 (09:43:49), chunk 1 5471514 (afterok). M1's DPO ended (5e-6).
+      - **Olmo's test dry job 5356161 failed by its deadline** (167 of 180, 13 lost in flight, 0 errors; GEN_CHECK on
+        the missing only): sealed 09:45:42, unread; the same command resubmitted (5471691), chunk 1 rechained
+        (5471701). B3's test chain on Qwen3 8B complete, 1,600 of 1,600.
+      - **E6:** 984 and 736 of 1,600 at 09:47, 0 errors.
+    - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on
