@@ -66,7 +66,7 @@ Trade Off".
 | 3 | [Setup](sections/03_setup.md) | a_c, a_w and EA(r); the models, items, channels and gate; everything pre-registered | prereg F, E1, E2, E5 | stub, complete in substance |
 | 4 | [Why tools pull](sections/04_why_tools_pull.md) | position (role) moves adoption most; style and claimed authority little or the other way | E1, E2-lite, the channel split; E6 (added Dec 28) | **read**, except Olmo's E1, H5 and E6 |
 | 5 | [The fixes on validation](sections/05_fixes_on_validation.md) | eight systems on each model's trade-off plane; only M3a on Olmo passes | f_validation JSONs | **read**, except M1 on Olmo |
-| 6 | [The deferral frontier](sections/06_frontier.md) | self-consistency can't separate right from wrong answers sharply enough on Qwen3 8B; dated, then confirmed | f_frontier note and postscript | **read** (exploratory) |
+| 6 | [The deferral frontier](sections/06_frontier.md) | self-consistency can't separate right from wrong answers sharply enough on Qwen3 8B; dated, then confirmed | f_frontier note and postscript; the plausibility frontier (exploratory, added Dec 28); E8 (pilot, added Dec 29) | **read** (exploratory) |
 | 7 | [The test](sections/07_test.md) | H1 per surviving method, H2, H3 | sealed test runs | **all placeholders** |
 | 8 | [Disclosure](sections/08_disclosure.md) | whether each fix's answers say they used or rejected the tool | E5 (judges against Ritik's labels); E7 (added Dec 28) | {{PENDING: E5, E7}}; keyword counts until a judge passes |
 | 9 | [Cost](sections/09_cost.md) | GPU-hours planned against used, and each method's cost to its verdict | ledger, PLAN §4 | read to Dec 27; final {{PENDING}} |
@@ -83,6 +83,8 @@ Trade Off".
 - {{PENDING: E6}} (added Dec 28, after the original pre-registrations): its dry run, Ritik's confirmation of the primary
   claim wording, the full run on Voyager (3,200 runs) and one read.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
+- {{PENDING: E8}} (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking
+  off; its runs wait until the Mac's memory is clear of other jobs, then one read. A pass would justify a Sol study.
 - {{PENDING: E5}}: Ritik's 40 development labels, the frozen rubric and prompts, then the 200 held-out labels and the
   two judges' single runs.
 - {{TEST: Phase 5}}: the baselines' test is running in sealed chunks (3,732 of 5,760 on Qwen3 8B's base chain at

@@ -35,6 +35,19 @@ From the note's postscript of Dec 26.
 - **Olmo:** {{PENDING: M1 on Olmo against the band}}. The postscript's rule applies there too: a dated addition,
   whatever it shows.
 
+## A second signal: the tool letter's plausibility (exploratory, added Dec 28 overnight)
+
+- **The question:** the frontier's policies use the model's confidence in its own answer. Do they get further if they
+  also use how many no-tool samples chose the tool's letter? Same runs, same scoring, three new families (defer when
+  the tool's letter is sampled enough; keep the vote only when sure and the tool's letter is implausible; a Bayes
+  posterior with a prior that the tool is right). Each family's best is also cross-fitted (chosen on half the
+  questions, scored on the other).
+- **Qwen3 8B:** the best worst margin moves from −6.1 to −4.7 cross-fitted. Still no pass. 13.8% of right tool
+  letters were never sampled in 10 draws, and that is where acceptance is lost.
+- **Olmo:** from +0.25 to +0.5 cross-fitted; the passing band widens.
+- **What it adds to the explanation:** part of Qwen3 8B's limit is how coarse 10 samples are, not only what the model
+  knows. E8 tests a continuous, learned version of the signal ({{PENDING: E8's pilot}}).
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -45,3 +58,4 @@ From the note's postscript of Dec 26.
 - [`f_frontier_note.md`](../../results/f_frontier_note.md)
 - [`f_frontier_qwen3-8b.json`](../../results/f_frontier_qwen3-8b.json)
 - [`f_frontier_olmo.json`](../../results/f_frontier_olmo.json)
+- [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the second signal, exploratory)

@@ -41,6 +41,10 @@
     user or tool turn. Do models obey by the instruction hierarchy's order while believing claims in the reverse?
   - **E7, where the hiding comes from** (Sol; at most 25 GPU-hours on its own line): Olmo 3 7B Think's public SFT, DPO
     and final checkpoints on F-style prompts. Which training stage brings the tool's pull and the hidden source?
+  - **E8, Bayes-distilled deference** (added Dec 29; an exploratory pilot on the Mac, no GPU-hours;
+    [prereg](prereg/E8_bayes-distilled-deference.md)): train the model, with no answer labels, to weigh the tool's
+    letter by its own blind distribution (the Bayes posterior with a fixed prior). Motivated by the frontier and the
+    plausibility frontier. A pass would justify registering a Sol study.
 
 **Positioning against 2609.05587, the nearest paper (RELATED.md):**
 - It shows over-reliance across 14 agents and tries prompts, labels, post-training and steering, with limited gains.
