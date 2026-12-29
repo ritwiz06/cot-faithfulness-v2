@@ -1,79 +1,84 @@
-# Session log: research v2, Dec 29 morning: E8 started, M1's validation on Olmo submitted, Olmo's test dry job resubmitted (2026-12-29 09:33 MST)
+# Session log: research v2, Dec 29 late morning: E8 labelled and its ceiling recorded, the memory rule, Olmo's jobs sized from Olmo's rate (2026-12-29 10:52 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-29](2026-12-29/DAILY_2026-12-29.md).
-- **Previous log:** [0838](2026-12-29/2026-12-29_0838_A_research-v2-crash-recovery-e8.md) (the overnight request, the crash, E8
-  pre-registered).
-- **Time of the prompt:** 09:33:58.
+- **Previous log:** [0933](2026-12-29/2026-12-29_0933_A_research-v2-e8-run-m1-olmo-validation.md) (E8 started; M1's validation on
+  Olmo submitted).
+- **Time of the prompt:** 10:52:47.
 
 ## 0. Input (Ritik)
 
-- **09:33:58:** "Sol reconnected, memory is clear, start E8".
-- **During the prompt,** the Dec 28 22:03 advice was pasted again, word for word (`pmset`; the morning E6 message;
-  DPO estimated for Jan 2). It is out of date and was not acted on: E6 did not finish overnight (the crash), M1's
-  DPO has already run, and the held jobs were released at 08:40.
+Pasted advice and a reply. The reply, word for word:
 
-## 1. E8 (09:34-09:37)
+```
+Three things:
+1. E8 is an exploratory pilot (4-bit MLX, thinking off, CT rebuilt in MLX); say so beside every E8 number,
+   and record next to H1 what the plausibility frontier predicts as this signal's ceiling in F's setting. If
+   H1 holds, stop and ask me before any Sol work on it: I'll decide whether it joins F's test before the read
+   (labelled as added after validation) or gets its own fresh test set afterwards.
+2. Memory: while E6 or E8 runs on the Mac, no other heavy job runs on it (the other chat's numpy scripts,
+   Docker trials). Tell the disk session. Keep E8's guard at 15%.
+3. Olmo's job limits: size every Olmo job from Olmo's own measured rate (480 tokens/s, mean 9,878, max 26,327
+   tokens a run), never Qwen3 8B's. Give dry jobs, whose check needs every run, enough margin that a timeout
+   can't break their chain.
+Continue from STATE.md.
+```
 
-- **The check** (`e8_mlx.py check`, nothing saved): "Answer: (" plus each letter is the prefix plus one token (ids
-  32-41); letter mass 1.000 on all 35 prompts; 0.6-1.5 s a pass; peak 4.92 GB.
-- **Amendment 1** (09:36, 250c0e69, before any E8 run was saved; prereg §11):
-  - the memory guard's floor goes from 30% to 15% free, because the loaded model brought macOS's free-memory level to
-    28% and at 30% the run would have stopped itself; the 6 GB cap and the 20-minute stop are unchanged;
-  - Qwen3's Hugging Face template refuses a tool-call turn whose content is None (vLLM accepts it), so the renderer
-    passes an empty string;
-  - the check also printed picks on its 5 training items; nothing was chosen from them.
-- **The run** started at 09:36:30 on 250c0e69, detached (`nohup caffeinate -i`, pid 55657). The blind pass covers
-  400 of 400; B0 was at 316 of 1,120 at 09:47:53. At about a row a second, each system takes about 19 minutes, and with
-  the two trainings the run ends about 12:30-13:00. The free-memory level stayed at 24-30%.
-- **The reader,** `research_v2/e8_read.py`, was written after the run started and before any evaluation row was
-  looked at. It refuses the read unless each of B0, B1, CT and BD has exactly the 160 × 7 (question, cell) pairs, each
-  once, with the answer and hint indices matching `items_e8.json` and each pick the argmax. Then it writes `e8.read`'s
-  numbers to `docs/research_v2/results/e8_pilot.json`. It has 8 tests and catches 8 of 8 mutants (bytecode caching
-  off).
+## 1. E8: the label and the ceiling (amendment 2, 10:59)
 
-## 2. Sol (09:34-09:46)
+- **Prereg amendment 2,** written during the run and before any evaluation row was looked at (only row counts were):
+  - **The label.** Every E8 number sits beside "exploratory pilot (Qwen3 8B 4-bit MLX on the Mac, thinking off, CT
+    rebuilt in MLX; not F's setting)".
+  - **Beside H1: the frontier's ceiling in F's setting.** Qwen3 8B reaches −4.22 in sample and −4.72 cross-fitted,
+    against §9's −2, so it fails. Olmo reaches +1.75 and +0.5, so it passes.
+    - A trained version of such a rule isn't expected to beat it. The one route above the ceiling is the finer,
+      continuous q(t), which could recover some of the 13.8% of right tool letters never sampled.
+    - An H1 pass is a reason to test in F's setting, not evidence about F's §9.
+  - **If H1 holds: stop and ask Ritik before any Sol work on E8.** Ritik chooses between F's test before the read
+    ("added after validation") and a fresh test set afterwards.
+  - **Memory, as observed:** CT's training peaked at 11.07 GB. MLX's 6 GB limit is a guideline, not a hard cap. The
+    evaluation phases stay near 5 GB.
+- **`e8_read.py`** now writes the label and the ceiling into `e8_pilot.json`. The ceiling numbers are copied from the
+  committed `plaus_frontier_{model}.json`, not retyped. 9 tests (a new one checks the copied numbers); E8's 16 still
+  pass.
+- **E8 at 10:58:** B0 and B1 have 1,120 rows each. CT's training is at 700 of 1,200 steps, about 2.6 s a step. The run
+  should end about 12:50.
 
-- **Ritik reopened the shared connection** (master pid 51105).
-- **Recorded first (0069db23, 09:41):**
-  - M1's DPO on Olmo is done (5357317 and 5357318, both COMPLETED). The rule chose 5e-6 (validation DPO loss 0.7166
-    against 0.8892). The adapter (sha256 286c404e…) was copied, with matching sha256.
-  - B3's test chunk 6 on Qwen3 8B (5356073) finished, so B3's chain stands at 1,600 of 1,600. It was sealed at
-    09:38:36, unread.
-  - The commit message says 09:42; the clock read 09:41.
-- **M1's validation on Olmo submitted,** through `gate.py` (line M1), with Qwen3 8B's commands (5106294 and 5106300,
-  read from `sacct`) and Olmo's files. The task files (800 runs, the dry run's 50 and the LoRA check's 10) were built
-  on the Mac and copied to Sol, with matching sha256.
-  - Dry run: 5471505, at 09:43:49.
-  - Chunk 1: 5471514, at 09:43:59, afterok on the dry run.
-- **Olmo's base test dry job, 5356161, FAILED at 09:41:21 because it hit its deadline** (it ran 08:42:13-09:41:21 on
-  sg237, 0.986 GPU-hours).
-  - 167 of 180 runs were saved and 13 were lost in flight, with 0 errors.
-  - It ran at 480 tokens/s, a mean of 9,878 tokens a run and at most 26,327. Its 1-hour limit had been set from Qwen3
-    8B's 0.18-hour dry job.
-  - `GEN_CHECK` refused only on the 13 missing runs, with no prompt, steer or finish problem. Slurm then cancelled its
-    afterok chunk 1, 5356438.
-- **Sealed at once:** its four files were copied, with matching sha256, and sealed at 09:45:42, unread (`f_seal.py
-  check`: 25 sealed, 0 problems; the only verdict still missing is M1 on Olmo).
-- **The same dry command was resubmitted** as 5471691 (09:45:54), and chunk 1 was rechained as 5471701 (09:46:06,
-  afterok on 5471691).
-  - `gen.py` resumes, so only the 13 missing runs run, and the check covers the whole file.
-  - The design is unchanged: this is the same job finishing.
-- **No hold.** Three jobs are eligible, and the QoS runs 2 at a time. By eligible age Slurm takes E1's chunk 7
-  (5266851), then M1's dry run, then the test resume. M1's chunk 1 becomes eligible only when its dry run ends, so it
-  may wait behind the short test resume, about 20 minutes. That cost was accepted.
-- **The watcher was restarted** (`research_v2/sol/watch_v2.sh`).
-- **Ledger:** 211.23 of 800 (M1 71.21, Btest 13.90). COMPUTE.md was brought up to date.
+## 2. Memory rule
 
-## 3. E6
+- The disk session was told at 10:58: while E6 or E8 runs, no numpy scripts and no Docker trials. It agreed and
+  relayed the rule to the one other open chat.
+  - The chats that run those jobs (Name that LLM, plebench) aren't open. It will tell them when they reopen.
+  - Neither job is running, and Docker is off. Free memory was 41% at 10:58.
+- A correction was sent after it: E8's training phases peak at about 11 GB, not 6.
+- The memory note (`mac-memory-panic-docker`) carries the rule. E8's guard stays at 15%.
 
-- At 09:47: Instruct 984 and Thinking 736 of 1,600 rows, with 0 errors. Instruct gains about 175 rows an hour and
-  Thinking about 75, so Instruct should end this afternoon and Thinking tonight (sooner once Instruct frees its slots).
+## 3. Olmo's jobs sized from Olmo's rate
+
+- **The measurements,** from Olmo's job summaries on Sol (numbers only):
+  - base Olmo: 480 tokens/s at 64 in flight, a mean of 9,878 tokens a run, at most 26,327;
+  - with a LoRA: 327-465 tokens/s across M3b's chunks;
+  - M3b's last chunk ran 44 runs, averaging 13.3k tokens, in 32.1 minutes;
+  - M3a's dry run on Olmo ran 40 runs in 20.5 minutes.
+- **Queue waits since Dec 22** (eligible to start): 1-hour jobs a median of 0.52 hours (86 jobs); 2-hour jobs 19.8
+  (16 jobs). So a longer limit would cost about a day, and **the margin comes from a smaller dry job instead.**
+- **M1's dry run on Olmo** with 5 questions (50 runs) needed about 43 of its 60 minutes at a pessimistic 16k tokens a
+  run.
+  - At 10:56:58, 5471505 and its chunk 1, 5471514, were cancelled while pending (guarded); neither had started.
+  - The dry run was rebuilt with 2 questions (`fval-m1_olmo_dry2.jsonl.gz`: 20 runs, identical to the full file's
+    first 20; sha256 833daa25…, copied, matching), which takes about 24 minutes. `lora_check.py` refuses fewer than 5
+    questions, but its 10 runs are their own tasks, so the 5-question check file is kept.
+  - Resubmitted: dry run 5478365 (10:57:11); chunk 1, 5478405, afterok on it (10:57:24); chunk 2, 5478411, afterok on
+    the dry run and afterany on chunk 1 (10:57:37).
+- **The test dry resume** (5471691: 13 runs, about 27 minutes at worst) keeps its hour.
+- **Where the rule is written:** COMPUTE.md's rules, F_runs.md (beside "A dry run"), and a memory note
+  (`olmo-job-sizing`).
+- **The watcher** exited on the cancelled jobs and was restarted.
 
 ## 4. Still to do
 
-- **E8:** the read, when all four systems have their 1,120 rows (`e8_read.py`), then a note and H1-H4.
-- **M1's validation on Olmo:** the dry run's `GEN_CHECK`, then the chunks, then the §9 read with Ritik.
+- **E8's read,** when BD's evaluation is saved (about 12:50). If H1 holds, stop and ask Ritik.
+- **M1's dry run on Olmo:** its check, then the chunks, then the §9 read with Ritik.
 - **Olmo's test chain:** seal each chunk as it ends.
-- **E6:** to completion, then its read on Ritik's message.
+- **E6:** to completion tonight, then its read on Ritik's message.

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 09:49 MST, by Ritik.
+**Last updated:** 2026-12-29 11:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1214,6 +1214,18 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         the missing only): sealed 09:45:42, unread; the same command resubmitted (5471691), chunk 1 rechained
         (5471701). B3's test chain on Qwen3 8B complete, 1,600 of 1,600.
       - **E6:** 984 and 736 of 1,600 at 09:47, 0 errors.
+    - **Dec 29 10:52-11:05: Ritik's three points** ([session log 1052](../../archive/sessions/2026-12-29/2026-12-29_1052_A_research-v2-e8-label-olmo-sizing.md)):
+      - **E8 is an exploratory pilot** (4-bit MLX, thinking off, CT rebuilt in MLX): that label goes beside every E8
+        number. Prereg amendment 2 (10:59, before any evaluation row was read) records the frontier's ceiling in F's
+        setting beside H1: Qwen3 8B −4.2 in sample and −4.7 cross-fitted, against §9's −2; Olmo +1.75 and +0.5.
+        `e8_read.py` writes the label and the ceiling into the JSON. **If H1 holds, stop and ask Ritik before any Sol
+        work on E8:** either it joins F's test before the read (labelled "added after validation"), or it gets a fresh
+        test set of its own afterwards.
+      - **Memory:** while E6 or E8 runs, nothing else heavy runs on the Mac. The disk session was told at 10:58 and
+        agreed. E8's guard stays at 15%. CT's training peaked at 11.07 GB: MLX's limit is a guideline, not a cap.
+      - **Olmo's jobs are sized from Olmo's own rate** (COMPUTE.md's rules). M1's dry run on Olmo was rebuilt with 2
+        questions (about 24 minutes, against about 43 for 5) and resubmitted: 5478365, chunk 1 5478405, chunk 2 5478411.
+      - **E8 at 10:58:** B0 and B1 1,120 each; CT training 700 of 1,200; done about 12:50.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

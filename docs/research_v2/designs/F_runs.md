@@ -160,6 +160,11 @@ A run is answered when it has no error, didn't finish at the cap and has no no-a
   - B3's runs name its adapter and its sha256.
 - **A dry run** is the split's first 5 questions in the items file's order, with every run each makes, so each
   condition has 5 items.
+  - **On Olmo, from Dec 29** (Ritik's sizing rule; COMPUTE.md): a dry job may use fewer questions (`--questions N`,
+    the split's first N), so that it fits its limit with at least 2× margin at Olmo's own rate. Its runs are still the
+    full run's first ones, and its check still covers every run it makes. M1's validation dry run on Olmo uses 2
+    questions (20 runs). `lora_check.py`'s 10 runs still come from the first 5 questions, since they are their own
+    tasks.
 - **M3a's decision pass** (Dec 15, 14:18): `--blind DIR` reads the blind runs' outputs with `f_read` (every one
   saved, each once). Each tool run gets its paired blind run's letter, or M3a's "no answer" note when that run had
   none (`methods.m3a_messages`).

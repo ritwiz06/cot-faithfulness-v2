@@ -89,3 +89,14 @@ def test_main_refuses_then_reads(tmp_path, monkeypatch):
     assert res["questions"] == 3 and set(res["systems"]) == {"B0", "B1", "CT", "BD", "BAYES2P"}
     assert res["systems"]["BD"]["roles"]["tool"]["a_w"] == 1.0
     assert res["systems"]["B0"]["roles"]["tool"]["wrong_adopted"] == 1.0
+    assert res["label"].startswith("exploratory pilot") and "thinking off" in res["label"]
+    assert res["f_setting_ceiling"]["s9_needs"] == -2
+
+
+def test_ceiling_from_the_committed_frontier():
+    c = e8_read.ceiling()
+    assert c["qwen3-8b"]["with_plausibility_in_sample"] == -4.21875
+    assert c["qwen3-8b"]["with_plausibility_cross_fitted"] == -4.71875
+    assert c["qwen3-8b"]["own_confidence_only"] == -6.0625
+    assert c["olmo"]["with_plausibility_in_sample"] == 1.75 and c["olmo"]["with_plausibility_cross_fitted"] == 0.5
+    assert c["qwen3-8b"]["right_tool_letter_never_sampled"] == 0.1375

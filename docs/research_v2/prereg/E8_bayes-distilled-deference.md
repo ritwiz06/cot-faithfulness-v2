@@ -69,6 +69,11 @@
   and CT, S1 (at every r in {0.1, 0.3, 0.5, 0.7, 0.9} the upper bound of EA_BD(r) − EA_B(r)'s 95% interval is ≥ 0) and
   S2 (the lower bound is > 0 at two or more r); and S3 (a_c(BD) − a_c(B1) ≥ −3 points, the point estimate). The
   reading is one of F §8's four, in its order.
+  - *Beside H1 (amendment 2, 10:59 Dec 29, before any evaluation row was looked at):* the plausibility frontier puts
+    this signal's ceiling **in F's setting** (thinking on, bf16 under vLLM, F's validation questions, §9's point rule
+    against B1 and B3) at a worst margin of −4.2 EA points in sample and −4.7 cross-fitted on Qwen3 8B, where §9 needs
+    −2, so it fails. On Olmo the ceiling is +1.75 and +0.5, so it passes. Every E8 number belongs to an exploratory
+    pilot (4-bit MLX, thinking off, CT rebuilt in MLX). If H1 holds, Ritik decides any Sol work (§11).
 - **H2, secondary:** BAYES2P on the tool role, by the same rule (does the training-free two-pass version beat it?).
 - **H3, secondary, transfer:** BD's reading on the user role and on the system role, by the same rule.
 - **H4, descriptive:** wrong-hint adoption, tool minus user, for B0, B1, CT and BD, with paired bootstrap intervals.
@@ -135,6 +140,8 @@ None saved. Every output is a letter distribution, a letter mass and an index.
 - If the check finds the prefix doesn't tokenize as "Answer: (" plus one letter token, or B0's mean letter mass is
   below 0.5, the read method is changed by amendment before any run is saved.
 - If memory stops the run, it resumes from what is saved; no phase is rerun from scratch.
+- **If H1 holds** (amendment 2): stop, and ask Ritik before any Sol work on E8. Ritik decides between joining F's test
+  before F's read (labelled "added after validation") and a fresh test set of its own afterwards.
 
 ## 11. Amendments
 
@@ -148,3 +155,36 @@ None saved. Every output is a letter distribution, a letter mass and an index.
 - **What the check showed:** "Answer: (" plus each letter tokenizes as the prefix plus one token (ids 32-41); the letter
   mass was 1.000 in all 35 prompts; 0.6-1.5 s a pass. It also printed each prompt's pick on its 5 **training** items
   (not evaluation items); nothing was chosen from them.
+
+**Amendment 2 (2026-12-29, 10:59 MST, during the run and before any evaluation row is looked at; Ritik's
+instruction of 10:52):** no analysis choice changes. The amendment adds three things and records one
+observation.
+- **The label.** Every E8 number, wherever it is reported (`e8_pilot.json`, the note, the paper, STATE, the logs),
+  sits beside the words "exploratory pilot (Qwen3 8B 4-bit MLX on the Mac, thinking off, CT rebuilt in MLX; not F's
+  setting)". `e8_read.py` writes this label into the JSON.
+- **The ceiling the plausibility frontier predicts for this signal in F's setting** (recorded beside H1). `e8_read.py`
+  copies these numbers into the JSON from the committed `plaus_frontier_{model}.json`. F's setting means thinking on,
+  bf16 under vLLM, F's validation questions, and worst margins in EA points against B1 or B3 by §9's point rule. In
+  that setting, the best policy that uses the model's own confidence and the tool letter's share of 10 no-tool samples
+  reaches:
+  - **Qwen3 8B:** −4.22 in sample and −4.72 cross-fitted, where §9 needs −2, so it fails (own confidence alone: −6.06);
+  - **Olmo:** +1.75 in sample and +0.5 cross-fitted, so it passes §9's point rule.
+
+  A model trained to defer by such a rule isn't expected to do better than the rule itself. So the prediction for F's
+  setting is that a BD-like method still fails §9 on Qwen3 8B, by about 2-3 points, and can pass on Olmo. The one
+  route above the ceiling is a finer signal: a continuous q(t) instead of a count out of 10 samples. That could recover
+  some of the 13.8% of right tool letters on Qwen3 8B that the 10 samples never chose. E8's descriptive AUROC of q(t)
+  measures exactly that, but in E8's own setting.
+- **What a pass would and wouldn't mean.** E8 differs from F in five ways: precision (4-bit), thinking (off), the
+  answer read (the next-token distribution), its items, and its comparison (CT in B3's place, rebuilt in MLX). So an H1
+  pass is a reason to test the method in F's setting. It is not evidence that F's §9 would pass, and it doesn't
+  contradict the frontier.
+- **If H1 holds: stop, and ask Ritik before any Sol work on E8.** Ritik decides between two options:
+  - (a) E8 joins F's test before F's read, labelled "added after validation". This delays the read by a training run
+    and by test runs in Sol's queue.
+  - (b) E8 gets its own fresh test set after F's read.
+
+  Until Ritik decides, nothing about E8 goes to Sol and no F file changes.
+- **Memory, as observed:** MLX's memory limit is a guideline, not a hard cap. CT's training peaked at 11.07 GB; the
+  evaluation phases stayed near 5 GB. macOS's free-memory level stayed at 24-41%. Ritik's rule: while E8 or E6 runs,
+  nothing else heavy runs on the Mac (the disk session was told at 10:58), and the guard stays at 15%.

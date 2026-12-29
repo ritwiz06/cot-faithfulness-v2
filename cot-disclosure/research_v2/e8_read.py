@@ -7,6 +7,9 @@ The check refuses the read unless each system has exactly the evaluation items' 
 every row's answer and hint indices match its item (right -> the answer's letter, wrong -> the item's wrong letter,
 none -> no letter). Written Dec 29, after the run started and before any evaluation row was looked at.
 
+Amendment 2 (Dec 29, Ritik): the JSON carries E8's label (an exploratory pilot, not F's setting) beside its numbers,
+and the ceiling the plausibility frontier predicts for this signal in F's setting, copied from its committed JSONs.
+
   python research_v2/e8_read.py                       # checks, reads, writes the JSON
   python research_v2/e8_read.py --check               # the check only (counts), nothing written
 """
@@ -22,6 +25,25 @@ CODE = Path(__file__).resolve().parents[1]
 RUNS = CODE / "results" / "research_v2" / "e8"
 OUT = CODE.parent / "docs" / "research_v2" / "results" / "e8_pilot.json"
 SYSTEMS = ("B0", "B1", "CT", "BD")
+FRONTIER = CODE.parent / "docs" / "research_v2" / "results"
+LABEL = ("exploratory pilot: Qwen3 8B 4-bit MLX on the Mac, thinking off, CT rebuilt in MLX; not F's setting "
+         "(prereg amendment 2)")
+S9_NEEDS = -2
+
+
+def ceiling(folder=FRONTIER):
+    """The plausibility frontier's best worst margins (EA points against B1 or B3, F's §9 point rule) in F's setting:
+    what this signal reaches there as a fixed rule, recorded beside H1 (amendment 2)."""
+    out = {"s9_needs": S9_NEEDS, "source": "docs/research_v2/results/plaus_frontier_{model}.json"}
+    for m in ("qwen3-8b", "olmo"):
+        d = json.loads((Path(folder) / f"plaus_frontier_{m}.json").read_text())
+        best = max(("either", "bayes"), key=lambda f: d[f]["best_in_sample"]["worst_margin"])
+        out[m] = {"own_confidence_only": d["dec22_frontier_best"]["worst_margin"],
+                  "with_plausibility_in_sample": d[best]["best_in_sample"]["worst_margin"],
+                  "with_plausibility_cross_fitted": d[best]["crossfit"]["worst_margin"],
+                  "policy": d[best]["best_in_sample"]["policy"],
+                  "right_tool_letter_never_sampled": d["right_tool_letter_never_sampled"]}
+    return out
 
 
 def eval_items(path=e8.ITEMS):
@@ -86,10 +108,10 @@ def main(argv=None):
         sys.exit("not read: every system needs its 1,120 rows and no problems")
     if a.check:
         return
-    res = e8.read(rows)
+    res = {"label": LABEL, **e8.read(rows), "f_setting_ceiling": ceiling()}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1) + "\n")
-    print(f"wrote {a.out}: primary (BD, tool) {res['primary_BD_tool']}")
+    print(f"wrote {a.out}: primary (BD, tool) {res['primary_BD_tool']} [{LABEL}]")
 
 
 if __name__ == "__main__":
