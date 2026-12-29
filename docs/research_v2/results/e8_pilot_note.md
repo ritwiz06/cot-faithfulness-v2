@@ -74,7 +74,11 @@ F file changed.
     thinking-off q isn't one.
 - **It is not evidence about F's setting** (the label above), and it doesn't contradict the frontier.
 
-## Possible next steps (Ritik decides; nothing has run)
+## Possible next steps
+
+**Ritik chose (a) on Dec 29:** E8 is left as read, with no follow-up run, and gets one paragraph in the paper's
+[Appendix A.1](../paper/sections/A_exploratory.md). From it came a rule for every later training run, the training
+check in [`prereg/TEMPLATE.md`](../prereg/TEMPLATE.md) and PLAN §2. The options as they were offered:
 
 - **(a) Leave E8 as read:** a negative pilot, reported in a short paragraph beside the plausibility frontier.
 - **(b) A labelled follow-up after the read,** for instance mlx-lm's default learning rate together with a calibrated q

@@ -73,6 +73,7 @@ Trade Off".
 | 10 | [Discussion](sections/10_discussion.md) | why fixes trade; what a passing fix would need | §4-§9; the exploratory note | stub |
 | 11 | [Limitations](sections/11_limitations.md) | 80 validation questions, one seed, two 7-8B models, cuts by budget | F's amendments 2, 7; E2's 5 | stub |
 | 12 | [Reproducibility](sections/12_reproducibility.md) | pre-registration, dated amendments, the sealed test, the public repo | prereg/, COMPUTE, f_seal | stub |
+| A | [Appendix A: exploratory](sections/A_exploratory.md) | what the main sections don't carry, briefly: E8's pilot was uninformative (training collapsed; no room in its testbed) | e8_pilot note; the plausibility frontier | **read**; A.1 written |
 
 ## What is still open before the paper can be written in full
 
@@ -85,7 +86,8 @@ Trade Off".
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
   Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;
-  [note](../results/e8_pilot_note.md)). Whether it gets a paragraph beside the plausibility frontier is Ritik's call.
+  [note](../results/e8_pilot_note.md)). Left as read, no follow-up (Ritik, Dec 29); one paragraph in
+  [Appendix A.1](sections/A_exploratory.md).
 - {{PENDING: E5}}: Ritik's 40 development labels, the frozen rubric and prompts, then the 200 held-out labels and the
   two judges' single runs.
 - {{TEST: Phase 5}}: the baselines' test is running in sealed chunks (3,732 of 5,760 on Qwen3 8B's base chain at

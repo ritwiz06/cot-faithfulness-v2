@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 13:00 MST, by Ritik.
+**Last updated:** 2026-12-29 13:32 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1240,6 +1240,26 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **E6 at 12:53:** 1,227 and 1,015 of 1,600, 0 errors; about 17:40 and 19:30 to finish. **Sol:** all 7 jobs
         pending since 10:57; `squeue --start` puts the Olmo test resume at Dec 30 13:50, M1's Olmo dry run at Dec 30
         17:20 and E1's chunk 7 at Dec 31 23:10.
+    - **Dec 29 13:29-13:33: E8 left as read; the training check** ([session log 1329](../../archive/sessions/2026-12-29/2026-12-29_1329_A_research-v2-e8-closed-training-check.md)):
+      - **E8: Ritik chose (a), left as read, with no follow-up run.** One paragraph in the paper's new
+        [Appendix A.1](paper/sections/A_exploratory.md): what was tried, BD's collapse (final loss at the fixed-guess
+        level), the testbed with no room, and the plausibility frontier (§6) as what bounds the signal in F's setting.
+        §6's E8 placeholder now points there.
+      - **The training check, for every training run from now on** ([PLAN §2](PLAN.md),
+        [prereg/TEMPLATE.md](prereg/TEMPLATE.md), new): before a trained system's evaluation is read, its final
+        validation loss must clearly beat the best fixed-guess loss (the targets' mean distribution; a unigram for
+        token-level SFT; ln 2 for DPO). If it doesn't, the run is recorded as a failed training run, not a method
+        verdict. "Clearly" means at most 90% of that loss unless a pre-registration sets another margin; the 90% default was
+        added in writing the rule.
+      - **Question for Ritik (the rule doesn't apply to runs trained before it):** M1's DPO stage would not clear it on
+        either model. Its validation DPO loss is 0.7166 on Qwen3 8B (5e-5) and 0.7166 on Olmo (5e-6), against ln 2 =
+        0.693 (0.71658 and 0.71660 in the two `chosen.json` files: the same to four places by chance, checked).
+        M1's verdict on Qwen3 8B is read (failed §9). M1 on Olmo is queued and unread. Whether its verdict
+        carries a note that its DPO stage didn't learn is Ritik's call. F is unchanged.
+      - **Mac memory at 13:31: 23% free.** An Ollama model server (not this session's) has run since about 13:00,
+        with about 8.4 GB wired, while E6 runs. It is the Freefall chat's demo (a 4B model, 5.8 GB on the GPU), started
+        because the disk session's 10:59 relay named only E8. The disk session corrected that at 13:32 and asked
+        that chat to stop the model after its take; nothing was stopped from here. E6 at 13:31: 1,272 and 1,050 of 1,600.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

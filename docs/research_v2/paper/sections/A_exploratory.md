@@ -1,0 +1,36 @@
+# Appendix A. Exploratory analyses (stub)
+
+**Purpose:** report the exploratory work that the main sections don't carry, briefly and in the open, so nothing
+pre-registered is left out. The plausibility frontier, exploratory too, stays in [§6](06_frontier.md).
+
+## A.1 A pilot of Bayes-distilled deference (pre-registered; uninformative)
+
+**The paragraph** (Ritik's choice (a), Dec 29: left as read, with no follow-up run):
+
+> We pre-registered a small pilot of a fix that would teach a model, without answer labels, to weigh a tool's answer by
+> how plausible that answer is to the model itself. A LoRA was trained so that, with the tool's letter in context, the
+> model's letter distribution matched the Bayes posterior built from its own no-tool distribution, with a fixed prior
+> of 0.5 that the tool is right. The pilot ran Qwen3 8B quantized to 4 bits, with thinking off, read the answer from
+> the next-token letter distribution, and used 400 training and 160 evaluation MMLU-Pro questions, so its setting is
+> not that of §5-§7. It did not beat the trade-off (§8's rule), but it says little about the method, for two reasons.
+> First, the training collapsed: the trained model gave the same letter to every question, and its final training
+> loss (2.35) was no better than that of one fixed letter distribution for every question (2.26). Second, the testbed
+> left no room: the base model adopted a wrong letter in 100% of tool-turn and 98% of user-turn cells, and its
+> no-tool answers were overconfident (a median top-letter probability of 0.99 at 38% accuracy), so the posterior it
+> was trained to copy almost never let the tool change an answer. The analysis that bounds this signal in our real
+> setting is the plausibility frontier (§6). Even the best rule built on it fails §9 on Qwen3 8B (a worst margin of
+> −4.7 points cross-fitted, against −2) and passes narrowly on Olmo (+0.5).
+
+## For the writer
+
+- **The label goes beside every number from this pilot** (prereg amendment 2): exploratory pilot, Qwen3 8B 4-bit,
+  thinking off, consistency training rebuilt for the pilot; not the main setting.
+- **The training check** (PLAN §2, from Dec 29) came out of this pilot. If §12 describes the protocol, mention it there.
+- **Anonymizing:** the paragraph names no person, machine or institution. Keep it that way.
+
+## Sources
+
+- [`e8_pilot_note.md`](../../results/e8_pilot_note.md) (the read and the diagnosis after it)
+- [`e8_pilot.json`](../../results/e8_pilot.json) (the numbers)
+- [The pre-registration](../../prereg/E8_bayes-distilled-deference.md) (amendments 1 and 2)
+- [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the bound in the main setting)

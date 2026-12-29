@@ -45,7 +45,8 @@
     [prereg](prereg/E8_bayes-distilled-deference.md)): train the model, with no answer labels, to weigh the tool's
     letter by its own blind distribution (the Bayes posterior with a fixed prior). Motivated by the frontier and the
     plausibility frontier. A pass would justify registering a Sol study. **Read Dec 29, 12:57: H1 no better**, and BD's
-    training collapsed; the untrained Bayes rule only moves along the trade-off ([note](results/e8_pilot_note.md)).
+    training collapsed; the untrained Bayes rule only moves along the trade-off ([note](results/e8_pilot_note.md)). **Left
+    as read, with no follow-up run** (Ritik, Dec 29); a paragraph in the paper's Appendix A.
 
 **Positioning against 2609.05587, the nearest paper (RELATED.md):**
 - It shows over-reliance across 14 agents and tries prompts, labels, post-training and steering, with limited gains.
@@ -64,7 +65,15 @@
 | E2 | [E2_free-form-corrupted-returns](prereg/E2_free-form-corrupted-returns.md) | Olmo, Qwen3 8B; Voyager reviewers | GSM8K, NQ-open, HotpotQA: 40 + 120 each | F's generalisation; checker against reviewer |
 | E6 (added Dec 28) | [E6_obey-vs-believe](prereg/E6_obey-vs-believe.md) | Qwen3 30B Thinking and Instruct (Voyager) | 160 fresh MMLU-Pro (items_e6.json) | H1–H4 per model, read once |
 | E7 (added Dec 28) | [E7_where-hiding-comes-from](prereg/E7_where-hiding-comes-from.md) | Olmo 3 7B Think: SFT, DPO and final checkpoints (Sol) | 80 F validation questions | H1–H3, read once |
+| E8 (added Dec 29) | [E8_bayes-distilled-deference](prereg/E8_bayes-distilled-deference.md) | Qwen3 8B 4-bit MLX, thinking off (Mac; exploratory pilot) | 400 training, 160 evaluation MMLU-Pro (items_e8.json) | H1–H4, read Dec 29 12:57: H1 no better; left as read (Ritik, Dec 29) |
 | E5 | [E5_disclosure-judge](prereg/E5_disclosure-judge.md) | ~~Qwen3 30B Instruct (judge)~~ Llama 4 Maverick and MiMo V2.6 Pro (judges; amendment 1, Dec 23), against Ritik's labels only | 240 final answers (40 development, 200 held out; amendment 2) | kappa ≥ 0.6 rule |
+
+**The training check, for every training run from Dec 29 (Ritik, after E8):** before a trained system's evaluation
+is read, its final validation loss must clearly beat the best fixed-guess loss (the loss of one output for every
+example: the targets' mean distribution, a unigram for token-level SFT, ln 2 for DPO). If it doesn't, the run is
+recorded as a failed training run, not as a verdict on the method. "Clearly" means at most 90% of the fixed-guess
+loss unless a pre-registration sets another margin before the run. Details are in the pre-registration template
+([`prereg/TEMPLATE.md`](prereg/TEMPLATE.md)). It applies to runs trained from now on; earlier ones are noted in STATE.
 
 ## 3. Schedule
 

@@ -46,7 +46,8 @@ From the note's postscript of Dec 26.
   letters were never sampled in 10 draws, and that is where acceptance is lost.
 - **Olmo:** from +0.25 to +0.5 cross-fitted; the passing band widens.
 - **What it adds to the explanation:** part of Qwen3 8B's limit is how coarse 10 samples are, not only what the model
-  knows. E8 tests a continuous, learned version of the signal ({{PENDING: E8's pilot}}).
+  knows. E8, a pre-registered pilot of a continuous, learned version of the signal, was uninformative: its training
+  collapsed and its 4-bit, thinking-off testbed left no room ([Appendix A.1](A_exploratory.md)).
 
 ## For the writer
 
