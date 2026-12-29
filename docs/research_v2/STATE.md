@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 11:00 MST, by Ritik.
+**Last updated:** 2026-12-29 13:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1226,6 +1226,20 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **Olmo's jobs are sized from Olmo's own rate** (COMPUTE.md's rules). M1's dry run on Olmo was rebuilt with 2
         questions (about 24 minutes, against about 43 for 5) and resubmitted: 5478365, chunk 1 5478405, chunk 2 5478411.
       - **E8 at 10:58:** B0 and B1 1,120 each; CT training 700 of 1,200; done about 12:50.
+    - **Dec 29 12:52-13:01: "how much more time"; E8 read** ([session log 1252](../../archive/sessions/2026-12-29/2026-12-29_1252_A_research-v2-e8-read.md)):
+      - **E8 read at 12:57** (exploratory pilot: Qwen3 8B 4-bit MLX, thinking off, CT rebuilt in MLX; not F's
+        setting; [note](results/e8_pilot_note.md), [JSON](results/e8_pilot.json)). **H1 (BD, tool): no better**
+        (S3 −91.9 points), so amendment 2's stop-and-ask doesn't arise; nothing went to Sol. H2 (BAYES2P): moves
+        along the trade-off. H3: no better on user and system. H4: no role gap to change (B0 adopts the wrong letter
+        in 100% of tool and 98.1% of user cells).
+      - **Diagnosis after the read (not pre-registered): BD's training collapsed** (C in all 1,120 rows; loss 2.35
+        against 2.26 for one fixed guess and 0.29 for a perfect fit), likely from lr 1e-4 at one example a step
+        (mlx-lm's default is 1e-5 at 4). CT mostly collapsed too. And the rule BD aims at barely uses the tool:
+        B0's blind answers are 38.1% right at a median top probability of 0.991. q(t)'s AUROC is 0.768. A follow-up
+        is Ritik's call; the note recommends leaving E8 as read.
+      - **E6 at 12:53:** 1,227 and 1,015 of 1,600, 0 errors; about 17:40 and 19:30 to finish. **Sol:** all 7 jobs
+        pending since 10:57; `squeue --start` puts the Olmo test resume at Dec 30 13:50, M1's Olmo dry run at Dec 30
+        17:20 and E1's chunk 7 at Dec 31 23:10.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

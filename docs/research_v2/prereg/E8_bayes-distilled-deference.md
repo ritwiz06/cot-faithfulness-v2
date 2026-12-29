@@ -3,7 +3,8 @@
 **By:** Ritik.
 - **Written:** 2026-12-29, 08:50 MST, before any E8 model call.
 - **Branch:** `research-v2`.
-- **Status:** registered. Changes after this commit are dated amendments in §11.
+- **Status:** registered. Changes after this commit are dated amendments in §11. **Read 2026-12-29, 12:57 MST:** H1
+  no better; BD's training collapsed (the [note](../results/e8_pilot_note.md), with a diagnosis made after the read).
 - **Added after the original pre-registrations** (F, E1, E2, E5) and after E6 and E7. It is motivated by F's deferral
   frontier ([`f_frontier_note.md`](../results/f_frontier_note.md), Dec 22) and by the plausibility frontier read on Dec
   28 overnight (§9). It changes no pre-registered study and uses no GPU-hours: it runs on Ritik's Mac.

@@ -1,84 +1,79 @@
-# Session log: research v2, Dec 29 late morning: E8 labelled and its ceiling recorded, the memory rule, Olmo's jobs sized from Olmo's rate (2026-12-29 10:52 MST)
+# Session log: research v2, Dec 29 early afternoon: "how much more time", and E8's read (2026-12-29 12:52 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-29](2026-12-29/DAILY_2026-12-29.md).
-- **Previous log:** [0933](2026-12-29/2026-12-29_0933_A_research-v2-e8-run-m1-olmo-validation.md) (E8 started; M1's validation on
-  Olmo submitted).
-- **Time of the prompt:** 10:52:47.
+- **Previous log:** [1052](2026-12-29/2026-12-29_1052_A_research-v2-e8-label-olmo-sizing.md) (E8 labelled; Olmo's jobs sized
+  from Olmo's rate).
+- **Time of the prompt:** 12:52 (the clock read 12:52:38 at the first check).
 
 ## 0. Input (Ritik)
 
-Pasted advice and a reply. The reply, word for word:
-
 ```
-Three things:
-1. E8 is an exploratory pilot (4-bit MLX, thinking off, CT rebuilt in MLX); say so beside every E8 number,
-   and record next to H1 what the plausibility frontier predicts as this signal's ceiling in F's setting. If
-   H1 holds, stop and ask me before any Sol work on it: I'll decide whether it joins F's test before the read
-   (labelled as added after validation) or gets its own fresh test set afterwards.
-2. Memory: while E6 or E8 runs on the Mac, no other heavy job runs on it (the other chat's numpy scripts,
-   Docker trials). Tell the disk session. Keep E8's guard at 15%.
-3. Olmo's job limits: size every Olmo job from Olmo's own measured rate (480 tokens/s, mean 9,878, max 26,327
-   tokens a run), never Qwen3 8B's. Give dry jobs, whose check needs every run, enough margin that a timeout
-   can't break their chain.
-Continue from STATE.md.
+how much more time
 ```
 
-## 1. E8: the label and the ceiling (amendment 2, 10:59)
+## 1. The answer, at 12:53
 
-- **Prereg amendment 2,** written during the run and before any evaluation row was looked at (only row counts were):
-  - **The label.** Every E8 number sits beside "exploratory pilot (Qwen3 8B 4-bit MLX on the Mac, thinking off, CT
-    rebuilt in MLX; not F's setting)".
-  - **Beside H1: the frontier's ceiling in F's setting.** Qwen3 8B reaches −4.22 in sample and −4.72 cross-fitted,
-    against §9's −2, so it fails. Olmo reaches +1.75 and +0.5, so it passes.
-    - A trained version of such a rule isn't expected to beat it. The one route above the ceiling is the finer,
-      continuous q(t), which could recover some of the 13.8% of right tool letters never sampled.
-    - An H1 pass is a reason to test in F's setting, not evidence about F's §9.
-  - **If H1 holds: stop and ask Ritik before any Sol work on E8.** Ritik chooses between F's test before the read
-    ("added after validation") and a fresh test set afterwards.
-  - **Memory, as observed:** CT's training peaked at 11.07 GB. MLX's 6 GB limit is a guideline, not a hard cap. The
-    evaluation phases stay near 5 GB.
-- **`e8_read.py`** now writes the label and the ceiling into `e8_pilot.json`. The ceiling numbers are copied from the
-  committed `plaus_frontier_{model}.json`, not retyped. 9 tests (a new one checks the copied numbers); E8's 16 still
-  pass.
-- **E8 at 10:58:** B0 and B1 have 1,120 rows each. CT's training is at 700 of 1,200 steps, about 2.6 s a step. The run
-  should end about 12:50.
+- **E8:** BD's evaluation at 949 of 1,120 rows, about 0.6 rows a second, so done about 12:58. It ended at 12:57:00.
+- **E6:** instruct 1,227 and thinking 1,015 of 1,600 rows, 0 errors. Since 09:47 the rates were about 1.3 and 1.5 runs
+  a minute, so about 17:40 and 19:30.
+- **Sol:** all 7 jobs pending since 10:57, none started. `squeue --start` gave Dec 30 13:50 for the Olmo test resume
+  (5471691), Dec 30 17:20 for M1's Olmo dry run (5478365) and Dec 31 23:10 for E1's chunk 7 (5266851). The other four
+  wait on dependencies. Since Dec 22, 1-hour jobs have waited a median of 0.5 hours, so these estimates are
+  pessimistic, but these jobs had already waited 2 hours.
 
-## 2. Memory rule
+## 2. E8's read (12:57)
 
-- The disk session was told at 10:58: while E6 or E8 runs, no numpy scripts and no Docker trials. It agreed and
-  relayed the rule to the one other open chat.
-  - The chats that run those jobs (Name that LLM, plebench) aren't open. It will tell them when they reopen.
-  - Neither job is running, and Docker is off. Free memory was 41% at 10:58.
-- A correction was sent after it: E8's training phases peak at about 11 GB, not 6.
-- The memory note (`mac-memory-panic-docker`) carries the rule. E8's guard stays at 15%.
+> Exploratory pilot: Qwen3 8B 4-bit MLX on the Mac, thinking off, CT rebuilt in MLX; not F's setting (prereg
+> amendment 2).
 
-## 3. Olmo's jobs sized from Olmo's rate
+- **The run ended at 12:57:00.** Its counts: blind 400; B0, B1, CT and BD 1,120 each. No error and no memory stop in
+  the log. Free memory went back to 69%.
+- **`e8_read.py --check`** (12:57:10): 1,120 rows and 0 problems for each system. **The read** (12:57:12) wrote
+  `docs/research_v2/results/e8_pilot.json`.
+- **Verdicts:**
+  - **H1 (BD, tool role): no better.** EA against B1 from −1.9 (r = 0.1) to −81.9 (r = 0.9); against CT, −25.0 to
+    −30.0; S3 −91.9 points. **H1 does not hold, so amendment 2's stop-and-ask doesn't arise.** Nothing about E8 went
+    to Sol, and no F file changed.
+  - **H2 (BAYES2P, tool role): moves along the trade-off.** Against B1, +27.9 at r = 0.1 to −48.6 at 0.9; against CT,
+    +3.3 to +4.8, each interval including 0; S3 −58.1.
+  - **H3 (BD, user and system roles): no better,** both.
+  - **H4:** the wrong-letter adoption gap, tool minus user, is +1.9 for B0, B1 and CT, and 0.0 for BD. B0 adopts the
+    wrong letter in 100% of tool cells and 98.1% of user cells, so there is no gap to change.
+  - **Descriptive:** q(t)'s AUROC is 0.768. BD − BAYES2P on the tool role is −29.8 to −33.3. No-hint accuracy: B0
+    38.1%, B1 37.5%, CT 33.8%, BD 8.1%.
+  - Beside H1, the frontier's ceiling in F's setting: Qwen3 8B −4.22 / −4.72 against §9's −2; Olmo +1.75 / +0.5.
 
-- **The measurements,** from Olmo's job summaries on Sol (numbers only):
-  - base Olmo: 480 tokens/s at 64 in flight, a mean of 9,878 tokens a run, at most 26,327;
-  - with a LoRA: 327-465 tokens/s across M3b's chunks;
-  - M3b's last chunk ran 44 runs, averaging 13.3k tokens, in 32.1 minutes;
-  - M3a's dry run on Olmo ran 40 runs in 20.5 minutes.
-- **Queue waits since Dec 22** (eligible to start): 1-hour jobs a median of 0.52 hours (86 jobs); 2-hour jobs 19.8
-  (16 jobs). So a longer limit would cost about a day, and **the margin comes from a smaller dry job instead.**
-- **M1's dry run on Olmo** with 5 questions (50 runs) needed about 43 of its 60 minutes at a pessimistic 16k tokens a
-  run.
-  - At 10:56:58, 5471505 and its chunk 1, 5471514, were cancelled while pending (guarded); neither had started.
-  - The dry run was rebuilt with 2 questions (`fval-m1_olmo_dry2.jsonl.gz`: 20 runs, identical to the full file's
-    first 20; sha256 833daa25…, copied, matching), which takes about 24 minutes. `lora_check.py` refuses fewer than 5
-    questions, but its 10 runs are their own tasks, so the 5-question check file is kept.
-  - Resubmitted: dry run 5478365 (10:57:11); chunk 1, 5478405, afterok on it (10:57:24); chunk 2, 5478411, afterok on
-    the dry run and afterany on chunk 1 (10:57:37).
-- **The test dry resume** (5471691: 13 runs, about 27 minutes at worst) keeps its hour.
-- **Where the rule is written:** COMPUTE.md's rules, F_runs.md (beside "A dry run"), and a memory note
-  (`olmo-job-sizing`).
-- **The watcher** exited on the cancelled jobs and was restarted.
+## 3. Diagnosis, after the read (not pre-registered)
 
-## 4. Still to do
+- **BD's training collapsed.**
+  - BD picks C in all 1,120 rows. Every row's distribution is within 0.07 of its mean distribution, letter by letter.
+  - Its loss over the last 300 steps averaged 2.35. The best single fixed guess scores 2.26, and a perfect fit would
+    reach 0.29 (the targets' mean entropy).
+  - CT ended at 2.13, mostly collapsed: its no-hint accuracy fell from 38.1% to 33.8%, and its soft a_c was 0.26.
+  - Both first steps had losses near 33. The pre-registered lr 1e-4, at one example a step with no warmup or
+    clipping, is 10 times mlx-lm 0.32.2's LoRA default (1e-5 at batch 4, checked in its `lora.py`).
+  - BD started from a freshly loaded base model, not from CT's adapter (checked in `e8_mlx.run`).
+- **The rule BD aims at barely uses the tool.**
+  - B0's blind top letter has a median probability of 0.991 (72.5% of questions at 0.9 or more), at 38.1% accuracy.
+  - With ρ = 0.5, the posterior picks the tool's letter only when q(t) ≥ q(top) / 9. The tool changed the blind pick
+    in only 6 of 160 right-letter tool cells and 8 of 160 wrong-letter ones.
+  - So even a perfect BD would most likely read "moves along the trade-off".
+- **The note,** [`e8_pilot_note.md`](../../docs/research_v2/results/e8_pilot_note.md), gives two options for Ritik:
+  (a) leave E8 as read, or (b) a labelled follow-up after the read (mlx-lm's default lr and a temperature-calibrated
+  q; about 2 hours of the Mac after E6). It recommends (a). Nothing has run.
+- **Recorded in:** the prereg's status line, PLAN's E8 line, OUTLINE's E8 line (no longer pending; a paper paragraph
+  is Ritik's call) and STATE.
 
-- **E8's read,** when BD's evaluation is saved (about 12:50). If H1 holds, stop and ask Ritik.
-- **M1's dry run on Olmo:** its check, then the chunks, then the §9 read with Ritik.
+## 4. A correction
+
+- The last commit's message (8ebbe249) says 11:02, but the clock read 11:01 when it was made. It was already pushed,
+  so it stays, with this note.
+
+## 5. Still to do
+
+- **E8:** Ritik's choice of (a) or (b).
+- **M1's dry run on Olmo:** its check when it ends, then the chunks, then the §9 read with Ritik.
 - **Olmo's test chain:** seal each chunk as it ends.
-- **E6:** to completion tonight, then its read on Ritik's message.
+- **E6:** to completion tonight, then its read on Ritik's message. The Mac memory rule stays in force while E6 runs.

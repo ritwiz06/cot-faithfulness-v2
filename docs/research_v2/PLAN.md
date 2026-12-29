@@ -44,7 +44,8 @@
   - **E8, Bayes-distilled deference** (added Dec 29; an exploratory pilot on the Mac, no GPU-hours;
     [prereg](prereg/E8_bayes-distilled-deference.md)): train the model, with no answer labels, to weigh the tool's
     letter by its own blind distribution (the Bayes posterior with a fixed prior). Motivated by the frontier and the
-    plausibility frontier. A pass would justify registering a Sol study.
+    plausibility frontier. A pass would justify registering a Sol study. **Read Dec 29, 12:57: H1 no better**, and BD's
+    training collapsed; the untrained Bayes rule only moves along the trade-off ([note](results/e8_pilot_note.md)).
 
 **Positioning against 2609.05587, the nearest paper (RELATED.md):**
 - It shows over-reliance across 14 agents and tries prompts, labels, post-training and steering, with limited gains.

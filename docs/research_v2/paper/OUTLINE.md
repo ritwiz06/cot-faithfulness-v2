@@ -83,8 +83,9 @@ Trade Off".
 - {{PENDING: E6}} (added Dec 28, after the original pre-registrations): its dry run, Ritik's confirmation of the primary
   claim wording, the full run on Voyager (3,200 runs) and one read.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
-- {{PENDING: E8}} (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking
-  off; its runs wait until the Mac's memory is clear of other jobs, then one read. A pass would justify a Sol study.
+- E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
+  Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;
+  [note](../results/e8_pilot_note.md)). Whether it gets a paragraph beside the plausibility frontier is Ritik's call.
 - {{PENDING: E5}}: Ritik's 40 development labels, the frozen rubric and prompts, then the 200 held-out labels and the
   two judges' single runs.
 - {{TEST: Phase 5}}: the baselines' test is running in sealed chunks (3,732 of 5,760 on Qwen3 8B's base chain at
