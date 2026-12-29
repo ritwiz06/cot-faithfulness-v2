@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 21:59 MST, by Ritik.
+**Last updated:** 2026-12-28 22:03 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1191,6 +1191,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         again, done about 04:00 and 08:30 on Dec 29.
       - **Disk: 230 GB free.** The disk session keeps out of the repo (with `.venv`, results, logs, cache),
         `~/.cache/huggingface` and Homebrew's python@3.14; it confirmed all intact.
+    - **22:03: Ritik's prompt, the overnight plan** ([session log 2203](../../archive/sessions/2026-12-28/2026-12-28_2203_A_research-v2-overnight-plan.md)):
+      Ritik sets `pmset -c sleep 0` and keeps the lid open; a background wait on E6's PIDs tells this session when both
+      end (then counts, errors and reruns only). **E6 is read once, on Ritik's morning message** (1,550 each, 0 errors
+      first, with the E1-beside-E6 table). E6 at 22:03: 575 and 725 of 1,550.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
