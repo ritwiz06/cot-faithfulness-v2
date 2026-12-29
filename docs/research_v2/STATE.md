@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 16:53 MST, by Ritik.
+**Last updated:** 2026-12-28 21:59 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1180,6 +1180,17 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         paper materials not edited.
       - **E6's full run:** 175 of 1,550 per setting at 16:52. **Sol (read-only, 16:52):** M1's DPO pending, Slurm's
         estimate Jan 2, 09:20; holds kept.
+    - **18:36 (between prompts):** the Mac left the network that reaches Sol (about 17:09; Sol's hostname resolves only
+      through ASU's DNS), so the watcher exited at 17:58 after three failed reads; Sol itself was not down. Disk alert
+      from Ritik's disk session (11 GB free); E6 needs about 15 MB in all.
+    - **21:55: Ritik's prompt, the VPN back on** ([session log 2155](../../archive/sessions/2026-12-28/2026-12-28_2155_A_research-v2-vpn-watcher-e6-disk.md)):
+      - **Sol reconnected; M1's DPO not started** (estimate Jan 2, 15:35), so the three held jobs stay held. **The
+        watcher restarted at 21:56** (this session's scratchpad, `caffeinate -i`), watching the seven v2 jobs.
+      - **E6: 0 errors** in both settings, so nothing to rerun (checked again before the read); 3 cut in Instruct, 0 in
+        Thinking; **4 in flight** (v1's slots), unchanged. Thinking 550, Instruct 700 of 1,550 at 21:56; Voyager fast
+        again, done about 04:00 and 08:30 on Dec 29.
+      - **Disk: 230 GB free.** The disk session keeps out of the repo (with `.venv`, results, logs, cache),
+        `~/.cache/huggingface` and Homebrew's python@3.14; it confirmed all intact.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

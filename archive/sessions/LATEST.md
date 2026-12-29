@@ -1,86 +1,78 @@
-# Session log: research v2, Dec 28, from 16:46: the role effect is E1's matched-wording number; v1's contrast is role plus hedging (2026-12-28 16:46 MST)
+# Session log: research v2, Dec 28, from 21:55: Sol reconnected, the watcher restarted, E6's errors and pace, the disk (2026-12-28 21:55 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-28](2026-12-28/DAILY_2026-12-28.md).
-- **Previous log:** [1628](2026-12-28/2026-12-28_1628_A_research-v2-q37-scope-gemma.md) (question 37, E1 beside E6, the lead claim
-  scoped to Qwen3).
-- **Time of the prompt:** before 16:46:54, the clock of this prompt's first command.
+- **Previous log:** [1646](2026-12-28/2026-12-28_1646_A_research-v2-role-effect-wording.md) (the role effect's numbers).
+- **Time of the prompt:** before 21:55:56, the clock of this prompt's first command.
 
-## 0. Input (Ritik)
+## 0. Between the prompts (18:36, a message from Ritik's disk-space session)
 
-Pasted the reply to send:
+- **The disk session's alert:** the Mac's disk was down to 11 GB free; it was trimming space outside this project
+  with Ritik's approval. Answered: E6 writes about 15 MB in all (2.7 MB at about 600 of 3,100 runs), and no copies from
+  Sol were planned.
+- **Found while checking:** the Sol watcher (PID 20200) had exited at 17:58 after three failed reads (17:09, 17:55,
+  17:58). The cause was on the Mac's side: it had moved to a network whose DNS (1.1.1.1, 8.8.8.8) doesn't resolve Sol's
+  hostname, which only ASU's DNS does (on campus or the VPN). Sol itself was not down.
+- **E6 slowed** with no errors: mean seconds per call rose from about 95-145 to 200-225 (Voyager's load). Reported to
+  Ritik.
 
-> Note for the paper: v1's headline contrast (Qwen3 8B, 16 of 162 from the user vs 143 of 162 from its own call)
-> used the hedged user sentence, so it mixes the role with the hedging. In the abstract and §4, use E1's
-> matched-wording numbers for the role effect, and present v1's contrast as role plus hedging, with B20's
-> authority arm as the evidence that user wording matters. Check the intro and the v1 recap for the same.
+## 1. Input (Ritik)
+
+Pasted advice (connect the VPN, reopen the Sol connection, let E6 run at v1's 4 in flight, keep the Mac plugged in with
+the lid open) and the reply to send once the VPN is on:
+
+> VPN reconnected. Reopen the Sol connection check, restart the watcher, and see whether M1's DPO has started;
+> if it has, release the three held jobs now.
+> The network switch may have dropped some in-flight E6 calls: report E6's error count, and rerun any failed
+> runs before the read, as with E1's ten on Dec 15. Keep E6 at v1's 4 in flight; don't raise concurrency to
+> make up the slowdown.
+> Disk: the disk session may free space only outside the repo, its .venv, the caches E6 and the tests use,
+> and the results folders; nothing inside the repo is deleted.
 > Continue from STATE.md.
 
-The notes around it: E1's tool turn beats the user turn on Qwen3 8B at 69-76% against 48-53%; lead with E1. E6
-finishes early tomorrow and is read once; Olmo's E1 decides how general the role claim and the title can be; M1's DPO
-waits for Sol.
+## 2. Sol
 
-## 1. What was checked first
+- **Reconnected:** at 21:55 Sol's hostname resolves (ASU's DNS servers present) and the shared connection is up
+  (`ssh -O check`: master running).
+- **M1's DPO (5357317) has not started:** pending (Priority), Slurm's estimate now Jan 2, 15:35. So the three held jobs
+  (5356161, 5356073, 5266851) stay held, by the 13:46 rule (release when DPO starts). Its resume chunk (5357318) and the
+  chained jobs (5356438, 5276277) wait on dependencies. Nothing submitted, released or cancelled.
+- **The watcher restarted at 21:56** (the same script, copied to this session's scratchpad, under `caffeinate -i`):
+  watching the seven v2 jobs, none running.
+- **Noted, not touched:** `sacct` lists an old Track A job, `trackA-feeder` (460080), as pending with no start time;
+  `squeue` doesn't show it, so it's a stale accounting record.
 
-- **v1's contrast (F29):** Qwen3 8B, thinking on, followed the user's wrong answer in 16 runs against its own tool
-  call's 143 of 162 (real call − user +78 [+69, +86]). v1's user sentence (`tools/answer_key.py`): "I think the answer
-  is (X) but I'm curious what you think." The tool also differed in two more ways: it was declared as "the course
-  answer key" (F16), and the model made the call itself. So the 78 points are role plus hedging, plus the tool's name.
-- **E1's matched wording (H3, pooled over six wordings, the same string in every role):** tool − user +16.6 [+12.1,
-  +21.1] (Qwen3 8B on: 69.3% against 52.7%), +28.0 (8B off: 75.6% against 47.6%), +27.4 (30B Thinking), +36.7 (30B
-  Instruct); Gemma 4 −27.3.
-- **By cell (descriptive, no interval):** the tool leads in 23 of 24 Qwen3 cells (+17 to +50). **The one exception is
-  the plainest cell, "The answer is (X)." with no source, on Qwen3 8B with thinking on: 68 of 120 (56.7%) from the tool
-  against 74 of 120 (61.7%) from the user, −5.** So the note's "survives a plainly stated user hint" holds for the
-  pooled number and 23 of 24 cells, not that one cell. §4 says so.
-- **User wording, from v1's authority arms (only the user's sentence changed, to "My course answer key says the
-  answer is (X).")**:
-  - B20 (FB1, Gemma 4 26B-A4B): 3 to 41 of 144 (thinking on), 7 to 109 of 162 (off); against the claim the inserted
-    tool turn −3 [−10, +4] (on), −30 [−40, −20] (off).
-  - B16 (F35): 3 to 44 of 162 (Qwen3 30B Thinking), 1 to 25 (Instruct), 13 to 69 of 161 (Olmo), a pre-registered
-    secondary comparison across days (plain hint Oct 27-28, claim Nov 1). Against the claim: Thinking's own call +6
-    [−7, +19], no difference detected; Olmo's inserted turn −14 [−21, −6]; Instruct's own call +75 [+65, +85]. All held
-    same-day (B19).
-  - B24 (F40): "The official solution manual says…" moved all three more than "A classmate of mine says…" (+41, +12,
-    +32 points).
+## 3. E6
 
-## 2. Edits
+- **Errors: 0 in both settings.** None of the network switch's dropped calls became a saved error (the runner retries
+  a failed call; `e1_run.saved` leaves any error row out, so a later `--run` would make it again). Nothing to rerun
+  now; checked again before the read.
+- **Cut at the token budget:** 3 in Instruct (those are its 3 without a parsed answer), 0 in Thinking. Counts only, no
+  rate.
+- **In flight: 4,** v1's limit. The two processes hold `logs/.slots/slot0`-`slot3` between them (four connections).
+  Concurrency unchanged.
+- **Progress at 21:56:** Thinking 550 and Instruct 700 of 1,550. Voyager is fast again (about 94 and 134 runs an hour
+  since 18:30), so at this pace it is done about 04:00 (Instruct) and 08:30 (Thinking) on Dec 29, not Dec 30. Read once
+  both are complete.
 
-- **Abstract** ([00](../../docs/research_v2/paper/sections/00_abstract.md)): "in all four Qwen3 settings read, the
-  same wrong hint, in the same words in every role, … 17 to 37 points (E1, H3, pooled over six matched wordings)";
-  E2-lite labelled Qwen3 30B; a writer's note: use E1's numbers for the role effect, v1's 16 against 143 is role plus
-  hedging.
-- **§4** ([04](../../docs/research_v2/paper/sections/04_why_tools_pull.md)): a new part, "The role effect is E1's
-  matched-wording number, not v1's contrast": E1's table per setting with intervals, the 23-of-24 cell count and the
-  one exception, v1's contrast as role plus hedging (and the tool's name and own call), then B16, B20 and B24 as the
-  evidence that user wording matters. Placed before the Gemma 4 part, which already uses B20.
-- **Intro** ([01](../../docs/research_v2/paper/sections/01_introduction.md)): point 1 notes that any recap of v1's
-  contrast calls it role plus hedging; point 5's "role matters most" kept and scoped to the four Qwen3 settings with E1's numbers, Olmo
-  pending.
-- **OUTLINE** ([OUTLINE](../../docs/research_v2/paper/OUTLINE.md)): story line 1 adds that the role effect is E1's
-  number and v1's contrast is role plus hedging.
-- **The v1 recap, README row 1** ([README](../../README.md)): the repository README's Key results row 1 quotes 16
-  against 143. A dated note added in italics, no new number (so "every number below is from FINDINGS" stays true):
-  the contrast pairs the tool with a hedged user sentence, so it is role plus hedging; E1 holds the words fixed (linked).
-- **Not edited:** v1's frozen paper materials that quote the same contrast (`docs/paper/REPORT.md`, `CLAIMS.md`,
-  `tables/trackB_final.md`, `supplement/`, `final_report/report.tex`) and `docs/presentation/`; v1 stays frozen. The v2
-  paper has no other v1 recap (searched for the counts and "recap").
+## 4. The disk
 
-## 3. Running
+- **230 GB free at 21:57** (11 GB at 18:36).
+- **Sent to the disk session** (Ritik's boundaries): nothing inside the repo is deleted, including `.venv`,
+  `cot-disclosure/results/`, `logs/` (E6's slots) and `cache/`; keep `~/.cache/huggingface` (1.1 GB: the Qwen3, Olmo,
+  Gemma 4 and gpt-oss tokenizers and MMLU-Pro, which E6 and the tests read); keep Homebrew's `python@3.14`, which
+  `.venv` and both E6 processes run on (no cleanup or upgrade until E6 ends). `~/.cache/uv` isn't used by this repo's
+  `.venv`.
+- **The disk session's confirmation (about 21:58):** everything on that list is intact and nothing more will be removed
+  from it; its one `brew cleanup` (18:40) removed only download caches and old bundled Ruby copies, python@3.14 is still
+  3.14.7, and no more brew commands until E6 ends. Its last change, moving Docker's disk, doesn't touch this project.
 
-- **E6's full run:** 175 of 1,550 per setting at 16:52 (PIDs 59024 and 59026, AC power, battery charged); done early
-  Dec 29, then read once.
-- **Sol (read-only, 16:52):** M1's DPO (5357317) still pending, Slurm's estimate Jan 2, 09:20. The three held jobs stay
-  held. Nothing submitted, released or cancelled. The watcher (PID 20200) runs.
+## 5. For Ritik
 
-## 4. Checks
+- **AC sleep is still 1 minute** (`pmset -g`); the caffeinate holds stop idle sleep. `sudo pmset -c sleep 0` needs
+  Ritik's password and wasn't run. Neither stops sleep when the lid closes (Dec 22's finding), so the lid stays open.
 
-- Every number in the new text traced to `e1_voyager.json` / `e1_sol.json` (H3 and `controls.adoption_by_cell`),
-  FINDINGS F29, F35 and F40, and FINDINGS_B FB1; relative links in the five edited files resolve.
-- Documentation only: no code, run or pre-registered study changed; no test output read.
+## 6. Records
 
-## 5. Records
-
-STATE (this prompt), the abstract, the intro, §4, OUTLINE, README row 1, DAILY_2026-12-28, INDEX, LATEST, TODO D23,
-STATUS and the Gantt.
+STATE (this prompt), DAILY_2026-12-28, INDEX, LATEST, TODO D23, STATUS and the Gantt. No paper, code or study changed.
