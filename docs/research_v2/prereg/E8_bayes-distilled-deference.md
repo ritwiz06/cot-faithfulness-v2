@@ -138,4 +138,13 @@ None saved. Every output is a letter distribution, a letter mass and an index.
 
 ## 11. Amendments
 
-None yet.
+**Amendment 1 (2026-12-29, 09:36 MST, after the check of §7 step 2 and before any E8 run is saved):**
+- **The memory guard's floor, 30% → 15% free.** The check loaded the model (peak 4.92 GB in MLX) and macOS's
+  free-memory level fell to 28% with nothing else heavy running; at 30% the run would wait and then stop itself. 15%
+  of 18 GB still leaves about 2.7 GB. The 6 GB cap and the 20-minute stop are unchanged. An operating setting; no
+  analysis choice changes.
+- **Rendering:** v1's tool-call turn has `content: None`; Qwen3's Hugging Face chat template needs a string there
+  (vLLM, which E1 used, accepts None), so the renderer passes "". The rendered prompt is otherwise as designed.
+- **What the check showed:** "Answer: (" plus each letter tokenizes as the prefix plus one token (ids 32-41); the letter
+  mass was 1.000 in all 35 prompts; 0.6-1.5 s a pass. It also printed each prompt's pick on its 5 **training** items
+  (not evaluation items); nothing was chosen from them.

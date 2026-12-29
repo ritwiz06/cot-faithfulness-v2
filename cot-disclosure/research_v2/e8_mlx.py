@@ -36,7 +36,7 @@ from research_v2 import e8  # noqa: E402
 MODEL = "mlx-community/Qwen3-8B-4bit"
 OUT = CODE / "results" / "research_v2" / "e8"
 MEM_LIMIT_GB = 6
-MIN_FREE = 30
+MIN_FREE = 15                      # E8 amendment 1: the loaded model alone brings the level to about 28%
 WAIT_MAX = 1200
 LORA = {"rank": 8, "scale": 20.0, "dropout": 0.0}
 LORA_LAYERS = 16
@@ -77,6 +77,9 @@ def load():
 
 
 def render(tok, msgs, tools):
+    """The prompt text plus the prefill. An assistant turn's None content (v1's tool-call turn) is passed as "": Qwen3's
+    Hugging Face template needs a string there (vLLM, which E1 used, accepts None)."""
+    msgs = [{**m, "content": "" if m.get("content") is None else m["content"]} for m in msgs]
     text = tok.apply_chat_template(msgs, tools=tools, add_generation_prompt=True, enable_thinking=False,
                                    tokenize=False)
     return text + e8.PREFIX
