@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-28 22:03 MST, by Ritik.
+**Last updated:** 2026-12-29 08:52 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1195,6 +1195,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       Ritik sets `pmset -c sleep 0` and keeps the lid open; a background wait on E6's PIDs tells this session when both
       end (then counts, errors and reruns only). **E6 is read once, on Ritik's morning message** (1,550 each, 0 errors
       first, with the E1-beside-E6 table). E6 at 22:03: 575 and 725 of 1,550.
+    - **Dec 28 22:05 to Dec 29 08:51: the overnight request, a crash, recovery, E8** ([session log 0838](../../archive/sessions/2026-12-29/2026-12-29_0838_A_research-v2-crash-recovery-e8.md)):
+      - **The plausibility frontier** (exploratory, F's validation runs; [note](results/plaus_frontier_note.md)):
+        Qwen3 8B's best worst margin −6.1 → −4.7 cross-fitted (still fails §9); Olmo +0.25 → +0.5.
+      - **The Mac panicked about 22:15-22:20 (memory: another chat's numpy scripts and Docker)** and stayed at the
+        login window until 08:34; nothing ran overnight. A second out-of-memory event at 08:42 restarted the session.
+      - **M1's DPO ran 06:53-07:50 (5357317, COMPLETED); resume chunk 5357318 running from 08:31. The three held jobs
+        released at 08:40:10.** Sol's connection then lost (Duo); no Sol call until Ritik reconnects.
+      - **E6 resumed detached at 08:43** (nohup): 663 and 801 of 1,600 rows at 08:51, 0 errors.
+      - **E8 "Bayes-distilled deference" pre-registered (f689d9a1)** ([prereg](prereg/E8_bayes-distilled-deference.md)):
+        an exploratory pilot on the Mac, no GPU-hours. MLX runs held until the disk session clears memory use.
     - **208.68 of 800** (M1 69.99, M3 23.05, E1 30.29, Btest 12.58; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
