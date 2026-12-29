@@ -72,7 +72,7 @@
 is read, its final validation loss must clearly beat the best fixed-guess loss (the loss of one output for every
 example: the targets' mean distribution, a unigram for token-level SFT, ln 2 for DPO). If it doesn't, the run is
 recorded as a failed training run, not as a verdict on the method. "Clearly" means at most 90% of the fixed-guess
-loss unless a pre-registration sets another margin before the run. Details are in the pre-registration template
+loss unless a pre-registration sets another margin before the run (Ritik confirmed the defaults, Dec 29). Details are in the pre-registration template
 ([`prereg/TEMPLATE.md`](prereg/TEMPLATE.md)). It applies to runs trained from now on; earlier ones are noted in STATE.
 
 ## 3. Schedule

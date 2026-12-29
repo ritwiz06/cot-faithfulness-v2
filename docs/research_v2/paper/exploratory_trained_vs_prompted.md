@@ -79,3 +79,16 @@ first two qualifications below.
 - **A question it raises, not tested here:** can training on these targets learn a signal sharper than the base
   model's own confidence? On Qwen3 8B, the frontier note found that self-consistency alone isn't sharp enough to pass
   the gate ([`f_frontier_note.md`](../results/f_frontier_note.md)).
+
+## Postscript, Dec 29: M1's DPO stage added nothing measurable
+
+- **The facts:** M1 is SFT, then DPO. Its DPO stage's validation loss ended at 0.717 on both models (16 validation
+  pairs on Qwen3 8B, 5 on Olmo). At the start, where the policy equals its reference, it is ln 2 = 0.693. With so
+  few pairs, that is no detectable learning, not getting worse.
+- **What it adds here:** M1's point near B3's curve on Qwen3 8B reflects mainly its SFT stage. So the trained fix
+  that landed there did so without its preference stage measurably moving it.
+- **What it doesn't change:**
+  - M1's verdict on Qwen3 8B, read under F's rules, stands.
+  - The training check (PLAN §2) applies to runs trained from Dec 29 on.
+  - M1 on Olmo is still unread. Its postscript, when it is read, carries the same note.
+

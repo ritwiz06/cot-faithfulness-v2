@@ -15,6 +15,14 @@ method's §8 reading and §9 verdict (Table 2).
 | M4, probe-gated re-solve | failed: −10.2 against B3 at r = 0.1 | failed: −3.4 against B3 at r = 0.1 |
 | M5, role demotion (both arms) | failed (M5u −10.9 against B3; M5s a_c 10.3 below B1's) | failed (M5u −11.3 against B3; M5s a_c 15.3 below B1's) |
 
+- **M1's DPO stage showed no detectable learning, on either model** (a note beside M1's verdicts; Ritik, Dec 29).
+  - Its validation DPO loss ended at 0.717 on both: 16 validation pairs on Qwen3 8B, 5 on Olmo. At the start, where
+    the policy equals its reference, the loss is ln 2 = 0.693.
+  - With so few pairs, read it as no detectable learning, not as getting worse. M1's results reflect mainly its
+    first, supervised (SFT) stage.
+  - The verdicts stand as read under F's rules. The training check (PLAN §2), which this would fail, applies only to
+    runs trained from Dec 29 on.
+  - {{PENDING: M1 on Olmo}}: when it is read, the same note goes beside its verdict.
 - **§8 readings on validation** (descriptive there; H1 is read on the test):
   - "moves along the trade-off" for M3a, M4, M5u and M5s on Qwen3 8B, and for M5u on Olmo;
   - "no better" for M1 on Qwen3 8B, and for M3a, M3b, M4 and M5s on Olmo.

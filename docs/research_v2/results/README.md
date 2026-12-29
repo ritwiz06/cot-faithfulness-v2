@@ -66,6 +66,10 @@ After each phase, this folder gets:
   0.3, but −7.9 at 0.7 and −14.3 at 0.9. Against B3, it is −3.8 at r = 0.1 and −2.2 at 0.3. Its a_c is 17.5 points
   below B1's (the gate allows 5). So it is "failed at validation" there, and §8's reading is "no better": M1 lands on
   B3's curve, as the deferral frontier expected.
+  - **Note (Ritik, Dec 29): M1's DPO stage showed no detectable learning.** its validation DPO loss ended at 0.717 (0.71658 at 5e-5 on 16 validation pairs), against ln 2 = 0.693 at the
+  start, where the policy equals its reference. With so few
+    pairs, that reads as no detectable learning, not as getting worse. M1's results reflect mainly its SFT stage. The
+    verdict stands as read under F's rules; the training check (PLAN §2) applies to runs trained from Dec 29 on.
 - [`f_validation_m3b_olmo.json`](f_validation_m3b_olmo.json): M3b's §9 read on Olmo (B0, B1, B3, the blind runs and M3b;
   `research_v2/f_read.py summary`, Dec 27, 17:31, read once at Ritik's next prompt, as he asked on Dec 26, 17:08; M3b's
   validation runs 5189443, 5189453, 5197814, 5200037, 5202939 and 5205650, 640 of 640). B0's, B1's, B3's and B5's

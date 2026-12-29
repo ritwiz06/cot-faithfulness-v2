@@ -1,87 +1,72 @@
-# Session log: research v2, Dec 29 early afternoon: E8 left as read, its appendix paragraph, the training check (2026-12-29 13:29 MST)
+# Session log: research v2, Dec 29 afternoon: a note beside M1's verdicts (its DPO stage showed no detectable learning), the training check's defaults confirmed (2026-12-29 15:08 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-29](2026-12-29/DAILY_2026-12-29.md).
-- **Previous log:** [1252](2026-12-29/2026-12-29_1252_A_research-v2-e8-read.md) (E8's read).
-- **Time of the prompt:** 13:29 (the clock read 13:29:17 at the first check).
+- **Previous log:** [1329](2026-12-29/2026-12-29_1329_A_research-v2-e8-closed-training-check.md) (E8 left as read; the training
+  check).
+- **Time of the prompt:** 15:08 (the clock read 15:08:26 at the first check).
 
 ## 0. Input (Ritik)
 
 Pasted advice and a reply. The reply, word for word:
 
 ```
-E8: (a), leave it as read; no follow-up run. In the paper's exploratory appendix, one short paragraph: what was
-tried, that BD's training collapsed (final loss at the fixed-guess level), that the 4-bit thinking-off testbed
-had no room (base adoption ~100% in tool and user cells; blind top-letter probability 0.99 at 38% accuracy),
-so the pilot says little about the method; point to the plausibility frontier as the analysis that bounds this
-signal in F's setting.
+M1's DPO note: yes. Beside M1's verdicts on both models (Qwen3 8B, already read, and Olmo when read), add a
+factual note: the DPO stage's validation loss ended at 0.717, against ln 2 = 0.693 at the start (5 validation
+pairs on Olmo, 16 on Qwen3 8B), so it showed no detectable learning, and M1's results reflect mainly its SFT
+stage. The verdicts stand as read under F's rules; the training check applies to runs trained from now on.
+Mention it in the paper's M1 paragraph and in the trained-vs-prompted note.
 
-A rule for any future training run, in PLAN and the pre-registration template: before its evaluation is read,
-its final validation loss must clearly beat the best fixed-guess loss; if not, it is recorded as a failed
-training run, not a method verdict.
+The training check's defaults are fine as written ("clearly" = at most 90% of the fixed-guess loss; report the
+starting model's loss beside token-level SFT).
 Continue from STATE.md.
 ```
 
-The advice also gave a timeline: E6 this evening, M1's Olmo dry run Dec 30 and E1's next Olmo chunk Dec 31 by Sol's
-estimates, then M1's verdict and the test read, so full results early-to-mid January.
+## 1. The note beside M1's verdicts
 
-## 1. E8 left as read
-
-- **The paper has no exploratory appendix yet.** Its appendix so far is the amendments table and the compute line.
-  A new section file, [`paper/sections/A_exploratory.md`](../../docs/research_v2/paper/sections/A_exploratory.md),
-  is Appendix A, with E8's paragraph as A.1. It covers what was tried, the collapse (2.35 against 2.26), the testbed
-  with no room (100% and 98% adoption; 0.99 at 38%), that the pilot says little about the method, and the plausibility
-  frontier (§6) as the bound (−4.7 cross-fitted on Qwen3 8B against −2; +0.5 on Olmo). It names no person, machine or
-  institution.
-- **§6's** `{{PENDING: E8's pilot}}` now points to A.1. **OUTLINE** gains row A, and its E8 line records the decision.
-- **The decision is recorded in** the E8 prereg's status line, its note (above the options as offered), PLAN (§1's E8
-  line and a row in §2's table) and STATE.
-
-## 2. The training check
-
+- **Checked first:**
+  - The validation pairs, counted in the local gitignored sets (counts only): 5 on Olmo (92 training) and 16 on
+    Qwen3 8B (140 training). Each file's sha256 matches the tracked `research_v2/sol/m1dpo_<model>_inputs.json`.
+  - The losses: 0.71658 on Qwen3 8B (5e-5) and 0.71660 on Olmo (5e-6), from each `chosen.json`.
+  - The start: dropout is off, so at step 0 the policy equals its reference (M1's design, the note of Dec 19, 23:02),
+    and the loss is ln 2.
 - **Where it's written:**
-  - PLAN §2, a paragraph after the experiments table;
-  - [`prereg/TEMPLATE.md`](../../docs/research_v2/prereg/TEMPLATE.md), new. There was no template before, only
-    the README's list of what each pre-registration gives. The template follows E6-E8's sections and adds the check
-    to design and order;
-  - the prereg README, which now points new pre-registrations to the template and lists the check.
-- **The rule as written:**
-  - Before a trained system's evaluation is read, its final validation loss (held-out training examples, never
-    evaluation items) must clearly beat the best fixed-guess loss: the loss of one output for every example.
-  - That means the targets' mean distribution for cross-entropy, a unigram for token-level SFT, and ln 2 for DPO.
-  - If it doesn't, the run is recorded as a failed training run, not a method verdict. Any retraining is an
-    amendment made before that evaluation is read.
-- **Added in writing it (Ritik may change these):**
-  - "clearly" defaults to at most 90% of the fixed-guess loss, unless a pre-registration sets another margin before
-    the run;
-  - for token-level SFT on a pretrained model, the unigram bar is easy, so the starting model's validation loss is
-    reported beside it.
-- **Runs trained before the rule:** it applies to runs trained from now on, but STATE notes the earlier one it would
-  catch. M1's DPO stage wouldn't clear it on either model: validation DPO loss 0.71658 on Qwen3 8B (5e-5) and 0.71660
-  on Olmo (5e-6), against ln 2 = 0.693, checked in each `chosen.json`.
-  - M1 on Qwen3 8B is already read (failed §9).
-  - M1 on Olmo is queued and unread.
-  - Whether its verdict carries a note that the DPO stage didn't learn is Ritik's call. F is unchanged.
+  - beside M1's Qwen3 8B verdict, in the results README entry for `f_validation_m1_qwen3-8b.json`;
+  - the paper's §5, a bullet after the verdict table, which says the same note goes beside M1 on Olmo's verdict when
+    it is read;
+  - a dated postscript to `exploratory_trained_vs_prompted.md`: M1's point near B3's curve reflects mainly its SFT
+    stage;
+  - STATE, as a to-do for M1 on Olmo's read.
+- **Nothing else changes:** the verdicts stand as read under F's rules, and F is unchanged.
+
+## 2. The training check's defaults
+
+Confirmed as written. TEMPLATE.md and PLAN §2 now say so.
 
 ## 3. Mac memory
 
-- At 13:31, free memory was 23%. An Ollama model server (`llama-server`, not this session's) had run since about
-  13:00, with about 8.4 GB wired, while E6 runs.
-- At 13:32 the disk session was asked who started it. Nothing was stopped.
-- **Its answer:** the server is the Freefall chat's. A screen-recording demo loaded a 4B model in Ollama (5.8 GB on
-  the GPU) from 13:00, after that chat checked at 12:56:57 that E8 had ended.
-  - The cause: the disk session's 10:59 relay of the rule named only E8's process, leaving out E6. The disk session
-    called that its own mistake.
-  - At 13:32 it told the Freefall chat that the rule covers E6 until about 19:30. It asked that chat to stop the
-    model after the current take and to keep any model under about 2-3 GB until E6 ends, or to ask Ritik first.
-  - At 13:32: 25% free, swap 4.7 of 6 GB, E6's two processes running.
-- E6 at 13:31: 1,272 and 1,050 of 1,600, 0 errors.
+- **13:34:** the Freefall chat unloaded holo-3.1:4b. `ollama ps` was empty, free memory 71%, swap 4.7 of 6 GB.
+  (Noted here, not in a commit of its own.)
+- **15:09:** a `llama-server` 20 seconds old held holo-3.1:4b again (5.0 GB, 100% GPU), with swap at 5.79 of 6 GB
+  and 353 MB free. This session messaged the Freefall chat and the disk session at 15:09.
+- **The Freefall chat's answer:**
+  - Ritik had approved loading it at 15:08 in that chat.
+  - Its own memory guard tripped at 15:09:19, when free swap fell to 321 MB, and ran `ollama stop`. That stop landed
+    while the model was still loading, so the chat stopped it again by hand. This session's check found no
+    `llama-server` at 15:10:06.
+  - It holds the demo until E6 ends unless Ritik decides otherwise, and loads no model meanwhile.
+- **15:10:** no `llama-server`, 73% free, swap 5.74 of 6 GB. Nothing was stopped from here.
 
-## 4. Still to do
+## 4. Where things stand (15:09)
 
-- **M1 on Olmo:** its dry run's check when it ends, then the chunks, then the §9 read with Ritik, together with
-  Ritik's call on the DPO note.
+- **E6:** 1,492 and 1,193 of 1,600, 0 errors. At the rates since 13:31 (about 2.2 and 1.5 a minute), done about
+  16:00 and 19:50.
+- **Sol:** all 7 jobs pending. `squeue --start`: the test resume Dec 30 13:00, M1's Olmo dry run Dec 31 01:50 (later
+  than at 12:53), E1's chunk 7 Dec 31 09:10.
+
+## 5. Still to do
+
+- **M1 on Olmo:** the dry run's check, the chunks, the §9 read with Ritik, then the DPO note beside its verdict.
 - **Olmo's test chain:** seal each chunk as it ends.
 - **E6:** to completion tonight, then its read on Ritik's message.
-- **The Ollama server:** the disk session's answer.

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 13:32 MST, by Ritik.
+**Last updated:** 2026-12-29 15:10 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1255,11 +1255,30 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         either model. Its validation DPO loss is 0.7166 on Qwen3 8B (5e-5) and 0.7166 on Olmo (5e-6), against ln 2 =
         0.693 (0.71658 and 0.71660 in the two `chosen.json` files: the same to four places by chance, checked).
         M1's verdict on Qwen3 8B is read (failed §9). M1 on Olmo is queued and unread. Whether its verdict
-        carries a note that its DPO stage didn't learn is Ritik's call. F is unchanged.
+        carries a note that its DPO stage didn't learn is Ritik's call. F is unchanged. **Settled at 15:08: yes, a note
+        (below).**
       - **Mac memory at 13:31: 23% free.** An Ollama model server (not this session's) has run since about 13:00,
         with about 8.4 GB wired, while E6 runs. It is the Freefall chat's demo (a 4B model, 5.8 GB on the GPU), started
         because the disk session's 10:59 relay named only E8. The disk session corrected that at 13:32 and asked
         that chat to stop the model after its take; nothing was stopped from here. E6 at 13:31: 1,272 and 1,050 of 1,600.
+    - **Dec 29 15:08-15:10: M1's DPO note; the check's defaults confirmed** ([session log 1508](../../archive/sessions/2026-12-29/2026-12-29_1508_A_research-v2-m1-dpo-note.md)):
+      - **A note beside M1's verdicts (Ritik):** M1's DPO stage showed no detectable learning. Its validation DPO
+        loss ended at 0.717 on both models (16 validation pairs on Qwen3 8B, 5 on Olmo; counts and sha256 checked against
+        the manifests), against ln 2 = 0.693 at the start. M1's results reflect mainly its SFT stage. The verdicts
+        stand as read under F's rules. Written beside M1's Qwen3 8B verdict (results README), in the paper's §5 and in a
+        dated postscript to the trained-vs-prompted note. **When M1 on Olmo is read, the same note goes beside its
+        verdict.**
+      - **The training check's defaults are confirmed** (90%; the starting model's loss beside token-level SFT).
+      - **Mac memory:**
+        - The Freefall chat unloaded its model at 13:34 (71% free).
+        - At 15:08 Ritik approved loading it again in that chat, and it loaded at 15:09 (5.0 GB on the GPU). That chat's
+          own guard tripped at 15:09:19, when free swap fell to 321 MB.
+        - It stopped the model by hand (gone by 15:10:06, this session's check), since the guard's stop had landed
+          while the model was still loading. This session had messaged it and the disk session at 15:09; nothing was stopped from here.
+        - At 15:10: 73% free, swap 5.74 of 6 GB. It holds the demo until E6 ends unless Ritik decides otherwise.
+      - **E6 at 15:09:** 1,492 and 1,193 of 1,600, about 16:00 and 19:50 at the rates since 13:31. **Sol:**
+        `squeue --start` now puts the test resume at Dec 30 13:00, M1's Olmo dry run at Dec 31 01:50, and E1's chunk 7
+        at Dec 31 09:10.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

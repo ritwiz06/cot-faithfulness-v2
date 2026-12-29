@@ -43,7 +43,7 @@ If it doesn't, the run is recorded as a failed training run, not as a verdict on
   - **token-level SFT:** the loss of a single unigram distribution over the target tokens;
   - **DPO or another pairwise preference loss:** ln 2 (0.693), the loss of preferring neither answer.
 - **"Clearly":** the final validation loss is at most 90% of the fixed-guess loss, unless the pre-registration sets
-  another margin before the run.
+  another margin before the run (confirmed by Ritik, Dec 29, with the next bullet).
 - **For fine-tuning a pretrained model with token-level SFT,** the unigram bar is easy to clear. Report the starting
   model's validation loss beside it.
 - **A failed check:**
