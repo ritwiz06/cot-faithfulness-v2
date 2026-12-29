@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 15:10 MST, by Ritik.
+**Last updated:** 2026-12-29 16:16 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1279,6 +1279,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **E6 at 15:09:** 1,492 and 1,193 of 1,600, about 16:00 and 19:50 at the rates since 13:31. **Sol:**
         `squeue --start` now puts the test resume at Dec 30 13:00, M1's Olmo dry run at Dec 31 01:50, and E1's chunk 7
         at Dec 31 09:10.
+    - **Dec 29 15:15-16:16: the 15:08 message again (nothing redone); E6's instruct run complete; the demo beside E6** ([session log 1515](../../archive/sessions/2026-12-29/2026-12-29_1515_A_research-v2-e6-instruct-done-demo.md)):
+      - **E6 instruct: 1,600 of 1,600, each once, 0 error rows; no rerun needed.** Counts only (`--summary`): 7 runs
+        with no answer found, 6 cut at the budget. The thinking run was at 1,304 at 16:15, about 19:50 to finish. E6 is
+        read once, on Ritik's message.
+      - **The Freefall chat's demo** (Ritik's "Start" at 16:02 in that chat): Holo was loaded about 16:05:48-16:06:49,
+        and that chat's guard unloaded it at 473 MB of swap free. E6 stayed up throughout. Swap free also fell to
+        288-391 MB with no model loaded (a new VS Code window from 16:02:47). The demo waits for Ritik's decision;
+        this session suggests after E6 ends.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

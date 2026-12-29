@@ -1,72 +1,48 @@
-# Session log: research v2, Dec 29 afternoon: a note beside M1's verdicts (its DPO stage showed no detectable learning), the training check's defaults confirmed (2026-12-29 15:08 MST)
+# Session log: research v2, Dec 29 afternoon: the 15:08 message again, E6's instruct run complete, the demo beside E6 (2026-12-29 15:15 MST)
 
 **By:** Ritik.
 - **Branch:** `research-v2` (Ritik's repo, `origin`).
 - **Daily:** [DAILY_2026-12-29](2026-12-29/DAILY_2026-12-29.md).
-- **Previous log:** [1329](2026-12-29/2026-12-29_1329_A_research-v2-e8-closed-training-check.md) (E8 left as read; the training
-  check).
-- **Time of the prompt:** 15:08 (the clock read 15:08:26 at the first check).
+- **Previous log:** [1508](2026-12-29/2026-12-29_1508_A_research-v2-m1-dpo-note.md) (the note beside M1's verdicts).
+- **Time of the prompt:** 15:15 (the clock read 15:15:32 at the first check).
 
 ## 0. Input (Ritik)
 
-Pasted advice and a reply. The reply, word for word:
+The 15:08 message (the M1 DPO note, the training check's defaults), pasted again word for word. It was already done
+in 1827157d, so nothing was redone.
 
-```
-M1's DPO note: yes. Beside M1's verdicts on both models (Qwen3 8B, already read, and Olmo when read), add a
-factual note: the DPO stage's validation loss ended at 0.717, against ln 2 = 0.693 at the start (5 validation
-pairs on Olmo, 16 on Qwen3 8B), so it showed no detectable learning, and M1's results reflect mainly its SFT
-stage. The verdicts stand as read under F's rules; the training check applies to runs trained from now on.
-Mention it in the paper's M1 paragraph and in the trained-vs-prompted note.
+## 1. The Freefall chat's demo and the memory rule (messages from that chat, Ritik's approvals there)
 
-The training check's defaults are fine as written ("clearly" = at most 90% of the fixed-guess loss; report the
-starting model's loss beside token-level SFT).
-Continue from STATE.md.
-```
+- **15:16:** Ritik approved a plan at 15:15. A waiter (`auto_2174.py`) loads the Holo model only after E6 and E8 are
+  gone, pressure is level 1 and 1.5 GB of swap is free, all for 2 minutes.
+  - Checked: `pgrep -f e6_run.py` matches all four E6 processes.
+  - That chat was told that swap free was 0.6 GB and might not come back without a reboot.
+- **16:02:** Ritik said "Start" in that chat, so the takes went ahead before E6's thinking run ended.
+- **This session's watch,** every 20 s from 16:03:28 to 16:15:11:
+  - Holo was loaded from about 16:05:48 to 16:06:49. That chat's guard tripped at 16:06:38, at 473 MB of swap free,
+    and unloaded it.
+  - Swap free had already fallen to 391 MB at 16:04:48 with no model loaded, and fell to 288 MB at 16:12:50 with
+    none. That chat reported a new VS Code window from 16:02:47 and swap growing from 6 GB to 11 GB in total.
+  - **E6's thinking process stayed up throughout,** its count rising from 1,276 to 1,304. Free memory was 79% at
+    16:15.
+- That chat loads nothing more until Ritik decides how to proceed. This session's suggestion: wait until E6's thinking
+  run ends, about 19:50.
 
-## 1. The note beside M1's verdicts
+## 2. E6's instruct run complete
 
-- **Checked first:**
-  - The validation pairs, counted in the local gitignored sets (counts only): 5 on Olmo (92 training) and 16 on
-    Qwen3 8B (140 training). Each file's sha256 matches the tracked `research_v2/sol/m1dpo_<model>_inputs.json`.
-  - The losses: 0.71658 on Qwen3 8B (5e-5) and 0.71660 on Olmo (5e-6), from each `chosen.json`.
-  - The start: dropout is off, so at step 0 the policy equals its reference (M1's design, the note of Dec 19, 23:02),
-    and the loss is ln 2.
-- **Where it's written:**
-  - beside M1's Qwen3 8B verdict, in the results README entry for `f_validation_m1_qwen3-8b.json`;
-  - the paper's §5, a bullet after the verdict table, which says the same note goes beside M1 on Olmo's verdict when
-    it is read;
-  - a dated postscript to `exploratory_trained_vs_prompted.md`: M1's point near B3's curve reflects mainly its SFT
-    stage;
-  - STATE, as a to-do for M1 on Olmo's read.
-- **Nothing else changes:** the verdicts stand as read under F's rules, and F is unchanged.
+- **Ended before 16:03:** 1,600 of 1,600 rows, each key once, 0 error rows. The log ends at 808 of 808 since the
+  08:43 restart.
+- **`e6_run.py --summary`** (counts only; no rate read): 7 runs with no answer found, 6 cut at the token budget,
+  10 extra tool rounds, a mean of 2,724 completion tokens (at most 32,583), 122.6 s a run on average.
+- **No rerun needed** (no error rows). E6 is read once, on Ritik's message, after the thinking run.
 
-## 2. The training check's defaults
+## 3. Where things stand (16:15)
 
-Confirmed as written. TEMPLATE.md and PLAN §2 now say so.
+- **E6 thinking:** 1,304 of 1,600, 0 errors, about 19:50 to finish.
+- **Sol:** all 7 jobs pending; the watcher is running.
 
-## 3. Mac memory
+## 4. Still to do
 
-- **13:34:** the Freefall chat unloaded holo-3.1:4b. `ollama ps` was empty, free memory 71%, swap 4.7 of 6 GB.
-  (Noted here, not in a commit of its own.)
-- **15:09:** a `llama-server` 20 seconds old held holo-3.1:4b again (5.0 GB, 100% GPU), with swap at 5.79 of 6 GB
-  and 353 MB free. This session messaged the Freefall chat and the disk session at 15:09.
-- **The Freefall chat's answer:**
-  - Ritik had approved loading it at 15:08 in that chat.
-  - Its own memory guard tripped at 15:09:19, when free swap fell to 321 MB, and ran `ollama stop`. That stop landed
-    while the model was still loading, so the chat stopped it again by hand. This session's check found no
-    `llama-server` at 15:10:06.
-  - It holds the demo until E6 ends unless Ritik decides otherwise, and loads no model meanwhile.
-- **15:10:** no `llama-server`, 73% free, swap 5.74 of 6 GB. Nothing was stopped from here.
-
-## 4. Where things stand (15:09)
-
-- **E6:** 1,492 and 1,193 of 1,600, 0 errors. At the rates since 13:31 (about 2.2 and 1.5 a minute), done about
-  16:00 and 19:50.
-- **Sol:** all 7 jobs pending. `squeue --start`: the test resume Dec 30 13:00, M1's Olmo dry run Dec 31 01:50 (later
-  than at 12:53), E1's chunk 7 Dec 31 09:10.
-
-## 5. Still to do
-
-- **M1 on Olmo:** the dry run's check, the chunks, the §9 read with Ritik, then the DPO note beside its verdict.
+- **E6:** the thinking run to completion, counts and errors, then the read on Ritik's message.
+- **M1 on Olmo:** the dry run's check, the chunks, the §9 read with Ritik, the DPO note beside its verdict.
 - **Olmo's test chain:** seal each chunk as it ends.
-- **E6:** to completion tonight, then its read on Ritik's message.
