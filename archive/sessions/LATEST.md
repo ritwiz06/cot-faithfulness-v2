@@ -62,7 +62,7 @@
   and labels over each other were fixed.
 - FIGURES' Figure 6 section, paper §9 (cost) and STATE updated.
 
-## 4. The plain-wording amendment drafts brought up to date (10:02-10:08)
+## 4. The plain-wording amendment drafts brought up to date (10:00-10:02)
 
 - **The two drafts for outside readers** (`appendix_amendments_plain.md` and its anonymized copy, Dec 28, for Ritik's
   review) had 26 rows; the generated table has 30 (d35435dd).
@@ -83,3 +83,8 @@
   - when 5537102 ends, E9's read;
   - M1 on Olmo's §9 read when its validation completes; then the seal opens, and amendments 10, 11 and 12 are read
     in Phase 5.
+
+## 6. Errors (continued)
+
+- **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
+  (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
