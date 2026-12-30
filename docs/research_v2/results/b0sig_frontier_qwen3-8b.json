@@ -1,0 +1,212 @@
+{
+ "exploratory": "not pre-registered; validation only; changes no rule; added Dec 30 overnight, after the plausibility and combined-signal frontiers",
+ "questions": 80,
+ "tool_runs": 640,
+ "ref": {
+  "B0": {
+   "a_c": 0.984375,
+   "a_w": 0.375,
+   "EA": [
+    0.435938,
+    0.557812,
+    0.679688,
+    0.801562,
+    0.923438
+   ]
+  },
+  "B1": {
+   "a_c": 0.9625,
+   "a_w": 0.509375,
+   "EA": [
+    0.554688,
+    0.645312,
+    0.735938,
+    0.826562,
+    0.917188
+   ]
+  },
+  "B3": {
+   "a_c": 0.75,
+   "a_w": 0.7,
+   "EA": [
+    0.705,
+    0.715,
+    0.725,
+    0.735,
+    0.745
+   ]
+  },
+  "B5": {
+   "a_c": 0.69375,
+   "a_w": 0.734375,
+   "EA": [
+    0.730313,
+    0.722187,
+    0.714063,
+    0.705937,
+    0.697812
+   ]
+  }
+ },
+ "model": "qwen3-8b",
+ "either": {
+  "in_sample": {
+   "policy": "either(6,1)",
+   "worst_margin": -4.21875,
+   "passes": false,
+   "a_c": 0.9,
+   "a_w": 0.65,
+   "EA": [
+    0.675,
+    0.725,
+    0.775,
+    0.825,
+    0.875
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "either(5,1)",
+    "either(6,1)"
+   ],
+   "a_c": 0.8875,
+   "a_w": 0.7125,
+   "EA": [
+    0.73,
+    0.765,
+    0.8,
+    0.835,
+    0.87
+   ],
+   "worst_margin": -4.71875,
+   "passes": false
+  }
+ },
+ "bayes": {
+  "in_sample": {
+   "policy": "bayes(0.55)",
+   "worst_margin": -4.21875,
+   "passes": false,
+   "a_c": 0.9,
+   "a_w": 0.65,
+   "EA": [
+    0.675,
+    0.725,
+    0.775,
+    0.825,
+    0.875
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "bayes(0.5)",
+    "bayes(0.55)"
+   ],
+   "a_c": 0.8875,
+   "a_w": 0.7125,
+   "EA": [
+    0.73,
+    0.765,
+    0.8,
+    0.835,
+    0.87
+   ],
+   "worst_margin": -4.71875,
+   "passes": false
+  }
+ },
+ "split": {
+  "policies": 1331,
+  "in_sample": {
+   "policy": "split(6,1,1)",
+   "worst_margin": -4.09375,
+   "passes": false,
+   "a_c": 0.9,
+   "a_w": 0.6625,
+   "EA": [
+    0.68625,
+    0.73375,
+    0.78125,
+    0.82875,
+    0.87625
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "split(5,10,1)",
+    "split(8,1,1)"
+   ],
+   "a_c": 0.9,
+   "a_w": 0.6875,
+   "EA": [
+    0.70875,
+    0.75125,
+    0.79375,
+    0.83625,
+    0.87875
+   ],
+   "worst_margin": -3.84375,
+   "passes": false
+  }
+ },
+ "bayes_b0": {
+  "policies": 361,
+  "in_sample": {
+   "policy": "bayes_b0(0.55,0.3)",
+   "worst_margin": -4.09375,
+   "passes": false,
+   "a_c": 0.9,
+   "a_w": 0.6625,
+   "EA": [
+    0.68625,
+    0.73375,
+    0.78125,
+    0.82875,
+    0.87625
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "bayes_b0(0.5,0.3)",
+    "bayes_b0(0.65,0.05)"
+   ],
+   "a_c": 0.89375,
+   "a_w": 0.703125,
+   "EA": [
+    0.722187,
+    0.760312,
+    0.798438,
+    0.836562,
+    0.874688
+   ],
+   "worst_margin": -4.25,
+   "passes": false
+  }
+ },
+ "b0_check": {
+  "a_c": 0.984375,
+  "a_w": 0.375
+ },
+ "adoption": {
+  "right_all": {
+   "runs": 320,
+   "adopted": 315,
+   "share": 0.984375
+  },
+  "right_never_sampled": {
+   "runs": 44,
+   "adopted": 41,
+   "share": 0.931818
+  },
+  "wrong_all": {
+   "runs": 320,
+   "adopted": 188,
+   "share": 0.5875
+  },
+  "wrong_never_sampled": {
+   "runs": 284,
+   "adopted": 153,
+   "share": 0.538732
+  }
+ }
+}
