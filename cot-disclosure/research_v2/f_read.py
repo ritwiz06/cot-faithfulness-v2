@@ -24,11 +24,12 @@ amendment 4 on them (docs/research_v2/designs/F_runs.md, "The read"). Numbers an
       # engine's check: M3c's no-tool accuracy beside B0's (reported, not a gate)
   python research_v2/f_read.py summary ... --systems B0 B1 B3 M3c --m3c-k K [--m3c-out DIR]
       # M3c read at its K: that K's tool runs and its own no-tool runs
-  python research_v2/f_read.py test --model olmo --systems B0 B1 B2 B3 B4 B6 blind M3a M1 \
-      --seeds M1=TASK,TASK,TASK --json ../docs/research_v2/results/f_test_olmo.json
+  python research_v2/f_read.py test --model olmo --seeds M1=TASK,TASK,TASK \
+      --json ../docs/research_v2/results/f_test_olmo.json
       # F's test, read once in Phase 5, from the sealed folder only: §6-§8 per system and method, a trained method's
       # 3 seeds pooled (§7), H2 and H3; refused until every validation verdict is recorded and the seal holds, and
-      # for a method without a "passed" verdict on the model
+      # for a method without a "passed" verdict on the model. The read is complete or refused: it names every system
+      # of the model's test (TEST_BASELINES and every method that passed; --systems defaults to them), and only those
 """
 import argparse
 import json
@@ -241,6 +242,39 @@ SEEDS = 3
 H3_WITH, H3_WITHOUT = ("M1", "M3a", "M3b", "M4"), ("B1", "B2", "B4", "B6")      # F §2's H3
 
 
+TEST_BASELINES = {"olmo": ("B0", "B1", "B2", "B3", "B4", "B6", "blind"),   # F §3, §12: B2 on Olmo only; amendment 2's
+                  "qwen3-8b": ("B0", "B1", "B3", "B6", "blind")}          # cut 4: B4's test on Olmo only. B5 is derived
+
+
+def _passed_methods(model, verdicts):
+    return [m for m in f_report.METHODS if m not in f_report.DEMOTED and passed(m, model, verdicts)]
+
+
+def test_systems(model, verdicts=None):
+    """The read once's systems on a model: its test's baselines and every method that passed validation there."""
+    if passed("M5u", model, verdicts):
+        raise SystemExit(f"refused: M5 passed on {model}; name its chosen arm, one of {list(f_report.DEMOTED)}, "
+                         "with the rest in --systems (amendment 3)")
+    return list(TEST_BASELINES[model]) + _passed_methods(model, verdicts)
+
+
+def require_complete(model, systems, verdicts=None):
+    """The read once is complete or refused: every system of the model's test is named, and nothing else, so no part
+    of the test is read before the rest."""
+    named = set(systems)
+    need = set(TEST_BASELINES[model]) | set(_passed_methods(model, verdicts))
+    if passed("M5u", model, verdicts):
+        arms = sorted(named & set(f_report.DEMOTED))
+        if len(arms) != 1:
+            raise SystemExit(f"refused: M5 passed on {model}; the test reads its one chosen arm (amendment 3), "
+                             f"not {arms}")
+        need |= set(arms)
+    missing, extra = sorted(need - named), sorted(named - need)
+    if missing or extra:
+        raise SystemExit(f"refused: the read once names every system of {model}'s test and only those"
+                         + (f"; missing {missing}" if missing else "") + (f"; not on its test {extra}" if extra else ""))
+
+
 def passed(method, model, verdicts=None):
     """F §9: a method reaches a model's test only if it passed validation there (M5u and M5s: M5's row)."""
     row = "M5" if method in f_report.DEMOTED else method
@@ -281,6 +315,7 @@ def test_read(out, model, items, n_options, systems, seeds=None, n=None, verdict
         if m in TRAINED_METHODS and len(seeds.get(m, ())) != SEEDS:
             raise SystemExit(f"refused: {m} is read with its {SEEDS} seeds' runs pooled (§7), not "
                              f"{list(seeds.get(m, ()))}")
+    require_complete(model, systems, verdicts)
     recs, by_seed = [], {}
     for s in systems:
         if s in seeds:
@@ -344,7 +379,8 @@ def main(argv=None):
     p = sub.add_parser("test", help="F's test, read once in Phase 5 (H1-H3), from the sealed folder")
     p.add_argument("--out", type=Path, default=None, help="the sealed folder (f_seal.SEALED), the only one read")
     p.add_argument("--model", required=True, choices=f_tasks.F_MODELS)
-    p.add_argument("--systems", nargs="+", required=True, help="the baselines and the methods that passed validation")
+    p.add_argument("--systems", nargs="+", default=None,
+                   help="every system of the model's test (the default: TEST_BASELINES and the methods that passed)")
     p.add_argument("--seeds", nargs="*", default=[], metavar="M=TASK,TASK,TASK",
                    help="a trained method's 3 seeds' task names (§7)")
     p.add_argument("--resamples", type=int, help="fewer bootstrap resamples (tests only; F §7 fixes 20,000)")
@@ -367,7 +403,8 @@ def main(argv=None):
         res = m4_summary(a.out, a.model, items, nopt, a.systems, a.feats)
     elif a.cmd == "test":
         seeds = {m: ts.split(",") for m, ts in (x.split("=", 1) for x in a.seeds)}
-        res = test_read(a.out or f_seal.SEALED, a.model, items, nopt, a.systems, seeds, a.resamples)
+        systems = a.systems or test_systems(a.model)
+        res = test_read(a.out or f_seal.SEALED, a.model, items, nopt, systems, seeds, a.resamples)
     else:
         res = {"power": power, "room": room}[a.cmd](a.out, a.model, items, nopt)
     text = json.dumps({"model": a.model, **res}, indent=1, default=str)

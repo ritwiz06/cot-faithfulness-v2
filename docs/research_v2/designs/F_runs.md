@@ -249,6 +249,18 @@ works on numbers and ids only.
     - Tests: 30 in `test_research_v2_f_read.py` (11 new, tests first); 17 of 17 mutants caught, 2 after added tests
       (H2's interval read at the right side of each end, and B6 at r = 0.5 for H3).
     - Run for real on Dec 30: refused, "none yet for M1 on olmo".
+    - **The read is complete or refused** (Dec 30, before the seal opens): it names every system of the model's
+      test and only those, so no part of the test is read before the rest (for example H2 from B1 and B3 before
+      M3a's and M1's test runs exist). `--systems` defaults to that list (`f_read.test_systems`):
+      - **the baselines' test runs** (`TEST_BASELINES`): Olmo B0, B1, B2, B3, B4, B6 and blind; Qwen3 8B B0, B1,
+        B3, B6 and blind (F §3 and §12, B2 on Olmo only; amendment 2's cut 4, B4's test on Olmo only). B5 is derived
+        from B0's and the blind runs;
+      - **every method with a "passed" verdict on the model** (`f_verdicts.tsv`). If M5 passed, its one chosen arm
+        is named (amendment 3), and the default refuses until it is.
+      - Refused before any run is read: a system missing, or one not on the model's test. 5 new tests (35 pass); 12
+        of 12 mutants caught. Run for real on both models: refused by the seal, "none yet for M1 on olmo".
+      - So Phase 5's read on a model is one command with no choice left in it: `f_read.py test --model M [--seeds
+        M1=TASK,TASK,TASK] --json ../docs/research_v2/results/f_test_M.json`.
     - **`--json` goes to `../docs/research_v2/results/f_test_<model>.json`,** the file Table 4 reads
       (`paper_tables.py --table 4`, Dec 30). Table 4 recomputes each reading and H2 from the file and refuses a
       mismatch.

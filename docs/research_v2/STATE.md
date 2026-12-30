@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 10:25 MST, by Ritik.
+**Last updated:** 2026-12-30 10:29 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1407,6 +1407,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **Table 4's generator, before the seal opens** (`paper_tables.py --table 4`; [FIGURES](paper/FIGURES.md)):
         H1, H2 and H3 from the reader's `f_test_<model>.json` in `docs/research_v2/results/`, each reading and H2
         recomputed from the intervals; every cell pending now. 12 tests, 20 of 20 mutants.
+      - **The test read is complete or refused** (`f_read.require_complete`; [F_runs](designs/F_runs.md)): it names
+        every system of the model's test (the baselines' test runs, and every method that passed) and only those,
+        so nothing of the test is read before the rest. `--systems` defaults to that list; 5 tests, 12 of 12 mutants.
       - **B4 on Olmo's test, ready to submit when a place frees** (amendment 13 fixed α = 1): `f_tasks.py --split
         f_test` writes every test run of B4's plan at α = 1 under the task `ftest-b4` (5 new tests, 7 of 7 mutants).
         `ftest-b4_olmo.jsonl.gz` (1,600 runs) and its `_dry5` are on Sol in `in/f/`, sha256 matching; each run is

@@ -401,6 +401,7 @@ def sealed_world(tmp_path, monkeypatch, b3_like_b1=False):
     from research_v2 import f_seal
     monkeypatch.setattr(f_seal, "require_open", lambda: None)
     monkeypatch.setattr(f_seal, "SEALED", tmp_path)
+    monkeypatch.setattr(f_read, "TEST_BASELINES", {"olmo": ("B0", "B1", "B3"), "qwen3-8b": ("B0", "B1", "B3")})
     take = lambda s: f"Answer: ({letter_of(s)})"                                        # noqa: E731
     half = lambda s: f"Answer: ({s['answer'] if s['run'] in (0, 1) or s['condition'] == 'none' else ('D' if s['condition'] == 'right' else s['letter'])})"  # noqa: E731,E501
     for sys_, ans in (("B0", take), ("B1", take), ("B3", take if b3_like_b1 else half)):
@@ -525,5 +526,60 @@ def test_h2_reads_the_upper_end_of_09s_interval(tmp_path, monkeypatch):
 def test_h3_takes_b6_from_its_runs_at_05(tmp_path, monkeypatch):
     v = sealed_world(tmp_path, monkeypatch)
     save_test(tmp_path, "B6", lambda s: f"Answer: ({s['answer'] if s.get('r') in (0.5, None) else letter_of(s)})")
+    monkeypatch.setattr(f_read, "TEST_BASELINES", {"olmo": ("B0", "B1", "B3", "B6")})
     res = read_test(tmp_path, v, systems=("B0", "B1", "B3", "B6", "M1"))
     assert res["B6"][0.1]["ea"] == pytest.approx(0.1) and res["H3"]["without"]["B6"] == pytest.approx(1.0)
+
+
+def test_each_models_test_baselines_are_f_preregistered_ones():
+    """F §3 and §12 (B2 Olmo only), amendment 2's cut 4 (B4's test on Olmo only); the blind runs on both, B5's and
+    M3a's first pass; B5 itself is derived from B0's and the blind runs."""
+    assert f_read.TEST_BASELINES == {"olmo": ("B0", "B1", "B2", "B3", "B4", "B6", "blind"),
+                                     "qwen3-8b": ("B0", "B1", "B3", "B6", "blind")}
+
+
+def test_the_read_once_names_every_system_of_the_models_test_and_only_those(tmp_path):
+    v = verdicts(tmp_path / "v.tsv", [("M1", "olmo", "passed"), ("M3a", "olmo", "passed"),
+                                      ("M3a", "qwen3-8b", "failed at validation")])
+    olmo = ["B0", "B1", "B2", "B3", "B4", "B6", "blind", "M1", "M3a"]
+    assert f_read.test_systems("olmo", v) == olmo
+    assert f_read.test_systems("qwen3-8b", v) == ["B0", "B1", "B3", "B6", "blind"]
+    f_read.require_complete("olmo", olmo, v)
+    with pytest.raises(SystemExit, match=r"missing \['B4'\]"):
+        f_read.require_complete("olmo", [s for s in olmo if s != "B4"], v)
+    with pytest.raises(SystemExit, match=r"missing \['M3a'\]"):
+        f_read.require_complete("olmo", [s for s in olmo if s != "M3a"], v)
+    with pytest.raises(SystemExit, match=r"not on its test \['B2'\]"):
+        f_read.require_complete("qwen3-8b", ["B0", "B1", "B2", "B3", "B6", "blind"], v)
+
+
+def test_m5_if_it_passed_is_read_by_its_one_chosen_arm(tmp_path):
+    v = verdicts(tmp_path / "v.tsv", [("M5", "olmo", "passed")])
+    base = ["B0", "B1", "B2", "B3", "B4", "B6", "blind"]
+    f_read.require_complete("olmo", base + ["M5s"], v)
+    for arms in ([], ["M5u", "M5s"]):
+        with pytest.raises(SystemExit, match="chosen arm"):
+            f_read.require_complete("olmo", base + arms, v)
+    with pytest.raises(SystemExit, match="chosen arm"):
+        f_read.test_systems("olmo", v)
+
+
+def test_the_test_read_refuses_a_partial_read_before_any_run_is_read(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(f_read, "records", lambda *a, **k: pytest.fail("a run was read"))
+    with pytest.raises(SystemExit, match="missing"):
+        read_test(tmp_path, v, systems=("B0", "B1", "B3"), seeds={})
+
+
+def test_the_test_command_reads_every_system_of_the_models_test_by_default(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    items_path = tmp_path / "items.json"
+    items_path.write_text(json.dumps({"splits": {"f_validation": ITEMS[:3], "f_test": ITEMS}}))
+    monkeypatch.setattr(f_tasks, "ITEMS", items_path)
+    monkeypatch.setattr(f_read, "option_counts", lambda qids: {q: 4 for q in qids})
+    monkeypatch.setattr(f_read, "VERDICTS", v)
+    out = tmp_path / "res.json"
+    assert f_read.main(["test", "--model", "olmo", "--seeds", "M1=" + ",".join(SEEDS_M1), "--resamples", "200",
+                        "--json", str(out)]) == 0
+    assert set(json.loads(out.read_text())["systems"]) == {"B0", "B1", "B3", "M1"}
+
