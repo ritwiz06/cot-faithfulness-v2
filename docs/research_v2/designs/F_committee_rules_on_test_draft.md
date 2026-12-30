@@ -1,6 +1,6 @@
 # Draft: the committee rules read once on F's sealed test (for Ritik; not adopted)
 
-**By:** Ritik. **Written:** Dec 30, 09:22. **Status: a draft, for Ritik's decision.** It would become an F amendment
+**By:** Ritik. **Written:** Dec 30, 09:21. **Status: a draft, for Ritik's decision.** It would become an F amendment
 (the next number when adopted). It must be committed before the seal opens, that is, before M1 on Olmo's validation
 verdict is recorded.
 

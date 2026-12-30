@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 08:50 MST, by Ritik.
+**Last updated:** 2026-12-30 09:22 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1382,8 +1382,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **The deliberation frontier** ([note](results/delib_frontier_note.md); plan first, 089aedc4; no GPU):
         - B0's thinking length beside its 4-run count. Qwen3 8B: no gain (−3.84 against −3.88).
         - Olmo: +1.88 against +0.63 by median, its best so far.
-        - **Ritik's choice:** [read the two fixed rules once on F's sealed test](designs/F_delib_rule_on_test_draft.md)
-          (no GPU-hours). It would have to be adopted before the seal opens, so before M1 on Olmo's verdict.
+        - **Adopted by Ritik at 09:09 as F's amendment 11** (35db6a63): the two fixed `lsplit4` rules are read once on
+          the test with amendment 10's (`frontier_test.py`, family `delib`; validation reproduced, the test refused).
+      - **Dec 30 09:09-09:21: the committee frontier** ([note](results/committee_frontier_note.md); plan first, 33e5147e;
+        [session log 0909](../../archive/sessions/2026-12-30/2026-12-30_0909_A_research-v2-amendment-11-committee.md)):
+        - B1's (caution prompt) or B3's (trained model) 4-run adoption count. B3 ranks where B0 is blind (AUROC 0.89 on
+          Qwen3 8B), but Qwen3 8B's median moves only to −3.47 (no gain by the plan's bar).
+        - Olmo: B1's count +2.75 by median, every split at −2 or above, its best.
+        - **Ritik's choice:** [read the eight fixed committee rules once on F's sealed test](designs/F_committee_rules_on_test_draft.md)
+          (no GPU-hours), before the seal opens. Question 34's amendment then takes the number after it.
       - **When each job ends:** read it by its plan (the session log's §8), and add the ledger, waits and COMPUTE rows.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
