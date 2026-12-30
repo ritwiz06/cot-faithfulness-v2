@@ -194,7 +194,17 @@
   generated appendix has 31 (F 1-13, E1 1-7, E2 1-6, E5 1-4, E6 1). E8's two stay in Appendix A, as FIGURES recorded
   (an exploratory pilot; another heading form). §12 gains the read-once guards.
 
-## 13. Sol at 10:37
+## 13. M1's test seed tasks (10:38-10:39)
+
+- **The gap:** M1's test plan has 3 seeds, and the reader takes their task names (`--seeds M1=T,T,T`), but `f_tasks.py`
+  named every M1 test run `ftest-m1`. Seeds 1 and 2 would have shared seed 0's task and gen.py's file names.
+- **`f_tasks.py --seed-task N`** (a2d2dfdd): for a trained method (M1, M3b) on the test only, N 1 or 2. It writes seed
+  0's runs (prompt, dialogue, cap and sampling seed: training variance on fixed data, amendment 9) under `ftest-m1sN`,
+  with the seed's own adapter and its sha256. Code ahead of the verdict, used only if M1 passes and Ritik approves.
+- **Tests:** 45 passed (4 new, tests first); 8 of 8 mutants caught, one after an added test (M3b's seed task).
+- M1's test-plan draft, F_runs and STATE give the commands.
+
+## 14. Sol at 10:37
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -205,7 +215,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 14. Errors (continued)
+## 15. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
