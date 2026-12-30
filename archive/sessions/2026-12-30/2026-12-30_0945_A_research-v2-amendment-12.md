@@ -174,7 +174,16 @@
   decision pass built from the sealed blind runs, a passed method's seeds); `f_read.py test` once; Table 4; then the
   frontier read.
 
-## 11. Sol at 10:25
+## 11. M3a's test build covered (10:32-10:33)
+
+- **The gap:** Phase 5's first step on Olmo after the seal opens is M3a's test decision pass, built from the sealed
+  blind runs (`f_tasks.py --system M3a --split f_test --blind <the sealed folder>`). Its tests covered validation only.
+- **A test** (c8cf9a9e): the build asks `f_read.records` for the test's blind runs from the folder given and writes
+  `ftest-m3a`'s 8 decision runs a question, each in F's plan. The code needed no change; 41 pass, and a mutant reading
+  the blind runs from validation was caught. The seal's gate is `f_read.records`', tested there.
+- F_runs' Phase 5 order names the command (1,280 runs on Olmo's 160 test questions).
+
+## 12. Sol at 10:25
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -185,7 +194,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 12. Errors (continued)
+## 13. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
