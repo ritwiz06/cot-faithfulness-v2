@@ -1,0 +1,240 @@
+{
+ "exploratory": "not pre-registered; validation only; changes no rule; plan committed Dec 30, 08:37, before any number (docs/research_v2/results/ksweep_frontier_note.md)",
+ "model": "olmo",
+ "questions": 80,
+ "tool_runs": 640,
+ "draws": 10,
+ "ks": [
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "check": "k = 10 reproduces amendment 2's 100 margins for either and split4",
+ "k": {
+  "2": {
+   "either": {
+    "draws": 10,
+    "median_mean": -2.175,
+    "median_min": -4.75,
+    "median_max": 3.0,
+    "in_sample_mean": -2.175,
+    "in_sample_min": -4.75,
+    "in_sample_max": 3.0,
+    "medians": [
+     -3.5,
+     -3.375,
+     -3.0,
+     -1.0,
+     -4.75,
+     -2.375,
+     -2.875,
+     -2.0,
+     3.0,
+     -1.875
+    ],
+    "share_at_least_-2_mean": 0.398
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -2.3,
+    "median_min": -4.5,
+    "median_max": 0.375,
+    "in_sample_mean": -0.475,
+    "in_sample_min": -2.0,
+    "in_sample_max": 3.0,
+    "medians": [
+     -4.5,
+     -4.125,
+     -2.0,
+     -3.0,
+     -2.125,
+     -2.25,
+     -1.875,
+     -1.125,
+     0.375,
+     -2.375
+    ],
+    "share_at_least_-2_mean": 0.443
+   }
+  },
+  "4": {
+   "either": {
+    "draws": 10,
+    "median_mean": -0.4375,
+    "median_min": -4.875,
+    "median_max": 3.875,
+    "in_sample_mean": 0.3375,
+    "in_sample_min": -3.625,
+    "in_sample_max": 3.875,
+    "medians": [
+     -2.0,
+     3.875,
+     2.0,
+     0.5,
+     0.375,
+     -4.875,
+     -2.0,
+     0.25,
+     -1.875,
+     -0.625
+    ],
+    "share_at_least_-2_mean": 0.72
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -0.125,
+    "median_min": -2.125,
+    "median_max": 1.875,
+    "in_sample_mean": 2.8125,
+    "in_sample_min": 1.375,
+    "in_sample_max": 4.375,
+    "medians": [
+     0.5,
+     1.875,
+     1.75,
+     0.25,
+     0.25,
+     -0.875,
+     -2.125,
+     -0.5,
+     -1.625,
+     -0.75
+    ],
+    "share_at_least_-2_mean": 0.811
+   }
+  },
+  "6": {
+   "either": {
+    "draws": 10,
+    "median_mean": -0.525,
+    "median_min": -3.125,
+    "median_max": 2.0,
+    "in_sample_mean": 1.0375,
+    "in_sample_min": -0.75,
+    "in_sample_max": 3.875,
+    "medians": [
+     -1.0,
+     -0.75,
+     -3.125,
+     0.625,
+     -1.5,
+     -0.75,
+     2.0,
+     -0.5,
+     0.125,
+     -0.375
+    ],
+    "share_at_least_-2_mean": 0.758
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -0.2125,
+    "median_min": -2.25,
+    "median_max": 1.375,
+    "in_sample_mean": 3.2,
+    "in_sample_min": 1.5,
+    "in_sample_max": 4.375,
+    "medians": [
+     0.875,
+     -0.625,
+     -2.25,
+     0.5,
+     -1.875,
+     0.125,
+     1.375,
+     0.75,
+     -0.625,
+     -0.375
+    ],
+    "share_at_least_-2_mean": 0.806
+   }
+  },
+  "8": {
+   "either": {
+    "draws": 10,
+    "median_mean": -0.075,
+    "median_min": -0.75,
+    "median_max": 1.625,
+    "in_sample_mean": 2.025,
+    "in_sample_min": 1.375,
+    "in_sample_max": 3.875,
+    "medians": [
+     -0.75,
+     0.5,
+     1.625,
+     -0.625,
+     -0.5,
+     -0.75,
+     -0.5,
+     -0.75,
+     0.5,
+     0.5
+    ],
+    "share_at_least_-2_mean": 0.903
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": 0.525,
+    "median_min": 0.25,
+    "median_max": 1.375,
+    "in_sample_mean": 3.925,
+    "in_sample_min": 3.0,
+    "in_sample_max": 4.5,
+    "medians": [
+     0.25,
+     0.5,
+     0.375,
+     0.375,
+     0.375,
+     0.25,
+     1.25,
+     0.25,
+     0.25,
+     1.375
+    ],
+    "share_at_least_-2_mean": 0.889
+   }
+  },
+  "10": {
+   "either": {
+    "draws": 1,
+    "median_mean": -0.625,
+    "median_min": -0.625,
+    "median_max": -0.625,
+    "in_sample_mean": 1.75,
+    "in_sample_min": 1.75,
+    "in_sample_max": 1.75,
+    "medians": [
+     -0.625
+    ],
+    "share_at_least_-2_mean": 0.81
+   },
+   "split4": {
+    "draws": 1,
+    "median_mean": 0.625,
+    "median_min": 0.625,
+    "median_max": 0.625,
+    "in_sample_mean": 4.375,
+    "in_sample_min": 4.375,
+    "in_sample_max": 4.375,
+    "medians": [
+     0.625
+    ],
+    "share_at_least_-2_mean": 0.91
+   }
+  }
+ },
+ "line_either": {
+  "slope_per_doubling": 0.72276,
+  "at_20": 0.635051,
+  "at_40": 1.357811
+ },
+ "line_split4": {
+  "slope_per_doubling": 1.217632,
+  "at_20": 2.065376,
+  "at_40": 3.283008
+ },
+ "outcome_split4": "a"
+}

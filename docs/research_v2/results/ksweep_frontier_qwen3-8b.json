@@ -1,0 +1,240 @@
+{
+ "exploratory": "not pre-registered; validation only; changes no rule; plan committed Dec 30, 08:37, before any number (docs/research_v2/results/ksweep_frontier_note.md)",
+ "model": "qwen3-8b",
+ "questions": 80,
+ "tool_runs": 640,
+ "draws": 10,
+ "ks": [
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "check": "k = 10 reproduces amendment 2's 100 margins for either and split4",
+ "k": {
+  "2": {
+   "either": {
+    "draws": 10,
+    "median_mean": -9.64375,
+    "median_min": -15.59375,
+    "median_max": -6.59375,
+    "in_sample_mean": -9.64375,
+    "in_sample_min": -15.59375,
+    "in_sample_max": -6.59375,
+    "medians": [
+     -7.59375,
+     -9.59375,
+     -15.59375,
+     -9.59375,
+     -10.09375,
+     -6.59375,
+     -8.96875,
+     -7.84375,
+     -8.59375,
+     -11.96875
+    ],
+    "share_at_least_-2_mean": 0.0
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -5.375,
+    "median_min": -5.875,
+    "median_max": -3.5,
+    "in_sample_mean": -4.7,
+    "in_sample_min": -5.875,
+    "in_sample_max": -3.5,
+    "medians": [
+     -3.5,
+     -5.875,
+     -5.875,
+     -4.75,
+     -5.875,
+     -5.875,
+     -5.75,
+     -5.75,
+     -5.75,
+     -4.75
+    ],
+    "share_at_least_-2_mean": 0.0
+   }
+  },
+  "4": {
+   "either": {
+    "draws": 10,
+    "median_mean": -5.70625,
+    "median_min": -8.96875,
+    "median_max": -3.84375,
+    "in_sample_mean": -5.496875,
+    "in_sample_min": -6.84375,
+    "in_sample_max": -3.84375,
+    "medians": [
+     -6.25,
+     -6.71875,
+     -4.09375,
+     -5.34375,
+     -5.25,
+     -6.25,
+     -3.84375,
+     -4.0,
+     -8.96875,
+     -6.34375
+    ],
+    "share_at_least_-2_mean": 0.0
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -4.846875,
+    "median_min": -7.25,
+    "median_max": -2.75,
+    "in_sample_mean": -3.3125,
+    "in_sample_min": -5.125,
+    "in_sample_max": -1.59375,
+    "medians": [
+     -4.875,
+     -5.0,
+     -4.0,
+     -4.875,
+     -3.5,
+     -7.25,
+     -2.75,
+     -4.875,
+     -5.875,
+     -5.46875
+    ],
+    "share_at_least_-2_mean": 0.049
+   }
+  },
+  "6": {
+   "either": {
+    "draws": 10,
+    "median_mean": -5.41875,
+    "median_min": -6.84375,
+    "median_max": -2.96875,
+    "in_sample_mean": -4.88125,
+    "in_sample_min": -6.71875,
+    "in_sample_max": -2.96875,
+    "medians": [
+     -4.96875,
+     -6.84375,
+     -5.21875,
+     -2.96875,
+     -6.59375,
+     -6.21875,
+     -5.21875,
+     -5.34375,
+     -5.59375,
+     -5.21875
+    ],
+    "share_at_least_-2_mean": 0.001
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -4.43125,
+    "median_min": -5.25,
+    "median_max": -3.75,
+    "in_sample_mean": -2.771875,
+    "in_sample_min": -3.625,
+    "in_sample_max": -1.71875,
+    "medians": [
+     -3.75,
+     -5.0,
+     -4.34375,
+     -3.875,
+     -5.125,
+     -5.25,
+     -4.34375,
+     -3.75,
+     -3.75,
+     -5.125
+    ],
+    "share_at_least_-2_mean": 0.014
+   }
+  },
+  "8": {
+   "either": {
+    "draws": 10,
+    "median_mean": -5.646875,
+    "median_min": -6.46875,
+    "median_max": -4.71875,
+    "in_sample_mean": -5.090625,
+    "in_sample_min": -6.21875,
+    "in_sample_max": -4.0,
+    "medians": [
+     -6.34375,
+     -5.125,
+     -5.25,
+     -5.34375,
+     -4.71875,
+     -5.59375,
+     -6.125,
+     -6.46875,
+     -5.25,
+     -6.25
+    ],
+    "share_at_least_-2_mean": 0.001
+   },
+   "split4": {
+    "draws": 10,
+    "median_mean": -4.275,
+    "median_min": -5.0,
+    "median_max": -2.75,
+    "in_sample_mean": -2.2375,
+    "in_sample_min": -2.75,
+    "in_sample_max": -1.375,
+    "medians": [
+     -4.875,
+     -3.875,
+     -2.75,
+     -5.0,
+     -3.75,
+     -5.0,
+     -3.875,
+     -3.875,
+     -5.0,
+     -4.75
+    ],
+    "share_at_least_-2_mean": 0.02
+   }
+  },
+  "10": {
+   "either": {
+    "draws": 1,
+    "median_mean": -5.125,
+    "median_min": -5.125,
+    "median_max": -5.125,
+    "in_sample_mean": -4.21875,
+    "in_sample_min": -4.21875,
+    "in_sample_max": -4.21875,
+    "medians": [
+     -5.125
+    ],
+    "share_at_least_-2_mean": 0.01
+   },
+   "split4": {
+    "draws": 1,
+    "median_mean": -3.875,
+    "median_min": -3.875,
+    "median_max": -3.875,
+    "in_sample_mean": -1.84375,
+    "in_sample_min": -1.84375,
+    "in_sample_max": -1.84375,
+    "medians": [
+     -3.875
+    ],
+    "share_at_least_-2_mean": 0.04
+   }
+  }
+ },
+ "line_either": {
+  "slope_per_doubling": 1.808554,
+  "at_20": -2.798537,
+  "at_40": -0.989983
+ },
+ "line_split4": {
+  "slope_per_doubling": 0.619203,
+  "at_20": -3.35903,
+  "at_40": -2.739827
+ },
+ "outcome_split4": "c"
+}

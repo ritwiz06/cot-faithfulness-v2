@@ -104,6 +104,12 @@ After each phase, this folder gets:
     −4.94, `split4` −3.88 (1-4% of splits reach −2). Olmo: `split` +1.38 against the samples' −0.63.
   - **The fixed rules are read once on F's sealed test, in Phase 5,** under F's amendment 10 (adopted Dec 30, 08:17;
     exploratory, no GPU-hours; `research_v2/frontier_test.py`).
+- **The sample-count sweep (exploratory; Dec 30; plan committed before any number):**
+  [`ksweep_frontier_note.md`](ksweep_frontier_note.md), [`ksweep_frontier_qwen3-8b.json`](ksweep_frontier_qwen3-8b.json),
+  [`ksweep_frontier_olmo.json`](ksweep_frontier_olmo.json) (`research_v2/ksweep_frontier.py`). The 10 no-tool samples
+  subsampled to k = 2-10. On Qwen3 8B, `split4`'s held-out median climbs 0.62 points per doubling (−5.38 at k = 2 to
+  −3.88 at 10); a crude line reaches −2 only near k = 90, so no sampling job (the plan's case (c)). On Olmo, `split4`
+  passes by median from k = 8.
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

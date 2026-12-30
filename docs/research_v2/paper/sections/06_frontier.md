@@ -78,6 +78,15 @@ From the note's postscript of Dec 26.
   exploratory, never a verdict. {{TEST: the four rules' a_c, a_w and worst margin per model, beside the validation
   medians}}.
 
+## More samples? (exploratory, added Dec 30)
+
+- **The question:** would more blind samples per question carry Qwen3 8B's best family to −2? Read by subsampling
+  the 10 already there (k = 2 to 10), plan first.
+- **A slow lever.** `split4`'s held-out median climbs at every step, 0.6 points per doubling: −5.4 at k = 2, −3.9 at
+  10. A crude line reaches −2 only near 90 samples. The samples alone are flat from 4 to 10.
+- **Choosing costs more as k grows.** The in-sample best runs 2 points above the held-out median at k = 8 and 10.
+- On Olmo, the 4-run count with the samples passes by median from 8 samples.
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -91,3 +100,4 @@ From the note's postscript of Dec 26.
 - [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the second signal, exploratory)
 - [`combo_frontier_note.md`](../../results/combo_frontier_note.md) (the third signal, exploratory)
 - [`b0sig_frontier_note.md`](../../results/b0sig_frontier_note.md) (the fourth signal, exploratory)
+- [`ksweep_frontier_note.md`](../../results/ksweep_frontier_note.md) (more samples, exploratory)
