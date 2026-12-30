@@ -3,7 +3,7 @@
 **By:** Ritik.
 - **Not pre-registered.** It uses F's validation runs only, and changes no rule and no system.
 - **The plan below was committed before any letter probability was computed.** A speed test on 3 runs printed only
-  their top letters and timing.
+  their top letters, timing and letter mass.
 
 ## Plan (written Dec 30 and committed at 02:34)
 
@@ -47,6 +47,25 @@ frontier's halves.
 - **If it is below −2:** the coarseness of 10 samples was not the limit. The bound on Qwen3 8B stands with this
   signal too, and goes beside the others in §6.
 - **Olmo is not run.** Its MLX model isn't on the Mac, and Olmo's frontier already passes.
+
+## Amendment 1 (Dec 30, 02:43, before any letter probability was read)
+
+- **What happened:** the first scoring attempt (02:35-02:40) fed each run whole.
+  - Its long runs' attention drove the Mac to sustained warning pressure (level 2, 27-30% free), and the run stalled
+    at 18 of 800. It was stopped at 02:40:04 (the disk session had warned at 02:38).
+  - The script now feeds each text in 512-token steps with a KV cache, as mlx-lm prefills. On the 3 longest saved
+    runs, it matches the whole-run values within 1.1e-7 (peak 6.8 GB, normal pressure). Only the differences were
+    computed; no saved value was looked at.
+  - It also guards the Mac:
+    - it waits at warning pressure, and stops if the warning lasts two minutes;
+    - it stops at critical pressure;
+    - an outside watch every 3 s stops it at critical pressure or below 12% free.
+- **The change:** at about 290 tokens/s, all 800 runs (6.25 million tokens) would take about 6 hours.
+  - So **4 of each question's 10 no-tool runs are scored**: B0's two no-tool runs, and the blind runs paired with
+    right-tool run 0 and wrong-tool run 0. That is 320 runs.
+  - q̄ is their mean. The sample counts in , and "never sampled", still use all 10 runs.
+  - Nothing else in the plan changes. The 18 rows of the first attempt stay in the file; only the 4 chosen runs of a
+    question are read.
 
 ## Results
 

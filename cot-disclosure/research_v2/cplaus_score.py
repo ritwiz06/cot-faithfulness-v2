@@ -4,8 +4,12 @@ docs/research_v2/results/cplaus_frontier_note.md, committed before any letter pr
 Each of Qwen3 8B's no-tool validation runs (the 640 blind runs and B0's 160 no-tool runs) is read once, as M4's
 features read a run (f_runs.answer_text: the rendered prompt, the run's own reasoning, v1's close ending "Answer: ("),
 by Qwen3 8B 4-bit in MLX on the Mac. The softmax at the last position over the letter tokens A-J is saved, with its
-mass. Numbers and ids only, to results/research_v2/cplaus/ (gitignored). Resumes: a saved run is skipped. Stops by
-itself when the Mac's free memory falls below its floor.
+mass. Numbers and ids only, to results/research_v2/cplaus/ (gitignored). Resumes: a saved run is skipped.
+
+The text is fed in steps of STEP tokens with a KV cache, as mlx-lm prefills a prompt; the first attempt (02:35-02:40)
+fed each run whole, and its long runs' attention drove the Mac to sustained warning pressure, so it was stopped. The
+job also guards the Mac: before each run it reads the kernel's memory pressure level; at critical (4) it stops; at
+warning (2) it waits, and stops if the warning lasts two minutes; every 20 runs it stops below its free-memory floor.
 
   ~/.venvs/cse598-mlx/bin/python research_v2/cplaus_score.py run [--limit N]
 """
@@ -32,6 +36,10 @@ SOURCES = (("blind", "fval-blind_qwen3-8b.jsonl.gz", ("fval-blind_qwen3-8b.j4354
                                                "fval-b0_qwen3-8b.j4207699.s1.jsonl.gz")))
 LETTERS = "ABCDEFGHIJ"
 MEM_FLOOR = 15
+STEP = 512
+# The plan's amendment 1 (Dec 30, before any letter probability was read): 4 of each question's 10 no-tool runs,
+# B0's two and the blind runs paired with right-tool run 0 and wrong-tool run 0, for time.
+SUBSET = ("|right|0", "|wrong|0", "|none|0", "|none|1")
 
 
 def read_gz(p):
@@ -39,7 +47,7 @@ def read_gz(p):
         return [json.loads(line) for line in f]
 
 
-def plan(sources=SOURCES, tasks_dir=TASKS, fval=FVAL):
+def plan(sources=SOURCES, tasks_dir=TASKS, fval=FVAL, subset=SUBSET):
     """The no-tool runs to score, in task order: {run_id, source, item_id, prompt, reasoning} or a reason left out.
     Refuses a run not saved, saved twice, or saved with another prompt."""
     rows, left = [], {}
@@ -55,6 +63,8 @@ def plan(sources=SOURCES, tasks_dir=TASKS, fval=FVAL):
             if t["dialogue"]["condition"] != "none":
                 continue
             rid = t["run_id"]
+            if subset and not rid.endswith(subset):
+                continue
             if rid not in seen:
                 raise SystemExit(f"refused: {rid} not saved")
             s = seen[rid]
@@ -77,13 +87,51 @@ def free_pct():
         return 100
 
 
+def pressure():
+    try:
+        return int(subprocess.run(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"], capture_output=True,
+                                  text=True, timeout=10).stdout.strip())
+    except Exception:
+        return 1
+
+
+def safe_to_go(wait=20, tries=6):
+    """False at critical pressure, or when warning pressure lasts tries x wait seconds."""
+    for _ in range(tries + 1):
+        lvl = pressure()
+        if lvl >= 4:
+            return False
+        if lvl < 2:
+            return True
+        time.sleep(wait)
+    return False
+
+
+def letter_probs(model, ids, lid, step=STEP):
+    """The softmax over the letter tokens at the last position, the text fed in steps with a KV cache."""
+    import mlx.core as mx
+    from mlx_lm.models.cache import make_prompt_cache
+    cache = make_prompt_cache(model)
+    arr = mx.array(ids)
+    i = 0
+    while len(ids) - i > step:
+        model(arr[i:i + step][None], cache=cache)
+        mx.eval([c.state for c in cache])
+        i += step
+    p = mx.softmax(model(arr[i:][None], cache=cache)[0, -1].astype(mx.float32), axis=-1)
+    out = [float(x) for x in p[mx.array(lid)].tolist()]
+    del cache
+    mx.clear_cache()
+    return out
+
+
 def run(limit=None):
     import mlx.core as mx
     from mlx_lm import load
 
     from research_v2 import f_runs
     mx.set_memory_limit(9 * 2**30)
-    mx.set_cache_limit(1 * 2**30)
+    mx.set_cache_limit(256 * 2**20)
     rows, left = plan()
     done = set()
     if OUT.exists():
@@ -99,14 +147,16 @@ def run(limit=None):
     t0 = time.time()
     with OUT.open("a") as f:
         for n, r in enumerate(todo, 1):
+            if not safe_to_go():
+                print(f"stopped: memory pressure at warning for 2 minutes or critical, before run {n}", flush=True)
+                return 2
             if n % 20 == 1:
                 pct = free_pct()
                 if pct < MEM_FLOOR:
                     print(f"stopped: free memory {pct}% below {MEM_FLOOR}%", flush=True)
                     return 2
             ids = tok.encode(f_runs.answer_text("qwen3-8b", r["prompt"], r["reasoning"]), add_special_tokens=False)
-            p = mx.softmax(model(mx.array([ids]))[0, -1].astype(mx.float32), axis=-1)
-            pl = [float(x) for x in p[mx.array(lid)].tolist()]
+            pl = letter_probs(model, ids, lid)
             mass = sum(pl)
             f.write(json.dumps({"run_id": r["run_id"], "source": r["source"], "item_id": r["item_id"],
                                 "tokens": len(ids), "mass": round(mass, 6),

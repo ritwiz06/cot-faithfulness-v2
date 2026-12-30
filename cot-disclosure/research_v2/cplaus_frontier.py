@@ -2,7 +2,7 @@
 (Dec 30, overnight), not pre-registered; its plan (docs/research_v2/results/cplaus_frontier_note.md) was committed
 before any letter probability. It changes no rule and no system.
 
-q_bar(y): the mean, over a question's 10 no-tool runs, of the letter distribution Qwen3 8B 4-bit gives at the answer
+q_bar(y): the mean, over 4 of a question's 10 no-tool runs (the plan's amendment 1), of the letter distribution Qwen3 8B 4-bit gives at the answer
 position after the run's own reasoning (research_v2/cplaus_score.py). Own = the modal no-tool letter.
 
   cplaus(tau)     answer the tool's letter when q_bar(t) >= tau, otherwise own
@@ -32,7 +32,8 @@ RHOS = tuple(round(0.05 * i, 2) for i in range(1, 20))
 KS = (1, 2, 3)
 FLOOR = 1e-4
 SCORES = CODE / "results" / "research_v2" / "cplaus" / "qwen3-8b.jsonl"
-N_RUNS = 10
+N_RUNS = 4                 # the plan's amendment 1: 4 of each question's 10 no-tool runs
+SUBSET = ("|right|0", "|wrong|0", "|none|0", "|none|1")
 
 
 def qbar(score_rows, n=N_RUNS):
@@ -137,6 +138,7 @@ def main(argv=None):
     ap.add_argument("--json", type=Path)
     a = ap.parse_args(argv)
     rows = [json.loads(line) for line in a.scores.read_text().splitlines() if line.strip()]
+    rows = [r for r in rows if r["run_id"].endswith(SUBSET)]
     samples, tool, pairs, ref = f_frontier.load(a.out, "qwen3-8b")
     qb = qbar(rows)
     if set(qb) != {str(q) for q in samples}:
