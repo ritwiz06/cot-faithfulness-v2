@@ -183,7 +183,18 @@
   the blind runs from validation was caught. The seal's gate is `f_read.records`', tested there.
 - F_runs' Phase 5 order names the command (1,280 runs on Olmo's 160 test questions).
 
-## 12. Sol at 10:25
+## 12. Checks, and paper section 12 brought up to date (10:34-10:37)
+
+- **The seal** (`f_seal.py check`): 27 sealed files, no problems; the one verdict missing is M1 on Olmo. Qwen3 8B's test
+  runs are all in (base chain 5,760 of 5,760, B3 1,600 of 1,600, from STATE's counts), so its read can run as soon
+  as the seal opens. Olmo's still need the base chain (5471701), B4 and M3a's decision pass, and M1's seeds if it
+  passes.
+- **The whole v2 suite:** 1,025 passed, 4 xfailed (90 s), after today's reader changes.
+- **Paper section 12 and FIGURES** (5eb9407f): §12 said the amendments were "F 1-9, E1's, E2's 4-6, E5's 1-4"; the
+  generated appendix has 31 (F 1-13, E1 1-7, E2 1-6, E5 1-4, E6 1). E8's two stay in Appendix A, as FIGURES recorded
+  (an exploratory pilot; another heading form). §12 gains the read-once guards.
+
+## 13. Sol at 10:37
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -194,7 +205,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 13. Errors (continued)
+## 14. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
