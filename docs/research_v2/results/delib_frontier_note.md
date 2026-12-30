@@ -3,7 +3,7 @@
 **By:** Ritik. **Not pre-registered;** F's validation runs only; it changes no rule and no system. Started under
 Ritik's instruction of Dec 30, 08:17 to work autonomously on new methods. No GPU: numbers already on the Mac.
 
-## Plan (written and committed before any number of it was computed)
+## Plan (written and committed at 08:44, 089aedc4, before any number of it was computed)
 
 **The question.**
 - On Qwen3 8B the best rule so far (`split4`, the [B0-signal note](b0sig_frontier_note.md)'s amendment 1) reads how
