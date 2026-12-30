@@ -9,8 +9,8 @@
 
 - **Baselines:**
   - B0, B1, B3 and B5 on both models;
-  - B2 and B4 on Olmo (F's amendment 2: B4's test is Olmo only), B4 at the α fixed by question 34's amendment
-    ({{PENDING: that amendment}});
+  - B2 and B4 on Olmo (F's amendment 2: B4's test is Olmo only), B4 at α = 1 (F's amendment 13, recording
+    §13's values);
   - B6 at r ∈ {0.1, 0.5, 0.9}.
 - **Methods:**
   - M3a on Olmo;

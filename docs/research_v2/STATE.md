@@ -1392,7 +1392,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - **Adopted by Ritik at 09:45 as F's amendment 12** (e2d65c58; a link fix, 80114ef4;
           [session log 0945](../../archive/sessions/2026-12-30/2026-12-30_0945_A_research-v2-amendment-12.md)): the
           eight fixed committee rules are read once on the test with amendments 10's and 11's (`frontier_test.py`,
-          families `xb1`, `cb1`, `xb3`, `cb3`; validation reproduced, the test refused). Question 34's amendment takes 13.
+          families `xb1`, `cb1`, `xb3`, `cb3`; validation reproduced, the test refused). Question 34's amendment took 13:
+          **F's amendment 13** (Dec 30, 10:05) records §13's values by Ritik's approved default (question 34): B4's α = 1
+          on Olmo, M1's τ = 6, temperature 0.6, DPO rate 5e-6 on Olmo; nothing new, before any M1 or B4 test run.
       - **Table 6** (b956289d): every frontier family's 100-split median per model, generated from the notes' JSONs
         (`paper_tables.py --table frontier`); the job 5536667 rows pending.
       - **Figure 6, cost** (`paper_figs.py --figure 6`; [FIGURES](paper/FIGURES.md)): PLAN §4's lines against the
@@ -2584,6 +2586,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     **Default (Dec 26, 17:16; applied unless Ritik changes it, as Ritik asked):** one dated amendment to F, written when Olmo's last values are fixed (M1's DPO learning rate on
     Olmo; B4's α on Olmo), stating each value and when it was fixed (τ = 6 on both models Dec 19, 19:42; the confidence
     samples' temperature 0.6, M1's design; DPO's 5e-5 on Qwen3 8B Dec 25, 10:12, now moot there), adding nothing, before any M1 or B4 test run.
+    **Written Dec 30, 10:05 as F's amendment 13** (both of Olmo's last values were fixed by Dec 29: B4's α = 1 on Dec 27,
+    17:31, and M1's DPO learning rate 5e-6 by Dec 29, 08:48), before any M1 or B4 test run (none is sealed).
 35. ~~**E1 on Olmo's pace**~~ **Answered (Ritik, Dec 26, 17:36): the default below, approved.** (Dec 25, 10:51; not blocking). After 2 chunks, 650 of 3,000 runs are saved. Both chunks
     made about 88 runs a GPU-hour (a finished run averages 16,066 tokens), so the 2,350 left take about 27 GPU-hours:
     about 13 more 2-hour chunks on 1 A100. E1 would end near 49 GPU-hours, PLAN §4's 50 for Sol's settings and

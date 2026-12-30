@@ -675,3 +675,31 @@ exploratory reading, never a verdict (Ritik, Dec 30, 09:45).**
 - **Numbering:** question 34's amendment (§13's values for M1 and B4 on Olmo), not yet written, takes the next number
   (13).
 - **Compute:** none.
+
+**13. Dec 30, 10:05 MST, before any M1 or B4 test run and before M1 on Olmo's validation verdict: §13's values, each
+fixed earlier by its own rule, recorded in one place (question 34's default, approved by Ritik Dec 26, 17:36).**
+
+- **Why:** §13 asks for these values to be fixed "by amendment before the first test run". Each was fixed by its rule
+  on training or validation data before any test run of its system, but no amendment recorded them. Question 34's
+  default, approved by Ritik, was one amendment written once Olmo's last values were fixed (M1's DPO learning rate and
+  B4's strength), stating each value and when it was fixed, and adding nothing. Both were fixed by Dec 29.
+- **The values:**
+
+| §13's item | Value | Fixed | By |
+|---|---|---|---|
+| The wordings, the tool's name and reply format | as amendment 1 | Dec 13, 02:50 | amendment 1 |
+| B4's strength, Olmo | α = 1 (mean EA over r 0.675; 0.666 at 0.5, 0.650 at 2, 0.166 at 4) | Dec 27, 17:31 | §13's grid rule, `b4grid_olmo.json` |
+| B4's strength, Qwen3 8B | none needed: B4 isn't tested on Qwen3 8B | | amendment 2 |
+| M1's confidence level τ | 6 on both models | Dec 19, 19:42 | §13's rule (`research_v2/methods.py`), M1's design |
+| M1's confidence samples' temperature | 0.6 (F's setting) | M1's design, before its confidence runs | M1's design |
+| M1's DPO learning rate, Olmo | 5e-6 (validation DPO loss 0.7166 against 5e-5's 0.8892) | Dec 29, by 08:48 | M1's design's rule (the lower validation DPO loss) |
+| M1's DPO learning rate, Qwen3 8B | 5e-5; moot, M1 failed validation there (Dec 26, 17:10) | Dec 25, 10:12 | the same rule |
+| M2's reasoning cap and GRPO settings | none: M2 isn't run | | amendment 2 |
+| M3c's K | none: M3c left the study | | amendment 7 |
+| M4's threshold | none needed: M4 failed validation on both models, so it has no test run | | §9, amendment 6 |
+
+- **Nothing else changes.** No value above is new, and no rule, system, test run or reading changes. If M1 passes on
+  Olmo, its seed 0 is the system validated, with these values (amendment 9).
+- **Before any test run of M1 or B4:** the sealed test outputs (`research_v2/sol/f_test_seal.tsv`) are B0's, B1's,
+  B3's, B6's and the blind runs'; none is M1's or B4's.
+- **Compute:** none.
