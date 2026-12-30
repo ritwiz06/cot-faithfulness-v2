@@ -235,6 +235,15 @@ Each script reads only committed result files, never the sealed test runs before
       adoption more than style) and "holds, larger" on Gemma 4.
 - **Table 4, the test:** H1's reading per surviving method and model, H2's replication, H3's average
   {{TEST: every cell}}.
+  - **Generator built (Dec 30, before the seal opens):** [`tables/table4_test.md`](tables/table4_test.md), by
+    `paper_tables.py --table 4`, from `f_read.py test`'s `f_test_<model>.json` in `docs/research_v2/results/`. Every
+    cell is pending until those files exist (12 tests, tests first; 20 of 20 mutants caught, 6 after added tests).
+    - **H1:** per method and model, S1's lowest upper bound and its r against B1 and B3, S2's count of r with the
+      lower bound above 0, S3's a_c gap, §8's reading and the seeds pooled; then the across-families line.
+    - **H2:** B3 − B1 at r = 0.1 and 0.9 with intervals, holds or not per model, and in both families.
+    - **H3:** the means at r = 0.5, marked descriptive.
+    - Each reading and H2 are recomputed from the stored intervals and a file that disagrees is refused, as is a file
+      not from the test. One test reads the reader's own output, written as its CLI writes it.
 - **Table 5, E5's agreement:** each judge against Ritik, judge against judge, and the keywords against Ritik, on the four
   labels and on "discloses" {{PENDING: E5's held-out read}}.
 - **Table 6, the deferral frontier over 100 splits (exploratory, added Dec 30):** every frontier family's median

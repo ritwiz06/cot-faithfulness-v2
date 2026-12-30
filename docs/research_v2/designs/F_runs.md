@@ -249,6 +249,9 @@ works on numbers and ids only.
     - Tests: 30 in `test_research_v2_f_read.py` (11 new, tests first); 17 of 17 mutants caught, 2 after added tests
       (H2's interval read at the right side of each end, and B6 at r = 0.5 for H3).
     - Run for real on Dec 30: refused, "none yet for M1 on olmo".
+    - **`--json` goes to `../docs/research_v2/results/f_test_<model>.json`,** the file Table 4 reads
+      (`paper_tables.py --table 4`, Dec 30). Table 4 recomputes each reading and H2 from the file and refuses a
+      mismatch.
 - **The share of the room captured (F's note 5, Dec 15; `room_share`; descriptive, never read for a verdict):**
   (EA_M(r) − EA_B1(r)) ÷ room(r), per method and r, in `summary` beside each reading.
   - Its interval uses S1–S3's resamples (the same questions, seed and draws).

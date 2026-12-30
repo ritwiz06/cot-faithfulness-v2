@@ -1,6 +1,6 @@
 """Research v2, the paper's tables (docs/research_v2/paper/FIGURES.md, "Tables"). Numbers only, from committed result
-files in docs/research_v2/results/; never a test output (the sealed ftest- runs open only through the reader, in
-Phase 5).
+files in docs/research_v2/results/; never a test output except through the reader (the sealed ftest- runs open
+only through f_read.py test, in Phase 5, and Table 4 reads only the file it writes).
 
 Table 2: each method's validation verdict on each model (F §8's reading, §9's pass or fail and its reasons), with the
 numbers §9 reads: against B1 and against B3, the worst point EA difference over r and where it falls, the number of r
@@ -12,8 +12,16 @@ Table 3: E1's H1-H4 per setting (e1_voyager.json, e1_sol.json), each contrast's 
 every reading is recomputed from its stored interval by E1's rules (research_v2/e1_report.py) and a mismatch is
 refused. A setting not read yet is a pending row; a setting the table doesn't name is refused.
 
+Table 4: the test, from f_read.py test's f_test_<model>.json (one per model, written once the seal opens). H1: each
+method read on the test against B1 and B3, with S1's lowest upper bound and its r, S2's count of r with the lower
+bound above 0, S3's a_c gap, F §8's reading and the number of seeds pooled (§7); the across-families line
+(ea.across_families). H2: B3 - B1 at r = 0.1 and 0.9 with intervals, whether it holds per model and in both. H3: the
+means at r = 0.5, descriptive. Each reading and H2 are recomputed from the stored intervals and a file that disagrees
+is refused, as is a file not from the test or a method the table doesn't know; a model without its file is pending.
+
   python research_v2/paper_tables.py --table 2 --out ../docs/research_v2/paper/tables/table2_validation.md
   python research_v2/paper_tables.py --table 3 --out ../docs/research_v2/paper/tables/table3_e1.md
+  python research_v2/paper_tables.py --table 4 --out ../docs/research_v2/paper/tables/table4_test.md
   python research_v2/paper_tables.py --table amendments --out ../docs/research_v2/paper/tables/appendix_amendments.md
   python research_v2/paper_tables.py --table frontier --out ../docs/research_v2/paper/tables/table6_frontier.md
 
@@ -342,14 +350,117 @@ def render_frontier(rows):
     return "\n".join(out) + "\n"
 
 
+# ---------------------------------------------------------------- Table 4: the test (F §7, §8, §2's H2 and H3)
+TEST_FILE = "f_test_{model}.json"     # f_read.py test --json, written once the seal opens (Phase 5)
+
+
+def _test_row(m, model, v):
+    b1, b3 = _by_r(v["vs_B1"]), _by_r(v["vs_B3"])
+    reading = ea.reading(ea.criteria(b1, b3))
+    if reading != v["reading"]:
+        raise ValueError(f"{m} on {model}: the recorded reading isn't the one its intervals give")
+    s1 = {name: min(((d[r][2], str(r)) for r in ea.R_GRID), key=lambda x: x[0]) for name, d in (("B1", b1), ("B3", b3))}
+    s2 = {name: sum(d[r][1] > 0 for r in ea.R_GRID) for name, d in (("B1", b1), ("B3", b3))}
+    return {"method": m, "model": model, "s1": s1, "s2": s2, "acceptance": b1["acceptance"][0],
+            "reading": reading, "seeds": len(v["seeds"]) if "seeds" in v else None}
+
+
+def test_rows(models, results=RESULTS):
+    """H1 (one row per method read on the test, in METHODS' order), the across-families line, H2 and H3 per model;
+    a model whose test file isn't written is pending."""
+    h1, h2, h3, readings = [], [], [], {}
+    for model in models:
+        f = Path(results) / TEST_FILE.format(model=model)
+        if not f.exists():
+            h2.append({"model": model, "status": "pending"})
+            h3.append({"model": model, "status": "pending"})
+            continue
+        res = _read(f)
+        if res.get("split") != "f_test":
+            raise ValueError(f"{f.name}: not a read of the test (split {res.get('split')!r})")
+        unknown = sorted(set(res["methods"]) - set(METHODS))
+        if unknown:
+            raise ValueError(f"{f.name}: {unknown} aren't methods Table 4 knows")
+        for m in METHODS:
+            if m in res["methods"]:
+                h1.append(_test_row(m, model, res["methods"][m]))
+                readings.setdefault(m, {})[model] = h1[-1]["reading"]
+        d = res["H2"]["B3_minus_B1"]
+        lo, hi = d["0.1"][1], d["0.9"][2]
+        holds = lo is not None and hi is not None and lo > 0 and hi < 0
+        if holds != res["H2"]["holds"]:
+            raise ValueError(f"{f.name}: the recorded H2 isn't the one its intervals give")
+        h2.append({"model": model, "status": "read", "at01": d["0.1"], "at09": d["0.9"], "holds": holds})
+        keys = ("with", "without", "mean_with", "mean_without", "difference")
+        h3.append({"model": model, "status": "read", **{k: res["H3"][k] for k in keys}})
+    h1.sort(key=lambda r: (METHODS.index(r["method"]), models.index(r["model"])))
+    read = [r for r in h2 if r["status"] == "read"]
+    return {"h1": h1, "across": {m: ea.across_families(v) for m, v in readings.items()}, "h2": h2, "h3": h3,
+            "h2_both": len(read) == len(models) and all(r["holds"] for r in read)}
+
+
+def _ci(c):
+    return f"{_pts(c[0])} [{_pts(c[1])}, {_pts(c[2])}]"
+
+
+HEADER_T = ("Method", "Model", "S1: lowest upper bound against B1", "against B3", "S2: r above 0 against B1",
+            "against B3", "S3: a_c − B1's", "§8 reading", "Seeds")
+
+
+def render_table4(t):
+    pending = [r["model"] for r in t["h2"] if r["status"] == "pending"]
+    out = ["# Table 4: the test (F §7, §8; §2's H2 and H3)", "",
+           "Written by `research_v2/paper_tables.py --table 4` from f_read.py test's files, read once when the seal",
+           "opens; regenerate it, don't edit it. Points of expected accuracy on the test questions, with 95%",
+           "intervals (20,000 resamples by question). S1 holds when the interval's upper bound is at or above 0 at",
+           "every r; S2 when its lower bound is above 0 at two or more r; S3 when a_c is no more than 3 points below",
+           "B1's. A trained method's 3 seeds are pooled by question (§7). Each reading is recomputed from the",
+           "stored intervals.", "", "## H1: each method against B1 and B3", "",
+           _line(HEADER_T), _line(["---"] * len(HEADER_T))]
+    for r in t["h1"]:
+        out.append(_line([
+            r["method"], NAMES.get(r["model"], r["model"]),
+            *(f"{_pts(r['s1'][b][0])} at r = {r['s1'][b][1]}" for b in ("B1", "B3")),
+            *(f"{r['s2'][b]} of {len(ea.R_GRID)}" for b in ("B1", "B3")),
+            _pts(r["acceptance"]), r["reading"], str(r["seeds"]) if r["seeds"] else ""]))
+    for model in pending:
+        out.append(_line(["", NAMES.get(model, model), f"{{{{TEST: {NAMES.get(model, model)}}}}}"]
+                         + [""] * (len(HEADER_T) - 3)))
+    out += ["", "Across families (§8): " + ("; ".join(f"{m}: {v}" for m, v in t["across"].items()) or
+                                            "{{TEST: across families}}"), "",
+            "## H2: B3 − B1 (confirmatory)", "",
+            "H2 holds when the interval at r = 0.1 is above 0 and the one at r = 0.9 below 0.", "",
+            _line(("Model", "at r = 0.1", "at r = 0.9", "H2")), _line(["---"] * 4)]
+    for r in t["h2"]:
+        name = NAMES.get(r["model"], r["model"])
+        if r["status"] == "read":
+            out.append(_line((name, _ci(r["at01"]), _ci(r["at09"]), "holds" if r["holds"] else "doesn't hold")))
+        else:
+            out.append(_line((name, f"{{{{TEST: {name}}}}}", "", "")))
+    out += ["", "In both families: " + ("yes" if t["h2_both"] else "no" if not pending else "{{TEST: both}}"), "",
+            "## H3: methods with an extra signal against those without (descriptive)", "",
+            "The mean EA at r = 0.5 of M1, M3a, M3b and M4 (those read) against B1, B2, B4 and B6; no test.", "",
+            _line(("Model", "Mean with", "Mean without", "Difference")), _line(["---"] * 4)]
+    for r in t["h3"]:
+        name = NAMES.get(r["model"], r["model"])
+        if r["status"] == "read":
+            out.append(_line((name, "no method read" if r["mean_with"] is None else f"{r['mean_with']:.3f}",
+                              f"{r['mean_without']:.3f}", "" if r["difference"] is None else _pts(r["difference"]))))
+        else:
+            out.append(_line((name, f"{{{{TEST: {name}}}}}", "", "")))
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--table", choices=("2", "3", "amendments", "frontier"), default="2")
+    ap.add_argument("--table", choices=("2", "3", "4", "amendments", "frontier"), default="2")
     ap.add_argument("--out", required=True)
     ap.add_argument("--models", default="qwen3-8b,olmo")
     a = ap.parse_args(argv)
     if a.table == "2":
         text = render_table2(validation_rows(tuple(a.models.split(","))))
+    elif a.table == "4":
+        text = render_table4(test_rows(tuple(a.models.split(","))))
     elif a.table == "3":
         text = render_table3(e1_rows())
     elif a.table == "frontier":

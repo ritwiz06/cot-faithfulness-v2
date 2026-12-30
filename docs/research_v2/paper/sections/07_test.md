@@ -40,6 +40,8 @@
 
 - **Write this section only from the reader's single output file,** after it exists: `f_read.py test`, one
   `f_test_<model>.json` per model (written Dec 30, before the seal opens; [F_runs](../../designs/F_runs.md)).
+  - Write it with `--json ../docs/research_v2/results/f_test_<model>.json`; Table 4 is then
+    `paper_tables.py --table 4` ([FIGURES](../FIGURES.md)), which recomputes each reading and H2 from the file.
 - **Validation and test numbers sit in separate tables,** never mixed.
 - **A method that failed validation is reported as "failed at validation"** with its validation numbers (§5), not
   given a test row.

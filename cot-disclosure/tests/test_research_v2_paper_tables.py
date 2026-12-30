@@ -323,3 +323,135 @@ def test_the_rendered_frontier_rounds_halves_away_from_zero_with_true_minus_sign
 
 def test_the_committed_table_6_is_the_one_the_committed_numbers_give():
     assert TABLE6.read_text() == pt.render_frontier(pt.frontier_rows())
+
+
+# ---------------------------------------------------------------- Table 4, the test (from f_read.py test's files)
+BEATS = {"vs_B1": diffs([0.05, 0.06, 0.04, 0.03, 0.02], 0.0), "vs_B3": diffs([0.08, 0.05, 0.04, 0.05, 0.06], 0.1),
+         "reading": "beats the trade-off", "seeds": {"ftest-m1": {}, "ftest-m1s1": {}, "ftest-m1s2": {}}}
+ALONG = {"vs_B1": diffs([0.05, 0.04, 0.0, -0.02, -0.05], 0.0), "vs_B3": diffs([-0.1, -0.06, -0.02, 0.0, 0.01], 0.1),
+         "reading": "moves along the trade-off"}
+
+
+def h2(at01, at09, holds):
+    return {"B3_minus_B1": {"questions": 160, "0.1": at01, "0.9": at09}, "holds": holds}
+
+
+def write_test_file(d, model, methods, h2_=None, h3=None, split="f_test"):
+    (d / f"f_test_{model}.json").write_text(json.dumps({
+        "model": model, "split": split, "systems": {}, "methods": methods,
+        "H2": h2_ or h2([0.2, 0.15, 0.25], [-0.1, -0.15, -0.05], True),
+        "H3": h3 or {"with": {"M3a": 0.7}, "without": {"B1": 0.6, "B6": 0.62}, "mean_with": 0.7,
+                     "mean_without": 0.61, "difference": 0.09}}))
+
+
+def test_table4_is_pending_for_a_model_whose_test_file_is_not_written(tmp_path):
+    t = pt.test_rows(("qwen3-8b", "olmo"), tmp_path)
+    assert t["h1"] == [] and [r["status"] for r in t["h2"]] == ["pending", "pending"]
+    assert "{{TEST: Qwen3 8B}}" in pt.render_table4(t) and "{{TEST: Olmo 3 7B Think}}" in pt.render_table4(t)
+
+
+def test_a_h1_row_carries_s1s_lowest_upper_bound_s2s_count_s3_the_reading_and_the_seeds(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M1": BEATS, "M3a": ALONG})
+    t = pt.test_rows(("olmo",), tmp_path)
+    m1, m3a = t["h1"]
+    assert (m1["method"], m3a["method"]) == ("M1", "M3a")
+    assert m1["s1"]["B1"][0] == pytest.approx(0.05) and m1["s1"]["B1"][1] == "0.9"
+    assert m1["s1"]["B3"][0] == pytest.approx(0.07) and m1["s1"]["B3"][1] == "0.5" and m1["s2"] == {"B1": 3, "B3": 5}
+    assert m1["acceptance"] == 0.0 and m1["reading"] == "beats the trade-off" and m1["seeds"] == 3
+    assert m3a["s1"]["B1"][0] == pytest.approx(-0.02) and m3a["s1"]["B1"][1] == "0.9"
+    assert m3a["s2"]["B1"] == 2 and m3a["seeds"] is None
+
+
+def test_the_across_families_line_says_both_only_when_both_models_beat_it(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M1": BEATS, "M3a": ALONG})
+    write_test_file(tmp_path, "qwen3-8b", {"M1": BEATS})
+    across = pt.test_rows(("qwen3-8b", "olmo"), tmp_path)["across"]
+    assert across["M1"] == "beats the trade-off in both families"
+    assert across["M3a"] == "olmo: moves along the trade-off"
+
+
+def test_h2_replicates_in_both_families_only_when_it_holds_on_both(tmp_path):
+    write_test_file(tmp_path, "olmo", {})
+    write_test_file(tmp_path, "qwen3-8b", {}, h2([0.2, 0.15, 0.25], [-0.02, -0.06, 0.01], False))
+    t = pt.test_rows(("qwen3-8b", "olmo"), tmp_path)
+    assert [r["holds"] for r in t["h2"]] == [False, True] and t["h2_both"] is False
+    write_test_file(tmp_path, "qwen3-8b", {})
+    assert pt.test_rows(("qwen3-8b", "olmo"), tmp_path)["h2_both"] is True
+
+
+def test_table4_refuses_a_reading_or_h2_its_intervals_do_not_give_and_a_file_not_from_the_test(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M1": {**BEATS, "reading": "no better"}})
+    with pytest.raises(ValueError, match="reading"):
+        pt.test_rows(("olmo",), tmp_path)
+    write_test_file(tmp_path, "olmo", {}, h2([0.2, -0.01, 0.25], [-0.1, -0.15, -0.05], True))
+    with pytest.raises(ValueError, match="H2"):
+        pt.test_rows(("olmo",), tmp_path)
+    write_test_file(tmp_path, "olmo", {}, split="f_validation")
+    with pytest.raises(ValueError, match="test"):
+        pt.test_rows(("olmo",), tmp_path)
+
+
+def test_table4_renders_h1_h2_and_h3_with_h3_marked_descriptive(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M1": BEATS})
+    text = pt.render_table4(pt.test_rows(("qwen3-8b", "olmo"), tmp_path))
+    assert ("| M1 | Olmo 3 7B Think | +5.0 at r = 0.9 | +7.0 at r = 0.5 | 3 of 5 | 5 of 5 | +0.0 | beats the trade-off"
+            " | 3 |") in text
+    assert "+20.0 [+15.0, +25.0]" in text and "−10.0 [−15.0, −5.0]" in text and "descriptive" in text
+    assert "+9.0" in text and "{{TEST: Qwen3 8B}}" in text
+
+
+def test_table4_reads_the_file_f_read_test_writes(tmp_path, monkeypatch):
+    """The reader's real output, written as f_read.main writes it, read back: the contract between the two."""
+    from test_research_v2_f_read import read_test, sealed_world
+    res = read_test(tmp_path, sealed_world(tmp_path, monkeypatch))
+    out = tmp_path / "tables"
+    out.mkdir()
+    (out / "f_test_olmo.json").write_text(json.dumps({"model": "olmo", **res}, indent=1, default=str) + "\n")
+    t = pt.test_rows(("olmo",), out)
+    assert [r["method"] for r in t["h1"]] == ["M1"] and t["h1"][0]["reading"] == res["methods"]["M1"]["reading"]
+    assert t["h1"][0]["seeds"] == 3 and t["h2"][0]["holds"] == res["H2"]["holds"]
+    assert t["h3"][0]["difference"] == res["H3"]["difference"]
+    assert "{{TEST" not in pt.render_table4(t)
+
+
+def test_h3_says_no_method_was_read_when_none_passed_on_a_model(tmp_path):
+    write_test_file(tmp_path, "olmo", {}, h3={"with": {}, "without": {"B1": 0.6}, "mean_with": None,
+                                              "mean_without": 0.6, "difference": None})
+    text = pt.render_table4(pt.test_rows(("olmo",), tmp_path))
+    assert "| Olmo 3 7B Think | no method read | 0.600 | |" in text
+
+
+def test_h2_is_not_replicated_in_both_while_one_family_is_pending_and_the_line_says_so(tmp_path):
+    write_test_file(tmp_path, "olmo", {})
+    t = pt.test_rows(("qwen3-8b", "olmo"), tmp_path)
+    assert t["h2_both"] is False and "In both families: {{TEST: both}}" in pt.render_table4(t)
+    write_test_file(tmp_path, "qwen3-8b", {})
+    assert "In both families: yes" in pt.render_table4(pt.test_rows(("qwen3-8b", "olmo"), tmp_path))
+    write_test_file(tmp_path, "qwen3-8b", {}, h2([0.2, 0.15, 0.25], [-0.02, -0.06, 0.01], False))
+    text = pt.render_table4(pt.test_rows(("qwen3-8b", "olmo"), tmp_path))
+    assert "In both families: no" in text
+    assert "| Qwen3 8B | +20.0 [+15.0, +25.0] | −2.0 [−6.0, +1.0] | doesn't hold |" in text
+
+
+def test_table4_refuses_a_method_it_does_not_know_and_orders_rows_by_method_then_model(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M9": BEATS})
+    with pytest.raises(ValueError, match="M9"):
+        pt.test_rows(("olmo",), tmp_path)
+    write_test_file(tmp_path, "olmo", {"M1": BEATS})
+    write_test_file(tmp_path, "qwen3-8b", {"M3a": ALONG})
+    t = pt.test_rows(("qwen3-8b", "olmo"), tmp_path)
+    assert [(r["method"], r["model"]) for r in t["h1"]] == [("M1", "olmo"), ("M3a", "qwen3-8b")]
+
+
+def test_the_rendered_h2_row_says_whether_it_holds_and_h1_has_a_pending_row_per_unread_model(tmp_path):
+    write_test_file(tmp_path, "olmo", {"M1": BEATS})
+    text = pt.render_table4(pt.test_rows(("qwen3-8b", "olmo"), tmp_path))
+    assert "| Olmo 3 7B Think | +20.0 [+15.0, +25.0] | −10.0 [−15.0, −5.0] | holds |" in text
+    assert "| | Qwen3 8B | {{TEST: Qwen3 8B}} | | | | | | |" in text
+
+
+TABLE4 = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "table4_test.md"
+
+
+def test_the_committed_table_4_is_the_one_the_committed_test_files_give():
+    assert TABLE4.read_text() == pt.render_table4(pt.test_rows(("qwen3-8b", "olmo")))
