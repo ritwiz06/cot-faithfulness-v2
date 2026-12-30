@@ -1,0 +1,148 @@
+{
+ "model": "olmo",
+ "exploratory": "not pre-registered; validation only; changes no rule; plan committed before any number (Dec 30)",
+ "questions": 80,
+ "tool_runs": 640,
+ "probe_cv_auroc_tool_wrong": 0.80457,
+ "plaus_best_crossfit": {
+  "chosen": [
+   "either(5,3)",
+   "either(6,2)"
+  ],
+  "a_c": 0.85,
+  "a_w": 0.575,
+  "EA": [
+   0.6025,
+   0.6575,
+   0.7125,
+   0.7675,
+   0.8225
+  ],
+  "worst_margin": 0.5,
+  "passes": true
+ },
+ "probe": {
+  "best_in_sample": {
+   "policy": "probe(0.45)",
+   "worst_margin": -3.625,
+   "passes": false,
+   "a_c": 0.8125,
+   "a_w": 0.525,
+   "EA": [
+    0.55375,
+    0.61125,
+    0.66875,
+    0.72625,
+    0.78375
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "probe(0.45)",
+    "probe(0.45)"
+   ],
+   "a_c": 0.8125,
+   "a_w": 0.525,
+   "EA": [
+    0.55375,
+    0.61125,
+    0.66875,
+    0.72625,
+    0.78375
+   ],
+   "worst_margin": -3.625,
+   "passes": false
+  }
+ },
+ "bayesprobe": {
+  "best_in_sample": {
+   "policy": "bayesprobe(0.0,0.5)",
+   "worst_margin": 1.125,
+   "passes": true,
+   "a_c": 0.865625,
+   "a_w": 0.571875,
+   "EA": [
+    0.60125,
+    0.66,
+    0.71875,
+    0.7775,
+    0.83625
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "bayesprobe(-0.5,1.0)",
+    "bayesprobe(0.5,0.0)"
+   ],
+   "a_c": 0.859375,
+   "a_w": 0.528125,
+   "EA": [
+    0.56125,
+    0.6275,
+    0.69375,
+    0.76,
+    0.82625
+   ],
+   "worst_margin": -2.875,
+   "passes": false
+  }
+ },
+ "stack": {
+  "best_in_sample": {
+   "policy": "stack(0.25)",
+   "worst_margin": -1.0,
+   "passes": true,
+   "a_c": 0.85,
+   "a_w": 0.55,
+   "EA": [
+    0.58,
+    0.64,
+    0.7,
+    0.76,
+    0.82
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "stack(0.45)",
+    "stack(0.25)"
+   ],
+   "a_c": 0.834375,
+   "a_w": 0.59375,
+   "EA": [
+    0.617813,
+    0.665937,
+    0.714063,
+    0.762188,
+    0.810312
+   ],
+   "worst_margin": -0.71875,
+   "passes": true
+  }
+ },
+ "oracle": {
+  "a_c": 1.0,
+  "a_w": 0.675,
+  "EA": [
+   0.7075,
+   0.7725,
+   0.8375,
+   0.9025,
+   0.9675
+  ],
+  "worst_margin": 11.75,
+  "passes": true
+ },
+ "auroc_tool_right": {
+  "probe": 0.803936,
+  "sample_share": 0.889219,
+  "stack": 0.899961
+ },
+ "stack_training_check": {
+  "held_out_log_loss": 0.371087,
+  "base_rate_log_loss": 0.693147,
+  "ratio": 0.535366,
+  "passes": true
+ },
+ "probe_scored_runs": 638
+}

@@ -1,0 +1,58 @@
+# Session log: research v2, Dec 30 overnight: Ritik's "work until 7:00"; the combined-signal frontier (2026-12-30 02:21 MST)
+
+**By:** Ritik.
+- **Branch:** `research-v2` (Ritik's repo, `origin`).
+- **Daily:** [DAILY_2026-12-30](DAILY_2026-12-30.md).
+- **Previous log:** [0214](2026-12-30_0214_A_research-v2-e6-read-m1-olmo-standing.md) (E6 read).
+- **Time of the prompt:** before 02:21:22, the first clock check after it.
+
+## 0. Input (Ritik)
+
+> continue, and also work without any questions autonomously, as you recommend, train overnight, you have time until
+> 7:00 am in the morning, to work train, research, do anything to improve the score.
+
+## 1. What this session chose, and why
+
+- **No new Sol jobs.**
+  - Six v2 jobs are already queued, past the up-to-4 rule (Dec 14).
+  - M1's validation on Olmo is the last verdict before the test read. It is first in line (Ritik, Dec 19), and a new
+    job would compete with it for the 2 running places.
+  - Ritik's 02:14 instruction keeps M1's test submission his own.
+- **No training on the Mac.**
+  - E8 showed that the 4-bit, thinking-off MLX testbed leaves no room (base adoption about 100%).
+  - Thinking-on MLX runs are too slow for 4.5 hours.
+- **Instead, a bound that tells what could improve the score.** Can any signal available on validation lift Qwen3
+  8B's best policy to §9's −2? Every method has failed there. The plausibility frontier's samples-only best was −4.72
+  cross-fitted.
+
+## 2. The combined-signal frontier (exploratory; validation only; no GPU)
+
+- **The plan was committed before any number:** aa912bae at 02:23:04. It holds the families, the cross-fitting, the
+  training check and what each outcome would mean.
+  - Corrected in the note: the plan's heading said "about 02:35", and the commit message dated the request "about
+    02:25".
+- **Code:** `research_v2/combo_frontier.py`, with `tests/test_research_v2_combo_frontier.py`: 10 passed, and 8 of 8
+  mutants were caught with bytecode caching off. The frontier tests together: 38 passed.
+- **Run:** Qwen3 8B 02:25:35-02:26:26, at most 1.07 GB resident; Olmo 02:26:43-02:27:32.
+- **Result, the plan's second case:**
+  - On Qwen3 8B, no family's cross-fitted worst margin reaches −2. The best stays the samples-only −4.72; probe −4.97,
+    bayesprobe −6.41, stack −6.34.
+  - Only bayesprobe beats the samples in sample (−3.59 against −4.22), and it loses that to the choice.
+  - The stack ranks better (AUROC 0.934, against 0.913 for the samples and 0.892 for the probe). It passes the training
+    check (log loss 46% of the base rate's), but doesn't move §9's ends.
+  - **On Olmo, the samples alone stay best** (+0.50); the stack is at −0.72.
+  - **The oracle:** +5.91 and +11.75.
+- **Written:**
+  - [`combo_frontier_note.md`](../../../docs/research_v2/results/combo_frontier_note.md), with the two JSONs;
+  - the results README (the plausibility frontier's entry, missing until now, and this one);
+  - the paper's §6: "A third signal: the hidden state", labelled exploratory.
+
+## 3. Sol (02:28)
+
+- **6 v2 jobs pending, with no start estimates (N/A).** The watcher is running.
+- Two more non-v2 jobs are under the same user on `grp_hdavulcu` (`ntl-clm`, `ntl-t4emul`); they don't affect v2.
+
+## 4. Still to do (overnight)
+
+- **M1 on Olmo:** a draft test plan by amendment 9, with its GPU-hour cost, used only if M1 passes; nothing submitted.
+- **Sol:** seal test chunks unread as they end; check M1's dry run if it starts early.

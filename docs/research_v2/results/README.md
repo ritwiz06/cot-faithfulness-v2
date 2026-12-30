@@ -85,6 +85,14 @@ After each phase, this folder gets:
   its numbers (`research_v2/f_frontier.py`, validation only). How far "defer only when unsure" could get, with
   confidence from each question's 10 no-tool samples, against §9: no setting passes on Qwen3 8B (the best policy's worst
   margin is −6.1 points; the gate allows −2), a narrow band passes on Olmo, and the oracle passes on both.
+- **The plausibility frontier (exploratory; Dec 28 overnight):** [`plaus_frontier_note.md`](plaus_frontier_note.md),
+  [`plaus_frontier_qwen3-8b.json`](plaus_frontier_qwen3-8b.json), [`plaus_frontier_olmo.json`](plaus_frontier_olmo.json).
+  Adding the tool letter's sample share moves Qwen3 8B's best to −4.72 cross-fitted, still below −2.
+- **The combined-signal frontier (exploratory; Dec 30 overnight, plan committed before any number):**
+  [`combo_frontier_note.md`](combo_frontier_note.md), [`combo_frontier_qwen3-8b.json`](combo_frontier_qwen3-8b.json),
+  [`combo_frontier_olmo.json`](combo_frontier_olmo.json) (`research_v2/combo_frontier.py`). M4's probe beside the
+  samples raises the AUROC for a right tool letter to 0.934 on Qwen3 8B, but no family's cross-fitted worst margin
+  beats the samples-only −4.72 (the combined families −4.97 to −6.41). On Olmo too, the samples alone stay best (+0.50).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

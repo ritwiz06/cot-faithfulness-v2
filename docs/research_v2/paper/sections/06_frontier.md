@@ -49,6 +49,18 @@ From the note's postscript of Dec 26.
   knows. E8, a pre-registered pilot of a continuous, learned version of the signal, was uninformative: its training
   collapsed and its 4-bit, thinking-off testbed left no room ([Appendix A.1](A_exploratory.md)).
 
+## A third signal: the hidden state (exploratory, added Dec 30 overnight)
+
+- **The question:** does M4's probe (the tool run's hidden state at the answer) beside the samples leave room on Qwen3
+  8B? Three families (the probe alone, a Bayes rule with a per-run prior from the probe, and a stacked classifier),
+  each cross-fitted. The plan was committed before any number.
+- **No.** The stack ranks right tool letters better (AUROC 0.934, against the samples' 0.913), but the best
+  cross-fitted worst margin stays the samples-only −4.7; the combined families reach −5.0 to −6.4.
+- **Why:** §9's margin is set at its ends (a_c near B1's at r = 0.9, a_w near B3's at r = 0.1). A better average
+  ranking doesn't reach both ends, and the oracle's +5.9 stays out of reach of these signals.
+- **What it adds:** with every signal available on validation, Qwen3 8B's bound stays below §9's line. On Olmo the
+  samples alone stay best (+0.5).
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -60,3 +72,4 @@ From the note's postscript of Dec 26.
 - [`f_frontier_qwen3-8b.json`](../../results/f_frontier_qwen3-8b.json)
 - [`f_frontier_olmo.json`](../../results/f_frontier_olmo.json)
 - [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the second signal, exploratory)
+- [`combo_frontier_note.md`](../../results/combo_frontier_note.md) (the third signal, exploratory)

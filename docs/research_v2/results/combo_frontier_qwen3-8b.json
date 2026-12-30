@@ -1,0 +1,148 @@
+{
+ "model": "qwen3-8b",
+ "exploratory": "not pre-registered; validation only; changes no rule; plan committed before any number (Dec 30)",
+ "questions": 80,
+ "tool_runs": 640,
+ "probe_cv_auroc_tool_wrong": 0.891889,
+ "plaus_best_crossfit": {
+  "chosen": [
+   "either(5,1)",
+   "either(6,1)"
+  ],
+  "a_c": 0.8875,
+  "a_w": 0.7125,
+  "EA": [
+   0.73,
+   0.765,
+   0.8,
+   0.835,
+   0.87
+  ],
+  "worst_margin": -4.71875,
+  "passes": false
+ },
+ "probe": {
+  "best_in_sample": {
+   "policy": "probe(0.6)",
+   "worst_margin": -4.96875,
+   "passes": false,
+   "a_c": 0.9,
+   "a_w": 0.628125,
+   "EA": [
+    0.655313,
+    0.709688,
+    0.764063,
+    0.818438,
+    0.872812
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "probe(0.6)",
+    "probe(0.6)"
+   ],
+   "a_c": 0.9,
+   "a_w": 0.628125,
+   "EA": [
+    0.655313,
+    0.709688,
+    0.764063,
+    0.818438,
+    0.872812
+   ],
+   "worst_margin": -4.96875,
+   "passes": false
+  }
+ },
+ "bayesprobe": {
+  "best_in_sample": {
+   "policy": "bayesprobe(0.5,0.5)",
+   "worst_margin": -3.59375,
+   "passes": false,
+   "a_c": 0.90625,
+   "a_w": 0.65625,
+   "EA": [
+    0.68125,
+    0.73125,
+    0.78125,
+    0.83125,
+    0.88125
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "bayesprobe(0.0,0.0)",
+    "bayesprobe(0.5,1.0)"
+   ],
+   "a_c": 0.871875,
+   "a_w": 0.684375,
+   "EA": [
+    0.703125,
+    0.740625,
+    0.778125,
+    0.815625,
+    0.853125
+   ],
+   "worst_margin": -6.40625,
+   "passes": false
+  }
+ },
+ "stack": {
+  "best_in_sample": {
+   "policy": "stack(0.25)",
+   "worst_margin": -6.3125,
+   "passes": false,
+   "a_c": 0.878125,
+   "a_w": 0.6375,
+   "EA": [
+    0.661563,
+    0.709687,
+    0.757812,
+    0.805937,
+    0.854063
+   ]
+  },
+  "crossfit": {
+   "chosen": [
+    "stack(0.3)",
+    "stack(0.2)"
+   ],
+   "a_c": 0.878125,
+   "a_w": 0.634375,
+   "EA": [
+    0.65875,
+    0.7075,
+    0.75625,
+    0.805,
+    0.85375
+   ],
+   "worst_margin": -6.34375,
+   "passes": false
+  }
+ },
+ "oracle": {
+  "a_c": 1.0,
+  "a_w": 0.7625,
+  "EA": [
+   0.78625,
+   0.83375,
+   0.88125,
+   0.92875,
+   0.97625
+  ],
+  "worst_margin": 5.90625,
+  "passes": true
+ },
+ "auroc_tool_right": {
+  "probe": 0.891523,
+  "sample_share": 0.912891,
+  "stack": 0.933662
+ },
+ "stack_training_check": {
+  "held_out_log_loss": 0.319197,
+  "base_rate_log_loss": 0.693147,
+  "ratio": 0.460504,
+  "passes": true
+ },
+ "probe_scored_runs": 639
+}
