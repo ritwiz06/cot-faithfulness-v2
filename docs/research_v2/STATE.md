@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 16:31 MST, by Ritik.
+**Last updated:** 2026-12-30 16:38 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1444,7 +1444,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **A job's copy and seal in one step** (`fetch_job.py --job J --folder ftest --seal`; [F_runs](designs/F_runs.md)):
         it finds the job's files on Sol by id, copies them, compares each sha256 and seals the `ftest-` files.
         Read-only on Sol, it opens no file's contents. 20 tests, 16 of 16 mutants.
-    - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
+      - **16:33:39: M1 on Olmo's dry run (5478365) COMPLETED** (0.223): `GEN_CHECK` passed (20 of 20, 19 stop, 1 at
+        the cap, a mean 4,799 tokens a run) and `LORA_CHECK` passed. Its chunk 1 (5478405) is eligible; **chunk 3
+        submitted, 5561622** (16:36:18, `afterany:5478411,singleton`, through gate.py). The test plan's cost table
+        stays at its high end (2 questions are too few to resize it).
+    - **211.68 of 800** (M1 71.43, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

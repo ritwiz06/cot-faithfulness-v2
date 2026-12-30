@@ -118,7 +118,28 @@
 - **Run for real:** 5471691 (sealed Dec 29) refused with and without `--seal`, before any copy; 4247035's 8 dry-run
   files (already on the Mac) copied again, every sha256 matching. F_runs' "Sealing a test job" names it.
 
-## 6. Errors
+## 6. M1 on Olmo's dry run ended; chunk 3 submitted (16:35-16:38)
+
+- **The watcher's notice** (16:35): 5478365 left the queue.
+- **5478365 COMPLETED, 16:20:18-16:33:39** (801 s, 0.223 GPU-hours, sg021, `done`). Copied by `fetch_job.py --job
+  5478365 --folder fdry`, 5 files, every sha256 matching. Only counts looked at, as at every job's end:
+  - **`GEN_CHECK` passed:** 20 of 20 saved once, 0 prompt or token differences, 19 stop and 1 at the 32,768 cap (no
+    answer), 0 model calls.
+  - **`LORA_CHECK` passed:** served is trained, adapter on, base is base, every run saved; adapter `286c404e…`.
+  - **Its check's 5 base-arm runs were not served now.** They share run ids with B3's serving check of Dec 15
+    (4247035, the same folder), so gen.py counted them as saved (the job's "saved before 5"). Their prompts are the
+    same (0 differences), and "base is base" passed. The m1 arm's 5 runs and the 20 validation runs were served now,
+    on M1's adapter.
+  - **Tokens a run:** a mean 4,799 (median 3,387) on 2 questions, against the base's 9,878 on its test dry job. The
+    job's 155 tokens/s comes from a batch of only 25 runs, so it is no guide to the full rate. The test plan's cost
+    table stays at its high end until the validation chunks give a mean over all 80 questions.
+- **M1's chunk 1 (5478405) is eligible** (afterok satisfied). **Chunk 3 submitted: 5561622** (16:36:18; gate.py: 7 live,
+  2 running; `afterany:5478411,singleton`; the command in §2). v2 holds 8 places again.
+- **Ledger rows** (ledger, names, waits; COMPUTE's M1 line and total): **211.68 of 800**, M1's line 71.43 of 150.
+  It waited 1,763 minutes from submit (Dec 29, 10:57:11) to start.
+- **The watcher restarted** at 16:36, with 5471701 and 5536667 counted as running.
+
+## 7. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.

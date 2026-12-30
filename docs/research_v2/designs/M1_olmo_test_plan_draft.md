@@ -45,12 +45,15 @@
 | Test generation (3 seeds) | about 9.9-14.0 | about 30-42 | B0 and B1 on Olmo's validation, 1,600 runs in 9.57 (167 a GPU-hour); with an adapter, Olmo served at 327-465 tokens/s against 480 |
 | **Total** | | **about 43-56** | |
 
-- **The ledger:** 211.46 of 800 used (Dec 29, 20:33).
+- **The ledger:** 211.68 of 800 used (Dec 30, 16:33, with M1's dry run on Olmo).
 - **The plan:** PLAN §4's projection had 86 for M1's test on both models, with 3 seeds each. M1 failed at validation
   on Qwen3 8B, so only Olmo's half remains.
 - **The high end is the safer plan.** On Qwen3 8B, M1's runs were 6,252-8,303 tokens against the base's 5,511.
   M1's dry run on Olmo (5478365, 20 runs) will measure its own tokens a run. This table is updated from it before
   anything is proposed.
+  - **The dry run (Dec 30, 16:33):** 20 runs on 2 questions, a mean 4,799 tokens a run (median 3,387; 1 of 20 at
+    the 32,768 cap), against the base's 9,878 on its test dry job (180 runs). Two questions are too few to resize the
+    table, so it stays at the high end until M1's validation chunks give a mean over all 80 questions.
 
 ## Before seeds 1 and 2 train
 
