@@ -63,7 +63,7 @@ frontier's halves.
 - **The change:** at about 290 tokens/s, all 800 runs (6.25 million tokens) would take about 6 hours.
   - So **4 of each question's 10 no-tool runs are scored**: B0's two no-tool runs, and the blind runs paired with
     right-tool run 0 and wrong-tool run 0. That is 320 runs.
-  - q̄ is their mean. The sample counts in , and "never sampled", still use all 10 runs.
+  - q̄ is their mean. The sample counts in `cboth`, and "never sampled", still use all 10 runs.
   - Nothing else in the plan changes. The 18 rows of the first attempt stay in the file; only the 4 chosen runs of a
     question are read.
 
