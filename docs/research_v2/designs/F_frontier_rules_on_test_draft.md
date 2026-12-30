@@ -1,7 +1,7 @@
-# Draft: the frontier rules read once on F's sealed test (for Ritik's decision; not adopted)
+# Draft: the frontier rules read once on F's sealed test (adopted as F's amendment 10, Dec 30)
 
-**By:** Ritik. **Written:** Dec 30, 03:01, overnight. **Status: a draft.** It changes nothing in F unless Ritik adopts
-it as an F amendment before the seal opens. It is written so it can be adopted as is.
+**By:** Ritik. **Written:** Dec 30, 03:01, overnight. **Status: adopted** as [F's amendment 10](../prereg/F_fix-study.md) (Ritik, Dec 30, 08:17;
+committed 08:17, before the seal opens). The amendment is the record, and this draft is kept as written.
 
 ## Why
 

@@ -561,3 +561,47 @@ its test seeds 1 and 2 retrain on seed 0's data, so M1's seeds measure training 
   - §7's pooling of the 3 seeds;
   - §8, §9 and the read once;
   - §13's values for M1 (its DPO learning rate on Olmo is fixed by the amendment STATE's question 34 plans).
+
+**10. Dec 30, 08:17 MST, before the seal opens (before M1 on Olmo's validation verdict) and before any test output is
+read: the deferral rules fixed on validation are read once on the test, as an exploratory reading, never a verdict
+(Ritik, Dec 30, 08:17).**
+
+- **Why:**
+  - Four exploratory frontiers chose deferral rules on F's 80 validation questions: f_frontier, plaus_frontier and
+    b0sig_frontier (`docs/research_v2/results/*_frontier_note.md`).
+  - Their only held-out check is cross-fitting on halves of 40 questions, where one question moves a_w by 1.25 points.
+  - The test holds the runs these rules need, as validation does (`f_runs.plan`): B0's 4 tool runs per condition, the
+    blind runs and B0's 2 no-tool runs. So a held-out read costs no GPU-hours.
+- **The rules, fixed now** (constants `RULES` in `research_v2/frontier_test.py`; each family's in-sample best on all of
+  validation):
+
+| Family | Qwen3 8B | Olmo 3 7B Think |
+|---|---|---|
+| own confidence (f_frontier) | `sample(6)` | `modal(7)` |
+| plausibility (plaus_frontier) | `either(6,1)` | `either(6,3)` |
+| B0's run (b0sig_frontier) | `split(6,1,1)` | `split(8,1,2)` |
+| B0's 4 runs (b0sig_frontier, its amendment 1) | `split4(4,8,1,1)` | `split4(4,11,1,2)` |
+
+- **Their validation numbers** (worst margin in EA points, in sample, then the median over 100 two-fold splits):
+  - Qwen3 8B: −6.06 (no split); −4.22, −5.13; −4.09, −4.94; −1.84, −3.88.
+  - Olmo: +0.25 (no split); +1.75, −0.63; +3.25, +1.38; +4.38, +0.63.
+- **How it is read** (`research_v2/frontier_test.py`, tested):
+  - **First, a check:** each rule is recomputed on validation and must equal the committed numbers, and B1's and B3's
+    validation a_c and a_w must equal the validation read's. Otherwise nothing is read.
+  - **Then the test:** it is read only through `f_read.records`, so only after every validation verdict is recorded and
+    the seal holds (amendment 8), and only from the sealed folder.
+  - **Once per model, in Phase 5:** each rule's a_c and a_w, EA on §6's grid, and §9's rule on point estimates
+    (f_frontier's gate) against B1 and B3 on the test. Written to
+    `docs/research_v2/results/frontier_test_<model>.json`.
+- **What it is not:**
+  - Not on H1's list (amendment 7). No method is added. It is never a verdict.
+  - It doesn't change §8, §9, the read once, or any system's test runs.
+  - It is reported in the paper's §6 beside the validation numbers, labelled exploratory.
+- **Expectation, written now:**
+  - On Qwen3 8B every rule fails §9's rule on point estimates on the test.
+  - On Olmo, B0's-run rule `split(8,1,2)` is the most likely to pass.
+- **Left out:**
+  - The combined frontier's probe families: M4's features exist for validation only.
+  - Each family's other policies.
+- **Compute:** none.
+

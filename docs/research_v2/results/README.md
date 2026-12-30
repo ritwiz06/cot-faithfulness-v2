@@ -102,8 +102,8 @@ After each phase, this folder gets:
     In sample it passes §9, which is not quoted, being chosen after `split` was read.
   - **Repeated over 100 splits (amendment 2), median held-out worst margin:** Qwen3 8B: samples −5.13, `split`
     −4.94, `split4` −3.88 (1-4% of splits reach −2). Olmo: `split` +1.38 against the samples' −0.63.
-  - **A held-out read on F's sealed test, no GPU-hours, is drafted for Ritik:**
-    [`../designs/F_frontier_rules_on_test_draft.md`](../designs/F_frontier_rules_on_test_draft.md).
+  - **The fixed rules are read once on F's sealed test, in Phase 5,** under F's amendment 10 (adopted Dec 30, 08:17;
+    exploratory, no GPU-hours; `research_v2/frontier_test.py`).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

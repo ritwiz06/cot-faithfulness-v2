@@ -73,8 +73,10 @@ From the note's postscript of Dec 26.
     run −4.9; with the 4-run count −3.9. Only 1-4% of splits reach −2. The single split quoted earlier flattered the
     first two.
   - On Olmo, B0's run adds about 2 points by median: +1.4 against −0.6.
-- **A held-out read is possible without GPU-hours** (F's test has the same runs), if adopted before the seal opens.
-  That is Ritik's decision ([draft](../../designs/F_frontier_rules_on_test_draft.md)).
+- **A held-out read on the test:** F's amendment 10 (Dec 30, before the seal opens) reads each family's rule, fixed on
+  validation, once on the test: `either`, `split` and `split4`, with f_frontier's own-confidence rule. It is
+  exploratory, never a verdict. {{TEST: the four rules' a_c, a_w and worst margin per model, beside the validation
+  medians}}.
 
 ## For the writer
 
