@@ -20,7 +20,8 @@ Before any test record is read, the same code recomputes every rule on validatio
 committed in the frontier notes' JSON files, and B1's and B3's validation a_c and a_w must equal the validation
 read's. f_read.records then refuses the test until every validation verdict is recorded and the seal holds (F's
 amendment 8), and reads it only from the sealed folder; the completion tokens are read only after that, under the same
-guard.
+guard. The test is read only after F's read once on the model (its f_test_<model>.json written; amendment 10: this
+read doesn't change the read once), checked before anything else.
 
   python research_v2/frontier_test.py --val results/research_v2/sol_out/fval --model qwen3-8b          # check only
   python research_v2/frontier_test.py --val results/research_v2/sol_out/fval --model qwen3-8b \\
@@ -106,6 +107,15 @@ def rates(records):
         if x["condition"] in hit:
             hit[x["condition"]].append(x["parsed"] is not None and x["parsed"] == x["answer"])
     return {"a_c": sum(hit["right"]) / len(hit["right"]), "a_w": sum(hit["wrong"]) / len(hit["wrong"])}
+
+
+def after_read_once(model, res=None):
+    """Amendment 10: this read doesn't change F's read once, so it comes after it. Refused, before any run is read,
+    until f_read.py test's file for the model is written and is a read of the test."""
+    f = Path(res or RES) / f"f_test_{model}.json"
+    if not f.exists() or json.loads(f.read_text()).get("split") != "f_test":
+        raise SystemExit(f"refused: the frontier rules are read on the test only after F's read once on {model} "
+                         f"(f_read.py test --json {f})")
 
 
 def guard(out, split):
@@ -223,6 +233,8 @@ def main(argv=None):
     ap.add_argument("--test", type=Path, help="the sealed test folder; omitted: the validation check only")
     ap.add_argument("--json", type=Path, help="write the test's numbers here")
     a = ap.parse_args(argv)
+    if a.test:
+        after_read_once(a.model)
     rules = RULES[a.model]
     *v, vrbar, voth, vref = load(a.val, a.model, "f_validation")
     systems = json.loads((RES / f"f_validation_{a.model}.json").read_text())["systems"]

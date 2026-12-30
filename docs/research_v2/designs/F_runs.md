@@ -261,6 +261,14 @@ works on numbers and ids only.
         of 12 mutants caught. Run for real on both models: refused by the seal, "none yet for M1 on olmo".
       - So Phase 5's read on a model is one command with no choice left in it: `f_read.py test --model M [--seeds
         M1=TASK,TASK,TASK] --json ../docs/research_v2/results/f_test_M.json`.
+    - **The exploratory frontier read comes after it** (Dec 30, before the seal opens): `frontier_test.py --test`
+      refuses, before anything else, until the model's `f_test_<model>.json` is written and is a read of the test.
+      Amendment 10 says that read "doesn't change ... the read once"; it reads B0, blind, B1 and B3, so run first it
+      would show part of the test early. 1 new test (11 pass); 5 of 5 mutants caught. The validation check alone is
+      unchanged (reproduced on both models).
+    - **Phase 5's order on a model,** then: every test run saved and sealed (the baselines', B4's on Olmo, M3a's
+      decision pass built from the sealed blind runs, a passed method's seeds); `f_read.py test` once; Table 4;
+      then `frontier_test.py --test`.
     - **`--json` goes to `../docs/research_v2/results/f_test_<model>.json`,** the file Table 4 reads
       (`paper_tables.py --table 4`, Dec 30). Table 4 recomputes each reading and H2 from the file and refuses a
       mismatch.

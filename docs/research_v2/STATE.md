@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 10:30 MST, by Ritik.
+**Last updated:** 2026-12-30 10:31 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1410,6 +1410,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **The test read is complete or refused** (`f_read.require_complete`; [F_runs](designs/F_runs.md)): it names
         every system of the model's test (the baselines' test runs, and every method that passed) and only those,
         so nothing of the test is read before the rest. `--systems` defaults to that list; 5 tests, 12 of 12 mutants.
+        `frontier_test.py --test` (amendments 10-12) is refused until that read's file exists, so the exploratory
+        read comes after it (1 test, 5 of 5 mutants).
       - **B4 on Olmo's test, ready to submit when a place frees** (amendment 13 fixed α = 1): `f_tasks.py --split
         f_test` writes every test run of B4's plan at α = 1 under the task `ftest-b4` (5 new tests, 7 of 7 mutants).
         `ftest-b4_olmo.jsonl.gz` (1,600 runs) and its `_dry5` are on Sol in `in/f/`, sha256 matching; each run is

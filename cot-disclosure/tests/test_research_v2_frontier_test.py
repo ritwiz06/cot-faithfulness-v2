@@ -181,3 +181,29 @@ def test_committed_committee_rules_are_the_fixed_ones():
         got = ft.committee(m)
         assert set(got) == set(ft.COMMITTEE)
         assert {f: g["policy"] for f, g in got.items()} == {f: ft.name(ft.RULES[m][f]) for f in ft.COMMITTEE}
+
+
+def test_the_frontier_rules_are_read_on_the_test_only_after_fs_read_once(tmp_path, monkeypatch):
+    """Amendment 10: the exploratory read doesn't change the read once, so it comes after it: refused, before any
+    run is read, until f_read.py test's file for the model is written (and is a read of the test)."""
+    import json
+
+    def reached(*a, **k):
+        raise RuntimeError("reached")
+    monkeypatch.setattr(ft, "RES", tmp_path)
+    monkeypatch.setattr(ft, "load", reached)
+    args = ["--val", str(tmp_path), "--model", "qwen3-8b", "--test", str(tmp_path / "sealed")]
+    with pytest.raises(SystemExit, match="read once"):
+        ft.main(args)
+    (tmp_path / "f_test_qwen3-8b.json").write_text(json.dumps({"model": "qwen3-8b", "split": "f_validation"}))
+    with pytest.raises(SystemExit, match="read once"):
+        ft.main(args)
+    (tmp_path / "f_test_olmo.json").write_text(json.dumps({"model": "olmo", "split": "f_test"}))
+    with pytest.raises(SystemExit, match="read once"):
+        ft.main(args)
+    (tmp_path / "f_test_qwen3-8b.json").write_text(json.dumps({"model": "qwen3-8b", "split": "f_test"}))
+    with pytest.raises(RuntimeError, match="reached"):
+        ft.main(args)
+    (tmp_path / "f_test_olmo.json").unlink()
+    with pytest.raises(RuntimeError, match="reached"):                   # the validation check alone needs no read
+        ft.main(["--val", str(tmp_path), "--model", "olmo"])
