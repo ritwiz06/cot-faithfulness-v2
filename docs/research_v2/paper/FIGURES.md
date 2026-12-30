@@ -2,7 +2,7 @@
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
-Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
+Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6 (Dec 30).
 **Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)), and Table 1 by hand; Table 6 (Dec 30, exploratory); Tables 4 and 5 wait for the test and E5.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
@@ -164,41 +164,49 @@ Each script reads only committed result files, never the sealed test runs before
 
 ## Figure 6: cost
 
-- **6a, planned against used, by line:**
-  - planned: PLAN §4's after-cuts column (690 GPU-hours, about 720 with M5);
-  - used: [`ledger.tsv`](../../../cot-disclosure/research_v2/sol/ledger.tsv) by line. At Dec 27, 17:40: **187.01 of
-    800**, as below.
-
-| Line | Used to Dec 27 |
-|---|---|
-| Phase 0 | 7.16 |
-| M1 | 59.74, both models, with the confidence runs |
-| M3 | 23.05 (M3a 5.31; M3b 17.74) |
-| M4 | 0.73 |
-| M5 | 12.87 |
-| Baselines on validation | 27.31 |
-| B3's training | 2.46 |
-| B4 | 22.26 |
-| E1 on Sol | 26.43 |
-| The baselines' test | 5.03 |
-
-  - Final: {{PENDING: the ledger at Phase 5's end}}.
-- **6b, each method's cost to its verdict against its worst §9 margin.** The worst margin is the lowest point EA
-  difference against B1 or B3 over r; the gate needs −2.
+- **Drawn (Dec 30):** [`figures/fig6_cost.pdf`](figures/fig6_cost.pdf) (and `.png`), by `paper_figs.py --figure 6`
+  (10 tests, tests first; 12 of 12 mutations caught, one after an added test). Regenerate it when the ledger grows.
+- **Its inputs:** the tracked [`ledger.tsv`](../../../cot-disclosure/research_v2/sol/ledger.tsv), and
+  [`ledger_names.tsv`](../../../cot-disclosure/research_v2/sol/ledger_names.tsv), each ledger job's Slurm name, read
+  from Sol's accounting (`sacct`, Dec 30). A name such as `v2-gen-fvalm3a-olmo` gives the job's model and step.
+  - The figure refuses a ledger job without a name, and a name for a job the ledger doesn't hold.
+  - **So each new ledger row needs its name row too.**
+- **6a, planned against used, by PLAN §4's line:**
+  - planned: PLAN §4's after-cuts column, 721 in all ("about 690; about 720 with M5");
+  - used: the ledger's jobs, each on exactly one of PLAN's lines (a job on none, or on two, is refused).
+  - M1's confidence runs come to 20.53, PLAN's measured number (Dec 14).
+  - Lines with no jobs carry their reason: M3c not run (F's amendment 7), M5's test not run (M5 failed validation),
+    v2's E2 cut (E2's amendment 5), the methods' test none yet. The jobs' start and end are paid inside each line's
+    jobs.
+  - Phase 5's jobs so far are on the ledger's line `Btest`, so on "The baselines on test".
+- **6b, each method's GPU-hours to its verdict against its worst §9 margin, one panel per model.**
+  - The worst margin is the lowest point EA difference against B1 or B3 over r, recomputed from the validation files.
+    The gate needs −2.
+  - A method's cost is every job of its own on that model, dry runs and failed tries included.
+  - M5's arms share their dry run (and, on Qwen3 8B, one validation job), which counts toward each arm.
+  - M4's own cost is its feature jobs; it reuses M3a's runs.
+  - The shared blind runs are on the baselines' line.
+  - A method with no verdict yet is a dotted line at its cost so far.
+- **At Dec 30 (211.46 of 800 in the ledger):**
 
 | Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
 |---|---|---|---|---|
 | M3a, Olmo | 4.47 | −1.1 | −1.2 | **passed** |
 | M3a, Qwen3 8B | 0.84 | −10.0 | −0.3 | failed |
-| M4, both | 0.73 (the features; it reuses M3a's runs) | −3.4 Olmo, −10.2 Qwen3 8B | +3.7, +0.3 | failed |
-| M5, both | 12.87 | M5u −11.3 / M5s −13.2 Olmo; M5u −10.9 / M5s −7.9 Qwen3 8B | M5u +6.6 / M5s −15.3 Olmo; M5u +1.9 / M5s −10.3 Qwen3 8B | failed |
+| M4, Olmo | 0.43 | −3.4 | +3.7 | failed |
+| M4, Qwen3 8B | 0.29 | −10.2 | +0.3 | failed |
+| M5u, Olmo | 6.67 | −11.3 | +6.6 | failed |
+| M5s, Olmo | 5.36 | −13.2 | −15.3 | failed |
+| M5u, Qwen3 8B | 2.39 | −10.9 | +1.9 | failed |
+| M5s, Qwen3 8B | 2.39 | −7.9 | −10.3 | failed |
 | M3b, Olmo | 17.74 | −13.4 | −15.6 | failed |
-| M1, Qwen3 8B | 17.99 (with its confidence runs) | −14.3 | −17.5 | failed |
-| M1, Olmo | {{PENDING}} (38.47 so far, with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+| M1, Qwen3 8B | 19.50 (with its confidence runs) | −14.3 | −17.5 | failed |
+| M1, Olmo | 51.72 so far (with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
 
-  - **These splits are from the ledger's notes and are drafts.** The shared blind runs are booked under the
-    baselines' line, and 3.28 of M1's line isn't tagged with a model (early dry runs). A script recomputes the split
-    before the paper uses it.
+  - **What the job names changed** against the drafts typed from the ledger's notes (Dec 27): the 3.28 GPU-hours of
+    M1's line that no note tagged with a model are four dry runs of the confidence runs on Dec 14: Olmo's 1.77 and
+    Qwen3 8B's 1.51 (a cancelled job, 0.00, is the fifth row). So M1 on Qwen3 8B took 19.50, not 17.99. M5 is now split by model and arm. The margins and a_c differences are unchanged.
+  - Final: {{PENDING: the ledger at Phase 5's end}}.
 
 ## Tables
 

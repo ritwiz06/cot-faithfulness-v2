@@ -15,6 +15,7 @@ e1_sol.json), with E2-lite's free-form rows after E1's (e2lite.json); a setting 
   python research_v2/paper_figs.py --figure 3 --out ../docs/research_v2/paper/figures/fig3_role
   python research_v2/paper_figs.py --figure 4 --out ../docs/research_v2/paper/figures/fig4_channels
   python research_v2/paper_figs.py --figure 5 --out ../docs/research_v2/paper/figures/fig5_frontier
+  python research_v2/paper_figs.py --figure 6 --out ../docs/research_v2/paper/figures/fig6_cost
 
 Figure 4: the channel split (F §10; descriptive). Wrong-tool adoption, the reply in an inserted tool turn against the
 same reply pasted in the user turn, for every system with validation runs (the f_validation files' `channels`).
@@ -24,6 +25,10 @@ B3, with §9's floor (2 points under the higher baseline) shaded.
 
 Figure 5: the deferral frontier (exploratory; f_frontier_<model>.json): modal(t), sample(t) and the oracle, with B1,
 B3 and M1 placed and §9's point region shaded. Its B1 and B3 must match the validation files'.
+
+Figure 6: cost, from the tracked ledger (research_v2/sol/ledger.tsv) and its jobs' Slurm names
+(research_v2/sol/ledger_names.tsv, which must name every ledger job and no other). (a) PLAN §4's after-cuts GPU-hours
+against the ledger, line by line; (b) each method's GPU-hours to its verdict against its worst §9 margin, per model.
 """
 import argparse
 import json
@@ -538,16 +543,238 @@ def draw_ea(models, out_stem, results=RESULTS):
     return _save(fig, plt, out_stem)
 
 
+# Figure 6: cost. 6a, PLAN §4's after-cuts column against the ledger, line by line; 6b, each method's GPU-hours to its
+# verdict against its worst §9 margin. The ledger books jobs by its own lines (M1, M3, Bval, ...); the jobs' Slurm
+# names (research_v2/sol/ledger_names.tsv, read from Sol's accounting) say which model and step each one was, so the
+# split by model and by method is recomputed, not typed.
+SOL = CODE / "research_v2" / "sol"
+LEDGER, LEDGER_NAMES = SOL / "ledger.tsv", SOL / "ledger_names.tsv"
+JOB_MODELS = ("qwen3-8b", "olmo", "gemma4")
+
+
+def job_name_parts(name):
+    """(step, model) from v2-<kind>[-<tag>]-<model>: the tag, or the kind when there is none; model 'shared' when the
+    name ends in none of JOB_MODELS (Phase 0's startup jobs)."""
+    if not name.startswith("v2-") or name.count("-") < 2:
+        raise ValueError(f"refused: {name!r} is not a v2 job name (v2-<kind>[-<tag>]-<model>)")
+    rest, model = name[3:], "shared"
+    for m in JOB_MODELS:
+        if rest.endswith("-" + m):
+            rest, model = rest[:-len(m) - 1], m
+            break
+    kind_, _, tag = rest.partition("-")
+    if not kind_ or (model == "shared" and not tag):
+        raise ValueError(f"refused: {name!r} is not a v2 job name (v2-<kind>[-<tag>]-<model>)")
+    return (tag or kind_), model
+
+
+def _tsv(path):
+    import csv
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def ledger_jobs(ledger=LEDGER, names=LEDGER_NAMES):
+    """[{job_id, line, step, model, hours}], one per ledger row, in its order. Refuses a ledger job with no name and a
+    name for a job the ledger doesn't hold, so the two files stay in step."""
+    rows = _tsv(ledger)
+    named = {r["job_id"]: r["job_name"] for r in _tsv(names)}
+    ids = [r["job_id"] for r in rows]
+    missing = [j for j in ids if j not in named]
+    extra = sorted(set(named) - set(ids))
+    if missing or extra:
+        raise ValueError(f"refused: ledger jobs without a name {missing}, names without a ledger job {extra}")
+    out = []
+    for r in rows:
+        step, model = job_name_parts(named[r["job_id"]])
+        out.append({"job_id": r["job_id"], "line": r["line"], "step": step, "model": model,
+                    "hours": float(r["gpu_hours"] or 0)})
+    return out
+
+
+def m3_method(job):
+    """M3's line holds M3a (and its build check, CPU only) and M3b; anything else is refused."""
+    if "m3a" in job["step"] or job["step"] == "fbuildcheck":
+        return "M3a"
+    if "m3b" in job["step"]:
+        return "M3b"
+    raise ValueError(f"refused: job {job['job_id']} ({job['step']}) on line M3 is neither M3a nor M3b")
+
+
+M1_CONFIDENCE = ("m1conf", "m1dry")       # PLAN §4: the confidence runs and their dry runs, 20.53 measured Dec 14
+# (PLAN §4's line, its after-cuts GPU-hours, which ledger jobs it holds, why it has none). The total is 721: PLAN's
+# "about 690; about 720 with M5". The jobs' start and end are planned as a line but paid inside each line's jobs.
+PLAN_COST = (
+    ("Phase 0: smoke jobs and the bench", 8, lambda j: j["line"] == "phase0", None),
+    ("M1's confidence runs", 29, lambda j: j["line"] == "M1" and j["step"] in M1_CONFIDENCE, None),
+    ("B3's training (Qwen3 8B)", 5, lambda j: j["line"] == "B3", None),
+    ("B0, B1, B3 on validation", 24, lambda j: j["line"] == "Bval", None),
+    ("B4's grid", 36, lambda j: j["line"] == "B4", None),
+    ("M3a and M4 on validation", 19, lambda j: (j["line"] == "M3" and m3_method(j) == "M3a") or j["line"] == "M4",
+     None),
+    ("M5 on validation", 16, lambda j: j["line"] == "M5", None),
+    ("E1 on Sol", 50, lambda j: j["line"] == "E1", None),
+    ("M1: pairs, SFT, DPO, validation", 35, lambda j: j["line"] == "M1" and j["step"] not in M1_CONFIDENCE, None),
+    ("M3b: training, validation", 27, lambda j: j["line"] == "M3" and m3_method(j) == "M3b", None),
+    ("M3c: the K grid, validation", 67, None, "not run (F's amendment 7)"),
+    ("The baselines on test", 113, lambda j: j["line"] == "Btest", None),
+    ("The methods that pass, on test", 200, None, "none yet"),
+    ("M5's arm on test", 14, None, "not run (M5 failed validation)"),
+    ("v2's E2", 59, None, "cut (E2's amendment 5)"),
+    ("The jobs' start and end", 19, None, "paid inside each line's jobs"),
+)
+
+
+def cost_lines(jobs):
+    """[{line, planned, used, note}] in PLAN's order; refuses a job no line claims or two lines claim."""
+    used = {name: 0.0 for name, *_ in PLAN_COST}
+    for j in jobs:
+        claims = [name for name, _, holds, _ in PLAN_COST if holds is not None and holds(j)]
+        if len(claims) != 1:
+            raise ValueError(f"refused: job {j['job_id']} (line {j['line']}, {j['step']}) is claimed by {claims}")
+        used[claims[0]] += j["hours"]
+    return [{"line": name, "planned": planned, "used": used[name], "note": note}
+            for name, planned, _, note in PLAN_COST]
+
+
+def method_costs(jobs):
+    """{(method, model): GPU-hours} for F's methods. A method's cost is every job of its own on that model, dry runs and
+    failed tries included. M5's two arms ran in shared jobs (the dry run, and Qwen3 8B's one validation job), which
+    count toward each arm's verdict; each arm's own Olmo validation job counts only toward it. M4 reuses M3a's runs, so
+    its own cost is the feature jobs. The shared blind runs are on the baselines' line, not here."""
+    out = {}
+
+    def add(method, j):
+        out[(method, j["model"])] = out.get((method, j["model"]), 0.0) + j["hours"]
+    for j in jobs:
+        if j["line"] in ("M1", "M4"):
+            add(j["line"], j)
+        elif j["line"] == "M3":
+            add(m3_method(j), j)
+        elif j["line"] == "M5":
+            for arm, other in (("M5u", "fvalm5s"), ("M5s", "fvalm5u")):
+                if j["step"] != other:
+                    add(arm, j)
+    return out
+
+
+def cost_points(models, results=RESULTS, jobs=None):
+    """[{method, model, hours, worst, ac_minus_b1, verdict}] for each method with any cost on a model, in METHODS'
+    order. worst: the lowest point difference EA(method) − EA(B) over B1, B3 and F's r grid, in points; verdict: §9's
+    pass (True) or fail (False), or 'pending' with no validation point yet (worst and ac_minus_b1 None)."""
+    costs = method_costs(ledger_jobs() if jobs is None else jobs)
+    out = []
+    for model in models:
+        p = validation_points(model, results)
+        for meth in METHODS:
+            if (meth, model) not in costs:
+                continue
+            row = {"method": meth, "model": model, "hours": costs[(meth, model)], "worst": None,
+                   "ac_minus_b1": None, "verdict": "pending"}
+            if meth in p:
+                m = p[meth]
+                row["worst"] = min(100 * (ea(m["a_c"], m["a_w"], r) - ea(p[b]["a_c"], p[b]["a_w"], r))
+                                   for b in ("B1", "B3") for r in R_GRID)
+                row["ac_minus_b1"] = 100 * (m["a_c"] - p["B1"]["a_c"])
+                row["verdict"] = m["verdict"]
+            out.append(row)
+    return out
+
+
+PLANNED_FILL, USED_FILL = "#d6d6d6", "#666666"
+COST_NUDGE = {("M4", "olmo"): (6, -10)}   # (method, model): label offset in points, read off the rendered figure
+
+
+def draw_cost(models, out_stem, results=RESULTS, jobs=None):
+    """Figure 6 to <out_stem>.pdf and .png: (a) planned against used by PLAN's line; (b) one panel per model, GPU-hours
+    to the verdict (log) against the worst §9 margin, the −2 floor dashed; a pending method is a dotted line at its
+    cost so far."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    jobs = ledger_jobs() if jobs is None else jobs
+    rows = cost_lines(jobs)
+    pts = cost_points(models, results, jobs)
+    _style(plt)
+    fig = plt.figure(figsize=(7.2, 4.6))
+    gs = fig.add_gridspec(len(models), 2, width_ratios=(1.25, 1), wspace=0.2, hspace=0.35)
+    ax = fig.add_subplot(gs[:, 0])
+    ys = list(range(len(rows)))[::-1]
+    ax.barh(ys, [r["planned"] for r in rows], height=0.72, color=PLANNED_FILL, lw=0, zorder=1)
+    ax.barh(ys, [r["used"] for r in rows], height=0.36, color=USED_FILL, lw=0, zorder=2)
+    for y, r in zip(ys, rows):
+        text = f"{r['used']:.1f} of {r['planned']}" if r["note"] is None else f"{r['note']}; {r['planned']} planned"
+        ax.text(max(r["planned"], r["used"]) + 4, y, text, va="center", fontsize=6.3, color=INK2,
+                style="normal" if r["note"] is None else "italic")
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r["line"] for r in rows], fontsize=6.8, color=INK)
+    ax.set_xlim(0, 310)
+    ax.set_xlabel("GPU-hours (A100)", fontsize=7.5)
+    ax.grid(axis="x", color=GRID, lw=1)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    total = sum(j["hours"] for j in jobs)
+    ax.set_title(f"(a) Planned against used, by PLAN §4's line\nplanned after the cuts "
+                 f"{sum(r['planned'] for r in rows)}; used {total:.1f} of 800 (the ledger)", fontsize=7.5, color=INK,
+                 loc="left")
+    ax.legend(handles=[Patch(facecolor=PLANNED_FILL, label="planned"), Patch(facecolor=USED_FILL, label="used")],
+              loc=(0.66, 0.5), frameon=False, fontsize=7, labelcolor=INK2)
+    for i, model in enumerate(models):
+        bx = fig.add_subplot(gs[i, 1])
+        bx.set_xscale("log")
+        bx.set_xlim(0.15, 150)
+        bx.set_ylim(-17, 3)
+        bx.axhline(-2, color=INK2, lw=1, ls=(0, (4, 3)), zorder=1)
+        bx.text(0.16, -1.6, "§9's floor, −2", fontsize=6.3, color=INK2)
+        bx.grid(color=GRID, lw=1)
+        bx.set_axisbelow(True)
+        for side in ("top", "right"):
+            bx.spines[side].set_visible(False)
+        bx.set_ylabel("worst margin (points)", fontsize=7)
+        bx.text(0.02, 0.97, NAMES.get(model, model), transform=bx.transAxes, ha="left", va="top", fontsize=7.5,
+                color=INK, fontweight="bold")
+        for p in (p for p in pts if p["model"] == model):
+            col = COLOUR[kind(p["method"])]
+            if p["verdict"] == "pending":
+                bx.axvline(p["hours"], color=col, lw=1.2, ls=(0, (1, 2)), zorder=2)
+                bx.annotate(f"{p['method']}: pending,\n{p['hours']:.1f} so far", (p["hours"], -6),
+                            xytext=(-4, 0), textcoords="offset points", ha="right", va="center", fontsize=6.3,
+                            color=INK2)
+                continue
+            passed = p["verdict"] is True
+            bx.scatter([p["hours"]], [p["worst"]], s=36, zorder=3, color=col if passed else "white",
+                       edgecolors=col, linewidths=1.6)
+            bx.annotate(p["method"], (p["hours"], p["worst"]), xytext=COST_NUDGE.get((p["method"], model), (6, 4)),
+                        textcoords="offset points", fontsize=6.8, color=INK)
+        if i == 0:
+            bx.set_title("(b) Each method: GPU-hours to its verdict\nagainst its worst §9 margin", fontsize=7.5,
+                         color=INK, loc="left")
+        if i == len(models) - 1:
+            bx.set_xlabel("GPU-hours to the verdict (log scale)", fontsize=7.5)
+    handles = [Line2D([], [], ls="", marker="o", markersize=6, color=COLOUR["trained"], mfc="white", mew=1.6,
+                      label="trained, failed"),
+               Line2D([], [], ls="", marker="o", markersize=6, color=COLOUR["prompted"], mfc="white", mew=1.6,
+                      label="not trained, failed"),
+               Line2D([], [], ls="", marker="o", markersize=6, color=COLOUR["prompted"], label="not trained, passed")]
+    fig.legend(handles=handles, loc="lower right", ncol=3, frameon=False, fontsize=7, labelcolor=INK2,
+               bbox_to_anchor=(0.98, -0.03))
+    return _save(fig, plt, out_stem)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--figure", choices=("1", "2", "3", "4", "5"), default="2")
+    ap.add_argument("--figure", choices=("1", "2", "3", "4", "5", "6"), default="2")
     ap.add_argument("--out", required=True, help="output path without extension; writes .pdf and .png")
-    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 1, 2, 4 and 5")
+    ap.add_argument("--models", default="qwen3-8b,olmo", help="the panels of Figures 1, 2, 4, 5 and 6")
     a = ap.parse_args(argv)
     models = a.models.split(",")
     draw = {"1": lambda: draw_ea(models, a.out), "2": lambda: draw_tradeoff(models, a.out),
             "3": lambda: draw_role(a.out), "4": lambda: draw_channels(models, a.out),
-            "5": lambda: draw_frontier(models, a.out)}[a.figure]
+            "5": lambda: draw_frontier(models, a.out), "6": lambda: draw_cost(models, a.out)}[a.figure]
     for f in draw():
         print(f)
 

@@ -1,4 +1,4 @@
-# 9. Cost (stub; read to Dec 27, final pending)
+# 9. Cost (stub; read to Dec 30, final pending)
 
 **Purpose:** show what the study cost, and what each fix cost to reach its verdict, beside where it landed (Figure 6).
 
@@ -6,12 +6,14 @@
 
 - **The budget:** 800 A100 GPU-hours for the phase, at most 150 a method before its validation verdict (F §9). The plan
   after Ritik's cuts was 690, or about 720 with M5 (PLAN §4).
-- **Used to Dec 27, 17:40: 187.01** (the ledger; Figure 6a). Final: {{PENDING: the ledger at Phase 5's end}}.
-- **Cost against outcome** (Figure 6b; draft splits from the ledger's notes):
+- **Used to Dec 30: 211.46** (the ledger; Figure 6a, by PLAN §4's line). Final: {{PENDING: the ledger at Phase 5's
+  end}}.
+- **Cost against outcome** (Figure 6b; split by model and method from the jobs' Slurm names, `paper_figs.py`):
   - **The prompted methods were cheap:** M3a 0.84 (Qwen3 8B) and 4.47 (Olmo) GPU-hours of decision passes; M4's
-    features 0.73; M5 12.87 for both models and both arms.
-  - **The trained ones cost more:** M1 on Qwen3 8B 17.99, with its confidence runs; M3b on Olmo 17.74; M1 on Olmo
-    38.47 so far {{PENDING}}.
+    features 0.29 and 0.43; M5 2.39 on Qwen3 8B (both arms in one job), and 6.67 (M5u) and 5.36 (M5s) on Olmo, each
+    with the shared dry run.
+  - **The trained ones cost more:** M1 on Qwen3 8B 19.50, with its confidence runs; M3b on Olmo 17.74; M1 on Olmo
+    51.72 so far {{PENDING}}.
   - **The only pass so far, M3a on Olmo, is among the cheapest.**
 - **Queue waits aren't in the paper** (Ritik, Dec 27, 18:38): they are operational, not scientific. The appendix's
   compute line gives GPU-hours and hardware only (§12). The waits stay in the repository's records (`waits.tsv`,
@@ -19,13 +21,17 @@
 
 ## For the writer
 
-- **Recompute the per-method split with a script** before using it. The shared blind runs are booked under the
-  baselines' line, and 3.28 GPU-hours of M1's line aren't tagged with a model.
+- **The per-method split is recomputed by `paper_figs.py --figure 6`** from the ledger and its jobs' names
+  (`ledger_names.tsv`); regenerate it when the ledger grows. The shared blind runs stay on the baselines' line. The
+  3.28 GPU-hours of M1's line no note tagged with a model are the confidence runs' dry runs (Olmo 1.77, Qwen3 8B
+  1.51).
 - **Say that the costs are this study's,** on one cluster's A100s at its measured rates (PLAN §4's bench), not a general
   price.
 
 ## Sources
 
-- [`ledger.tsv`](../../../../cot-disclosure/research_v2/sol/ledger.tsv)
+- [`ledger.tsv`](../../../../cot-disclosure/research_v2/sol/ledger.tsv) and
+  [`ledger_names.tsv`](../../../../cot-disclosure/research_v2/sol/ledger_names.tsv)
+- [Figure 6](../figures/fig6_cost.pdf)
 - [`COMPUTE.md`](../../COMPUTE.md)
 - [PLAN §4](../../PLAN.md)

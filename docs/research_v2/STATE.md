@@ -1395,6 +1395,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
           families `xb1`, `cb1`, `xb3`, `cb3`; validation reproduced, the test refused). Question 34's amendment takes 13.
       - **Table 6** (b956289d): every frontier family's 100-split median per model, generated from the notes' JSONs
         (`paper_tables.py --table frontier`); the job 5536667 rows pending.
+      - **Figure 6, cost** (`paper_figs.py --figure 6`; [FIGURES](paper/FIGURES.md)): PLAN §4's lines against the
+        ledger, and each method's GPU-hours to its verdict against its worst §9 margin, split by the jobs' Slurm names
+        (`research_v2/sol/ledger_names.tsv`, from `sacct`). **Each new ledger row needs its name row** (the figure
+        refuses a gap). M1 on Qwen3 8B took 19.50 (the draft said 17.99); M1 on Olmo 51.72 so far.
       - **M1 on Olmo's seeds, code ready** (7a437b98): `train_lora.py --seed`, `dpo_train.py --seed --lr 5e-6`, for the
         test plan's seeds 1 and 2 if M1 passes and Ritik approves. Nothing submitted.
       - **When each job ends:** read it by its plan (the session log's §8), and add the ledger, waits and COMPUTE rows.

@@ -266,3 +266,111 @@ def test_drawing_figure_1_writes_a_pdf_and_a_png(tmp_path):
     out = pf.draw_ea(MODELS, tmp_path / "fig1")
     assert sorted(x.name for x in out) == ["fig1.pdf", "fig1.png"]
     assert all(x.stat().st_size > 1000 for x in out)
+
+
+# Figure 6: cost. The ledger by PLAN §4's after-cuts lines (6a), and each method's GPU-hours to its verdict against its
+# worst §9 margin (6b). Jobs are told apart by their Slurm names (research_v2/sol/ledger_names.tsv).
+def fake_ledger(d, rows, names):
+    head = "date\tjob_id\taccount\tline\tgpus\telapsed_s\tgpu_hours\tstate\tretry_of\n"
+    (d / "ledger.tsv").write_text(head + "".join(f"2026-12-20\t{j}\tacct\t{line}\t1\t0\t{h}\tCOMPLETED\t\n"
+                                                  for j, line, h in rows))
+    (d / "names.tsv").write_text("job_id\tjob_name\n" + "".join(f"{j}\t{n}\n" for j, n in names))
+    return d / "ledger.tsv", d / "names.tsv"
+
+
+def test_a_jobs_name_gives_its_step_and_model():
+    assert pf.job_name_parts("v2-gen-fvalm1-qwen3-8b") == ("fvalm1", "qwen3-8b")
+    assert pf.job_name_parts("v2-train-m3bsft-olmo") == ("m3bsft", "olmo")
+    assert pf.job_name_parts("v2-dpo-olmo") == ("dpo", "olmo")
+    assert pf.job_name_parts("v2-gen-e1-gemma4") == ("e1", "gemma4")
+    assert pf.job_name_parts("v2-startup-all4") == ("all4", "shared")
+    for bad in ("gen-fval-olmo", "v2-olmo", "ntl-q14r3"):
+        with pytest.raises(ValueError):
+            pf.job_name_parts(bad)
+
+
+def test_ledger_jobs_join_each_ledger_row_to_its_name_and_refuse_a_gap_either_way(tmp_path):
+    led, names = fake_ledger(tmp_path, [(1, "M1", "0.500"), (2, "M3", "0.250")],
+                             [(1, "v2-gen-m1conf-olmo"), (2, "v2-gen-fvalm3a-qwen3-8b")])
+    jobs = pf.ledger_jobs(led, names)
+    assert [(j["job_id"], j["line"], j["step"], j["model"], j["hours"]) for j in jobs] == [
+        ("1", "M1", "m1conf", "olmo", 0.5), ("2", "M3", "fvalm3a", "qwen3-8b", 0.25)]
+    led, names = fake_ledger(tmp_path, [(1, "M1", "0.5"), (2, "M3", "0.25")], [(1, "v2-gen-m1conf-olmo")])
+    with pytest.raises(ValueError, match="2"):
+        pf.ledger_jobs(led, names)
+    led, names = fake_ledger(tmp_path, [(1, "M1", "0.5")], [(1, "v2-gen-m1conf-olmo"), (9, "v2-gen-m1conf-olmo")])
+    with pytest.raises(ValueError, match="9"):
+        pf.ledger_jobs(led, names)
+
+
+def test_every_committed_ledger_job_has_a_name_and_lands_on_exactly_one_plan_line():
+    jobs = pf.ledger_jobs()
+    rows = pf.cost_lines(jobs)
+    assert sum(r["used"] for r in rows) == pytest.approx(sum(j["hours"] for j in jobs))
+    assert sum(r["planned"] for r in rows) == 721          # PLAN §4: about 690, about 720 with M5
+    used = {r["line"]: r["used"] for r in rows}
+    assert used["M1's confidence runs"] == pytest.approx(20.53, abs=0.006)   # PLAN §4's measured 20.53 (Dec 14)
+    assert used["B4's grid"] == pytest.approx(22.26, abs=0.006)
+    assert used["M3c: the K grid, validation"] == 0
+
+
+def test_a_job_no_plan_line_claims_is_refused(tmp_path):
+    led, names = fake_ledger(tmp_path, [(1, "M1", "0.5"), (2, "XYZ", "0.25")],
+                             [(1, "v2-gen-m1conf-olmo"), (2, "v2-gen-what-olmo")])
+    with pytest.raises(ValueError, match="2"):
+        pf.cost_lines(pf.ledger_jobs(led, names))
+    led, names = fake_ledger(tmp_path, [(1, "M3", "0.5")], [(1, "v2-gen-fvalm3x-olmo")])
+    with pytest.raises(ValueError, match="1"):
+        pf.cost_lines(pf.ledger_jobs(led, names))
+
+
+def test_each_methods_cost_is_its_own_jobs_on_its_model(tmp_path):
+    led, names = fake_ledger(tmp_path, [(1, "M1", "1.0"), (2, "M1", "2.0"), (3, "M3", "0.5"), (4, "M3", "0.25"),
+                                        (5, "M5", "4.0"), (6, "M5", "8.0"), (7, "M5", "16.0"), (8, "M4", "0.125")],
+                             [(1, "v2-gen-m1conf-olmo"), (2, "v2-train-m1sft-qwen3-8b"), (3, "v2-gen-fvalm3a-olmo"),
+                              (4, "v2-gen-m3bj1-olmo"), (5, "v2-gen-fdryb3m5-olmo"), (6, "v2-gen-fvalm5u-olmo"),
+                              (7, "v2-gen-fvalm5s-olmo"), (8, "v2-feat-qwen3-8b")])
+    c = pf.method_costs(pf.ledger_jobs(led, names))
+    assert c == {("M1", "olmo"): 1.0, ("M1", "qwen3-8b"): 2.0, ("M3a", "olmo"): 0.5, ("M3b", "olmo"): 0.25,
+                 ("M5u", "olmo"): 12.0, ("M5s", "olmo"): 20.0, ("M4", "qwen3-8b"): 0.125}
+
+
+def test_committed_method_costs_match_the_drafts_that_needed_no_split():
+    c = pf.method_costs(pf.ledger_jobs())
+    assert round(c[("M3a", "olmo")], 2) == 4.47
+    assert round(c[("M3b", "olmo")], 2) == 17.74
+    assert ("M3b", "qwen3-8b") not in c
+
+
+def test_cost_points_take_the_worst_margin_over_both_baselines_and_every_r(tmp_path):
+    small_world(tmp_path)
+    jobs = [{"job_id": "1", "line": "M3", "step": "fvalm3a", "model": "toy", "hours": 0.5},
+            {"job_id": "2", "line": "M1", "step": "m1conf", "model": "toy", "hours": 3.0}]
+    pts = {p["method"]: p for p in pf.cost_points(["toy"], tmp_path, jobs)}
+    from research_v2.ea import R_GRID, ea
+    want = min(100 * (ea(0.88, 0.6, r) - ea(*b, r)) for b in ((0.9, 0.5), (0.7, 0.7)) for r in R_GRID)
+    assert pts["M3a"]["worst"] == pytest.approx(want)
+    assert pts["M3a"]["ac_minus_b1"] == pytest.approx(-2.0)
+    assert (pts["M3a"]["verdict"], pts["M1"]["verdict"]) == (True, False)
+    assert (pts["M3a"]["hours"], pts["M1"]["hours"]) == (0.5, 3.0)
+
+
+def test_a_method_with_cost_but_no_validation_point_is_pending_and_one_never_run_is_absent():
+    pts = {(p["method"], p["model"]): p for p in pf.cost_points(MODELS)}
+    assert pts[("M1", "olmo")]["verdict"] == "pending" and pts[("M1", "olmo")]["worst"] is None
+    assert ("M3b", "qwen3-8b") not in pts
+    assert pts[("M3a", "olmo")]["verdict"] is True and pts[("M3a", "olmo")]["worst"] >= -2
+
+
+def test_drawing_figure_6_writes_a_pdf_and_a_png(tmp_path):
+    out = pf.draw_cost(MODELS, tmp_path / "fig6")
+    assert sorted(x.name for x in out) == ["fig6.pdf", "fig6.png"]
+    assert all(x.stat().st_size > 1000 for x in out)
+
+
+def test_a_job_two_plan_lines_claim_is_refused(tmp_path, monkeypatch):
+    led, names = fake_ledger(tmp_path, [(1, "M1", "0.5")], [(1, "v2-gen-m1conf-olmo")])
+    jobs = pf.ledger_jobs(led, names)
+    monkeypatch.setattr(pf, "PLAN_COST", pf.PLAN_COST + (("All of M1", 1, lambda j: j["line"] == "M1", None),))
+    with pytest.raises(ValueError, match="1"):
+        pf.cost_lines(jobs)
