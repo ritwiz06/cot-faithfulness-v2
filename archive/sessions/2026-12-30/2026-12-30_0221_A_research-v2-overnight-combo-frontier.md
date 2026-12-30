@@ -102,3 +102,26 @@
 
 - **E6 and E7 are in the paper's amendments table** (`paper_tables.STUDIES`), 95f274f7. E6's amendment 1 is a row; E7
   has none yet. E8's heading form isn't parsed.
+
+## 8. The B0-signal frontier (02:53-03:02)
+
+- **The idea:** the plausibility frontier lost Qwen3 8B's acceptance on right letters the samples never chose. B0's own
+  run with the tool, which each policy is scored on, was an unused signal.
+  - Plan and code: 2fd87460, 02:56, before any number. Tests: 7 passed, 8 of 8 mutants caught after two tests were
+    strengthened.
+- **Results** (33b834fb holds the numbers files; a wrong interpreter path stopped the note's edit, which 9a9e94cc
+  added):
+  - the check passed (B0's a_c and a_w recomputed equal the validation read's);
+  - Qwen3 8B, cross-fitted: `split` −3.84 against the samples' −4.72, the plan's second case;
+  - Olmo: no cross-fitted gain;
+  - B0 took 93% of the right never-sampled letters and 54% of the wrong ones.
+- **Amendment 1** (799b8be6, 02:59, chosen after `split` was read): the count over B0's 4 runs with the tool.
+  - In sample, `split4(4,8,1,1)` passes §9 on Qwen3 8B, the first exploratory policy to do so. It is not quoted, by the
+    amendment's own rule.
+  - Cross-fitted it reaches −3.88, the third case. The count's AUROC is 0.86 among never-sampled letters.
+- **Records:** paper §6 has a fourth-signal paragraph; the results index has an entry (162f5925).
+- **A draft for Ritik:** read the fixed frontier rules once on F's sealed test
+  ([draft](../../../docs/research_v2/designs/F_frontier_rules_on_test_draft.md)).
+  - F's test has the same runs, so it costs no GPU-hours.
+  - It is adopted only as an F amendment before the seal opens, so before M1 on Olmo's verdict.
+- **Sol:** 6 v2 jobs pending at 02:52 (5266851, 5276277, 5471701, 5478365, 5478405, 5478411); none running.
