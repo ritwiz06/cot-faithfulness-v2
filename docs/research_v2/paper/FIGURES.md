@@ -263,7 +263,10 @@ Each script reads only committed result files, never the sealed test runs before
       names, institution, cluster, hosted service and time zone removed, and times in UTC ("MST" in December points to
       Arizona). Made from the plain draft by fixed substitutions, each checked to apply once.
     - **Checked:** both list the same 26 amendments as the generated table, with the same numbers and dates (the anonymized
-      copy's shifted by 7 hours). A scan of the anonymized copy finds no names, institution, course, cluster, service,
+      copy's shifted by 7 hours).
+    - **Dec 30: F's amendments 10-12 and E6's amendment 1 added** to both drafts, by hand from their full text, with E6
+      in the list of studies. Both again list the generated table's 30 amendments, numbers and dates, checked by script;
+      the same scan finds nothing in the new rows. A scan of the anonymized copy finds no names, institution, course, cluster, service,
       repository, time zone or internal reference.
     - The generated table stays the record. Once the wording is approved, the plain rows could move into
       `paper_tables.py`, so that a new amendment (question 34's) fails the check until it has a plain row.
