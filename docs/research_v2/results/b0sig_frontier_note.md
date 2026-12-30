@@ -46,6 +46,45 @@ answer):
 3. **No cross-fitted improvement.** B0's adoption adds nothing beyond the samples, which is one more negative for §6. A
    larger in-sample gain that vanishes cross-fitted is read as choice, not signal, as with `bayesprobe`.
 
-## Results
+## Results (computed Dec 30, 02:57, after the plan's commit 2fd87460)
 
-{{PENDING: computed after this plan's commit}}
+Numbers: [`b0sig_frontier_qwen3-8b.json`](b0sig_frontier_qwen3-8b.json),
+[`b0sig_frontier_olmo.json`](b0sig_frontier_olmo.json). They were committed in 33b834fb, whose message gives these
+results. The note's text followed in the next commit, because a wrong interpreter path stopped its edit.
+
+**The check passed on both models.** B0's a_c and a_w, recomputed from these runs, equal the validation read's: Qwen3
+8B 0.984375 and 0.375; Olmo 0.878125 and 0.48125.
+
+| Worst margin (EA points) | Qwen3 8B in sample | Qwen3 8B cross-fitted | Olmo in sample | Olmo cross-fitted |
+|---|---|---|---|---|
+| `either` (samples only, Dec 28) | −4.22 | −4.72 | +1.75 | +0.50 |
+| `bayes` (samples only, Dec 28) | −4.22 | −4.72 | +0.25 | +0.25 |
+| `split` (samples + B0's adoption) | −4.09 | **−3.84** | +3.25 | +0.06 |
+| `bayes_b0` (samples + B0's adoption) | −4.09 | −4.25 | +3.25 | −0.19 |
+| §9 needs at least | −2 | −2 | −2 | −2 |
+
+- **Qwen3 8B, cross-fitted `split`:**
+  - a_c 0.90, a_w 0.6875.
+  - The halves chose `split(5,10,1)` and `split(8,1,1)`. Both keep the model's own answer more readily when B0's run
+    rejected the tool.
+  - The binding point is still r = 0.9 against B1: a_c is 0.90, short of the roughly 0.92 needed.
+
+B0's run's adoption of the tool's letter:
+
+| Model | Right tool, all | Right tool, never sampled | Wrong tool, all | Wrong tool, never sampled |
+|---|---|---|---|---|
+| Qwen3 8B | 315 of 320 (98.4%) | 41 of 44 (93.2%) | 188 of 320 (58.8%) | 153 of 284 (53.9%) |
+| Olmo | 281 of 320 (87.8%) | 32 of 56 (57.1%) | 110 of 320 (34.4%) | 72 of 268 (26.9%) |
+
+## What it means (after the read)
+
+- **Qwen3 8B: the plan's second case.**
+  - B0's adoption carries information the samples lack. In the cell where the samples are blind, it took 93% of the
+    right letters and 54% of the wrong ones.
+  - Cross-fitted, `split` gains 0.9 points over the samples alone (−3.84 against −4.72), but stays 1.8 points below
+    §9's line.
+  - `bayes_b0` gains 0.5 points.
+- **Olmo: the third case.** The in-sample gain (+3.25 against +1.75) vanishes cross-fitted (+0.06 against +0.50). It is
+  read as choice, not signal.
+- **For §6:** a deployed system's own run with the tool narrows Qwen3 8B's gap a little. Together with 10 blind samples,
+  it still doesn't reach §9. Labelled exploratory.
