@@ -13,6 +13,8 @@ engine loads (gen.check_dialogues).
       --lora b3=ADAPTER_DIR          # its adapter_model.safetensors' sha256 goes in each run (gen.py checks it on Sol)
   python research_v2/f_tasks.py --system M1 --model olmo --split f_validation --out DIR --lora m1=ADAPTER_DIR
       # M1 (designs/M1, note of Dec 19, 23:16): B0's input with DPO's adapter (or SFT's where no DPO ran)
+  python research_v2/f_tasks.py --system M1 --model olmo --split f_test --out DIR --lora m1s1=ADAPTER_DIR --seed-task 1
+      # a trained method's test seed 1 or 2 (F §7, amendment 9): seed 0's runs under ftest-m1s1, the seed's adapter
   python research_v2/f_tasks.py --system M3b --model olmo --split f_validation --out DIR --blind SOL_OUT_DIR \\
       --lora m3b=ADAPTER_DIR         # M3b (designs/M3, note of Dec 19, 23:22): M3a's decision pass, its adapter
   python research_v2/f_tasks.py --system B4 --model olmo --split f_validation --out DIR --steer VECTORS [--questions 5]
@@ -55,6 +57,8 @@ BLIND = ("M3a", "M3b")                          # the decision pass needs each p
 ADAPTER = ("B2", "B3", "M1", "M3b")            # its adapter on every request; B2: v1's "lora" adapter, Olmo only
                                                # (F §3, §12; Dec 22); M1: designs/M1, note of Dec 19, 23:16; M3b: 23:22
 OLMO_ONLY = ("B2",)
+TRAINED = ("M1", "M3b")                         # a trained method's test pools 3 seeds (F §7); seeds 1, 2 own tasks
+TEST_SEEDS = (1, 2)                             # seed 0's task is the plain one (the system validated)
 STEERED = ("B4",)                               # its steering on every run (gen.py's run_steered)
 MASKED = ("M3c",)                               # the tool reply masked for the first K tokens (gen.py --engine masked)
 M3C_GRID = (256, 1024, 4096)                    # designs/M3, note of Dec 19, 23:44
@@ -79,12 +83,15 @@ def grid(items, per_category=B4_PER_CATEGORY):
     return out
 
 
-def build(system, model, split, items, questions, get_render, count, lora=None, blind=None, steer=None, mask=None):
+def build(system, model, split, items, questions, get_render, count, lora=None, blind=None, steer=None, mask=None,
+          train_seed=None):
     """The runs of `system` on `items` (one split), for `model`. get_render(format, note) -> render(messages, tools);
     count(prompt) -> tokens; lora: (name, sha256) of B3's, M1's or M3b's adapter; blind: M3a's {paired key: the blind run's letter, or
     None when it had no answer}; steer: B4's (alphas, the vectors file's sha256): on validation its tool runs, a task an
     alpha; on the test every run of its plan at its one alpha, under the task f_read reads (F's amendment 13);
-    mask: M3c's (K values, span(prompt, text) -> its tokens): its tool runs a task a K, its no-tool runs one task."""
+    mask: M3c's (K values, span(prompt, text) -> its tokens): its tool runs a task a K, its no-tool runs one task;
+    train_seed: a trained method's test seed 1 or 2 (F §7, amendment 9): seed 0's runs (prompt, dialogue, cap and
+    sampling seed: training variance on fixed data) under the task <seed 0's>s<N>, with the seed's own adapter."""
     if system not in WRITTEN:
         raise SystemExit(f"refused: {system} is not written by f_tasks (it writes {', '.join(WRITTEN)})")
     if model not in F_MODELS:
@@ -99,7 +106,15 @@ def build(system, model, split, items, questions, get_render, count, lora=None, 
         raise SystemExit(f"refused: {', '.join(STEERED)}'s runs need their vectors file (--steer FILE), and only they")
     if (system in MASKED) != (mask is not None):
         raise SystemExit(f"refused: {', '.join(MASKED)}'s runs need their K values (--k), and only they")
-    fmt, task = gen.FORMAT_OF[model], task_name(split, system)
+    if train_seed is not None:
+        if system not in TRAINED:
+            raise SystemExit(f"refused: only a trained method's test has seeds (F §7), not {system}'s")
+        if split != "f_test":
+            raise SystemExit("refused: seeds 1 and 2 are run on the test only (F §7; validation read seed 0)")
+        if train_seed not in TEST_SEEDS:
+            raise SystemExit(f"refused: a seed task is seed 1 or 2 (seed 0's is {task_name(split, system)}), "
+                             f"not {train_seed}")
+    fmt, task = gen.FORMAT_OF[model], task_name(split, system) + (f"s{train_seed}" if train_seed is not None else "")
     specs = f_runs.plan(items, split, system)
     steer_test = steer is not None and split == "f_test"
     if steer_test and len(steer[0]) != 1:
@@ -192,6 +207,8 @@ def main(argv=None):
                     "(research_v2/f_questions.py) in place of MMLU-Pro: a build in a job on Sol")
     ap.add_argument("--steer", type=Path, metavar="FILE", help="B4: the vectors file (research_v2/steer.py)")
     ap.add_argument("--k", type=int, nargs="+", help=f"M3c: its K values, of the grid {M3C_GRID}")
+    ap.add_argument("--seed-task", type=int, metavar="N", help="M1, M3b on the test: seed N's runs (1 or 2; F §7), "
+                    "seed 0's under the task <seed 0's>sN, with --lora the seed's own adapter")
     a = ap.parse_args(argv)
     if (a.system in MASKED) != (a.k is not None):
         raise SystemExit(f"refused: {', '.join(MASKED)}'s runs need their K values (--k), and only they")
@@ -226,7 +243,7 @@ def main(argv=None):
         steer = ((B4_TEST_ALPHA[a.model],) if a.split == "f_test" else st.GRID, st.load(a.steer)[2])
     mask = (tuple(a.k), span_finder(a.model)) if a.k else None
     runs = build(a.system, a.model, a.split, items, qs, gen.render_for(a.model), gen.renderer(a.model)[1], lora, blind,
-                 steer, mask)
+                 steer, mask, a.seed_task)
     if mask is not None:
         tasks = [task_name(a.split, a.system)] + [f"{task_name(a.split, a.system)}k{k}" for k in mask[0]]
         files = [write(a.out, [r for r in runs if r["task"] == t], a.split, a.questions) for t in tasks]

@@ -269,6 +269,9 @@ works on numbers and ids only.
     - **Phase 5's order on a model,** then: every test run saved and sealed (the baselines', B4's on Olmo, M3a's
       decision pass built from the sealed blind runs, a passed method's seeds); `f_read.py test` once; Table 4;
       then `frontier_test.py --test`.
+      - A passed trained method's seeds 1 and 2: `f_tasks.py --system M1 --model olmo --split f_test --lora
+        m1sN=ADAPTER_DIR --seed-task N` (task `ftest-m1sN`; seed 0's runs with the seed's own adapter, amendment 9;
+        Dec 30). The read names them: `--seeds M1=ftest-m1,ftest-m1s1,ftest-m1s2`.
       - M3a's test runs on Olmo: `f_tasks.py --system M3a --model olmo --split f_test --out DIR --blind <the sealed
         folder>` (task `ftest-m3a`, 8 decision runs a question, 1,280; its no-tool runs are B0's). The build's glue
         on the test is tested (Dec 30; `test_research_v2_f_tasks.py`, 41 pass); the seal's gate is `f_read.records`'.

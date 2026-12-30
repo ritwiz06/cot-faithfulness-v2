@@ -23,6 +23,13 @@
   in all.
 - **Where they go:** written to `out/ftest`, copied and sealed with `f_seal.py` like the baselines' runs, and read once
   in Phase 5.
+- **The tasks (code ready Dec 30, before the verdict):** seed 0's is `ftest-m1`; seeds 1 and 2 are `ftest-m1s1` and
+  `ftest-m1s2` (`f_tasks.py --system M1 --model olmo --split f_test --lora m1sN=ADAPTER_DIR --seed-task N`).
+  - Each seed's runs are seed 0's (prompt, dialogue, cap and sampling seed), so the seeds differ only by their
+    training (amendment 9); each run carries the seed's own adapter and its sha256.
+  - The read: `f_read.py test --model olmo --seeds M1=ftest-m1,ftest-m1s1,ftest-m1s2 --json
+    ../docs/research_v2/results/f_test_olmo.json`.
+  - Tests: 4 new in `test_research_v2_f_tasks.py` (45 pass); 8 of 8 mutants caught, one after an added test.
 - **Each seed's chain:**
   - a dry job first (`_dry5`: 5 questions, 50 runs; `GEN_CHECK` and `LORA_CHECK`);
   - then 1-hour, 1-GPU chunks, drain 30, chained afterany. This follows the Olmo sizing rule (Dec 29): 1-hour jobs

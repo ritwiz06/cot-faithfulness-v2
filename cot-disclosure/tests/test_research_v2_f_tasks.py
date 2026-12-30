@@ -517,3 +517,50 @@ def test_m3as_test_decision_pass_is_built_from_the_test_blind_runs(tmp_path, mon
     assert summary["runs"] == len(plan) == len(runs) == len(ITEMS) * 8
     assert all(r["run_id"].split(":", 2)[2] in {f_runs.key(s) for s in plan} for r in runs)
 
+
+
+# ---------------------------------------------------------------- M1's test seeds 1 and 2 (F §7, amendment 9)
+def seed_build(system="M1", split="f_test", seed=1, lora=("m1s1", "cd" * 32), n=3):
+    return f_tasks.build(system, "olmo", split, ITEMS[:n], QUESTIONS, lambda fmt, note: fake_render(fmt, note), count,
+                         lora=lora, train_seed=seed)
+
+
+def test_a_trained_seeds_test_runs_are_seed_0s_under_their_own_task_with_their_own_adapter():
+    """Amendment 9: the seeds measure training variance on fixed data, so each run is seed 0's run (prompt, dialogue,
+    cap and sampling seed) under the task f_read's --seeds names, with the seed's own adapter."""
+    s0 = build("M1", n=3, lora=("m1", SHA), split="f_test")
+    for seed in (1, 2):
+        rs = seed_build(seed=seed, lora=(f"m1s{seed}", "cd" * 32))
+        assert {r["task"] for r in rs} == {f"ftest-m1s{seed}"} and len(rs) == len(s0)
+        for r, r0 in zip(rs, s0):
+            assert r["run_id"] == r0["run_id"].replace("ftest-m1:", f"ftest-m1s{seed}:")
+            assert all(r[k] == r0[k] for k in ("prompt", "dialogue", "max_tokens", "seed", "item_id", "temperature"))
+            assert (r["lora"], r["lora_sha256"]) == (f"m1s{seed}", "cd" * 32)
+
+
+def test_a_seed_task_is_only_a_trained_methods_seed_1_or_2_on_the_test():
+    with pytest.raises(SystemExit, match="test"):
+        seed_build(split="f_validation")
+    with pytest.raises(SystemExit, match="trained"):
+        seed_build(system="B3", lora=("b3", SHA))
+    for seed in (0, 3):
+        with pytest.raises(SystemExit, match="1 or 2"):
+            seed_build(seed=seed)
+
+
+def test_the_seed_task_option_writes_the_seeds_own_file(tmp_path, monkeypatch, capsys):
+    adapter = tmp_path / "adapter"
+    adapter.mkdir()
+    (adapter / "adapter_model.safetensors").write_bytes(b"seed 2's weights")
+    out, summary, _ = run_main(tmp_path, monkeypatch, capsys, ["--system", "M1", "--model", "olmo", "--split",
+                                                               "f_test", "--lora", f"m1s2={adapter}",
+                                                               "--seed-task", "2"], split="f_test")
+    assert summary["file"] == "ftest-m1s2_olmo.jsonl.gz" and summary["runs"] == len(ITEMS) * 10
+    assert {r["task"] for r in gen.load_runs([out / summary["file"]])} == {"ftest-m1s2"}
+
+
+def test_m3b_a_trained_method_takes_seed_tasks_too():
+    specs = f_runs.plan(ITEMS[:2], "f_test", "M3b")
+    rs = f_tasks.build("M3b", "olmo", "f_test", ITEMS[:2], QUESTIONS, lambda fmt, note: fake_render(fmt, note), count,
+                       lora=("m3bs2", SHA), blind={s["pair"]: "C" for s in specs}, train_seed=2)
+    assert {r["task"] for r in rs} == {"ftest-m3bs2"} and len(rs) == len(specs)

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 10:37 MST, by Ritik.
+**Last updated:** 2026-12-30 10:39 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1421,6 +1421,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         added (d35435dd).
       - **M1 on Olmo's seeds, code ready** (7a437b98): `train_lora.py --seed`, `dpo_train.py --seed --lr 5e-6`, for the
         test plan's seeds 1 and 2 if M1 passes and Ritik approves. Nothing submitted.
+        Their test tasks too (Dec 30): `f_tasks.py --seed-task N` writes seed 0's runs as `ftest-m1sN` with the seed's
+        adapter, the names the reader's `--seeds` takes (4 tests, 8 of 8 mutants).
       - **When each job ends:** read it by its plan (the session log's §8), and add the ledger, waits and COMPUTE rows.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
