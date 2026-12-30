@@ -92,7 +92,25 @@
   - paper §7's B4 placeholder (α = 1);
   - FIGURES, and STATE's question 34 (marked written).
 
-## 6. Sol at 10:06
+## 6. B4 on Olmo's test made ready (10:07-10:12)
+
+- **Unblocked by amendment 13** (α = 1). B4's Olmo test was waiting for it ([`F_runs.md`](../../docs/research_v2/designs/F_runs.md)).
+- **The task writer couldn't build it:** for a steered system it always took the validation grid (10 questions a
+  category) and wrote one file an α, without the no-tool runs.
+- **`f_tasks.py --split f_test` for B4** (b630daa9; 5 new tests first, 7 of 7 mutants caught):
+  - every test question and every run of B4's plan (4 right, 4 wrong, 2 no-tool, the registered layout that PLAN §4
+    budgets), all steered at `B4_TEST_ALPHA` (Olmo 1);
+  - one file under the task `ftest-b4`, the name `f_read.records` reads, so no reader changes;
+  - another α count, and Qwen3 8B (amendment 2), refused.
+- **Built and checked:**
+  - `ftest-b4_olmo.jsonl.gz`: 1,600 runs over 160 questions. Each run's prompt, dialogue and token cap equal B0's test
+    file's for its key, with B4's own seed and the vectors file's sha256.
+  - Its `_dry5`: 50 runs.
+  - Both copied to Sol's `in/f/`, sha256 matching. Sol's `steer_olmo.npy` is the vectors file the runs name.
+- **Not submitted:** v2 holds its 8 places. By the grid's eager rate it needs about 11-14 GPU-hours. A dry job with
+  B4's serving check goes first.
+
+## 7. Sol at 10:06
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -103,7 +121,8 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens, and amendments 10, 11 and 12 are read
     in Phase 5.
 
-## 7. Errors (continued)
+## 8. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
+- **B_baselines' new note was headed "10:15"** before the clock was read; it was 10:10, corrected before its commit.
