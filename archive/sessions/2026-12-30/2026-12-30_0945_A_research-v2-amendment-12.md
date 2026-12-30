@@ -127,7 +127,27 @@
   - A helper named `test_world` was collected by pytest as a test; renamed `sealed_world`.
 - **Run for real:** refused, "none yet for M1 on olmo".
 
-## 8. Sol at 10:06
+## 8. Table 4's generator, before the seal opens (10:18-10:24)
+
+- **The gap:** Table 2 had a generator for validation; Table 4 (the test) had only "{{TEST: every cell}}". With the
+  reader's output now fixed, its generator could be written and tested before any test output exists.
+- **`paper_tables.py --table 4`** (54c0261e), reading `f_test_<model>.json` from `docs/research_v2/results/`:
+  - **H1:** per method and model, S1's lowest upper bound and its r against B1 and B3, S2's count of r with the lower
+    bound above 0, S3's a_c gap, §8's reading and the seeds pooled; then the across-families line;
+  - **H2:** B3 − B1 at r = 0.1 and 0.9 with intervals, holds or not per model, and in both families (never "yes"
+    while a family is pending);
+  - **H3:** the means at r = 0.5, marked descriptive; "no method read" when no method passed on a model.
+  - Each reading and H2 are recomputed from the stored intervals and a mismatch is refused, as are a file not from
+    the test and a method the table doesn't know. A model without its file is pending, so every cell is pending now
+    ([table4_test.md](../../../docs/research_v2/paper/tables/table4_test.md)).
+- **Tests:** 46 passed (12 new, tests first). One test runs the reader on its own test world, writes the file as its
+  CLI does and reads it back, which fixes the contract between the two files. 20 of 20 mutants caught, 6 only after
+  3 added tests (H2 in both with one family pending; an unknown method and the row order; the rendered H2 text and
+  H1's pending row).
+- **Docs:** FIGURES' Table 4 entry; paper section 7's note for the writer and F_runs give the reader's `--json` path,
+  the file Table 4 reads; STATE.
+
+## 9. Sol at 10:25
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -135,10 +155,10 @@
 - **Next:**
   - when 5536667 ends, the tool-conditioned confidence and the continuous plausibility, and Table 6's pending rows;
   - when 5537102 ends, E9's read;
-  - M1 on Olmo's §9 read when its validation completes; then the seal opens, and amendments 10, 11 and 12 are read
-    in Phase 5.
+  - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
+    `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 9. Errors (continued)
+## 10. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
@@ -146,3 +166,6 @@
 - **§6's heading said "10:07-10:12"** at 10:11 (b630daa9 at 10:10:49, its records at 10:11:15); corrected to
   10:07-10:11 in the log, LATEST and DAILY. The third guessed time in session-log text today: memory updated so that a
   heading's times come from the clock and the last commit, never typed.
+- **Table 4's first tests were wrong, not the code:** `pytest.approx` can't compare a tuple holding a string, and I
+  worked out two bounds from the points instead of from the intervals. Fixed in the tests before the code was judged.
+- **The docs first said "15 tests" for Table 4;** the suite went from 34 to 46, so 12. Corrected before the commit.
