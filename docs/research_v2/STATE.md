@@ -1352,6 +1352,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
           opens).
         - Over 100 splits (amendment 2), Qwen3 8B's median held-out margins are −5.13, −4.94 and −3.88 (1-4% of splits
           at −2). Olmo: B0's run +1.38 against the samples' −0.63.
+      - **Sol's start estimates (`squeue --start`, Dec 30 03:09):**
+        - M1 on Olmo's dry run (5478365): Jan 1 04:40. It was Dec 30 09:05 at Dec 29 20:34.
+        - Olmo's test chunk 1 (5471701): Jan 1 05:30.
+        - E1 on Olmo (5266851): Jan 4 17:30.
+        - M1's validation chunks (5478405, 5478411) wait on the dry run, so M1 on Olmo's verdict, and with it the
+          seal's opening, comes Jan 2 at the earliest.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
