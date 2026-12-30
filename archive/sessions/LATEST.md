@@ -110,7 +110,24 @@
 - **Not submitted:** v2 holds its 8 places. By the grid's eager rate it needs about 11-14 GPU-hours. A dry job with
   B4's serving check goes first.
 
-## 7. Sol at 10:06
+## 7. F's test reader, before the seal opens (10:11-10:18)
+
+- **The gap:** `f_read.py` read validation only ("the test is read once, in Phase 5, not by this command"), and nothing
+  read the test. Phase 5's read once had no code.
+- **`f_read.py test`** (18a2b814), committed before the seal opens and before any test output is read:
+  - from the sealed folder only, through `f_read.records`;
+  - `f_report.summary` of the named systems' test runs, with B5 and M3a's no-tool runs derived as on validation;
+  - a trained method's 3 seeds pooled by question, each seed's numbers beside (F §7). The seeds' task names are
+    given on the command line, since M1's are fixed only with its test plan;
+  - H1's reading per method (§8), with §9's validation verdict dropped; H2 and H3.
+  - Refused: while the seal holds; a method without a "passed" verdict on that model; a trained method without
+    exactly 3 seeds; seeds for anything else; no B1 or B3.
+- **Tests:** 30 passed (11 new, tests first). 17 of 17 mutants caught, 2 only after added tests: each end of H2 read
+  at its interval's right side (my first world had only degenerate intervals), and B6 at r = 0.5 for H3.
+  - A helper named `test_world` was collected by pytest as a test; renamed `sealed_world`.
+- **Run for real:** refused, "none yet for M1 on olmo".
+
+## 8. Sol at 10:06
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -121,7 +138,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens, and amendments 10, 11 and 12 are read
     in Phase 5.
 
-## 8. Errors (continued)
+## 9. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
