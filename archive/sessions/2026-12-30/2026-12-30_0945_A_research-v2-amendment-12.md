@@ -92,7 +92,7 @@
   - paper §7's B4 placeholder (α = 1);
   - FIGURES, and STATE's question 34 (marked written).
 
-## 6. B4 on Olmo's test made ready (10:07-10:12)
+## 6. B4 on Olmo's test made ready (10:07-10:11)
 
 - **Unblocked by amendment 13** (α = 1). B4's Olmo test was waiting for it ([`F_runs.md`](../../../docs/research_v2/designs/F_runs.md)).
 - **The task writer couldn't build it:** for a steered system it always took the validation grid (10 questions a
@@ -126,3 +126,6 @@
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
 - **B_baselines' new note was headed "10:15"** before the clock was read; it was 10:10, corrected before its commit.
+- **§6's heading said "10:07-10:12"** at 10:11 (b630daa9 at 10:10:49, its records at 10:11:15); corrected to
+  10:07-10:11 in the log, LATEST and DAILY. The third guessed time in session-log text today: memory updated so that a
+  heading's times come from the clock and the last commit, never typed.
