@@ -269,6 +269,9 @@ works on numbers and ids only.
     - **Phase 5's order on a model,** then: every test run saved and sealed (the baselines', B4's on Olmo, M3a's
       decision pass built from the sealed blind runs, a passed method's seeds); `f_read.py test` once; Table 4;
       then `frontier_test.py --test`.
+      - M3a's test runs on Olmo: `f_tasks.py --system M3a --model olmo --split f_test --out DIR --blind <the sealed
+        folder>` (task `ftest-m3a`, 8 decision runs a question, 1,280; its no-tool runs are B0's). The build's glue
+        on the test is tested (Dec 30; `test_research_v2_f_tasks.py`, 41 pass); the seal's gate is `f_read.records`'.
     - **`--json` goes to `../docs/research_v2/results/f_test_<model>.json`,** the file Table 4 reads
       (`paper_tables.py --table 4`, Dec 30). Table 4 recomputes each reading and H2 from the file and refuses a
       mismatch.

@@ -245,7 +245,7 @@ def run_main(tmp_path, monkeypatch, capsys, argv, items=ITEMS, questions=QUESTIO
     seen = {}
 
     def records(out, split, system, model, items, n_options):
-        seen.update(out=out, system=system, model=model, n_options=n_options)
+        seen.update(out=out, split=split, system=system, model=model, n_options=n_options)
         return [{**s, "parsed": "C"} for s in f_runs.plan(items, split, "blind")]
     monkeypatch.setattr(f_read, "records", records)
     qfile = tmp_path / "fval_questions.json"
@@ -502,3 +502,18 @@ def test_b4_on_qwen3_8bs_test_is_refused(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit, match="amendment 2"):
         run_main(tmp_path, monkeypatch, capsys, ["--system", "B4", "--model", "qwen3-8b", "--split", "f_test",
                                                  "--steer", str(npy)], split="f_test")
+
+
+def test_m3as_test_decision_pass_is_built_from_the_test_blind_runs(tmp_path, monkeypatch, capsys):
+    """Phase 5, after the seal opens: M3a's test runs need the sealed blind runs' answers, read by f_read.records
+    (which refuses the test while the seal holds and reads it only from the sealed folder; its own tests)."""
+    out, summary, seen = run_main(tmp_path, monkeypatch, capsys, ["--system", "M3a", "--model", "olmo",
+                                                                  "--split", "f_test", "--blind",
+                                                                  str(tmp_path / "sealed")], split="f_test")
+    assert (seen["out"], seen["split"], seen["system"]) == (tmp_path / "sealed", "f_test", "blind")
+    runs = gen.load_runs([out / summary["file"]])
+    assert summary["file"] == "ftest-m3a_olmo.jsonl.gz" and {r["task"] for r in runs} == {"ftest-m3a"}
+    plan = f_runs.plan(ITEMS, "f_test", "M3a")
+    assert summary["runs"] == len(plan) == len(runs) == len(ITEMS) * 8
+    assert all(r["run_id"].split(":", 2)[2] in {f_runs.key(s) for s in plan} for r in runs)
+
