@@ -237,6 +237,18 @@ works on numbers and ids only.
   - `f_read.py room --out DIR --model M`: B1's room at each r with its 95% interval (F's note 5).
   - `f_read.py summary --out DIR --model M --systems ...`: F §6–§9 on the named systems' validation runs
     (`f_report.summary`), on validation only; the test is read once, in Phase 5.
+  - **`f_read.py test --model M --systems ... [--seeds M1=TASK,TASK,TASK] --json PATH`** (Dec 30, written before the
+    seal opens and before any test output is read): the read once, from the sealed folder only.
+    - `f_report.summary` of the named systems' test runs. B5 and M3a's no-tool runs are derived as on validation.
+    - A trained method's 3 seeds are pooled by question, with each seed's numbers beside (§7); the seeds' task
+      names are given, since M1's are fixed only with its test plan.
+    - H1's reading per method (§8), with §9's validation verdict dropped; H2 (B3 − B1 above 0 at r = 0.1 and below
+      0 at 0.9, each interval excluding 0); H3 (descriptive).
+    - Refused while the seal holds; for a method without a "passed" verdict on that model (`f_verdicts.tsv`; M5's
+      arms by M5's row); for a trained method without exactly 3 seeds; and without B1 and B3.
+    - Tests: 30 in `test_research_v2_f_read.py` (11 new, tests first); 17 of 17 mutants caught, 2 after added tests
+      (H2's interval read at the right side of each end, and B6 at r = 0.5 for H3).
+    - Run for real on Dec 30: refused, "none yet for M1 on olmo".
 - **The share of the room captured (F's note 5, Dec 15; `room_share`; descriptive, never read for a verdict):**
   (EA_M(r) − EA_B1(r)) ÷ room(r), per method and r, in `summary` beside each reading.
   - Its interval uses S1–S3's resamples (the same questions, seed and draws).

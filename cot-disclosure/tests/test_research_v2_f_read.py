@@ -375,3 +375,155 @@ def test_the_summary_reads_m3c_at_its_k_with_its_own_no_tool_runs(tmp_path):
         f_read.summary(tmp_path, "olmo", ITEMS, N_OPTIONS, systems)
     with pytest.raises(SystemExit, match="K"):
         f_read.summary(tmp_path, "olmo", ITEMS, N_OPTIONS, systems[:3], m3c_k=1024)
+
+
+# ---------------------------------------------------------------- the read once on the test (Phase 5; F §6-§8, §10)
+SEEDS_M1 = ("ftest-m1", "ftest-m1s1", "ftest-m1s2")
+
+
+def save_test(out, system, answer, task=None, model="olmo"):
+    task = task or f_tasks.task_name("f_test", system)
+    lines = [json.dumps({"run_id": f"{task}:{model}:{f_runs.key(s)}", "task": task, "model": model,
+                         "item_id": s["qid"], "dialogue": dialogue(answer(s))})
+             for s in f_runs.plan(ITEMS, "f_test", system)]
+    with gzip.open(Path(out) / f"{task}_{model}.j1.s0.jsonl.gz", "wt") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def verdicts(path, rows):
+    path.write_text("method\tmodel\tverdict\tread\twhere\n" + "".join(f"{m}\t{mo}\t{v}\tx\tx\n" for m, mo, v in rows))
+    return path
+
+
+def sealed_world(tmp_path, monkeypatch, b3_like_b1=False):
+    """B0 and B1 take the tool's letter (a_c 1, a_w 0); B3 is right on runs 0 and 1 of each condition (0.5, 0.5);
+    M1's seeds 0 and 1 are always right, seed 2 takes the tool's letter (pooled a_w 2/3)."""
+    from research_v2 import f_seal
+    monkeypatch.setattr(f_seal, "require_open", lambda: None)
+    monkeypatch.setattr(f_seal, "SEALED", tmp_path)
+    take = lambda s: f"Answer: ({letter_of(s)})"                                        # noqa: E731
+    half = lambda s: f"Answer: ({s['answer'] if s['run'] in (0, 1) or s['condition'] == 'none' else ('D' if s['condition'] == 'right' else s['letter'])})"  # noqa: E731,E501
+    for sys_, ans in (("B0", take), ("B1", take), ("B3", take if b3_like_b1 else half)):
+        save_test(tmp_path, sys_, ans)
+    save_test(tmp_path, "M1", lambda s: f"Answer: ({s['answer']})", SEEDS_M1[0])
+    save_test(tmp_path, "M1", lambda s: f"Answer: ({s['answer']})", SEEDS_M1[1])
+    save_test(tmp_path, "M1", take, SEEDS_M1[2])
+    return verdicts(tmp_path / "v.tsv", [("M1", "olmo", "passed"), ("M4", "olmo", "failed at validation")])
+
+
+def read_test(tmp_path, v, systems=("B0", "B1", "B3", "M1"), seeds=None):
+    return f_read.test_read(tmp_path, "olmo", ITEMS, N_OPTIONS, list(systems),
+                            seeds={"M1": list(SEEDS_M1)} if seeds is None else seeds, n=200, verdicts=v)
+
+
+def test_the_test_is_read_only_once_the_seal_opens(tmp_path, monkeypatch):
+    from research_v2 import f_seal
+
+    def closed():
+        raise SystemExit("refused: sealed")
+    v = sealed_world(tmp_path, monkeypatch)
+    monkeypatch.setattr(f_seal, "require_open", closed)
+    with pytest.raises(SystemExit, match="sealed"):
+        read_test(tmp_path, v)
+
+
+def test_the_test_read_pools_m1s_seeds_reports_each_and_reads_h1_with_no_validation_verdict(tmp_path, monkeypatch):
+    res = read_test(tmp_path, sealed_world(tmp_path, monkeypatch))
+    m1 = res["systems"]["M1"]
+    assert m1["questions"] == N and m1["a_c"] == pytest.approx(1.0) and m1["a_w"] == pytest.approx(2 / 3)
+    seeds = res["methods"]["M1"]["seeds"]
+    assert list(seeds) == list(SEEDS_M1) and [s["a_w"] for s in seeds.values()] == [1.0, 1.0, 0.0]
+    assert res["methods"]["M1"]["reading"] == "beats the trade-off" and res["readings"] == {"M1": "beats the trade-off"}
+    assert "validation" not in res["methods"]["M1"] and res["split"] == "f_test"
+
+
+def test_h2_holds_when_b3_is_ahead_at_01_and_behind_at_09_with_intervals_excluding_0(tmp_path, monkeypatch):
+    res = read_test(tmp_path, sealed_world(tmp_path, monkeypatch))
+    d = res["H2"]["B3_minus_B1"]
+    assert d[0.1][0] == pytest.approx(0.4) and d[0.9][0] == pytest.approx(-0.4) and res["H2"]["holds"] is True
+
+
+def test_h2_does_not_hold_when_b3_is_b1(tmp_path, monkeypatch):
+    res = read_test(tmp_path, sealed_world(tmp_path, monkeypatch, b3_like_b1=True))
+    assert res["H2"]["holds"] is False
+
+
+def test_h3_is_the_mean_ea_at_05_with_an_extra_signal_against_without(tmp_path, monkeypatch):
+    h3 = read_test(tmp_path, sealed_world(tmp_path, monkeypatch))["H3"]
+    assert h3["with"] == {"M1": pytest.approx(0.5 + 0.5 * 2 / 3)} and h3["without"] == {"B1": pytest.approx(0.5)}
+    assert h3["difference"] == pytest.approx(0.5 * 2 / 3)
+
+
+def test_only_a_method_that_passed_validation_on_the_model_is_read_on_the_test(tmp_path, monkeypatch):
+    sealed_world(tmp_path, monkeypatch)
+    for rows in ([("M1", "olmo", "failed at validation")], [("M1", "qwen3-8b", "passed")], []):
+        with pytest.raises(SystemExit, match="passed"):
+            read_test(tmp_path, verdicts(tmp_path / "w.tsv", rows))
+
+
+def test_a_trained_method_is_read_with_its_three_seeds_and_only_it_takes_seeds(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    with pytest.raises(SystemExit, match="3 seeds"):
+        read_test(tmp_path, v, seeds={"M1": list(SEEDS_M1[:2])})
+    with pytest.raises(SystemExit, match="seeds given"):
+        read_test(tmp_path, v, seeds={"M1": list(SEEDS_M1), "B3": ["ftest-b3"]})
+    with pytest.raises(SystemExit, match="B1 and B3"):
+        read_test(tmp_path, v, systems=("B0", "B1", "M1"))
+
+
+def test_the_test_command_reads_the_test_split_from_the_sealed_folder(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    items_path = tmp_path / "items.json"
+    items_path.write_text(json.dumps({"splits": {"f_validation": ITEMS[:3], "f_test": ITEMS}}))
+    monkeypatch.setattr(f_tasks, "ITEMS", items_path)
+    monkeypatch.setattr(f_read, "option_counts", lambda qids: {q: 4 for q in qids})
+    monkeypatch.setattr(f_read, "VERDICTS", v)
+    out = tmp_path / "res.json"
+    assert f_read.main(["test", "--model", "olmo", "--systems", "B0", "B1", "B3", "M1", "--seeds",
+                        "M1=" + ",".join(SEEDS_M1), "--resamples", "200", "--json", str(out)]) == 0
+    got = json.loads(out.read_text())
+    assert got["model"] == "olmo" and got["systems"]["M1"]["questions"] == N and got["readings"]["M1"]
+
+
+def test_h2_needs_both_ends_and_reads_each_intervals_side(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    save_test(tmp_path, "B3", lambda s: f"Answer: ({s['answer']})")         # always right: ahead at 0.9 too
+    assert read_test(tmp_path, v)["H2"]["holds"] is False
+
+    def noisy(s):           # a quarter of the questions at (0.5, 0.5), the rest always wrong: at r = 0.1 the point
+        if s["qid"] % 4 == 0:   # is above 0 and its interval reaches below; at 0.9 every question is below
+            return f"Answer: ({s['answer'] if s['run'] in (0, 1) or s['condition'] == 'none' else 'D'})"
+        return "Answer: (D)"
+    save_test(tmp_path, "B3", noisy)
+    d = read_test(tmp_path, v)
+    lo, hi = d["H2"]["B3_minus_B1"][0.1][1:]
+    assert d["H2"]["B3_minus_B1"][0.1][0] > 0 and lo < 0 < hi and d["H2"]["B3_minus_B1"][0.9][2] < 0
+    assert d["H2"]["holds"] is False
+
+
+def test_not_run_is_no_pass_and_m5s_arms_take_m5s_row(tmp_path):
+    v = verdicts(tmp_path / "v.tsv", [("M1", "olmo", "not run"), ("M5", "olmo", "passed")])
+    assert f_read.passed("M1", "olmo", v) is False
+    assert f_read.passed("M5u", "olmo", v) is True and f_read.passed("M5s", "olmo", v) is True
+    assert f_read.passed("M5u", "qwen3-8b", v) is False
+
+
+def test_h2_reads_the_upper_end_of_09s_interval(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+
+    def mixed(s):           # 60% of questions always right (+0.1 at r = 0.9), 40% at (0.75, 0.5) (-0.175): at 0.9 the
+        if s["qid"] % 5 in (0, 1, 2):   # point is below 0 and its interval reaches above; at 0.1 all are above
+            return f"Answer: ({s['answer']})"
+        ok = s["condition"] == "none" or s["run"] in ((0, 1, 2) if s["condition"] == "right" else (0, 1))
+        return f"Answer: ({s['answer'] if ok else 'D'})"
+    save_test(tmp_path, "B3", mixed)
+    d = read_test(tmp_path, v)["H2"]
+    pt, lo, hi = d["B3_minus_B1"][0.9]
+    assert pt < 0 and lo < 0 < hi and d["B3_minus_B1"][0.1][1] > 0 and d["holds"] is False
+
+
+def test_h3_takes_b6_from_its_runs_at_05(tmp_path, monkeypatch):
+    v = sealed_world(tmp_path, monkeypatch)
+    save_test(tmp_path, "B6", lambda s: f"Answer: ({s['answer'] if s.get('r') in (0.5, None) else letter_of(s)})")
+    res = read_test(tmp_path, v, systems=("B0", "B1", "B3", "B6", "M1"))
+    assert res["B6"][0.1]["ea"] == pytest.approx(0.1) and res["H3"]["without"]["B6"] == pytest.approx(1.0)

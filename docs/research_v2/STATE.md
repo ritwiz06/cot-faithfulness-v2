@@ -1401,6 +1401,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         ledger, and each method's GPU-hours to its verdict against its worst §9 margin, split by the jobs' Slurm names
         (`research_v2/sol/ledger_names.tsv`, from `sacct`). **Each new ledger row needs its name row** (the figure
         refuses a gap). M1 on Qwen3 8B took 19.50 (the draft said 17.99); M1 on Olmo 51.72 so far.
+      - **F's test reader, written before the seal opens** (`f_read.py test`; [F_runs](designs/F_runs.md)): the read
+        once from the sealed folder, H1 per method with a trained method's 3 seeds pooled, H2 and H3. It refuses a
+        method without a "passed" verdict and, for now, everything (the seal holds). 11 new tests, 17 of 17 mutants.
       - **B4 on Olmo's test, ready to submit when a place frees** (amendment 13 fixed α = 1): `f_tasks.py --split
         f_test` writes every test run of B4's plan at α = 1 under the task `ftest-b4` (5 new tests, 7 of 7 mutants).
         `ftest-b4_olmo.jsonl.gz` (1,600 runs) and its `_dry5` are on Sol in `in/f/`, sha256 matching; each run is

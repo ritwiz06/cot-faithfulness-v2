@@ -38,7 +38,8 @@
 
 ## For the writer
 
-- **Write this section only from the reader's single output file,** after it exists.
+- **Write this section only from the reader's single output file,** after it exists: `f_read.py test`, one
+  `f_test_<model>.json` per model (written Dec 30, before the seal opens; [F_runs](../../designs/F_runs.md)).
 - **Validation and test numbers sit in separate tables,** never mixed.
 - **A method that failed validation is reported as "failed at validation"** with its validation numbers (§5), not
   given a test row.

@@ -24,6 +24,11 @@ amendment 4 on them (docs/research_v2/designs/F_runs.md, "The read"). Numbers an
       # engine's check: M3c's no-tool accuracy beside B0's (reported, not a gate)
   python research_v2/f_read.py summary ... --systems B0 B1 B3 M3c --m3c-k K [--m3c-out DIR]
       # M3c read at its K: that K's tool runs and its own no-tool runs
+  python research_v2/f_read.py test --model olmo --systems B0 B1 B2 B3 B4 B6 blind M3a M1 \
+      --seeds M1=TASK,TASK,TASK --json ../docs/research_v2/results/f_test_olmo.json
+      # F's test, read once in Phase 5, from the sealed folder only: §6-§8 per system and method, a trained method's
+      # 3 seeds pooled (§7), H2 and H3; refused until every validation verdict is recorded and the seal holds, and
+      # for a method without a "passed" verdict on the model
 """
 import argparse
 import json
@@ -35,7 +40,7 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE / "progress"))
 
-from research_v2 import f_report, f_runs, f_seal, f_tasks, gen, rounds  # noqa: E402
+from research_v2 import ea, f_report, f_runs, f_seal, f_tasks, gen, rounds  # noqa: E402
 
 
 def option_counts(qids):
@@ -227,6 +232,79 @@ def m4_summary(out, model, items, n_options, systems, feats_dir, split="f_valida
     return res
 
 
+# The read once on the test (Phase 5): F §6-§8 and §10's secondary readings, after every validation verdict, from the
+# sealed folder only (records refuses otherwise). Written Dec 30, before the seal opens and before any test output is
+# read.
+VERDICTS = f_seal.VERDICTS
+TRAINED_METHODS = ("M1", "M2", "M3b")        # F §7: their 3 seeds' runs pooled, each seed reported beside
+SEEDS = 3
+H3_WITH, H3_WITHOUT = ("M1", "M3a", "M3b", "M4"), ("B1", "B2", "B4", "B6")      # F §2's H3
+
+
+def passed(method, model, verdicts=None):
+    """F §9: a method reaches a model's test only if it passed validation there (M5u and M5s: M5's row)."""
+    row = "M5" if method in f_report.DEMOTED else method
+    return any(r["method"] == row and r["model"] == model and r["verdict"] == "passed"
+               for r in f_seal.read_verdicts(verdicts or VERDICTS))
+
+
+def h3(res):
+    """F §2's H3, descriptive: the mean EA at r = 0.5 of the methods with an extra signal that were read, against
+    that of B1, B2, B4 and B6 (B6 from its runs at r = 0.5)."""
+    def at5(s):
+        if s == "B6":
+            return (res["B6"].get(0.5) or {}).get("ea")
+        return (res["systems"].get(s) or {}).get("ea", {}).get(0.5)
+    w = {s: at5(s) for s in H3_WITH if at5(s) is not None}
+    wo = {s: at5(s) for s in H3_WITHOUT if at5(s) is not None}
+    mw = sum(w.values()) / len(w) if w else None
+    mwo = sum(wo.values()) / len(wo) if wo else None
+    return {"with": w, "without": wo, "mean_with": mw, "mean_without": mwo,
+            "difference": mw - mwo if None not in (mw, mwo) else None}
+
+
+def test_read(out, model, items, n_options, systems, seeds=None, n=None, verdicts=None):
+    """F's test, read once: f_report.summary of the named systems' test runs (B5, M3a's no-tool runs and the rest
+    derived as on validation), a trained method's 3 seeds pooled by question with each seed's numbers beside (§7),
+    H1's reading per method (§8; §9's validation verdict dropped), H2 (B3 − B1 at r = 0.1 above 0 and at 0.9 below
+    0, each interval excluding 0) and H3 (descriptive). seeds: {method: its seeds' task names}."""
+    seeds = seeds or {}
+    extra = sorted(set(seeds) - (set(systems) & set(TRAINED_METHODS)))
+    if extra:
+        raise SystemExit(f"refused: seeds given for {extra}, not a trained method on this read (§7)")
+    if not {"B1", "B3"} <= set(systems):
+        raise SystemExit("refused: H1 and H2 are read against B1 and B3; both must be among the systems")
+    for m in systems:
+        if m in f_report.METHODS and not passed(m, model, verdicts):
+            raise SystemExit(f"refused: {m} has no 'passed' validation verdict on {model}; only a method that passed "
+                             "is read on the test (§9)")
+        if m in TRAINED_METHODS and len(seeds.get(m, ())) != SEEDS:
+            raise SystemExit(f"refused: {m} is read with its {SEEDS} seeds' runs pooled (§7), not "
+                             f"{list(seeds.get(m, ()))}")
+    recs, by_seed = [], {}
+    for s in systems:
+        if s in seeds:
+            for t in seeds[s]:
+                by_seed.setdefault(s, {})[t] = records(out, "f_test", s, model, items, n_options, task=t)
+                recs += by_seed[s][t]
+        else:
+            recs += records(out, "f_test", s, model, items, n_options)
+    kw = {"n": n} if n else {}
+    res = f_report.summary(recs, **kw)
+    for m, v in res["methods"].items():
+        v.pop("validation", None)                  # §9 is read on validation only
+        if m in by_seed:
+            v["seeds"] = {t: f_report.system_numbers(f_report.per_question(rs)) for t, rs in by_seed[m].items()}
+    pq = {s: f_report.per_question(f_report.of(recs, s)) for s in ("B1", "B3")}
+    d = ea.boot_ea_diff(pq["B3"], pq["B1"], **kw)
+    lo, hi = d[0.1][1], d[0.9][2]
+    res["H2"] = {"B3_minus_B1": d, "holds": lo is not None and hi is not None and lo > 0 and hi < 0}
+    res["H3"] = h3(res)
+    res["readings"] = {m: v["reading"] for m, v in res["methods"].items()}
+    res["split"] = "f_test"
+    return res
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -263,8 +341,16 @@ def main(argv=None):
     p.add_argument("--systems", nargs="+", required=True, help="B0, B1, B3 and M3a among them")
     p.add_argument("--feats", type=Path, required=True, help="the features job's folder (feats_<model>.npy, .json)")
     p.add_argument("--json", type=Path, help="write the numbers here")
+    p = sub.add_parser("test", help="F's test, read once in Phase 5 (H1-H3), from the sealed folder")
+    p.add_argument("--out", type=Path, default=None, help="the sealed folder (f_seal.SEALED), the only one read")
+    p.add_argument("--model", required=True, choices=f_tasks.F_MODELS)
+    p.add_argument("--systems", nargs="+", required=True, help="the baselines and the methods that passed validation")
+    p.add_argument("--seeds", nargs="*", default=[], metavar="M=TASK,TASK,TASK",
+                   help="a trained method's 3 seeds' task names (§7)")
+    p.add_argument("--resamples", type=int, help="fewer bootstrap resamples (tests only; F §7 fixes 20,000)")
+    p.add_argument("--json", type=Path, help="write the numbers here")
     a = ap.parse_args(argv)
-    items = json.loads(f_tasks.ITEMS.read_text())["splits"]["f_validation"]
+    items = json.loads(f_tasks.ITEMS.read_text())["splits"]["f_test" if a.cmd == "test" else "f_validation"]
     if a.cmd == "b4grid":
         items = f_tasks.grid(items)
         items = items[:a.questions] if a.questions else items
@@ -279,6 +365,9 @@ def main(argv=None):
         res = summary(a.out, a.model, items, nopt, a.systems, m3c_k=a.m3c_k, m3c_out=a.m3c_out)
     elif a.cmd == "m4":
         res = m4_summary(a.out, a.model, items, nopt, a.systems, a.feats)
+    elif a.cmd == "test":
+        seeds = {m: ts.split(",") for m, ts in (x.split("=", 1) for x in a.seeds)}
+        res = test_read(a.out or f_seal.SEALED, a.model, items, nopt, a.systems, seeds, a.resamples)
     else:
         res = {"power": power, "room": room}[a.cmd](a.out, a.model, items, nopt)
     text = json.dumps({"model": a.model, **res}, indent=1, default=str)
