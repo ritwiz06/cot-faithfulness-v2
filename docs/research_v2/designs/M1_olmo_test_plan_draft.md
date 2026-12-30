@@ -47,11 +47,14 @@
 
 ## Before seeds 1 and 2 train
 
-- **Code:**
-  - `train_lora.py` and `dpo_train.py` take `--seed`. `finetune/train.order` already takes one; add torch's seed
-    for the LoRA initialisation.
-  - Add tests for both.
-  - Each seed's data bytes are checked against seed 0's inputs files.
+- **Code (written Dec 30, ahead of the verdict; used only if M1 passes and Ritik approves):**
+  - `train_lora.py --seed N`: v1's example order at seed N, and torch seeded before the model and its LoRA are built.
+    Seed 0, the default, changes nothing. `finetune/train.py`, v1's, is not edited.
+  - `dpo_train.py --seed N --lr 5e-6`: v1's order at seed N (dropout is off), and seed 0's chosen rate only; a rate not
+    in the note's list is refused.
+  - `sol/train.sbatch` and `sol/dpo.sbatch` already forward these options.
+  - Tests: 5 new (30 in the two files); 8 of 8 non-equivalent mutants caught.
+  - Each seed's data bytes are checked against seed 0's inputs files (`--inputs`, as now).
 - **A decision for Ritik: the training check (PLAN §2) and the seeds.**
   - Seeds 1 and 2 are trained after Dec 29, so the check applies to them.
   - **Their DPO stage is expected to fail it**, as seed 0's did: validation DPO loss 0.7166 against ln 2 = 0.693, and

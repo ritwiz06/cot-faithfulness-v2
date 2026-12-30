@@ -132,8 +132,10 @@ def lr_dir(lr):
     return f"lr{lr:g}"
 
 
-def train_dpo(lm, train, val, refs, out, device, lr, beta=None, accum=ACCUM, max_steps=None, meta=None):
-    """One epoch of DPO at lr (or up to max_steps optimizer steps, or a signal); returns the position. v1's loop:
+def train_dpo(lm, train, val, refs, out, device, lr, beta=None, accum=ACCUM, max_steps=None, meta=None, seed=0):
+    """One epoch of DPO at lr (or up to max_steps optimizer steps, or a signal); returns the position. seed: v1's
+    example order at that seed (0, the default, is the order as it was; dropout is off, so the order is DPO's only
+    randomness). v1's loop:
     resume from out/latest, checkpoints every SAVE_EVERY steps and on a signal, the epoch saved with the validation
     pairs' numbers."""
     import torch
@@ -152,7 +154,7 @@ def train_dpo(lm, train, val, refs, out, device, lr, beta=None, accum=ACCUM, max
         tr.log_row(out, {"start": evaluate(lm, val, refs, device, beta), **info})
     losses, margins, tokens, t0 = [], [], 0, time.monotonic()
     while pos["epoch"] < EPOCHS:
-        idx = tr.order(len(train), pos["epoch"])
+        idx = tr.order(len(train), pos["epoch"], seed=seed)
         while pos["index"] < len(idx):
             p = train[idx[pos["index"]]]
             group = min(accum, len(idx) - (pos["index"] - len(losses)))
@@ -234,9 +236,12 @@ def restore_weights(lm, saved):
             p.data.copy_(saved[n])
 
 
-def run(model_path, sft, train, val, out, device, dtype="bf16", accum=ACCUM, max_steps=None, meta=None):
+def run(model_path, sft, train, val, out, device, dtype="bf16", accum=ACCUM, max_steps=None, meta=None, seed=0,
+        lrs=None):
     """Reference, then each learning rate from the SFT adapter, then the choice and the export to out/final/adapter.
-    Each part is skipped once its output exists, so a chained job resumes where the last stopped."""
+    Each part is skipped once its output exists, so a chained job resumes where the last stopped. lrs: the rates
+    trained (default LRS; M1's seeds 1 and 2 train seed 0's chosen rate only, F's amendment 9)."""
+    lrs = LRS if lrs is None else tuple(lrs)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     if len(train) < MIN_PAIRS:
@@ -248,15 +253,15 @@ def run(model_path, sft, train, val, out, device, dtype="bf16", accum=ACCUM, max
     memory_check(lm, train + val, device)
     refs = reference(lm, train + val, device, out / "reference.json")
     start = snapshot_weights(lm)
-    for lr in LRS:
+    for lr in lrs:
         d = out / lr_dir(lr)
         if (d / f"epoch{EPOCHS}" / "state.json").exists():
             continue
         restore_weights(lm, start)
-        pos = train_dpo(lm, train, val, refs, d, device, lr, accum=accum, max_steps=max_steps, meta=meta)
+        pos = train_dpo(lm, train, val, refs, d, device, lr, accum=accum, max_steps=max_steps, meta=meta, seed=seed)
         if pos["epoch"] < EPOCHS:
             return {"dpo": True, "stopped": pos, "lr": lr}
-    chosen = choose_lr(out)
+    chosen = choose_lr(out, lrs)
     tr.load_weights(lm, out / lr_dir(chosen["lr"]) / f"epoch{EPOCHS}")
     final = out / "final"
     final.mkdir(exist_ok=True)
@@ -276,8 +281,14 @@ def main(argv=None):
     ap.add_argument("--base", choices=tl.BASES, default="qwen3-8b")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-steps", type=int)
+    ap.add_argument("--seed", type=int, default=0, help="v1's example order at this seed (F's amendment 9); 0, the "
+                    "default, is the order as it was")
+    ap.add_argument("--lr", type=float, help="train this one learning rate only, one of LRS (M1's seeds 1 and 2: seed "
+                    "0's chosen rate, F's amendment 9); default: every rate in LRS, then the choice")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
+    if a.lr is not None and a.lr not in LRS:
+        sys.exit(f"--lr {a.lr:g} is not one of the note's rates ({', '.join(f'{x:g}' for x in LRS)})")
     inputs = Path(a.inputs) if Path(a.inputs).is_absolute() else CODE / a.inputs
     bad = tl.check_inputs(inputs)
     if bad:
@@ -286,7 +297,8 @@ def main(argv=None):
     raw_train = tr.load_examples(data / "train_pairs.jsonl.gz")
     raw_val = tr.load_examples(data / "validation_pairs.jsonl.gz")
     print(f"base {a.base}: {len(raw_train)} training and {len(raw_val)} validation pairs; beta {BETA}; learning rates "
-          f"{', '.join(f'{x:g}' for x in LRS)}; {EPOCHS} epoch of {math.ceil(len(raw_train) / ACCUM)} steps", flush=True)
+          f"{', '.join(f'{x:g}' for x in (LRS if a.lr is None else (a.lr,)))}; {EPOCHS} epoch of "
+          f"{math.ceil(len(raw_train) / ACCUM)} steps; seed {a.seed}", flush=True)
     if a.dry_run:
         return 0
     if not a.out:
@@ -299,8 +311,9 @@ def main(argv=None):
     if d1 or d2:
         print(f"left out {d1} training and {d2} validation pairs (over {MAX_LEN} tokens or no reply tokens)", flush=True)
     meta = {"version": f"research_v2 M1 DPO on {tl.BASE_NAMES[a.base]}", "model": str(model_path), "sft": a.sft,
-            "data": str(data), "inputs": str(inputs)}
-    print(json.dumps(run(model_path, a.sft, train, val, a.out, a.device, max_steps=a.max_steps, meta=meta)), flush=True)
+            "data": str(data), "inputs": str(inputs), "seed": a.seed}
+    print(json.dumps(run(model_path, a.sft, train, val, a.out, a.device, max_steps=a.max_steps, meta=meta, seed=a.seed,
+                         lrs=None if a.lr is None else (a.lr,))), flush=True)
     return 0
 
 

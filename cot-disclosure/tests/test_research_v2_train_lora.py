@@ -215,3 +215,48 @@ def test_main_encodes_and_loads_the_chosen_base(tmp_path, monkeypatch):
         tl.main(["--data", str(p), "--inputs", str(tmp_path / "inputs.json"), "--out", str(tmp_path / "o"),
                  "--base", "olmo"])
     assert seen == [("snapshot", "olmo"), ("encoder", "olmo", "TOK:SNAP")]
+
+
+# ---------------------------------------------------------------- M1's seeds 1 and 2 (F's amendment 9)
+def test_seed_run_binds_v1s_order_to_the_seed_and_seeds_torch(monkeypatch):
+    import types
+    torch = pytest.importorskip("torch")
+    from finetune import train as v1
+    seen = []
+    monkeypatch.setattr(torch, "manual_seed", lambda s: seen.append(s))
+    ns = types.SimpleNamespace(order=v1.order)
+    tl.seed_run(ns, 3)
+    assert ns.order(20, 0) == v1.order(20, 0, seed=3) != v1.order(20, 0) and seen == [3]
+    tl.seed_run(ns, 4)                                                   # rebound from v1's order, not nested
+    assert ns.order.func is v1.order and ns.order.keywords == {"seed": 4} and seen == [3, 4]
+    with pytest.raises(ValueError):
+        tl.seed_run(ns, 0)
+    assert v1.order(20, 0) == v1.order(20, 0, seed=0)                    # v1's module itself untouched
+
+
+def test_main_seeds_only_a_seed_other_than_0(tmp_path, monkeypatch, capsys):
+    p = tmp_path / "d"
+    p.mkdir()
+    for split in ("train", "validation"):
+        with gzip.open(p / f"{split}_examples.jsonl.gz", "wt") as f:
+            f.write(json.dumps(ex(1)) + "\n")
+    files = [{"path": str(p / f"{s}_examples.jsonl.gz"), "bytes": (p / f"{s}_examples.jsonl.gz").stat().st_size,
+              "sha256": hashlib.sha256((p / f"{s}_examples.jsonl.gz").read_bytes()).hexdigest()}
+             for s in ("train", "validation")]
+    (tmp_path / "inputs.json").write_text(json.dumps({"files": files}))
+    seen = []
+
+    class Stop(Exception):
+        pass
+
+    def snap(base):
+        raise Stop
+    monkeypatch.setattr(tl, "seed_run", lambda tr, s: seen.append(s))
+    monkeypatch.setattr(tl, "base_snapshot", snap)
+    args = ["--data", str(p), "--inputs", str(tmp_path / "inputs.json"), "--out", str(tmp_path / "o")]
+    for extra, want in (([], []), (["--seed", "0"], []), (["--seed", "2"], [2])):
+        seen.clear()
+        with pytest.raises(Stop):
+            tl.main(args + extra)
+        assert seen == want
+    assert tl.main(args[:4] + ["--dry-run", "--seed", "2"]) == 0 and "seed 2" in capsys.readouterr().out

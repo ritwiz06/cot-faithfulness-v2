@@ -109,6 +109,19 @@ def snapshot(cache_dir=None, repo=REPO, revision=REVISION):
     return str(snap)
 
 
+def seed_run(tr, seed):
+    """A training seed other than 0 (F's amendment 9: M1's seeds 1 and 2 retrain on seed 0's data): v1's example
+    order at that seed, and torch's generator seeded before the model and its LoRA are built (the LoRA's initialisation
+    and its dropout). finetune/train.py is v1's and is not edited: its loop looks `order` up when it runs, so the
+    module's `order` is replaced by one bound to the seed. Seed 0 never comes here, so seed 0's runs stay as they were."""
+    import functools
+    import torch
+    if not seed:
+        raise ValueError("seed 0 is the run as it was; seed_run is for the other seeds")
+    tr.order = functools.partial(tr.order, seed=seed)       # a partial of a partial flattens: seed rebinds, never nests
+    torch.manual_seed(seed)
+
+
 def main(argv=None):
     from finetune import train as tr
     ap = argparse.ArgumentParser()
@@ -119,6 +132,8 @@ def main(argv=None):
     ap.add_argument("--base", choices=BASES, default="qwen3-8b", help="the model trained (default Qwen3 8B, B3's)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-steps", type=int)
+    ap.add_argument("--seed", type=int, default=0, help="the training seed (F's amendment 9): 0, the default, is the "
+                    "run as it was; another changes v1's example order and seeds torch before the LoRA is built")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--timing", type=int, metavar="N", help="v1's S1 (finetune/train.timing): a step on N examples "
                     "over the lengths, the longest included; the peak memory and the predicted hours; no training")
@@ -132,12 +147,14 @@ def main(argv=None):
     raw_val = tr.load_examples(data / "validation_examples.jsonl.gz")
     per_epoch = math.ceil(len(raw_train) / tr.ACCUM)
     print(f"base {a.base}: {len(raw_train)} training and {len(raw_val)} validation examples; {tr.EPOCHS} epochs of "
-          f"{per_epoch} optimizer steps ({tr.ACCUM} examples each); rank {tr.RANK}, alpha {tr.ALPHA}, lr {tr.LR_LORA}",
-          flush=True)
+          f"{per_epoch} optimizer steps ({tr.ACCUM} examples each); rank {tr.RANK}, alpha {tr.ALPHA}, lr {tr.LR_LORA}; "
+          f"seed {a.seed}", flush=True)
     if a.dry_run:
         return 0
     if not a.out:
         sys.exit("--out is required")
+    if a.seed:
+        seed_run(tr, a.seed)
     model_path = a.model or base_snapshot(a.base)
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(model_path)
@@ -149,7 +166,8 @@ def main(argv=None):
         return 0
     lm = tr.build(VERSION, model_path, device=a.device)
     meta = {"version": f"research_v2 {VERSION} on {BASE_NAMES[a.base]}", "model": str(model_path), "data": str(data),
-            "inputs": str(inputs), "train_examples": len(train_set), "validation_examples": len(val_set)}
+            "inputs": str(inputs), "train_examples": len(train_set), "validation_examples": len(val_set),
+            "seed": a.seed}
     pos = tr.train(lm, train_set, val_set, a.out, a.device, max_steps=a.max_steps, meta=meta)
     print(json.dumps({"stopped_at": pos, "chosen": tr.choose(a.out)}), flush=True)
     if pos["epoch"] >= tr.EPOCHS:

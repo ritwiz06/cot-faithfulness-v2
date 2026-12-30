@@ -241,3 +241,40 @@ def test_the_job_script_checks_the_account_and_runs_dpo_train_with_the_training_
     s = (CODE / "research_v2" / "sol" / "dpo.sbatch").read_text()
     assert "grp_hdavulcu" in s and "accounts.conf" in s and "envs/train/bin/python" in s
     assert 'exec "$PY" cot-disclosure/research_v2/dpo_train.py' in s and "--signal=B:USR1@300" in s
+
+
+# ---------------------------------------------------------------- M1's seeds 1 and 2 (F's amendment 9)
+def test_train_dpo_takes_v1s_order_at_its_seed(tmp_path, monkeypatch):
+    from finetune import train as tr
+    model_dir, sft = tiny(tmp_path)
+    lm = policy(model_dir, sft)
+    train = toy_pairs(8)
+    refs = dt.reference(lm, train, "cpu", tmp_path / "reference.json")
+    seen, v1 = [], tr.order
+    monkeypatch.setattr(tr, "order", lambda n, e, seed=0: seen.append(seed) or v1(n, e, seed=seed))
+    dt.train_dpo(lm, train, train[:2], refs, tmp_path / "a", "cpu", lr=1e-3, accum=2, max_steps=1)
+    dt.train_dpo(lm, train, train[:2], refs, tmp_path / "b", "cpu", lr=1e-3, accum=2, max_steps=1, seed=2)
+    assert seen[0] == 0 and seen[-1] == 2
+
+
+def test_run_trains_only_the_given_rates_and_passes_the_seed(tmp_path, monkeypatch):
+    model_dir, sft = tiny(tmp_path)
+    monkeypatch.setattr(dt, "MIN_PAIRS", 4)
+    monkeypatch.setattr(dt, "LRS", (5e-2, 1e-6))
+    seeds, real = [], dt.train_dpo
+    monkeypatch.setattr(dt, "train_dpo", lambda *a, **k: seeds.append(k.get("seed")) or real(*a, **k))
+    out = tmp_path / "out"
+    stale = out / dt.lr_dir(5e-2) / "epoch1"                            # another rate's result already in the folder
+    stale.mkdir(parents=True)
+    (stale / "state.json").write_text(json.dumps({"validation": {"loss": 0.0}}))
+    res = dt.run(str(model_dir), str(sft), toy_pairs(8), toy_pairs(4, "val"), out, "cpu", dtype="fp32", accum=2,
+                 seed=2, lrs=(1e-6,))
+    assert res["chosen"]["lr"] == 1e-6 and seeds == [2]
+    assert (out / dt.lr_dir(1e-6) / "epoch1").exists() and not (out / dt.lr_dir(5e-2) / "epoch1" / "model.pt").exists()
+    assert set(res["chosen"]["by_lr"]) == {"1e-06"}
+
+
+def test_main_refuses_a_rate_not_in_the_note(tmp_path):
+    with pytest.raises(SystemExit, match="not one of"):
+        dt.main(["--data", str(tmp_path), "--inputs", str(tmp_path / "x.json"), "--sft", "s", "--lr", "0.001",
+                 "--dry-run"])
