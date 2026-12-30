@@ -24,5 +24,23 @@
   - 5536667 (the tool-conditioned confidence and continuous plausibility): Dec 31, 15:40;
   - 5537102 (E9): Jan 1, 10:45;
   - E1 on Olmo (5266851): Jan 3, 21:50;
-  - M1's validation chunks (5478405, 5478411) wait on its dry run, so M1 on Olmo's verdict, and the seal's opening,
-    could come about Dec 31.
+  - M1's validation chunks (5478405, 5478411) wait on its dry run. M1 on Olmo's verdict, and the seal's opening, come
+    Dec 31 at the earliest: see §2.
+
+## 2. M1 on Olmo's validation: ready to read, and how many chunks it needs (12:00-12:01)
+
+- **The read refuses cleanly now:** `f_read.py summary --out results/research_v2/sol_out/fval --model olmo --systems
+  B0 B1 B3 M1` says "800 of 800 runs not saved (fval-m1 olmo)". When the runs are copied, the same command is the §9
+  read (the standing instruction: read at once, with the DPO note beside it).
+- **The chunks** (`scontrol`, read-only): the dry run and both validation chunks are 1 hour on 1 A100; 5478411 runs
+  after 5478405 (afterany, singleton).
+- **800 runs need about 5-7 GPU-hours** at Olmo's rate with an adapter (the test plan's 9.9-14.0 for 1,600 runs), so
+  the 2 chunks queued cover about a third. The rest are chained as places free (gate.py, up to 8 submitted), the
+  first when the dry run ends. **Correction:** §1 first said the verdict "could come about Dec 31"; Dec 31 is the
+  earliest, if 1-hour jobs keep their short waits (median 0.52 hours).
+
+## 3. Errors
+
+- **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
+  12:01. Corrected in the log and DAILY before the commit.
+- **§1 said M1 on Olmo's verdict "could come about Dec 31"** without counting the chunks it needs; corrected in §2.

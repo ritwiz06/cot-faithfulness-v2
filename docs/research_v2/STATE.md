@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 12:00 MST, by Ritik.
+**Last updated:** 2026-12-30 12:01 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1429,8 +1429,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - The lid closed at 11:16:31 (on battery from 11:25:38); the VPN dropped and the watcher exited (11:18-11:24).
         Reconnected by Ritik; the watcher restarted at 11:59, watching all 8 v2 jobs; V2_COMMIT b36bf848.
       - **Start estimates (11:59):** M1 on Olmo's dry run (5478365) Dec 30, 23:55; Olmo's test chunk 1 (5471701)
-        Dec 31, 07:55; 5536667 Dec 31, 15:40; 5537102 Jan 1, 10:45; E1 on Olmo (5266851) Jan 3, 21:50. M1 on Olmo's
-        verdict, and the seal's opening, could come about Dec 31.
+        Dec 31, 07:55; 5536667 Dec 31, 15:40; 5537102 Jan 1, 10:45; E1 on Olmo (5266851) Jan 3, 21:50.
+      - **M1 on Olmo's validation needs about 5-7 one-hour chunks** (800 runs; the test plan's rate with an adapter); 2
+        are queued, and the rest are chained as places free, the first when the dry run ends. Its verdict, and the
+        seal's opening, come Dec 31 at the earliest. The §9 read's command already refuses cleanly ("800 of 800 runs
+        not saved").
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
