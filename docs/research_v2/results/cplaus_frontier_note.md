@@ -91,6 +91,18 @@ frontier's halves.
 - **Or, after a Mac restart:** the MLX run of the 320 runs (about 2.4 hours at the speed measured on a fresh Mac),
   read by the plan as amended.
 
+## Amendment 2 (Dec 30, 08:22, before any letter probability was read): bf16 on Sol, all 10 runs
+
+- **The route:** the bf16 job on Sol (`research_v2/cplaus_sol.py`, `sol/cplaus.sbatch`, line `Explore`). It is
+  submitted under Ritik's instruction of Dec 30, 08:17 to work autonomously on new methods. The Mac's 4-bit file
+  (20 rows) is not read.
+- **All 10 no-tool runs a question are scored** (800), and read with `cplaus_frontier.py --all-runs`, so q_bar is the
+  mean over 10. Amendment 1's subset of 4 was for the Mac's time only.
+- **Added, as the B0-signal note's amendment 2:** each family's cross-fit is also repeated over the same 100 seeded
+  splits (median, 10th and 90th percentiles, share at or above −2).
+- **Unchanged:** the families, the plausibility frontier's halves, the agreement check and the readings, including
+  what each outcome would mean.
+
 ## Results
 
-{{PENDING: Ritik's choice of route}}
+{{PENDING: computed after the Sol job}}

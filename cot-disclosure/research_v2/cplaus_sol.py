@@ -5,8 +5,12 @@ Hugging Face model F ran, pinned as feats.py pins it: each of Qwen3 8B's 800 no-
 last position. One forward pass of the base model a run, the head applied to the last position only. Numbers and ids
 only. Then the job's own check, which fails the job when a rule fails.
 
-  python research_v2/cplaus_sol.py run   --tasks in/f --out out/fval --to out/cplaus [--limit N]   # Sol, one A100
-  python research_v2/cplaus_sol.py check --tasks in/f --out out/fval --to out/cplaus [--limit N]
+--set tool (added Dec 30, 08:3x, for the tool-conditioned confidence frontier, docs/research_v2/results/
+tconf_frontier_note.md): B0's 640 tool runs instead, the rows M4's features job read (feats.plan: a run in which the
+model called the tool itself, or that ended in an engine error, gets no row), with the same reading.
+
+  python research_v2/cplaus_sol.py run   --tasks in/f --out out/fval --to out/cplaus [--set tool] [--limit N]
+  python research_v2/cplaus_sol.py check --tasks in/f --out out/fval --to out/cplaus [--set tool] [--limit N]
 """
 import argparse
 import json
@@ -23,6 +27,19 @@ from research_v2 import cplaus_score  # noqa: E402
 
 MODEL = "qwen3-8b"
 NAME = "qwen3-8b_bf16.jsonl"
+NAMES = {"notool": NAME, "tool": "qwen3-8b_b0tool_bf16.jsonl"}
+
+
+def planned_rows(which, tasks_dir, out):
+    """(rows, left_out) for the set: the no-tool runs (cplaus_score.plan, every run) or B0's tool runs (feats.plan on
+    B0's task file and saved records), each row {run_id, source, item_id, prompt, reasoning}."""
+    if which == "notool":
+        return cplaus_score.plan(tasks_dir=tasks_dir, fval=out, subset=None)
+    from research_v2 import feats, gen
+    tasks = [t for t in gen.load_runs([Path(tasks_dir) / "fval-b0_qwen3-8b.jsonl.gz"])
+             if t["task"] == feats.TASK and t["model"] == MODEL]
+    rows, left = feats.plan(tasks, list(gen.records(out, feats.TASK, MODEL)))
+    return [{**r, "source": "b0tool"} for r in rows], left
 
 
 def check(saved, planned, limit=None):
@@ -60,9 +77,11 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True, help="gen.py's validation outputs (out/fval on Sol)")
     ap.add_argument("--to", type=Path, required=True)
     ap.add_argument("--limit", type=int, help="a dry run: the first N runs")
+    ap.add_argument("--set", dest="which", choices=sorted(NAMES), default="notool",
+                    help="the no-tool runs (default) or B0's tool runs")
     a = ap.parse_args(argv)
-    planned, left = cplaus_score.plan(tasks_dir=a.tasks, fval=a.out, subset=None)
-    dest = a.to / NAME
+    planned, left = planned_rows(a.which, a.tasks, a.out)
+    dest = a.to / NAMES[a.which]
     if a.cmd == "check":
         saved = [json.loads(line) for line in dest.read_text().splitlines() if line.strip()]
         faults = check(saved, planned, a.limit)
