@@ -149,3 +149,22 @@ The numbers are in the same files, under `amendment1`.
   - The frontier rules fixed on validation could be read once on the sealed test, with no GPU-hours, as an exploratory
     amendment committed before the seal opens.
 
+## Amendment 2 (Dec 30, 03:06, before any of its numbers): the cross-fit repeated over 100 splits
+
+- **Why.** Every cross-fitted number above rests on one split of the 80 questions, plaus_frontier's seed. With 40
+  questions a half, one question moves a_w by 1.25 points, and the held-out margin depends on which questions land
+  where.
+- **What.** For `either`, `split` and `split4`, the same cross-fit (best on one half, scored on the other, both ways,
+  pooled) is repeated over 100 seeded splits, seeds "plaus_frontier's seed|i" for i = 0-99.
+  - Reported: the held-out worst margin's median, 10th and 90th percentiles, and the share of splits at or above −2.
+  - Both models. `b0sig_frontier.py --amendment2`.
+  - Tested: with plaus_frontier's own seed it reproduces the single cross-fit exactly. 12 tests passed (the summary
+    tested on distinct values); 8 of 8 mutants caught.
+- **What each outcome would mean:**
+  1. **Medians near the single split's numbers** (`split` −3.84, `split4` −3.88 on Qwen3 8B) and few splits at −2:
+     the readings above stand.
+  2. **A family whose median on Qwen3 8B reaches −2,** or which reaches −2 in at least half the splits: the single
+     split was unlucky for it. That strengthens the case for the held-out read on test (the draft), and is still not a
+     verdict.
+  3. **Medians well below the single split's:** the single split flattered the family, and §6 quotes the median.
+

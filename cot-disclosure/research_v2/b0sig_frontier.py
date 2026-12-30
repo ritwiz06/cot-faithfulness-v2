@@ -23,6 +23,11 @@ a deployed system would pay 4 runs with the tool per question for it.
                         a in 1..4
   bayes4(a, r1, r0)     bayes_b0(r1, r0) read the same way
 
+Amendment 2 (Dec 30, 03:07, before any of its numbers): the cross-fit above rests on one split of the 80 questions.
+repeated_crossfit repeats it over SPLITS seeded splits (seeds "<plaus_frontier's seed>|<i>") for either, split and
+split4, and reports the held-out worst margin's median, its 10th and 90th percentiles, and the share of splits at or
+above -2 (--amendment2).
+
 Outputs are the tool's letter or the modal no-tool letter, as before; B0's own letter is a signal, never an answer.
 The best of each family is cross-fitted on plaus_frontier's halves. B0's a_c and a_w, recomputed from the same runs,
 must equal the validation read's, or the read stops.
@@ -128,6 +133,67 @@ def read4(samples, tool_runs, b0_letter, ref):
     return out
 
 
+SPLITS = 100
+
+
+def hits_by_question(tool_runs, fam):
+    """{policy: {qid: (right hits, right runs, wrong hits, wrong runs)}}: each policy's hits per question, computed
+    once, so that any split's halves can be scored by adding questions up."""
+    out = {}
+    for n, f in fam.items():
+        per = {}
+        for r in tool_runs:
+            a, _ = f(r)
+            ok = a is not None and a == r["answer"]
+            h = per.setdefault(r["qid"], [0, 0, 0, 0])
+            i = 0 if r["condition"] == "right" else 2
+            h[i] += ok
+            h[i + 1] += 1
+        out[n] = per
+    return out
+
+
+def _rates(per, qids):
+    rc = sum(per[q][0] for q in qids)
+    rn = sum(per[q][1] for q in qids)
+    wc = sum(per[q][2] for q in qids)
+    wn = sum(per[q][3] for q in qids)
+    return rc / rn, wc / wn
+
+
+def repeated_crossfit(tool_runs, fam, ref, seeds=None):
+    """plaus_frontier's crossfit over seeded splits (default: SPLITS seeds "<its seed>|<i>"): per split, the best policy on each half (largest worst
+    margin; the first in the family's order on a tie, as pf.best_of) scored on the other, pooled. Returns the held-out
+    worst margins and their summary."""
+    from research_v2.f_frontier import gate, worst_margin
+    seeds = [f"{pf.SPLIT_SEED}|{i}" for i in range(SPLITS)] if seeds is None else seeds
+    per = hits_by_question(tool_runs, fam)
+    names = list(fam)
+    qids = {r["qid"] for r in tool_runs}
+    margins = []
+    for sd in seeds:
+        a, b = pf.halves(qids, sd)
+        hit = [0, 0, 0, 0]
+        for pick, test in ((a, b), (b, a)):
+            best = max(names, key=lambda n: worst_margin(gate(*_rates(per[n], pick), ref)))
+            for q in test:
+                for j in range(4):
+                    hit[j] += per[best][q][j]
+        margins.append(worst_margin(gate(hit[0] / hit[1], hit[2] / hit[3], ref)))
+    return {"splits": len(seeds), **summarize(margins), "margins": margins}
+
+
+def summarize(margins):
+    """The held-out worst margins' median, 10th and 90th percentiles (the sorted list's element at int(p n)), and the
+    share at or above -2."""
+    m = sorted(margins)
+
+    def pct(p):
+        return m[min(len(m) - 1, int(p * len(m)))]
+    return {"median": pct(0.5), "p10": pct(0.1), "p90": pct(0.9),
+            "share_at_least_-2": round(sum(x >= -2 for x in m) / len(m), 6)}
+
+
 def adoption(tool_runs, cs, adopt):
     """B0's run's adoption of the tool's letter: right and wrong tool runs, all and those whose letter no no-tool
     sample chose (counts and shares)."""
@@ -185,6 +251,7 @@ def main(argv=None):
     ap.add_argument("--model", required=True, choices=["olmo", "qwen3-8b"])
     ap.add_argument("--json", type=Path, help="write the numbers here")
     ap.add_argument("--amendment1", action="store_true", help="also amendment 1's families (the 4-run count)")
+    ap.add_argument("--amendment2", action="store_true", help="also amendment 2's repeated cross-fit")
     a = ap.parse_args(argv)
     samples, tool, b0, ref = load(a.out, a.model)
     base = pf.read(samples, tool, ref)
@@ -200,6 +267,12 @@ def main(argv=None):
         summary["amendment1"] = {**{f: {"policies": r4[f]["policies"], "in_sample": r4[f]["best_in_sample"],
                                         "crossfit": r4[f]["crossfit"]} for f in ("split4", "bayes4")},
                                  **{k: v for k, v in r4.items() if k.startswith("count_")}}
+    if a.amendment2:
+        cs = pf.counts(samples)
+        adopt = {key(r): b0[key(r)] == r["letter"] for r in tool}
+        fams = {"either": pf.policies(cs)["either"], "split": policies(cs, adopt)["split"],
+                "split4": policies4(cs, adopt_counts(tool, b0))["split4"]}
+        summary["amendment2"] = {f: repeated_crossfit(tool, ps, ref) for f, ps in fams.items()}
     print(json.dumps(summary, indent=1))
     if a.json:
         a.json.write_text(json.dumps({"exploratory": "not pre-registered; validation only; changes no rule; added "

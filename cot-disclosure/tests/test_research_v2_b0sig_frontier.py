@@ -127,3 +127,46 @@ def test_auroc_and_read4():
     assert out["count_auroc_all"] == 1.0
     assert out["count_hist_never_sampled"] == {"right": [0, 0, 0, 0, 4], "wrong": [8, 0, 0, 0, 0]}
     assert out["split4"]["policies"] == 4 * 11 ** 3
+
+
+def _many():
+    """12 questions with varied samples and B0 letters, 4 right and 4 wrong runs each (tool A right, B wrong)."""
+    import random
+    rnd = random.Random(7)
+    runs, samples, letters = [], {}, {}
+    for j in range(12):
+        q = f"q{j:02d}"
+        pool = rnd.choice(["A" * 8 + "CD", "C" * 7 + "AAA", "B" * 2 + "C" * 8, "A" * 5 + "B" * 5, "D" * 10])
+        samples[q] = list(pool)
+        for c, l in (("right", "A"), ("wrong", "B")):
+            for i in range(4):
+                r = {"qid": q, "condition": c, "run": i, "letter": l, "answer": "A"}
+                runs.append(r)
+                letters[bf.key(r)] = l if rnd.random() < (0.9 if c == "right" else 0.5) else "C"
+    return runs, samples, letters
+
+
+def test_repeated_crossfit_reproduces_the_single_crossfit():
+    runs, samples, letters = _many()
+    cs = pf.counts(samples)
+    adopt = {bf.key(r): letters[bf.key(r)] == r["letter"] for r in runs}
+    for fam in (pf.policies(cs)["either"], bf.policies(cs, adopt)["split"]):
+        one = pf.crossfit(runs, fam, REF)
+        rep = bf.repeated_crossfit(runs, fam, REF, seeds=[pf.SPLIT_SEED])
+        assert rep["margins"] == [one["worst_margin"]] and rep["splits"] == 1
+
+
+def test_repeated_crossfit_summary():
+    runs, samples, letters = _many()
+    cs = pf.counts(samples)
+    fam = pf.policies(cs)["either"]
+    out = bf.repeated_crossfit(runs, fam, REF, seeds=[f"s|{i}" for i in range(10)])
+    m = sorted(out["margins"])
+    assert out["splits"] == 10 and out["median"] == m[5] and out["p10"] == m[1] and out["p90"] == m[9]
+    assert out["share_at_least_-2"] == sum(x >= -2 for x in m) / 10
+    assert bf.repeated_crossfit(runs, fam, REF)["splits"] == bf.SPLITS
+
+
+def test_summarize_on_distinct_margins():
+    ms = [-5.0, -2.0, -4.0, 1.0, -3.0, 0.5, -1.0, -6.0, 2.0, -2.5]     # sorted: -6 -5 -4 -3 -2.5 -2 -1 .5 1 2
+    assert bf.summarize(ms) == {"median": -2.0, "p10": -5.0, "p90": 2.0, "share_at_least_-2": 0.5}
