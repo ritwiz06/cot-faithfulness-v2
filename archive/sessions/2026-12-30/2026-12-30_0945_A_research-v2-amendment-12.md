@@ -161,7 +161,20 @@
 - **Tests:** 35 passed (5 new, tests first). The existing test world sets its own smaller plan (B0, B1, B3), since it
   writes only those runs. 12 of 12 mutants caught. Run for real on both models: refused by the seal.
 
-## 10. Sol at 10:25
+## 10. The exploratory frontier read put after the read once (10:30-10:31)
+
+- **The gap:** `frontier_test.py --test` (amendments 10-12) reads B0, blind, B1 and B3 on the test through
+  `f_read.records`. Once the seal opens, nothing stopped it from running before `f_read.py test`, which would show B1's
+  and B3's test numbers (H2's parts) early. Amendment 10 says the exploratory read "doesn't change ... the read once".
+- **`frontier_test.after_read_once`** (5928598c): with `--test`, refused before anything else until the model's
+  `f_test_<model>.json` is written and is a read of the test. The validation check alone is unchanged.
+- **Tests:** 11 passed (1 new, tests first); 5 of 5 mutants caught. Run for real: validation reproduced on both models;
+  `--test` refused on both.
+- **Phase 5's order on a model** (now in F_runs): every test run saved and sealed (the baselines', B4's on Olmo, M3a's
+  decision pass built from the sealed blind runs, a passed method's seeds); `f_read.py test` once; Table 4; then the
+  frontier read.
+
+## 11. Sol at 10:25
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -172,7 +185,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 11. Errors (continued)
+## 12. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
