@@ -110,6 +110,13 @@ After each phase, this folder gets:
   subsampled to k = 2-10. On Qwen3 8B, `split4`'s held-out median climbs 0.62 points per doubling (−5.38 at k = 2 to
   −3.88 at 10); a crude line reaches −2 only near k = 90, so no sampling job (the plan's case (c)). On Olmo, `split4`
   passes by median from k = 8.
+- **The deliberation frontier (exploratory; Dec 30; plan committed before any number):**
+  [`delib_frontier_note.md`](delib_frontier_note.md), [`delib_frontier_qwen3-8b.json`](delib_frontier_qwen3-8b.json),
+  [`delib_frontier_olmo.json`](delib_frontier_olmo.json) (`research_v2/delib_frontier.py`). B0's thinking length
+  (tokens over the question's median no-tool run) beside the 4-run count. It separates right from wrong letters
+  overall (AUROC 0.82 on Qwen3 8B) but not where all 4 runs took the letter (0.54). Over 100 splits: Qwen3 8B −3.84
+  against `split4`'s −3.88 (no gain); Olmo +1.88 against +0.63, its best median so far. A draft to read the rule on
+  F's sealed test is for Ritik ([`../designs/F_delib_rule_on_test_draft.md`](../designs/F_delib_rule_on_test_draft.md)).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

@@ -87,6 +87,14 @@ From the note's postscript of Dec 26.
 - **Choosing costs more as k grows.** The in-sample best runs 2 points above the held-out median at k = 8 and 10.
 - On Olmo, the 4-run count with the samples passes by median from 8 samples.
 
+## A fifth signal: how long the deployed system deliberated (exploratory, added Dec 30)
+
+- **The question:** where all 4 of B0's runs took the tool's letter (94% of right letters on Qwen3 8B), does the
+  length of its thinking still tell right from wrong? Plan first.
+- **Not on Qwen3 8B.** Thinking length separates right from wrong letters overall (AUROC 0.82), but in that cell it is
+  near chance (0.54). Held out over 100 splits: −3.84, against −3.88 without it.
+- **On Olmo it adds 1.25 points by median:** +1.88, Olmo's best yet.
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -101,3 +109,4 @@ From the note's postscript of Dec 26.
 - [`combo_frontier_note.md`](../../results/combo_frontier_note.md) (the third signal, exploratory)
 - [`b0sig_frontier_note.md`](../../results/b0sig_frontier_note.md) (the fourth signal, exploratory)
 - [`ksweep_frontier_note.md`](../../results/ksweep_frontier_note.md) (more samples, exploratory)
+- [`delib_frontier_note.md`](../../results/delib_frontier_note.md) (the fifth signal, exploratory)
