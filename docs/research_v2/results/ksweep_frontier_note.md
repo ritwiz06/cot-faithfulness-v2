@@ -3,7 +3,9 @@
 **By:** Ritik. **Not pre-registered;** F's validation runs only; it changes no rule and no system. Started under
 Ritik's instruction of Dec 30, 08:17 to work autonomously on new methods. No GPU: numbers already on the Mac.
 
-## Plan (written and committed at 08:40, before any number of this sweep was computed)
+## Plan (written and committed at 08:37, before any number of this sweep was computed)
+
+*The heading said 08:40 until corrected: commit 40d204b0 is 08:37:32.*
 
 **The question.**
 - Every deferral family on Qwen3 8B stops short of §9's −2: the best held-out median over 100 splits is split4's
