@@ -101,10 +101,29 @@
     - B4's dry job (`GEN_STEER=in/steer/steer_olmo.npy`, `STEER_CHECK=in/f/steerchk_olmo_dry5.jsonl.gz`,
       `ftest-b4_olmo_dry5`).
 
-## 5. Errors
+## 5. One job's copy and seal in one step (16:29-16:31)
+
+- **Why:** Olmo's test chains still need about 140 one-hour chunks (§4). Each chunk end so far was copied, compared and
+  sealed by hand, in three or four calls.
+- **`research_v2/fetch_job.py --job J --folder F [--seal]`** (tests first, `test_research_v2_fetch_job.py`, 20):
+  - one ssh (`find` and `sha256sum` in Sol's `out/F`) finds the job's files by its id: `*.jJ.*`, `*_J.json`,
+    `*_J_s*.json`;
+  - one rsync pulls them to `results/research_v2/sol_out/F/`, and each sha256 is compared with Sol's;
+  - with `--seal`, `f_seal.seal` moves the `ftest-` files into the seal (F amendment 8). The job's other files stay.
+  - Read-only on Sol; names, bytes and sha256 only, never a file's contents.
+  - Refused before any copy: a job id that isn't digits, a folder that isn't one plain name, a Sol line that isn't a
+    sha256 and a plain name, no files, test outputs without `--seal`, `--seal` with none, a test output already
+    sealed. Refused before any seal: a sha256 that differs.
+- **16 of 16 mutants caught** (restored from a scratchpad copy).
+- **Run for real:** 5471691 (sealed Dec 29) refused with and without `--seal`, before any copy; 4247035's 8 dry-run
+  files (already on the Mac) copied again, every sha256 matching. F_runs' "Sealing a test job" names it.
+
+## 6. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
+- **§5's heading was typed as "16:30-16:41"** before the clock was read; the work ran from after a34bc7d2 (16:29:07)
+  to 16:31:43 (`date`). Corrected before the commit.
 - **This session's working list of what Olmo's test still needs left out B3 and B2** (it named the base chain, B4,
   M3a's decision pass and M1's seeds). Found from the seal's manifest and Sol's file names before any submission;
   STATE and F_runs list them (F_runs' "the baselines'").

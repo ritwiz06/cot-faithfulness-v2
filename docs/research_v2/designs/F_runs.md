@@ -310,6 +310,12 @@ Phase 5.
   - then `python research_v2/f_seal.py seal --job J <its ftest-*.jsonl.gz files>`;
   - each file is moved into `results/research_v2/sealed/f_test/` (gitignored) and made read-only;
   - its name, bytes, sha256 and job are appended to `research_v2/sol/f_test_seal.tsv` (tracked; numbers only).
+  - **In one step** (Dec 30, for the 1-hour chunks of Olmo's test chains): `python research_v2/fetch_job.py --job J
+    --folder ftest --seal` finds the job's files on Sol by its id, copies them, compares each sha256 with Sol's and
+    seals its `ftest-` files; any other job's files come over without `--seal`. It is read-only on Sol and opens no
+    file's contents. It refuses before any copy: test outputs without `--seal`, a test output already sealed, a job
+    with no files. It refuses before any seal: a sha256 that differs. Tests: `test_research_v2_fetch_job.py`, 20, written
+    first; 16 of 16 mutants caught.
 - **Refused, before anything moves:** a file whose name doesn't start `ftest-`, a file already sealed, or two files of
   one name in one call.
 - **The verdicts:** `research_v2/f_verdicts.tsv` (tracked) holds one row per method on H1's list (amendment 7) and

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 16:29 MST, by Ritik.
+**Last updated:** 2026-12-30 16:31 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1441,6 +1441,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **16:22:53: 5536667 started too** (sg019, 1 hour), so three v2 jobs run. Its two reads are written out in
         session log 1159 §4. Olmo's B3 and B2 test chains (1,600 runs each) have not run. The third place goes to B3's
         test dry job on Olmo, then B2's and B4's dry jobs as places free.
+      - **A job's copy and seal in one step** (`fetch_job.py --job J --folder ftest --seal`; [F_runs](designs/F_runs.md)):
+        it finds the job's files on Sol by id, copies them, compares each sha256 and seals the `ftest-` files.
+        Read-only on Sol, it opens no file's contents. 20 tests, 16 of 16 mutants.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
