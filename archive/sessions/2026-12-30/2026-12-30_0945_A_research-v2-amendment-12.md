@@ -73,7 +73,26 @@
 - **Not done:** a test that would fail when a new amendment has no plain row. FIGURES leaves that until Ritik approves
   the wording.
 
-## 5. Sol at 09:59
+## 5. F's amendment 13, question 34's (10:03-10:06)
+
+- **Written by Ritik's approved default** (question 34, Dec 26, 17:36): one amendment once Olmo's last values were
+  fixed, stating each of §13's values and when it was fixed, adding nothing, before any M1 or B4 test run. Dated
+  10:05, committed 21da88cd.
+- **Why now:** both of Olmo's last values had been fixed by Dec 29, but the amendment hadn't been written:
+  - B4's α = 1 on Olmo, Dec 27, 17:31 (the grid rule; mean EA 0.675);
+  - M1's DPO learning rate 5e-6 on Olmo, by Dec 29, 08:48 (the lower validation DPO loss, 0.7166 against 0.8892).
+- **Also recorded:** τ = 6 on both models (Dec 19, 19:42), the confidence samples' temperature 0.6, and DPO's 5e-5 on
+  Qwen3 8B (moot). For each of §13's other items it says why none is needed: M2 and M3c aren't run, M4 failed
+  validation on both models, and B4 isn't tested on Qwen3 8B.
+- **Checked first:** each value against its source (STATE, M1's design, `b4grid_olmo.json`, the ledger). No M1 or B4
+  test output exists: the seal file holds B0, B1, B3, B6 and the blind runs.
+- **Also updated:**
+  - the amendments table (F 1-13; the test's range, 34 passed);
+  - F 13 added to both plain drafts, now 31 rows matching the generated table;
+  - paper §7's B4 placeholder (α = 1);
+  - FIGURES, and STATE's question 34 (marked written).
+
+## 6. Sol at 10:06
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -84,7 +103,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens, and amendments 10, 11 and 12 are read
     in Phase 5.
 
-## 6. Errors (continued)
+## 7. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
