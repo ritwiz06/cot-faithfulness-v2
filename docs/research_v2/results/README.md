@@ -98,10 +98,10 @@ After each phase, this folder gets:
   [`b0sig_frontier_olmo.json`](b0sig_frontier_olmo.json) (`research_v2/b0sig_frontier.py`).
   - **The signal:** whether B0's own run with the tool took the tool's letter, beside the samples. On Qwen3 8B, among
     letters the samples never chose, B0 took 93% of the right ones and 54% of the wrong ones.
-  - **Qwen3 8B:** cross-fitted, `split` reaches −3.84 against the samples' −4.72. The count over B0's 4 runs (amendment
-    1) separates further (AUROC 0.86 among never-sampled letters), but its cross-fitted margin is −3.88. In sample it
-    passes §9, which is not quoted, being chosen after `split` was read.
-  - **Olmo:** no cross-fitted gain.
+  - **Qwen3 8B:** the count over B0's 4 runs (amendment 1) separates further (AUROC 0.86 among never-sampled letters).
+    In sample it passes §9, which is not quoted, being chosen after `split` was read.
+  - **Repeated over 100 splits (amendment 2), median held-out worst margin:** Qwen3 8B: samples −5.13, `split`
+    −4.94, `split4` −3.88 (1-4% of splits reach −2). Olmo: `split` +1.38 against the samples' −0.63.
   - **A held-out read on F's sealed test, no GPU-hours, is drafted for Ritik:**
     [`../designs/F_frontier_rules_on_test_draft.md`](../designs/F_frontier_rules_on_test_draft.md).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**

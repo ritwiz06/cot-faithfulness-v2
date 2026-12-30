@@ -67,9 +67,12 @@ From the note's postscript of Dec 26.
   Qwen3 8B? Plan first, then an amendment chosen after the first read.
 - **It narrows the gap, but not to the line.**
   - Among letters the samples never chose, B0 took 93% of the right ones and 54% of the wrong ones.
-  - The best cross-fitted margin is −3.84, against the samples' −4.72.
-  - Counting over B0's 4 runs with the tool separates further (AUROC 0.86 where the samples are blind), and its best
-    rule passes §9 in sample. Cross-fitted it reaches −3.88: 80 questions are too few to choose such a rule reliably.
+  - Counting over B0's 4 runs with the tool separates further (AUROC 0.86 where the samples are blind). Its best rule
+    passes §9 in sample, but that rule was chosen after a first look and isn't quoted.
+  - **Held out, over 100 random two-fold splits** (median worst margin, amendment 2): samples alone −5.1; with B0's
+    run −4.9; with the 4-run count −3.9. Only 1-4% of splits reach −2. The single split quoted earlier flattered the
+    first two.
+  - On Olmo, B0's run adds about 2 points by median: +1.4 against −0.6.
 - **A held-out read is possible without GPU-hours** (F's test has the same runs), if adopted before the seal opens.
   That is Ritik's decision ([draft](../../designs/F_frontier_rules_on_test_draft.md)).
 

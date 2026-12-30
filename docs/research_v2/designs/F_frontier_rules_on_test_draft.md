@@ -31,8 +31,11 @@ it as an F amendment before the seal opens. It is written so it can be adopted a
 
 - **What is read:** each rule's a_c and a_w on test, EA on the grid, and §9's point rule against B1 and B3 on test. The
   same code applies, given test's records (`f_read.records` from the sealed folder only).
-- **Expectation, written now:** on Qwen3 8B every rule fails §9 on test (the cross-fitted margins are −3.8 to −4.7).
-  On Olmo the plausibility rule is most likely to pass.
+- **Validation medians over 100 random two-fold splits** (amendment 2 of the B0-signal note): Qwen3 8B `either`
+  −5.13, `split` −4.94, `split4` −3.88; Olmo `either` −0.63, `split` +1.38, `split4` +0.63.
+- **Expectation, written now:** on Qwen3 8B every rule fails §9 on test (validation medians −3.9 to −5.1). On Olmo,
+  B0's-run rule `split(8,1,2)` is the most likely to pass (median +1.38). That is revised at 03:08 from "the
+  plausibility rule", after amendment 2's medians.
 - **Left out:** the combined frontier's probe families, since M4's features exist only for validation. Each frontier's
   other policies are left out too: one rule per family, fixed now.
 

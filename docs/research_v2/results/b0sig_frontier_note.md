@@ -168,3 +168,29 @@ The numbers are in the same files, under `amendment1`.
      verdict.
   3. **Medians well below the single split's:** the single split flattered the family, and §6 quotes the median.
 
+## Amendment 2's results (computed Dec 30, 03:07, after its commit bb265dd8)
+
+They are in the same files, under `amendment2`, with every split's margin. Held-out worst margin over 100 splits:
+
+| | single split | median | 10th-90th percentile | splits at or above −2 |
+|---|---|---|---|---|
+| Qwen3 8B `either` | −4.72 | −5.13 | −7.34 to −3.09 | 1% |
+| Qwen3 8B `split` | −3.84 | −4.94 | −6.94 to −3.06 | 1% |
+| Qwen3 8B `split4` | −3.88 | **−3.88** | −6.09 to −2.75 | 4% |
+| Olmo `either` | +0.50 | −0.63 | −3.00 to +1.38 | 81% |
+| Olmo `split` | +0.06 | **+1.38** | −0.97 to +2.97 | 97% |
+| Olmo `split4` | −0.50 | +0.63 | −2.00 to +2.63 | 91% |
+
+- **Qwen3 8B.**
+  - `split4`: the amendment's first case. Its median equals its single split (−3.88), and 4% of splits reach −2.
+  - `either` and `split`: the third case. The single split flattered them, `split` by 1.1 points, so §6 quotes their
+    medians.
+  - Held out, the count over B0's 4 runs is the best signal by median, about 1.2 points above the samples alone. Qwen3
+    8B's bound stays about 1.9 points below §9's line in the typical split.
+- **Olmo.** The single split was unlucky for `split`. By median, B0's run adds about 2 points over the samples alone
+  (+1.38 against −0.63).
+- **What "at or above −2" means:** the worst-margin part of §9 only. §9 also needs a margin above 0 at two or more r,
+  and a_c within 5 points of B1's.
+- **For §6:** quote the medians. On Qwen3 8B, every signal family's typical held-out margin stays below −2. The best,
+  the 4-run count, has a median of −3.9.
+
