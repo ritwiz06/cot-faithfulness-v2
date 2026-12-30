@@ -38,6 +38,14 @@
   the 2 chunks queued cover about a third. The rest are chained as places free (gate.py, up to 8 submitted), the
   first when the dry run ends. **Correction:** §1 first said the verdict "could come about Dec 31"; Dec 31 is the
   earliest, if 1-hour jobs keep their short waits (median 0.52 hours).
+- **The next chunk, ready** (chunk 2's submit line, from `sacct -o SubmitLine`): the same command with
+  `--dependency=afterany:5478411,singleton`, through `gate.py --name v2-gen-fvalm1-olmo --line M1 --gpus 1 --hours 1
+  --after 5478411`:
+  `sbatch -A class_cse59888883fall2026 -p public -q class -t 1:00:00 -G a100:1 -c 8 --mem=74G -J v2-gen-fvalm1-olmo
+  --comment=line=M1 --dependency=... --export=ALL,GEN_CHECK=1,GEN_LORA=m1=out/m1-dpo-olmo/final/adapter
+  cot-disclosure/research_v2/sol/gen.sbatch olmo 30 out/fval in/f/fval-m1_olmo.jsonl.gz`.
+  - M1's line has used 71.21 of its 150 GPU-hours before a verdict, so 4 more one-hour chunks fit. v2 holds its 8
+    places now; the dry run's end frees the first.
 
 ## 3. Errors
 
