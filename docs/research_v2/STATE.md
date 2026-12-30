@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 09:30 MST, by Ritik.
+**Last updated:** 2026-12-30 09:50 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1389,8 +1389,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - B1's (caution prompt) or B3's (trained model) 4-run adoption count. B3 ranks where B0 is blind (AUROC 0.89 on
           Qwen3 8B), but Qwen3 8B's median moves only to −3.47 (no gain by the plan's bar).
         - Olmo: B1's count +2.75 by median, every split at −2 or above, its best.
-        - **Ritik's choice:** [read the eight fixed committee rules once on F's sealed test](designs/F_committee_rules_on_test_draft.md)
-          (no GPU-hours), before the seal opens. Question 34's amendment then takes the number after it.
+        - **Adopted by Ritik at 09:45 as F's amendment 12** (e2d65c58; a link fix, 80114ef4;
+          [session log 0945](../../archive/sessions/2026-12-30/2026-12-30_0945_A_research-v2-amendment-12.md)): the
+          eight fixed committee rules are read once on the test with amendments 10's and 11's (`frontier_test.py`,
+          families `xb1`, `cb1`, `xb3`, `cb3`; validation reproduced, the test refused). Question 34's amendment takes 13.
       - **Table 6** (b956289d): every frontier family's 100-split median per model, generated from the notes' JSONs
         (`paper_tables.py --table frontier`); the job 5536667 rows pending.
       - **M1 on Olmo's seeds, code ready** (7a437b98): `train_lora.py --seed`, `dpo_train.py --seed --lr 5e-6`, for the
