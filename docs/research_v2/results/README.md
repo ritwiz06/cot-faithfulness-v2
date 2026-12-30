@@ -107,4 +107,6 @@ After each phase, this folder gets:
   run tool > user > system in 4 of 5 settings, the instruction hierarchy's order reversed, and the tool role has the
   lowest mention share in all 5.
 - **E6 (added Dec 28, pre-registered before any run):** `e6_voyager_dryrun.json`, its dry run's counts, once saved;
-  `e6_voyager.json`, its one read, once both settings are complete.
+  `e6_voyager.json`, its one read (Dec 30, 02:15), and [`e6_note.md`](e6_note.md), the verdicts, the controls,
+  E1 beside E6 (amendment 1) and what the read means (after the read): H1 holds in neither model, H2 in both, H3 and
+  H4 in Instruct only.

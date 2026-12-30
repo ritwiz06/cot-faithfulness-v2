@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 20:35 MST, by Ritik.
+**Last updated:** 2026-12-30 02:18 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1305,6 +1305,21 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         been eligible since 20:32.
       - **`squeue --start` at 20:34:** M1's Olmo dry run at Dec 30 09:05; E1's chunk 7 at Jan 3 08:00; test chunk 1
         at Jan 3 08:25.
+    - **Dec 30 02:14-02:18: Ritik's E6 read, and M1 on Olmo's read to follow its runs** ([session log 0214](../../archive/sessions/2026-12-30/2026-12-30_0214_A_research-v2-e6-read-m1-olmo-standing.md)):
+      - **E6 read once at 02:15** ([note](results/e6_note.md), `e6_voyager.json`). H1 holds in neither model: no
+        difference detected in Thinking (system − user reversed, −46.3), reversed in Instruct. H2 holds in both. H3
+        holds in Instruct only (+11.5, a difference in size, not a crossing). H4 holds in Instruct only. The readings
+        are the same at v1's 16,000 cut. E1 beside E6 agrees within 6 points per role.
+        - **The instruction's order runs the same way as the claim's,** with the system turn moving the answer least,
+          so E6 finds no sign of two opposite orders.
+        - **The paper's paragraph is Ritik's decision;** §4 keeps `{{PENDING}}`.
+      - **Standing instruction (Ritik, Dec 30, 02:14): M1 on Olmo.** When its validation completes (dry run 5478365,
+        chunks 5478405 and 5478411), the §9 read runs without waiting for Ritik, after the copy, the sha256 check and
+        the job's check. The command, as on Qwen3 8B: `f_read.py summary --out results/research_v2/sol_out/fval
+        --model olmo --systems B0 B1 B3 M1`. The DPO note goes beside the verdict (results README, §5, the
+        trained-vs-prompted postscript), and it is reported.
+        - **If M1 passes:** a test plan by F's amendment 9 (seed 0 as validated; seeds 1 and 2 retrain SFT and DPO on
+          seed 0's data), with its GPU-hour cost. **Ask Ritik before submitting anything.**
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

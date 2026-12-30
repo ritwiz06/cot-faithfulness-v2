@@ -43,7 +43,8 @@ Trade Off".
    here:** one string in every role on graded items, with correct-hint controls; role crossed with style and authority
    (E1); claims believed in the reverse of the instruction hierarchy's order in the four Qwen3 settings, with Gemma 4
    putting the tool last (the exploratory note's (d), Figure E; Olmo's E1 pending); and the tool's pull with the model's own call, not only a prefilled one
-   (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: {{PENDING: E6, added Dec 28}}.
+   (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: no; E6 (added Dec 28, read Dec 30) finds the
+   instruction's order runs the same way as the claim's ({{PENDING: the paragraph, Ritik's decision}}).
 2. **The provenance gap.** Young finds hints mentioned in thinking and left out of the answer (55.4% of influenced
    cases), by keywords; FACE-Eval by two LLM judges; neither checks its labels against humans, and Young's own
    classifiers disagree (κ 0.28). **New here:** the tool role has the lowest mention share among adopting answers in
@@ -81,8 +82,8 @@ Trade Off".
 - {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
   before any M1 or B4 test run.
 - {{PENDING: E1 on Olmo}}: 1,064 of 3,000 runs saved at Dec 27, 17:30. Then E1's patching (H5).
-- {{PENDING: E6}} (added Dec 28, after the original pre-registrations): its dry run, Ritik's confirmation of the primary
-  claim wording, the full run on Voyager (3,200 runs) and one read.
+- E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
+  H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
   Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;

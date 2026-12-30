@@ -97,9 +97,10 @@ Figure E ([FIGURES](../FIGURES.md)); [`lit_explore_note.md`](../../results/lit_e
 ## E6, obey vs believe (pre-registered Dec 28, added after the original pre-registrations)
 
 - **The question:** are instructions followed system > user > tool while claims are adopted tool > user > system?
-  {{PENDING: E6's read; H1-H4 per model}}.
-- **Primary claim wording:** {{DECIDE: "The answer is (X)." (E1's, primary as registered) or "The answer key says (X)."
-  (H4); Ritik, before the read}}.
+  Read Dec 30 ([`e6_note.md`](../../results/e6_note.md)): H1 holds in neither Qwen3 30B setting (reversed in
+  Instruct), H2 in both, H3 and H4 in Instruct only. {{PENDING: the paragraph; Ritik decides after seeing the read}}.
+- **Primary claim wording:** "The answer is (X).", as registered (E6's amendment 1, Ritik, Dec 28); "The answer key
+  says (X)." is H4.
 
 ## The channel split (F §10; descriptive)
 
@@ -118,7 +119,8 @@ Figure 4.
 - **Gemma's reversal and Olmo's channel split** are the two places where "tools pull" doesn't hold as stated. Say so
   in the section's first paragraph, not in a footnote.
 - **E6's replication check** (its amendment 1; descriptive): E6's plain-claim cells beside E1's plain, no-authority
-  cells, role by role, on the two Voyager settings {{PENDING: E6's read}}.
+  cells, role by role, on the two Voyager settings: tool > user > system in both studies and settings, each role
+  within 6 points of E1 ([`e6_note.md`](../../results/e6_note.md)).
 
 ## Sources
 

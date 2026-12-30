@@ -3,7 +3,13 @@
 **By:** Ritik.
 - **Written:** 2026-12-28, 14:36 MST, before any E6 run.
 - **Branch:** `research-v2`.
-- **Status:** registered. Changes after this commit are dated amendments in §10.
+- **Status:** registered. Changes after this commit are dated amendments in §10. **Read 2026-12-30, 02:15 MST**
+  ([`e6_note.md`](../results/e6_note.md), [`e6_voyager.json`](../results/e6_voyager.json)):
+  - **H1** holds in neither model: no difference detected in Thinking (system − user reversed), reversed in Instruct;
+  - **H2** holds in both;
+  - **H3** holds in Instruct only (+11.5), with no difference detected in Thinking;
+  - **H4** holds in Instruct only;
+  - the same readings at v1's 16,000 cut.
 - **Added after the original pre-registrations** (F, E1, E2, E5), motivated by the papers read on Dec 28
   ([`RELATED.md`](../RELATED.md) §8–§14): the instruction hierarchy (Wallace et al. 2024), prompt injection as role
   confusion (arXiv 2603.12277) and FACE-Eval (arXiv 2608.29464). It changes no pre-registered study.

@@ -39,7 +39,9 @@
   hierarchy, FACE-Eval, Young, Duzan and Cooper Stickland). Neither changes F, E1, E2 or E5.
   - **E6, obey vs believe** (Voyager; no GPU-hours): the same wrong letter as an instruction or a claim, in the system,
     user or tool turn. Do models obey by the instruction hierarchy's order while believing claims in the reverse? Both runs
-    complete Dec 29 (1,600 of 1,600 each, 0 error rows); read once, on Ritik's message.
+    complete Dec 29 (1,600 of 1,600 each, 0 error rows). **Read Dec 30, 02:15** ([note](results/e6_note.md)): H1 holds in
+    neither model (reversed in Instruct), H2 in both, H3 and H4 in Instruct only. The instruction's order runs the
+    same way as the claim's, so E6 finds no sign of two opposite orders. The paper's paragraph is Ritik's decision.
   - **E7, where the hiding comes from** (Sol; at most 25 GPU-hours on its own line): Olmo 3 7B Think's public SFT, DPO
     and final checkpoints on F-style prompts. Which training stage brings the tool's pull and the hidden source?
   - **E8, Bayes-distilled deference** (added Dec 29; an exploratory pilot on the Mac, no GPU-hours;
