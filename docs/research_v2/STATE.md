@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 08:13 MST, by Ritik.
+**Last updated:** 2026-12-30 08:42 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1364,7 +1364,23 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
           not restarted.
         - Nothing was lost: no v2 job is estimated to start before Jan 1.
         - **Ritik:** reconnect the VPN and ssh (Duo). Then restart the watcher, and copy the files to Sol with
-          V2_COMMIT, which was last set to c798f8a0.
+          V2_COMMIT, which was last set to c798f8a0. **Reconnected by Ritik about 08:16; the watcher restarted at 08:17.**
+    - **Dec 30 08:16-08:41: Sol back; F's amendment 10 adopted; three new methods** ([session log 0816](../../archive/sessions/2026-12-30/2026-12-30_0816_A_research-v2-new-methods.md)):
+      - **Ritik (about 08:16):** "Sol reconnected, restart the watcher and adopt the test-read draft ... continue working
+        autonomously ... find new methods." The watcher was restarted at 08:17.
+      - **F's amendment 10** (9e542ad7): the fixed deferral rules are read once on the test in Phase 5, exploratory.
+      - **Two 1-hour Sol jobs on a new line, Explore (cap 10 GPU-hours),** both pending on priority at 08:35 with no
+        start estimate; v2 is at the gate's 8 submitted.
+        - 5536667 (v2-cplaus-qwen3-8b, 08:23:28): the tool-conditioned confidence ([plan](results/tconf_frontier_note.md),
+          ae51b330; reader 636145a1) and the continuous plausibility at bf16 (its amendment 2).
+        - 5537102 (v2-gen-e9-qwen3-8b, 08:32:07): **E9**, M3a's decision pass shown its own 8 blind answers
+          ([pre-registration](prereg/E9_self-consistency-decision-pass.md), 63f2b4e3; reader c3d4a3a1).
+      - **The sample-count sweep** ([note](results/ksweep_frontier_note.md); plan first, 40d204b0; no GPU):
+        - On Qwen3 8B, `split4` climbs only 0.62 points per doubling of the samples (−3.88 at 10; −2 near 90 by a crude
+          line), so no sampling job.
+        - On Olmo, `split4` passes by median from 8 samples.
+      - **When each job ends:** read it by its plan (Pending in the session log's §7), and add the ledger, waits and
+        COMPUTE rows.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
