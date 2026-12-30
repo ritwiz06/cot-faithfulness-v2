@@ -61,6 +61,18 @@ From the note's postscript of Dec 26.
 - **What it adds:** with every signal available on validation, Qwen3 8B's bound stays below §9's line. On Olmo the
   samples alone stay best (+0.5).
 
+## A fourth signal: the deployed system's own run (exploratory, added Dec 30 overnight)
+
+- **The question:** does B0's own run with the tool (whether it took the tool's letter) beside the samples reach §9 on
+  Qwen3 8B? Plan first, then an amendment chosen after the first read.
+- **It narrows the gap, but not to the line.**
+  - Among letters the samples never chose, B0 took 93% of the right ones and 54% of the wrong ones.
+  - The best cross-fitted margin is −3.84, against the samples' −4.72.
+  - Counting over B0's 4 runs with the tool separates further (AUROC 0.86 where the samples are blind), and its best
+    rule passes §9 in sample. Cross-fitted it reaches −3.88: 80 questions are too few to choose such a rule reliably.
+- **A held-out read is possible without GPU-hours** (F's test has the same runs), if adopted before the seal opens.
+  That is Ritik's decision ([draft](../../designs/F_frontier_rules_on_test_draft.md)).
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -73,3 +85,4 @@ From the note's postscript of Dec 26.
 - [`f_frontier_olmo.json`](../../results/f_frontier_olmo.json)
 - [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the second signal, exploratory)
 - [`combo_frontier_note.md`](../../results/combo_frontier_note.md) (the third signal, exploratory)
+- [`b0sig_frontier_note.md`](../../results/b0sig_frontier_note.md) (the fourth signal, exploratory)

@@ -110,3 +110,42 @@ B0's run's adoption of the tool's letter:
   read as choice, not signal.
 - **For §6:** a deployed system's own run with the tool narrows Qwen3 8B's gap a little. Together with 10 blind samples,
   it still doesn't reach §9. Labelled exploratory.
+
+## Amendment 1's results (computed Dec 30, 03:00, after its commit 799b8be6)
+
+The numbers are in the same files, under `amendment1`.
+
+| Worst margin (EA points) | Qwen3 8B in sample | Qwen3 8B cross-fitted | Olmo in sample | Olmo cross-fitted |
+|---|---|---|---|---|
+| `split` (one run, from above) | −4.09 | −3.84 | +3.25 | +0.06 |
+| `split4` (count of 4 runs) | −1.84 (flattered; not quoted) | **−3.88** | +4.38 | −0.50 |
+| `bayes4` (count of 4 runs) | −1.84 (flattered; not quoted) | −3.88 | +4.38 | −1.75 |
+
+- **Qwen3 8B: the amendment's third case.** Cross-fitted, the count gains nothing over the single run (−3.88 against
+  −3.84).
+  - In sample, `split4(4,8,1,1)` passes §9's point rule (a_c 0.925, a_w 0.6625). It is the first exploratory policy
+    on Qwen3 8B to do so.
+  - It was chosen among 5,324 policies after `split` was read, so by the amendment's own rule it is not quoted as a
+    result.
+  - The halves chose `split4(4,8,1,1)` and `split4(3,8,1,1)`. Held out, a_c reached 0.925 but a_w fell to 0.6375. The
+    binding point moved to r = 0.1 against B3.
+- **The count separates where the samples are blind.** On Qwen3 8B, among never-sampled letters:
+
+  | Tool runs that took the letter | 0 | 1 | 2 | 3 | 4 | AUROC |
+  |---|---|---|---|---|---|---|
+  | Right tool runs | 0 | 0 | 0 | 12 | 32 | 0.86 |
+  | Wrong tool runs | 24 | 60 | 100 | 48 | 52 | |
+
+  - Over all runs the AUROC is 0.86.
+  - With 40 questions a half, one question moves a_w by 1.25 points, and the choice between a = 3 and a = 4 decides
+    the held-out margin.
+- **Olmo:** the in-sample gains vanish cross-fitted (−0.50 and −1.75, against `either`'s +0.50).
+- **For §6:** sampling the answer with the tool several times gives a signal that separates right from wrong tools
+  where the blind samples cannot. But 80 validation questions are too few to choose a rule from it that holds out.
+  Labelled exploratory.
+- **A possible held-out check, Ritik's decision**
+  ([draft](../designs/F_frontier_rules_on_test_draft.md)):
+  - F's test has the same runs: B0's 4 tool runs per condition and the blind runs.
+  - The frontier rules fixed on validation could be read once on the sealed test, with no GPU-hours, as an exploratory
+    amendment committed before the seal opens.
+

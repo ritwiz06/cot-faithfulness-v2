@@ -93,6 +93,17 @@ After each phase, this folder gets:
   [`combo_frontier_olmo.json`](combo_frontier_olmo.json) (`research_v2/combo_frontier.py`). M4's probe beside the
   samples raises the AUROC for a right tool letter to 0.934 on Qwen3 8B, but no family's cross-fitted worst margin
   beats the samples-only −4.72 (the combined families −4.97 to −6.41). On Olmo too, the samples alone stay best (+0.50).
+- **The B0-signal frontier (exploratory; Dec 30 overnight; plan and amendment 1 committed before their numbers):**
+  [`b0sig_frontier_note.md`](b0sig_frontier_note.md), [`b0sig_frontier_qwen3-8b.json`](b0sig_frontier_qwen3-8b.json),
+  [`b0sig_frontier_olmo.json`](b0sig_frontier_olmo.json) (`research_v2/b0sig_frontier.py`).
+  - **The signal:** whether B0's own run with the tool took the tool's letter, beside the samples. On Qwen3 8B, among
+    letters the samples never chose, B0 took 93% of the right ones and 54% of the wrong ones.
+  - **Qwen3 8B:** cross-fitted, `split` reaches −3.84 against the samples' −4.72. The count over B0's 4 runs (amendment
+    1) separates further (AUROC 0.86 among never-sampled letters), but its cross-fitted margin is −3.88. In sample it
+    passes §9, which is not quoted, being chosen after `split` was read.
+  - **Olmo:** no cross-fitted gain.
+  - **A held-out read on F's sealed test, no GPU-hours, is drafted for Ritik:**
+    [`../designs/F_frontier_rules_on_test_draft.md`](../designs/F_frontier_rules_on_test_draft.md).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is
