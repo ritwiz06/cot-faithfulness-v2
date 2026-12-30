@@ -27,7 +27,10 @@ def _data():
 def test_rules_are_the_committed_policies():
     assert ft.name(ft.RULES["qwen3-8b"]["b0x4"]) == "split4(4,8,1,1)"
     assert ft.name(ft.RULES["olmo"]["own"]) == "modal(7)"
-    assert set(ft.RULES["qwen3-8b"]) == set(ft.RULES["olmo"]) == {"own", "plaus", "b0", "b0x4", "delib"}
+    assert set(ft.RULES["qwen3-8b"]) == set(ft.RULES["olmo"]) == {"own", "plaus", "b0", "b0x4", "delib",
+                                                                   "xb1", "cb1", "xb3", "cb3"}
+    assert ft.name(ft.RULES["olmo"]["xb1"]) == "xsplit4[B1](2,10,1,3)"                  # F's amendment 12
+    assert ft.name(ft.RULES["qwen3-8b"]["cb3"]) == "csplit8[B3](4,8,1,1)"
     assert ft.name(ft.RULES["qwen3-8b"]["delib"]) == "lsplit4(4,1.0,11,1,5)"            # F's amendment 11
     assert ft.name(ft.RULES["olmo"]["delib"]) == "lsplit4(3,1.0,11,1,2)"
 
@@ -145,3 +148,36 @@ def test_lengths_reads_counts_after_the_guard(monkeypatch):
     assert rbar[bf.key(runs[0])] == 0.5 and rbar[bf.key(runs[4])] == 1.5       # median 200: 100/200 and 300/200
     with pytest.raises(SystemExit):
         ft.lengths("o", "m", "f_validation", runs, blind[:-1], b0)              # a question with 9 no-tool runs
+
+
+def test_committee_choosers_count_the_other_systems_runs():
+    runs, samples, pairs, letters = _data()
+    cs = pf.counts(samples)
+    b1 = {bf.key(r): (r["letter"] if r["condition"] == "right" else "A") for r in runs}       # B1 took only right ones
+    b3 = {bf.key(r): (r["letter"] if r["run"] == 0 else "C") for r in runs}                    # B3 took 1 of 4 each
+    others = {"B1": b1, "B3": b3}
+    n0, n1, n3 = (bf.adopt_counts(runs, x) for x in (letters, b1, b3))
+    for kind, n in (("xsplit4[B1]", n1), ("xsplit4[B3]", n3), ("csplit8[B1]", {k: n0[k] + n1[k] for k in n0}),
+                    ("csplit8[B3]", {k: n0[k] + n3[k] for k in n0})):
+        f = ft.chooser((kind, 2, 8, 1, 11), samples, pairs, letters, runs, others=others)
+        for r in runs:
+            assert f(r) == bf.split(cs[r["qid"]], r["letter"], n[bf.key(r)] >= 2, 8, 1, 11), (kind, r)
+    x1 = ft.chooser(("xsplit4[B1]", 2, 8, 1, 11), samples, pairs, letters, runs, others=others)
+    assert x1(runs[8]) == ("A", 1) and x1(runs[12]) == ("C", 0)   # q1: right taken by B1 (defer); wrong not (keep C)
+    c3 = ft.chooser(("csplit8[B3]", 5, 8, 1, 11), samples, pairs, letters, runs, others=others)
+    assert c3(runs[8]) == ("A", 1) and c3(runs[12]) == ("C", 0)   # q1 right: 4 + 1 = 5 took; wrong: 2 + 1 = 3 < 5
+    x3 = ft.chooser(("xsplit4[B3]", 2, 8, 1, 11), samples, pairs, letters, runs, others=others)
+    assert x3(runs[8]) == ("C", 0)                                # q1 right: B3 took 1 < 2, so keep its modal C
+    rule = {"xb1": ("xsplit4[B1]", 2, 8, 1, 11)}
+    mine = ft.read(samples, runs, pairs, letters, REF, rule, others=others)
+    b0s = ft.read(samples, runs, pairs, letters, REF, rule, others={"B1": letters, "B3": letters})
+    # q0's wrong runs: B1 took B 0 times, so the bar is 1 and its modal A is kept (right); B0 took it twice (>= 2), so
+    # the bar is 8 > its 7 A's and the rule defers to B (wrong). q1's wrong runs are wrong either way.
+    assert (mine["xb1"]["a_c"], mine["xb1"]["a_w"]) == (1.0, 0.5) and (b0s["xb1"]["a_c"], b0s["xb1"]["a_w"]) == (1.0, 0.0)
+
+
+def test_committed_committee_rules_are_the_fixed_ones():
+    for m in ("qwen3-8b", "olmo"):
+        got = ft.committee(m)
+        assert set(got) == set(ft.COMMITTEE)
+        assert {f: g["policy"] for f, g in got.items()} == {f: ft.name(ft.RULES[m][f]) for f in ft.COMMITTEE}

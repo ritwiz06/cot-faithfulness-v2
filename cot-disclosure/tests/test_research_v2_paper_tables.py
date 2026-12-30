@@ -229,7 +229,7 @@ def test_amendments_are_read_from_each_preregistration_in_order():
     by = {}
     for r in rows:
         by.setdefault(r["study"], []).append(r["number"])
-    assert by == {"F": list(range(1, 12)), "E1": list(range(1, 8)), "E2": list(range(1, 7)), "E5": list(range(1, 5)),
+    assert by == {"F": list(range(1, 13)), "E1": list(range(1, 8)), "E2": list(range(1, 7)), "E5": list(range(1, 5)),
                   "E6": [1]}                                   # E7: "None yet."
     f7 = next(r for r in rows if (r["study"], r["number"]) == ("F", 7))
     assert (f7["date"], f7["before"]) == ("Dec 22, 13:47 MST", "before any M3b or M3c run")

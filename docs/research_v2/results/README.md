@@ -124,8 +124,8 @@ After each phase, this folder gets:
   caution prompt) or B3's (the trained model) 4-run adoption count, in place of B0's or added to it. B3's count
   separates right from wrong where B0's is blind (AUROC 0.89 on Qwen3 8B), but the best Qwen3 8B median is −3.47
   against −3.88 (short of the plan's gain). Olmo: B1's count gives +2.75 by median, every split at −2 or above, its best
-  so far. A draft to read the rules on F's sealed test is for Ritik
-  ([`../designs/F_committee_rules_on_test_draft.md`](../designs/F_committee_rules_on_test_draft.md)).
+  so far. The eight fixed rules are read once on F's
+  sealed test in Phase 5, under F's amendment 12 (adopted Dec 30, 09:45; exploratory; `research_v2/frontier_test.py`).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

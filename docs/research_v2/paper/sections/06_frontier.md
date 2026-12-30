@@ -78,8 +78,8 @@ both models (exploratory; regenerated from the notes' JSON files).
   - On Olmo, B0's run adds about 2 points by median: +1.4 against −0.6.
 - **A held-out read on the test:** F's amendment 10 (Dec 30, before the seal opens) reads each family's rule, fixed on
   validation, once on the test: `either`, `split` and `split4`, with f_frontier's own-confidence rule; amendment 11
-  (Dec 30) adds the deliberation rule `lsplit4`. It is exploratory, never a verdict. {{TEST: the five rules' a_c, a_w
-  and worst margin per model, beside the validation medians}}.
+  (Dec 30) adds the deliberation rule `lsplit4`, and amendment 12 the four committee rules. It is exploratory, never a
+  verdict. {{TEST: the nine rules' a_c, a_w and worst margin per model, beside the validation medians}}.
 
 ## More samples? (exploratory, added Dec 30)
 
@@ -106,7 +106,8 @@ both models (exploratory; regenerated from the notes' JSON files).
 - **B3 ranks where B0 is blind** (AUROC 0.89 on Qwen3 8B among letters B0 took 4 of 4), **but Qwen3 8B's held-out
   median moves only to −3.5** (from −3.9). B3 rejects most wrong letters, and some right ones too, and a rejected
   letter falls back on the samples.
-- **On Olmo, B1's count gives +2.75 by median, every split at −2 or above:** Olmo's best.
+- **On Olmo, B1's count gives +2.75 by median, every split at −2 or above:** Olmo's best. The four committee rules,
+  fixed on validation, are read once on the test (F's amendment 12).
 
 ## For the writer
 

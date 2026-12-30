@@ -1,8 +1,7 @@
-# Draft: the committee rules read once on F's sealed test (for Ritik; not adopted)
+# Draft: the committee rules read once on F's sealed test (adopted as F's amendment 12, Dec 30)
 
-**By:** Ritik. **Written:** Dec 30, 09:21. **Status: a draft, for Ritik's decision.** It would become an F amendment
-(the next number when adopted). It must be committed before the seal opens, that is, before M1 on Olmo's validation
-verdict is recorded.
+**By:** Ritik. **Written:** Dec 30, 09:21. **Status: adopted** as [F's amendment 12](../prereg/F_fix-study.md) (Ritik,
+Dec 30, 09:45; committed before the seal opens). The amendment is the record, and this draft is kept as written.
 
 ## Why
 

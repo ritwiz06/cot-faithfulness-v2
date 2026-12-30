@@ -89,9 +89,10 @@ mutants 8 of 8; committed before the run, 3050649d).
     modal letter only when all 10 samples chose it; if not, keep the modal letter. In both cases, defer instead when
     the tool's letter has 3 or more samples.
   - B3's count, though it ranks best where B0 is blind, does worse on Olmo's frontier (−1.63, −0.50).
-- **A held-out read on the test** would need an F amendment before the seal opens. A draft for Ritik:
-  [`designs/F_committee_rules_on_test_draft.md`](../designs/F_committee_rules_on_test_draft.md). Nothing is adopted
-  here.
+- **A held-out read on the test** needed an F amendment before the seal opens. The draft
+  ([`designs/F_committee_rules_on_test_draft.md`](../designs/F_committee_rules_on_test_draft.md)) was **adopted as
+  [F's amendment 12](../prereg/F_fix-study.md)** (Ritik, Dec 30, 09:45). The eight fixed rules are read once on the
+  test with amendments 10's and 11's, in Phase 5 (`research_v2/frontier_test.py`, families `xb1`, `cb1`, `xb3`, `cb3`).
 
 **Caveats.**
 - Four families were each cross-fitted, but the best of the four was picked after reading them all.

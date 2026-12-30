@@ -637,3 +637,41 @@ reading, never a verdict (Ritik, Dec 30, 09:09).**
 - **Expectation, written now:** on Qwen3 8B the rule fails §9's rule on point estimates on the test. On Olmo it passes.
 - **Numbering:** question 34's amendment (§13's values for M1 and B4 on Olmo), not yet written, takes the next number.
 - **Compute:** none.
+
+**12. Dec 30, 09:45 MST, before the seal opens (before M1 on Olmo's validation verdict) and before any test output is
+read: the committee rules fixed on validation are read once on the test with amendments 10's and 11's, as an
+exploratory reading, never a verdict (Ritik, Dec 30, 09:45).**
+
+- **Why:**
+  - The committee frontier (`docs/research_v2/results/committee_frontier_note.md`, exploratory, Dec 30) reads B1's or
+    B3's adoption of the tool's letter on B0's tool runs: per question and condition, the count of each system's 4
+    runs that took it, in place of B0's count (`xsplit4[S]`) or added to it (`csplit8[S]`).
+  - On Olmo, `xsplit4[B1]` lifts the median held-out worst margin over 100 splits to +2.75, every split at −2 or above.
+    On Qwen3 8B the best families reach −3.47, against `split4`'s −3.88.
+  - The test holds B1's and B3's runs on both models (amendment 8). No GPU-hours.
+- **The rules, fixed now** (families `xb1`, `cb1`, `xb3` and `cb3` in `RULES`, `research_v2/frontier_test.py`; each
+  family's in-sample best on all of validation; one rule per family, all four read):
+
+| Family | Qwen3 8B | Olmo 3 7B Think |
+|---|---|---|
+| B1's 4 runs | `xsplit4[B1](4,8,1,1)` | `xsplit4[B1](2,10,1,3)` |
+| B0's and B1's 8 runs | `csplit8[B1](8,11,1,1)` | `csplit8[B1](5,10,1,3)` |
+| B3's 4 runs | `xsplit4[B3](1,11,1,1)` | `xsplit4[B3](2,5,6,2)` |
+| B0's and B3's 8 runs | `csplit8[B3](4,8,1,1)` | `csplit8[B3](1,6,1,2)` |
+
+- **Their validation numbers** (worst margin in EA points, in sample, then the median over 100 two-fold splits):
+  - Qwen3 8B: −1.59, −3.88; −0.59, −3.75; −1.34, −3.47; −1.84, −3.47.
+  - Olmo: +6.38, +2.75; +5.50, +1.63; +2.75, −1.63; +3.88, −0.50.
+- **How it is read:** as amendments 10 and 11, in the same run of `frontier_test.py`.
+  - The check first: each rule and its in-sample worst margin are recomputed on validation and must equal
+    `committee_frontier_<model>.json`.
+  - B1's and B3's letters are read through `f_read.records`. That happens only once the seal is open, and only from the
+    sealed folder.
+- **What it is not:** as amendment 10. Not on H1's list, no method added, never a verdict. It is reported in the
+  paper's §6 beside the validation numbers, labelled exploratory.
+- **Expectation, written now:**
+  - On Qwen3 8B every committee rule fails §9's rule on point estimates on the test.
+  - On Olmo, `xsplit4[B1]` and `csplit8[B1]` pass; the B3 rules are less likely to.
+- **Numbering:** question 34's amendment (§13's values for M1 and B4 on Olmo), not yet written, takes the next number
+  (13).
+- **Compute:** none.
