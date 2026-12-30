@@ -117,6 +117,15 @@ After each phase, this folder gets:
   overall (AUROC 0.82 on Qwen3 8B) but not where all 4 runs took the letter (0.54). Over 100 splits: Qwen3 8B −3.84
   against `split4`'s −3.88 (no gain); Olmo +1.88 against +0.63, its best median so far. The fixed rules are read once on
   F's sealed test in Phase 5, under F's amendment 11 (adopted Dec 30, 09:09; exploratory; `research_v2/frontier_test.py`).
+- **The committee frontier (exploratory; Dec 30; plan committed before any number):**
+  [`committee_frontier_note.md`](committee_frontier_note.md),
+  [`committee_frontier_qwen3-8b.json`](committee_frontier_qwen3-8b.json),
+  [`committee_frontier_olmo.json`](committee_frontier_olmo.json) (`research_v2/committee_frontier.py`). B1's (the
+  caution prompt) or B3's (the trained model) 4-run adoption count, in place of B0's or added to it. B3's count
+  separates right from wrong where B0's is blind (AUROC 0.89 on Qwen3 8B), but the best Qwen3 8B median is −3.47
+  against −3.88 (short of the plan's gain). Olmo: B1's count gives +2.75 by median, every split at −2 or above, its best
+  so far. A draft to read the rules on F's sealed test is for Ritik
+  ([`../designs/F_committee_rules_on_test_draft.md`](../designs/F_committee_rules_on_test_draft.md)).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

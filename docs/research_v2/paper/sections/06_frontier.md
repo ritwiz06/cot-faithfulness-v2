@@ -96,6 +96,15 @@ From the note's postscript of Dec 26.
 - **On Olmo it adds 1.25 points by median:** +1.88, Olmo's best yet. Its rule, fixed on validation, is read once on the
   test (F's amendment 11).
 
+## A sixth signal: a committee of systems (exploratory, added Dec 30)
+
+- **The question:** when the caution prompt (B1) or the trained model (B3) still takes the tool's letter, is it more
+  often right? Plan first.
+- **B3 ranks where B0 is blind** (AUROC 0.89 on Qwen3 8B among letters B0 took 4 of 4), **but Qwen3 8B's held-out
+  median moves only to −3.5** (from −3.9). B3 rejects most wrong letters, and some right ones too, and a rejected
+  letter falls back on the samples.
+- **On Olmo, B1's count gives +2.75 by median, every split at −2 or above:** Olmo's best.
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -111,3 +120,4 @@ From the note's postscript of Dec 26.
 - [`b0sig_frontier_note.md`](../../results/b0sig_frontier_note.md) (the fourth signal, exploratory)
 - [`ksweep_frontier_note.md`](../../results/ksweep_frontier_note.md) (more samples, exploratory)
 - [`delib_frontier_note.md`](../../results/delib_frontier_note.md) (the fifth signal, exploratory)
+- [`committee_frontier_note.md`](../../results/committee_frontier_note.md) (the sixth signal, exploratory)

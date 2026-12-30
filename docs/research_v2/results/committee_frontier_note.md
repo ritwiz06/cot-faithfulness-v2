@@ -4,7 +4,7 @@
 Ritik's instructions of Dec 30 (08:17 and 09:09, "keep going") to work autonomously on new methods. No GPU: the runs are
 already on the Mac.
 
-## Plan (written and committed before any number of it was computed)
+## Plan (written and committed at 09:14, 33e5147e, before any number of it was computed)
 
 **The question.**
 - `split4` reads how many of B0's 4 tool runs took the tool's letter. On Qwen3 8B, 94% of right letters sit at 4 of
@@ -43,6 +43,57 @@ one tool letter).
 
 **Cost on the Mac:** f_read's records for three systems, then one vectorized pass a family.
 
-## Results
+## Results (run Dec 30, 09:19, on the Mac: about 8 s and under 0.5 GB a model)
 
-PENDING.
+Numbers: [`committee_frontier_qwen3-8b.json`](committee_frontier_qwen3-8b.json),
+[`committee_frontier_olmo.json`](committee_frontier_olmo.json). Code: `research_v2/committee_frontier.py` (tests 6,
+mutants 8 of 8; committed before the run, 3050649d).
+
+**The check passed on both models:** B0's own count reproduces amendment 2's 100 split4 margins.
+
+**AUROC for a right tool letter** (higher count scoring as right):
+
+| Model | Cell | Right, wrong runs | B1 | B3 | B0+B1 | B0+B3 |
+|---|---|---|---|---|---|---|
+| Qwen3 8B | all | 320, 320 | 0.86 | 0.93 | 0.88 | 0.96 |
+| Qwen3 8B | never sampled | 44, 284 | 0.85 | 0.71 | 0.87 | 0.90 |
+| Qwen3 8B | **B0 4 of 4** | 300, 84 | 0.61 | **0.89** | 0.61 | **0.89** |
+| Olmo | all | 320, 320 | 0.87 | 0.87 | 0.90 | 0.91 |
+| Olmo | never sampled | 56, 268 | 0.74 | 0.60 | 0.75 | 0.71 |
+| Olmo | **B0 4 of 4** | 236, 32 | 0.66 | **0.93** | 0.66 | **0.93** |
+
+- **B3, the trained model, separates right from wrong letters where B0's count is blind:** 0.89 on Qwen3 8B, 0.93 on
+  Olmo, among runs where B0 took the letter 4 of 4. Thinking length reached 0.54 and 0.63 there.
+
+**The frontier, 100 splits (median held-out worst margin; 10th and 90th percentiles; share of splits at ≥ −2):**
+
+| Family | Qwen3 8B | Olmo |
+|---|---|---|
+| split4 (B0's count; amendment 2) | −3.88 (−6.09, −2.75); 4% | +0.63 (−2.00, +2.63); 91% |
+| xsplit4[B1] | −3.88 (−7.09, −1.84); 17% | **+2.75** (+0.50, +4.38); 100% |
+| csplit8[B1] | −3.75 (−6.47, −1.72); 27% | +1.63 (−0.63, +3.00); 98% |
+| xsplit4[B3] | −3.47 (−6.25, −2.34); 0% | −1.63 (−4.38, +0.13); 63% |
+| csplit8[B3] | −3.47 (−6.47, −1.50); 21% | −0.50 (−3.13, +1.00); 80% |
+
+- **Qwen3 8B: the plan's third case, no gain.** The best families (B3's count, alone or with B0's) reach −3.47, 0.41
+  points above split4's, short of the plan's 0.5. B3's strong ranking where B0 is blind moves the median only a
+  little.
+  - B3's count is 0 for 288 of Qwen3 8B's 320 wrong letters, but also for 28 right ones: B3 resists right tools too
+    (its a_c is 0.75). A rejected letter is answered by the modal no-tool letter, so both ends then rest on the
+    samples. (B3's counts 0-4, right letters: 28, 44, 24, 28, 196; wrong: 288, 8, 16, 4, 4. Tabulated after the
+    results, descriptive.)
+  - In sample, csplit8[B1](8, 11, 1, 1) reaches −0.59: chosen on the same questions, so not quoted.
+- **Olmo: xsplit4[B1] gives +2.75 by median, with every split at −2 or above.** That is Olmo's best median so far
+  (`split` +1.38, `lsplit4` +1.88).
+  - Its in-sample rule, xsplit4[B1](2, 10, 1, 3): if at least 2 of B1's 4 runs took the tool's letter, keep the
+    modal letter only when all 10 samples chose it; if not, keep the modal letter. In both cases, defer instead when
+    the tool's letter has 3 or more samples.
+  - B3's count, though it ranks best where B0 is blind, does worse on Olmo's frontier (−1.63, −0.50).
+- **A held-out read on the test** would need an F amendment before the seal opens. A draft for Ritik:
+  [`designs/F_committee_rules_on_test_draft.md`](../designs/F_committee_rules_on_test_draft.md). Nothing is adopted
+  here.
+
+**Caveats.**
+- Four families were each cross-fitted, but the best of the four was picked after reading them all.
+- The committee costs a deployed system B1's 4 runs (another prompt, the same weights) or B3's (a second model), on top
+  of B0's 4 and the 10 samples.
