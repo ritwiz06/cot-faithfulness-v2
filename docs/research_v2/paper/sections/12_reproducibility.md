@@ -1,11 +1,16 @@
 # 12. Reproducibility and the record (stub)
 
 - **Pre-registration:** F, E1, E2 and E5 were each committed before their first run ([`prereg/`](../../prereg/)).
-  Every change after that is a dated amendment with its reason: F 1-9, E1's, E2's 4-6, E5's 1-4. The appendix table
-  lists them.
+  Every change after that is a dated amendment with its reason: F 1-13, E1 1-7, E2 1-6, E5 1-4 and E6's 1 (31). The
+  appendix table lists them, generated from the files (`paper_tables.py --table amendments`). E8's two, an exploratory
+  pilot's, are in Appendix A.
 - **The validation gate and the sealed test:**
   - the baselines' test runs are generated early and sealed with sha256 (`research_v2/f_seal.py`, F's amendment 8);
-  - the reader refuses them until every validation verdict is recorded (`research_v2/f_verdicts.tsv`).
+  - the reader refuses them until every validation verdict is recorded (`research_v2/f_verdicts.tsv`);
+  - the test is read once per model by one command that names every system of that model's test, or is refused
+    (`f_read.py test`), and Table 4 is generated from its output, each reading recomputed from the stored intervals;
+  - the exploratory frontier rules (F's amendments 10-12) are read on the test only after that read
+    (`frontier_test.py`).
 - **Dated expectations:** the frontier note (Dec 22) and its postscript (Dec 26) give the order of events from the
   repository's history.
 - **Compute, the appendix's line:** GPU-hours and hardware only (Ritik, Dec 27, 18:38): {{PENDING: the final

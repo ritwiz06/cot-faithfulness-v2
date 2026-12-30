@@ -253,7 +253,8 @@ Each script reads only committed result files, never the sealed test runs before
     continuous plausibility and letter-probability rows are pending until job 5536667 is read.
   - **The caption must say:** exploratory, not pre-registered, validation only; the in-sample rules are never quoted.
 - **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
-- **Appendix table, the amendments:** F 1-9, E1's, E2's 4-6, E5's 1-4, with their dates and reasons (from prereg/).
+- **Appendix table, the amendments:** every amendment, with its date and reason (from prereg/): 31 from Dec 30, 10:05
+  (F 1-13, E1 1-7, E2 1-6, E5 1-4, E6 1; the 26 below were Dec 28's count).
   - **Built (Dec 28):** [`tables/appendix_amendments.md`](tables/appendix_amendments.md), by
     `paper_tables.py --table amendments` (8 tests, tests first; 8 of 8 mutations caught).
     - **Every amendment, E2's 1-3 included** (26: F 9, E1 7, E2 6, E5 4), not only E2's 4-6 as planned: E2's first
