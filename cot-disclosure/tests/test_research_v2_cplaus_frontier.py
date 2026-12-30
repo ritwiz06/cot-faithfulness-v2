@@ -106,3 +106,19 @@ def test_cbayes_floor_keeps_an_unseen_tool_letter_possible():
     c, qb = Counter({"C": 10}), [0.0, 0.0, 1.0] + [0.0] * 7
     assert cp.cbayes(c, "B", qb, 0.9999) == ("B", 1)        # floor 1e-4 x 0.9999 beats 0.9991 x 0.0001 / 9
     assert cp.cbayes(c, "B", qb, 0.95) == ("C", 0)
+
+
+def test_read_repeat_adds_the_repeated_crossfit():
+    from research_v2 import b0sig_frontier as bf
+    runs = [{"qid": q, "condition": c, "run": i, "letter": l, "answer": "A"}
+            for q in ("1", "2", "3", "4") for c, l in (("right", "A"), ("wrong", "B")) for i in range(2)]
+    samples = {q: ["A"] * 6 + ["C"] * 4 for q in ("1", "2", "3", "4")}
+    qb = {q: [0.6, 0.01, 0.39] + [0.0] * 7 for q in ("1", "2", "3", "4")}
+    ref = {"B1": {"a_c": 0.9, "a_w": 0.5}, "B3": {"a_c": 0.7, "a_w": 0.6}}
+    plain = cp.read(samples, runs, ref, qb)
+    assert "repeated" not in plain["cplaus"]
+    rep = cp.read(samples, runs, ref, qb, repeat=True, seeds=["x|0", "x|1", "x|2"])
+    assert rep["cplaus"]["repeated"]["splits"] == 3 and len(rep["cboth"]["repeated"]["margins"]) == 3
+    one = bf.repeated_crossfit(runs, {"c": lambda r: cp.cplaus(pf.counts(samples)[r["qid"]], r["letter"], qb[r["qid"]],
+                                                                       0.5)}, ref, seeds=["x|0"])
+    assert one["splits"] == 1

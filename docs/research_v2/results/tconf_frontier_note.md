@@ -58,6 +58,11 @@ the B0-signal note):
 **Compute:** in the continuous plausibility frontier's 1-hour, 1-A100 job (line `Explore`). The tool set is about 0.1
 GPU-hours, from M4's features job, which read the same 639 runs in 538 s.
 
+**Code, committed 08:26 before the job's scores exist:**
+[`research_v2/tconf_frontier.py`](../../../cot-disclosure/research_v2/tconf_frontier.py) (9 tests; 16 of 16 mutants
+caught after two boundary tests were added). `cplaus_frontier.py --repeat` adds the continuous plausibility frontier's
+100-split cross-fit (its amendment 2). The job is 5536667, submitted at 08:23:28.
+
 ## Results
 
 {{PENDING: computed after the Sol job}}

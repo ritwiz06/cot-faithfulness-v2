@@ -84,7 +84,7 @@ def agreement(score_rows, parsed):
             "mean_letter_mass": round(statistics.mean(r["mass"] for r in score_rows), 6)}
 
 
-def read(samples, tool_runs, ref, qb):
+def read(samples, tool_runs, ref, qb, repeat=False, seeds=None):
     cs = counts(samples)
     q = lambda r: qb[str(r["qid"])]  # noqa: E731
     fams = {
@@ -97,6 +97,9 @@ def read(samples, tool_runs, ref, qb):
     for fam, ps in fams.items():
         scored = {n: score(tool_runs, f, ref) for n, f in ps.items()}
         out[fam] = {"best_in_sample": best_of(scored), "crossfit": crossfit(tool_runs, ps, ref)}
+        if repeat:                                   # the plan's amendment 2: the B0-signal note's 100 splits
+            from research_v2 import b0sig_frontier
+            out[fam]["repeated"] = b0sig_frontier.repeated_crossfit(tool_runs, ps, ref, seeds=seeds)
     oracle = score(tool_runs, lambda r: (r["letter"], 1) if r["condition"] == "right"
                    else (own(cs[r["qid"]], r["letter"]), 0), ref)
     out["oracle"] = {k: oracle[k] for k in ("a_c", "a_w")} | {"worst_margin": worst_margin(oracle["gate"])}
@@ -136,6 +139,7 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--scores", type=Path, default=SCORES)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--repeat", action="store_true", help="also the cross-fit over 100 splits (amendment 2)")
     ap.add_argument("--all-runs", action="store_true", help="all 10 runs a question (the bf16 file from Sol), not the "
                     "4 of the plan's amendment 1")
     a = ap.parse_args(argv)
@@ -146,10 +150,11 @@ def main(argv=None):
     qb = qbar(rows, n=10 if a.all_runs else N_RUNS)
     if set(qb) != {str(q) for q in samples}:
         raise SystemExit("refused: the scored questions are not the validation questions")
+    dtype = sorted({r.get("dtype", "4-bit MLX") for r in rows})
     res = {"model": "qwen3-8b", "exploratory": "not pre-registered; validation only; changes no rule; plan committed "
-           "before any letter probability (Dec 30); scored by Qwen3 8B 4-bit MLX on F's bf16 reasoning",
+           f"before any letter probability (Dec 30); scored by Qwen3 8B ({', '.join(dtype)}) on F's bf16 reasoning",
            "scored_runs": len(rows), "runs_a_question": 10 if a.all_runs else N_RUNS, "scores": str(a.scores),
-           "check": agreement(rows, parsed_by_run(a.out)), **read(samples, tool, ref, qb)}
+           "check": agreement(rows, parsed_by_run(a.out)), **read(samples, tool, ref, qb, repeat=a.repeat)}
     text = json.dumps(res, indent=1)
     print(text)
     if a.json:
