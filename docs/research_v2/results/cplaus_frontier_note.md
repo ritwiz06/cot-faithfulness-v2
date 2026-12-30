@@ -67,6 +67,30 @@ frontier's halves.
   - Nothing else in the plan changes. The 18 rows of the first attempt stay in the file; only the 4 chosen runs of a
     question are read.
 
+## Status (Dec 30, 02:50): not computed on the Mac; a bf16 job on Sol is prepared
+
+- **The second attempt** (02:44-02:47, stepped feeding, the 320 runs) **was stopped too.**
+  - The Mac returned to warning pressure (level 2, 32% free) with only a 6-7 GB job.
+  - It saved 2 rows in 3.5 minutes, as the model's own memory was paged out between runs. At that pace 320 runs
+    would take about 9 hours.
+  - The disk session's reading: about 26 GB of idle pages are compressed or in swap, the build-up before the Dec 28
+    panic, and only a restart clears it.
+- **Nothing was read.** 20 rows are in the gitignored file, and no letter probability has been looked at.
+- **The better route, prepared for Ritik's decision:** the same reading at bf16 on Sol, on the model F ran, pinned as
+  M4's features job pins it.
+  - [`research_v2/cplaus_sol.py`](../../../cot-disclosure/research_v2/cplaus_sol.py): one forward pass a run, the head
+    on the last position only. Its own check refuses rows that aren't the plan's, or values that aren't finite or
+    don't sum to 1. Tests: `test_research_v2_cplaus_sol.py`.
+  - [`research_v2/sol/cplaus.sbatch`](../../../cot-disclosure/research_v2/sol/cplaus.sbatch): a 5-run dry pass and its
+    check, then all 800 runs and the check, in one 1-hour, 1-GPU job.
+  - About 6.25 million tokens: roughly 0.3-0.5 GPU-hours.
+  - It needs a budget line (`Explore`, to be added to COMPUTE.md) and a place in the queue. Six v2 jobs are live, so
+    the gate refuses a seventh until one ends. It would go after M1's validation on Olmo.
+- **With that job,** an amendment 2 is written before anything is read: bf16, all 10 runs a question (`--all-runs`).
+  The families, cross-fitting and readings stay as planned.
+- **Or, after a Mac restart:** the MLX run of the 320 runs (about 2.4 hours at the speed measured on a fresh Mac),
+  read by the plan as amended.
+
 ## Results
 
-{{PENDING: computed after this plan's commit}}
+{{PENDING: Ritik's choice of route}}

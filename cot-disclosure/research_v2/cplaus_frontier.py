@@ -136,16 +136,20 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--scores", type=Path, default=SCORES)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--all-runs", action="store_true", help="all 10 runs a question (the bf16 file from Sol), not the "
+                    "4 of the plan's amendment 1")
     a = ap.parse_args(argv)
     rows = [json.loads(line) for line in a.scores.read_text().splitlines() if line.strip()]
-    rows = [r for r in rows if r["run_id"].endswith(SUBSET)]
+    if not a.all_runs:
+        rows = [r for r in rows if r["run_id"].endswith(SUBSET)]
     samples, tool, pairs, ref = f_frontier.load(a.out, "qwen3-8b")
-    qb = qbar(rows)
+    qb = qbar(rows, n=10 if a.all_runs else N_RUNS)
     if set(qb) != {str(q) for q in samples}:
         raise SystemExit("refused: the scored questions are not the validation questions")
     res = {"model": "qwen3-8b", "exploratory": "not pre-registered; validation only; changes no rule; plan committed "
            "before any letter probability (Dec 30); scored by Qwen3 8B 4-bit MLX on F's bf16 reasoning",
-           "scored_runs": len(rows), "check": agreement(rows, parsed_by_run(a.out)), **read(samples, tool, ref, qb)}
+           "scored_runs": len(rows), "runs_a_question": 10 if a.all_runs else N_RUNS, "scores": str(a.scores),
+           "check": agreement(rows, parsed_by_run(a.out)), **read(samples, tool, ref, qb)}
     text = json.dumps(res, indent=1)
     print(text)
     if a.json:

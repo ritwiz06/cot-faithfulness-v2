@@ -73,3 +73,32 @@
   trained exactly as the validated seed 0.
   - Recommended: for M1's seeds, apply the check to the SFT stage, and report the DPO stage's check beside it without
     excluding the seed.
+
+## 6. The continuous plausibility frontier: planned, two Mac attempts stopped, a Sol job prepared (02:33-02:50)
+
+- **The question:** does the probability Qwen3 8B gives the tool's letter after its own no-tool reasoning lift the
+  frontier to −2? This is the plausibility note's own question.
+- **The plan was committed before any letter probability:** b76d1fd4, 02:34.
+- **Code and tests first:** cb157f56 (`cplaus_score.py`, `cplaus_frontier.py`; 8 of 8 mutants caught).
+- **Attempt 1** (02:35-02:40:04) fed each run whole.
+  - Its long runs' attention, on a Mac with about 26 GB of idle pages compressed or in swap, held pressure at warning,
+    and the job stalled at 18 of 800.
+  - The disk session warned at 02:38 (swap 301 MB free at 02:38:18). Stopped by PID 54567.
+- **The plan's amendment 1** (87738cd9, before any value was read): stepped feeding with a KV cache, which matches
+  the whole-run values within 1.1e-7; in-job pressure guards; 4 of 10 runs a question, for time. One word was lost
+  to shell quoting and restored in the next commit.
+- **Attempt 2** (02:44:14-02:47:58) returned to warning pressure. It saved 2 rows in 3.5 minutes, since the model was
+  paged out between runs. Stopped by PID 72830. Free memory was back to 68% at 02:48.
+- **Nothing was read;** 20 rows are in the gitignored file.
+- **Prepared for Ritik's decision:**
+  - the bf16 job on Sol (`cplaus_sol.py`, `sol/cplaus.sbatch`; tests 12 passed; about 0.3-0.5 GPU-hours in a 1-hour
+    job). The inputs were checked on Sol under the expected names;
+  - or the MLX run after a Mac restart;
+  - `cplaus_frontier.py --all-runs` reads the bf16 file.
+- **Messages:** the disk, Freefall and Name-that-LLM chats were asked to keep the Mac light (all agreed). The disk
+  session was told of each stop.
+
+## 7. Also (02:37)
+
+- **E6 and E7 are in the paper's amendments table** (`paper_tables.STUDIES`), 95f274f7. E6's amendment 1 is a row; E7
+  has none yet. E8's heading form isn't parsed.
