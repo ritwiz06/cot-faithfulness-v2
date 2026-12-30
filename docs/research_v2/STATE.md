@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 03:09 MST, by Ritik.
+**Last updated:** 2026-12-30 08:13 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1358,6 +1358,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - E1 on Olmo (5266851): Jan 4 17:30.
         - M1's validation chunks (5478405, 5478411) wait on the dry run, so M1 on Olmo's verdict, and with it the
           seal's opening, comes Jan 2 at the earliest.
+      - **Sol is disconnected (Dec 30, from 07:21; noted 08:13):**
+        - The lid closed at 07:21:24 and the Mac slept on battery until 08:12:25.
+        - The VPN dropped and the ssh connection is gone. The watcher exited after 3 failed reads (07:25-08:12) and is
+          not restarted.
+        - Nothing was lost: no v2 job is estimated to start before Jan 1.
+        - **Ritik:** reconnect the VPN and ssh (Duo). Then restart the watcher, and copy the files to Sol with
+          V2_COMMIT, which was last set to c798f8a0.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
