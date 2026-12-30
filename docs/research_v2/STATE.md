@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 08:42 MST, by Ritik.
+**Last updated:** 2026-12-30 08:50 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1379,8 +1379,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - On Qwen3 8B, `split4` climbs only 0.62 points per doubling of the samples (−3.88 at 10; −2 near 90 by a crude
           line), so no sampling job.
         - On Olmo, `split4` passes by median from 8 samples.
-      - **When each job ends:** read it by its plan (Pending in the session log's §7), and add the ledger, waits and
-        COMPUTE rows.
+      - **The deliberation frontier** ([note](results/delib_frontier_note.md); plan first, 089aedc4; no GPU):
+        - B0's thinking length beside its 4-run count. Qwen3 8B: no gain (−3.84 against −3.88).
+        - Olmo: +1.88 against +0.63 by median, its best so far.
+        - **Ritik's choice:** [read the two fixed rules once on F's sealed test](designs/F_delib_rule_on_test_draft.md)
+          (no GPU-hours). It would have to be adopted before the seal opens, so before M1 on Olmo's verdict.
+      - **When each job ends:** read it by its plan (the session log's §8), and add the ledger, waits and COMPUTE rows.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

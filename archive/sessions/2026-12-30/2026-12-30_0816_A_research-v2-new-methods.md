@@ -64,7 +64,7 @@
 
 ## 5. The sample-count sweep (08:37-08:41; no GPU)
 
-- **Plan before any number:** 40d204b0 (08:37:32). Code: f81ee856 (08:39:29), with a873434f (08:39:39; see §6).
+- **Plan before any number:** 40d204b0 (08:37:32). Code: f81ee856 (08:39:29), with a873434f (08:39:39; see §7).
   - `ksweep_frontier.py`: 7 tests, 12 of 12 mutants caught. The vectorized policies equal the Python ones, and the
     cross-fit equals b0sig's.
 - **Run 08:39-08:40, 7 s and 0.3 GB a model.** The check passed on both models: at k = 10 the sweep reproduces
@@ -80,7 +80,23 @@
   [`ksweep_frontier_note.md`](../../../docs/research_v2/results/ksweep_frontier_note.md), the two JSONs, the results
   README, paper §6 ("More samples?").
 
-## 6. Errors
+## 6. The deliberation frontier (08:44-08:49; no GPU)
+
+- **Plan before any number:** 089aedc4 (08:44:58). Code: 1f600113 (08:47:18).
+  - `delib_frontier.py`: 9 tests, 13 of 13 mutants caught, 5 of them after added tests.
+  - The signal is B0's thinking length: completion tokens over the question's median no-tool run, and its "wait"
+    count. Both are counts only; no model text leaves the script.
+- **Run 08:47, about 16 s and under 1 GB a model.** The check passed: each family's bar-at-infinity slice reproduces
+  amendment 2's split4 margins.
+- **Qwen3 8B: no gain.** The length separates right from wrong overall (AUROC 0.82), but where all 4 runs took the
+  letter it is near chance (0.54). Median held out −3.84 against −3.88.
+- **Olmo: +1.88 against +0.63,** its best median so far (97% of splits at −2 or above).
+- **A draft for Ritik** ([`F_delib_rule_on_test_draft.md`](../../../docs/research_v2/designs/F_delib_rule_on_test_draft.md)):
+  read the two fixed `lsplit4` rules once on F's sealed test, like amendment 10. Not adopted; it would have to be
+  committed before the seal opens.
+- **Written** (b723aa20, 08:49:19): the note, the JSONs, the results README, paper §6 ("A fifth signal").
+
+## 7. Errors
 
 - **f81ee856's message says it holds the plan's heading correction (08:40 to 08:37); it doesn't.** The edit was run
   with `../.venv/bin/python` from the repo root, failed, and the commit went through without it. Its message also says
@@ -88,9 +104,9 @@
   - Since then, an edit and its commit run chained with `&&`.
 - **The plan's heading first said 08:40,** written before the clock was checked; corrected to 08:37.
 
-## 7. Sol at 08:35, and what's next
+## 8. Sol at 08:49, and what's next
 
-- **10 v2 jobs listed by squeue, 8 submitted** (the gate's limit), none running.
+- **8 v2 jobs listed by squeue, all pending** (the gate's limit), none running; unchanged from 08:35.
   - M1 on Olmo's chain is first by priority; the two new ones are last.
   - None has a start estimate.
 - **Next:**
