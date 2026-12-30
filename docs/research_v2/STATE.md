@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 09:59 MST, by Ritik.
+**Last updated:** 2026-12-30 10:02 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1399,6 +1399,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         ledger, and each method's GPU-hours to its verdict against its worst §9 margin, split by the jobs' Slurm names
         (`research_v2/sol/ledger_names.tsv`, from `sacct`). **Each new ledger row needs its name row** (the figure
         refuses a gap). M1 on Qwen3 8B took 19.50 (the draft said 17.99); M1 on Olmo 51.72 so far.
+      - **The plain amendment drafts** (for outside readers, Ritik's review) now hold all 30 amendments, F 10-12 and E6 1
+        added (d35435dd).
       - **M1 on Olmo's seeds, code ready** (7a437b98): `train_lora.py --seed`, `dpo_train.py --seed --lr 5e-6`, for the
         test plan's seeds 1 and 2 if M1 passes and Ritik approves. Nothing submitted.
       - **When each job ends:** read it by its plan (the session log's §8), and add the ledger, waits and COMPUTE rows.

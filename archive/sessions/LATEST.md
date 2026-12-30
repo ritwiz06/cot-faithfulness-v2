@@ -62,7 +62,18 @@
   and labels over each other were fixed.
 - FIGURES' Figure 6 section, paper §9 (cost) and STATE updated.
 
-## 4. Sol at 09:59
+## 4. The plain-wording amendment drafts brought up to date (10:02-10:08)
+
+- **The two drafts for outside readers** (`appendix_amendments_plain.md` and its anonymized copy, Dec 28, for Ritik's
+  review) had 26 rows; the generated table has 30 (d35435dd).
+- **Added by hand from each amendment's full text:** F's amendments 10, 11 and 12, and E6's amendment 1. E6 was added
+  to the list of studies, and the count went from 26 to 30.
+- **Checked by script:** both drafts list the generated table's 30 amendments in its order, with the same numbers and
+  dates (the anonymized copy 7 hours later, in UTC). The anonymity scan finds nothing in the new rows.
+- **Not done:** a test that would fail when a new amendment has no plain row. FIGURES leaves that until Ritik approves
+  the wording.
+
+## 5. Sol at 09:59
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
