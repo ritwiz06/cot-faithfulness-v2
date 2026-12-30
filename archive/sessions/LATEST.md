@@ -49,14 +49,36 @@
   It reads the eight fixed committee rules (one per family and model) once on F's sealed test. Not adopted.
 - **Written** (3fb60fd0, 09:21:52): the note, the JSONs, the results README, paper §6 ("A sixth signal").
 
-## 3. Errors
+## 3. Table 6, the deferral frontier over 100 splits (09:23-09:25)
+
+- **`paper_tables.py --table frontier`** writes [`tables/table6_frontier.md`](../../docs/research_v2/paper/tables/table6_frontier.md)
+  (b956289d, 09:25:15).
+  - One row per frontier family, per model: the median held-out worst margin, its 10th and 90th percentiles, and
+    the share of splits at −2 or above.
+  - Each summary is recomputed from its file's 100 stored margins; a file that disagrees with them is refused.
+  - The continuous plausibility and letter-probability rows stay pending until job 5536667 is read.
+  - Halves are rounded away from zero, as the notes round. Python's `.2f` had first shown −5.12 for −5.125.
+- **Tests:** 34 passed (5 new); 7 of 7 mutants caught.
+- FIGURES.md and paper §6 point to it.
+
+## 4. Seeds for M1 on Olmo's test, written ahead (09:26-09:29)
+
+- **The code the test-plan draft needs before seeds 1 and 2 could train** (7a437b98, 09:29:52). It is used only if M1
+  passes and Ritik approves the plan; nothing is submitted.
+  - `train_lora.py --seed N`: v1's example order at seed N, and torch seeded before the model and LoRA are built.
+  - `dpo_train.py --seed N --lr 5e-6`: seed 0's chosen rate only.
+  - Seed 0, the default, changes nothing, and v1's `finetune/train.py` is not edited.
+- **Tests:** 30 passed in the two files (5 new); 8 of 8 non-equivalent mutants caught. A ninth was equivalent, since a
+  partial of a partial flattens; that code was simplified.
+
+## 5. Errors
 
 - **3fb60fd0's message** has a garbled phrase, "(0.41 short... above, under the 0.5 bar)". It means 0.41 points above
   split4's, under the plan's 0.5-point bar. Its time, 09:23, was typed before the clock was read; it was 09:21.
   - The committee draft's "Written: 09:22" was corrected to 09:21.
   - From now on, commit messages take their time from `date` at commit time, through a placeholder (memory updated).
 
-## 4. Sol at 09:13, and what's next
+## 6. Sol at 09:30, and what's next
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
 - **Next:**
