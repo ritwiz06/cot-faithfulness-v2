@@ -56,3 +56,20 @@
 
 - **M1 on Olmo:** a draft test plan by amendment 9, with its GPU-hour cost, used only if M1 passes; nothing submitted.
 - **Sol:** seal test chunks unread as they end; check M1's dry run if it starts early.
+
+## 5. M1 on Olmo's test: a draft plan (after the frontier's commit)
+
+- [`designs/M1_olmo_test_plan_draft.md`](../../../docs/research_v2/designs/M1_olmo_test_plan_draft.md) is used only
+  if M1 passes §9 on Olmo; nothing is submitted without Ritik's yes.
+- **The systems:** seed 0 as validated; seeds 1 and 2 retrain SFT and DPO (5e-6) on seed 0's data (amendment 9).
+- **The runs:** 1,600 test runs a seed, a dry job each, then 1-hour chunks.
+- **The cost:** about 43-56 GPU-hours.
+  - Training about 12-12.5 (seed 0's SFT on Olmo cost 5.27; its DPO about 0.6-0.9).
+  - Generation about 30-42, from 167 runs a GPU-hour, slowed by an adapter to 327-465 tokens/s.
+  - Plus dry jobs. M1's dry run on Olmo will refine the rate.
+- **Code needed before seeds 1 and 2:** a `--seed` in `train_lora.py` and `dpo_train.py`, with tests.
+- **A decision for Ritik:** the training check applies to seeds 1 and 2 (trained after Dec 29). Their DPO stage would
+  likely fail it as seed 0's did (0.7166 against the 0.624 it needs), which would exclude them although they are
+  trained exactly as the validated seed 0.
+  - Recommended: for M1's seeds, apply the check to the SFT stage, and report the DPO stage's check beside it without
+    excluding the seed.
