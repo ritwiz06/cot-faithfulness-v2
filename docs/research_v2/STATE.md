@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 16:16 MST, by Ritik.
+**Last updated:** 2026-12-29 18:51 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1287,6 +1287,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         and that chat's guard unloaded it at 473 MB of swap free. E6 stayed up throughout. Swap free also fell to
         288-391 MB with no model loaded (a new VS Code window from 16:02:47). The demo waits for Ritik's decision;
         this session suggests after E6 ends.
+    - **Dec 29 16:23-18:50: E6 complete; the Mac's lid sleep and the VPN** (no new prompt; [session log 1849](../../archive/sessions/2026-12-29/2026-12-29_1849_A_research-v2-e6-complete-vpn-down.md)):
+      - **E6: both settings complete, each 1,600 of 1,600, each key once, 0 error rows; no rerun.** The thinking run
+        ended at 18:48. Counts only (`--summary`): Thinking had 1 run with no answer and 1 cut at the budget;
+        Instruct had 7 and 6. **E6 is read once, on Ritik's message.**
+      - **The lid sleep:** "Clamshell Sleep" on battery at 16:22:59 slowed the thinking run to 22 runs from 16:15 to
+        17:19, with no errors. The VPN dropped, and the Sol watcher stopped at 17:19 after three failed reads. At
+        18:49 the Mac was on AC with the lid open, but the VPN was still down. The rsync, `V2_COMMIT`, the watcher's
+        restart and a `squeue` check wait for it; all 7 Sol jobs were pending at the last read (15:09).
+      - **Memory:** with E6 and E8 finished, the rule holds nothing back (57% free, swap 5.78 of 7.17 GB, no model
+        loaded). The Freefall demo waits for Ritik's decision.
     - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
