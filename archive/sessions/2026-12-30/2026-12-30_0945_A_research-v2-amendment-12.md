@@ -40,9 +40,33 @@
     unchanged.
   - Memory updated: never pipe a check before `&&`; write such names with a space.
 
-## 3. Sol at 09:50
+## 3. Figure 6, cost (09:51-09:59)
+
+- **The last paper figure without a script** (5e21f451): `paper_figs.py --figure 6` writes
+  [`figures/fig6_cost.pdf`](../../../docs/research_v2/paper/figures/fig6_cost.pdf) (and `.png`).
+  - **(a)** PLAN §4's after-cuts GPU-hours (721) against the ledger. Each job lands on exactly one of PLAN's lines, or
+    the figure refuses it.
+  - **(b)** Each method's GPU-hours to its verdict against its worst §9 margin, one panel per model.
+- **The split by model and method now comes from the jobs' Slurm names,** not the ledger's notes.
+  - `research_v2/sol/ledger_names.tsv` holds each ledger job's name, read from Sol's accounting (`sacct`, read-only;
+    all 178 jobs found).
+  - The figure refuses a ledger job without a name, so each new ledger row needs its name row too.
+- **What it changed:**
+  - the 3.28 GPU-hours of M1's line that no note tagged with a model are the confidence runs' Dec 14 dry runs (Olmo
+    1.77, Qwen3 8B 1.51);
+  - so M1 on Qwen3 8B took 19.50, not the draft's 17.99. M1 on Olmo is at 51.72 so far.
+  - The margins and a_c differences, recomputed from the validation files, equal the drafts.
+  - M1's confidence runs come to 20.53, PLAN's measured number.
+- **Tests:** 40 passed (10 new, tests first); 12 of 12 mutants caught, one of them only after an added test (a job two
+  plan lines claim). The figure was looked at after each render: colliding titles, a point clipped at the axis edge,
+  and labels over each other were fixed.
+- FIGURES' Figure 6 section, paper §9 (cost) and STATE updated.
+
+## 4. Sol at 09:59
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
+  - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
+    so 5536667 and 5537102 are covered.
 - **Next:**
   - when 5536667 ends, the tool-conditioned confidence and the continuous plausibility, and Table 6's pending rows;
   - when 5537102 ends, E9's read;
