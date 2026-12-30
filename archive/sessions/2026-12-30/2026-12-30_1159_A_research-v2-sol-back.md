@@ -70,8 +70,42 @@
     the `gen.py check` counts are looked at). Then chunk 2 of Olmo's base test chain in the second place freed: chunk
     1's command, chained after it.
 
-## 4. Errors
+## 4. Ready for the three ends (16:24-16:28)
+
+- **5536667 started too** (16:22:53 on sg019, 1 A100, 1 hour, line `Explore`; the watcher's notice at 16:25), so
+  three v2 jobs are running; Sol's QoS decides how many run at once. The watcher restarted at 16:26 with all three
+  counted as running.
+- **The v2 suite passes** after the two f_tasks changes (a2d2dfdd, c8cf9a9e): 1,029 passed, 4 xfailed (88.6 s).
+- **5536667's read, once copied** (`out/cplaus` to `results/research_v2/cplaus/`, sha256 compared), each run once:
+  - `cplaus_frontier.py --out results/research_v2/sol_out/fval --scores
+    results/research_v2/cplaus/qwen3-8b_bf16.jsonl --all-runs --repeat --json
+    ../docs/research_v2/results/cplaus_frontier_qwen3-8b.json` (its amendment 2);
+  - `tconf_frontier.py --out results/research_v2/sol_out/fval --tool-scores
+    results/research_v2/cplaus/qwen3-8b_b0tool_bf16.jsonl --notool-scores
+    results/research_v2/cplaus/qwen3-8b_bf16.jsonl --json ../docs/research_v2/results/tconf_frontier_qwen3-8b.json`.
+- **Olmo's test needs more than B4, M3a and M1's seeds.** Its B3 and B2 test files (1,600 runs each, on Sol since
+  Dec 22) have not run, and nothing of either is sealed. The base chain is 5,760 runs (B0 1,600, B1 1,600, blind
+  1,280, B6 1,280), 180 of them done by its dry job before chunk 1.
+- **The three places, when the jobs end** (M1's steps first, then Olmo's test chains in F_runs' order: base, B3, B2,
+  then B4; each through gate.py first):
+  1. M1's chunk 3 (§2);
+  2. the base chain's chunk 2: chunk 1's command (§3) with `--dependency=singleton`, or
+     `afterany:5471701,singleton` if chunk 1 is still in the queue;
+  3. B3's test dry job on Olmo: `-t 1:00:00 -G a100:1 -c 8 --mem=74G -J v2-gen-ftestb3-olmo --comment=line=Btest
+     --dependency=singleton --export=ALL,GEN_CHECK=1,GEN_LORA=b3=/scratch/ragarw68/trackA/train/a40/final/adapter
+     cot-disclosure/research_v2/sol/gen.sbatch olmo 10 out/ftest in/f/ftest-b3_olmo_dry5.jsonl.gz`. It is built like
+     Qwen3 8B's B3 dry job (5276980), with the adapter from B3's validation run (4354549).
+  - **Then, as places free:**
+    - B2's dry job, with its serving check (`GEN_LORA=b2=/scratch/ragarw68/trackA/train/lora/final/adapter`,
+      `LORA_CHECK=in/f/lorachk-b2_olmo.jsonl.gz`, `ftest-b2_olmo_dry5`);
+    - B4's dry job (`GEN_STEER=in/steer/steer_olmo.npy`, `STEER_CHECK=in/f/steerchk_olmo_dry5.jsonl.gz`,
+      `ftest-b4_olmo_dry5`).
+
+## 5. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
+- **This session's working list of what Olmo's test still needs left out B3 and B2** (it named the base chain, B4,
+  M3a's decision pass and M1's seeds). Found from the seal's manifest and Sol's file names before any submission;
+  STATE and F_runs list them (F_runs' "the baselines'").
 - **§1 said M1 on Olmo's verdict "could come about Dec 31"** without counting the chunks it needs; corrected in §2.
