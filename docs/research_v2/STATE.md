@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 03:02 MST, by Ritik.
+**Last updated:** 2026-12-30 03:09 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1320,7 +1320,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         trained-vs-prompted postscript), and it is reported.
         - **If M1 passes:** a test plan by F's amendment 9 (seed 0 as validated; seeds 1 and 2 retrain SFT and DPO on
           seed 0's data), with its GPU-hour cost. **Ask Ritik before submitting anything.**
-    - **Dec 30 02:21-03:02: Ritik's overnight request; the combined-signal frontier** ([session log 0221](../../archive/sessions/2026-12-30/2026-12-30_0221_A_research-v2-overnight-combo-frontier.md)):
+    - **Dec 30 02:21-03:09: Ritik's overnight request; the combined-signal frontier** ([session log 0221](../../archive/sessions/2026-12-30/2026-12-30_0221_A_research-v2-overnight-combo-frontier.md)):
       - **Ritik (before 02:21):** "work without any questions autonomously ... train overnight ... until 7:00 am ... do
         anything to improve the score."
       - **No new Sol jobs:** six queued, and M1's validation on Olmo goes first. **No Mac training:** E8's testbed had no
@@ -1348,6 +1348,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - Amendment 1 (the 4-run count) passes §9 in sample (not quoted) and reaches −3.88 cross-fitted.
         - **Ritik's choice:** [read the fixed frontier rules once on F's sealed test](designs/F_frontier_rules_on_test_draft.md)
           (no GPU-hours). It has to be adopted before the seal opens, so before M1 on Olmo's verdict.
+          Its code is ready (`research_v2/frontier_test.py`; it reproduces validation and refuses the test until the seal
+          opens).
+        - Over 100 splits (amendment 2), Qwen3 8B's median held-out margins are −5.13, −4.94 and −3.88 (1-4% of splits
+          at −2). Olmo: B0's run +1.38 against the samples' −0.63.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

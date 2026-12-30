@@ -125,3 +125,20 @@
   - F's test has the same runs, so it costs no GPU-hours.
   - It is adopted only as an F amendment before the seal opens, so before M1 on Olmo's verdict.
 - **Sol:** 6 v2 jobs pending at 02:52 (5266851, 5276277, 5471701, 5478365, 5478405, 5478411); none running.
+
+## 9. The test-read code and the repeated cross-fit (03:03-03:09)
+
+- **The test-read code** ([`frontier_test.py`](../../../cot-disclosure/research_v2/frontier_test.py), 2181bc73) is
+  ready if Ritik adopts the draft.
+  - It holds the 4 rules per model fixed on validation, and reproduces their validation numbers and B1's and B3's rates
+    on both models before any test record.
+  - The test refused at 03:04 (no verdict yet for M1 on Olmo).
+  - 4 tests; 7 of 7 mutants caught.
+- **Amendment 2:** the cross-fit repeated over 100 splits (plan bb265dd8, 03:06; results a757e015).
+  - Median held-out worst margin, Qwen3 8B: `either` −5.13, `split` −4.94, `split4` −3.88. Only 1-4% of splits reach
+    −2.
+  - Olmo: `either` −0.63, `split` +1.38, `split4` +0.63.
+  - The single split flattered `either` and `split` on Qwen3 8B, so §6 now quotes medians. The draft's Olmo
+    expectation was revised to `split(8,1,2)`.
+- **Reading:** on Qwen3 8B no validation signal family's typical held-out margin reaches −2. The best is the count over
+  B0's 4 runs with the tool, 1.9 points short.
