@@ -618,6 +618,8 @@ PLAN_COST = (
     ("M3b: training, validation", 27, lambda j: j["line"] == "M3" and m3_method(j) == "M3b", None),
     ("M3c: the K grid, validation", 67, None, "not run (F's amendment 7)"),
     ("The baselines on test", 113, lambda j: j["line"] == "Btest", None),
+    # Explore: COMPUTE's line for exploratory readings (cap 10, added Dec 30, 08:22); PLAN §4 planned nothing for it.
+    ("Explore (Dec 30; not in PLAN §4)", 0, lambda j: j["line"] == "Explore", None),
     ("The methods that pass, on test", 200, None, "none yet"),
     ("M5's arm on test", 14, None, "not run (M5 failed validation)"),
     ("v2's E2", 59, None, "cut (E2's amendment 5)"),

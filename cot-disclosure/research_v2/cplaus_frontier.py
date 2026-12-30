@@ -121,7 +121,9 @@ def read(samples, tool_runs, ref, qb, repeat=False, seeds=None):
 
 
 def parsed_by_run(out, model="qwen3-8b"):
-    """{run_id: parsed letter} for the blind and B0's no-tool runs, by f_read.records (its checks)."""
+    """{run_id: parsed letter} for the blind and B0's no-tool runs, by f_read.records (its checks). Every blind run is
+    a no-tool run, though its record carries the condition of the tool run it pairs with; B0's are those of condition
+    "none" (Dec 30: the first read's check kept condition "none" only, so it dropped the 640 blind runs)."""
     from research_v2 import f_read, f_runs, f_tasks
     items = json.loads(f_tasks.ITEMS.read_text())["splits"]["f_validation"]
     nopt = f_read.option_counts([it["question_id"] for it in items])
@@ -129,7 +131,7 @@ def parsed_by_run(out, model="qwen3-8b"):
     for system in ("blind", "B0"):
         task = f_tasks.task_name("f_validation", system)
         for r in f_read.records(out, "f_validation", system, model, items, nopt):
-            if r["condition"] == "none":
+            if system == "blind" or r["condition"] == "none":
                 res[f"{task}:{model}:{f_runs.key(r)}"] = r["parsed"]
     return res
 

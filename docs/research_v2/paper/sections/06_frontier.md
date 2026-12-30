@@ -109,6 +109,20 @@ both models (exploratory; regenerated from the notes' JSON files).
 - **On Olmo, B1's count gives +2.75 by median, every split at −2 or above:** Olmo's best. The four committee rules,
   fixed on validation, are read once on the test (F's amendment 12).
 
+## A seventh signal: letter probabilities (exploratory, added Dec 30)
+
+- **The question:** are 10 samples too coarse? Two continuous signals, each from one bf16 forward pass a run
+  (0.40 GPU-hours in all), with the plans committed first:
+  - the probability Qwen3 8B gives each letter after its own no-tool reasoning (800 runs), in place of the samples;
+  - B0's probability for the tool's letter after reading the tool (639 runs), in place of its 4-run count.
+- **Finer, but not enough.**
+  - The continuous plausibility ranks right tool letters better than the sample share (AUROC 0.947 against 0.913).
+    It lifts the samples' held-out median from −5.1 to −3.8, level with the counts; 12% of splits reach −2.
+  - B0's own probability ranks better than its count (0.908 against 0.855), but its rules fall to −5.2 and −5.3 held
+    out.
+- **What it adds:** the coarseness of 10 samples was part of the samples' gap, not the binding limit. On Qwen3 8B
+  every signal so far stops between −3.5 and −3.9 by median.
+
 ## For the writer
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
@@ -125,3 +139,5 @@ both models (exploratory; regenerated from the notes' JSON files).
 - [`ksweep_frontier_note.md`](../../results/ksweep_frontier_note.md) (more samples, exploratory)
 - [`delib_frontier_note.md`](../../results/delib_frontier_note.md) (the fifth signal, exploratory)
 - [`committee_frontier_note.md`](../../results/committee_frontier_note.md) (the sixth signal, exploratory)
+- [`cplaus_frontier_note.md`](../../results/cplaus_frontier_note.md) and
+  [`tconf_frontier_note.md`](../../results/tconf_frontier_note.md) (the seventh signal, exploratory)

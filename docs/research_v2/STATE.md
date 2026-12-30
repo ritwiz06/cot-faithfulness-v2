@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 16:38 MST, by Ritik.
+**Last updated:** 2026-12-30 16:56 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1396,7 +1396,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
           **F's amendment 13** (Dec 30, 10:05) records §13's values by Ritik's approved default (question 34): B4's α = 1
           on Olmo, M1's τ = 6, temperature 0.6, DPO rate 5e-6 on Olmo; nothing new, before any M1 or B4 test run.
       - **Table 6** (b956289d): every frontier family's 100-split median per model, generated from the notes' JSONs
-        (`paper_tables.py --table frontier`); the job 5536667 rows pending.
+        (`paper_tables.py --table frontier`); the job 5536667 rows filled Dec 30, 16:52.
       - **Figure 6, cost** (`paper_figs.py --figure 6`; [FIGURES](paper/FIGURES.md)): PLAN §4's lines against the
         ledger, and each method's GPU-hours to its verdict against its worst §9 margin, split by the jobs' Slurm names
         (`research_v2/sol/ledger_names.tsv`, from `sacct`). **Each new ledger row needs its name row** (the figure
@@ -1448,7 +1448,19 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         the cap, a mean 4,799 tokens a run) and `LORA_CHECK` passed. Its chunk 1 (5478405) is eligible; **chunk 3
         submitted, 5561622** (16:36:18, `afterany:5478411,singleton`, through gate.py). The test plan's cost table
         stays at its high end (2 questions are too few to resize it).
-    - **211.68 of 800** (M1 71.43, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
+      - **16:46:39: 5536667 COMPLETED** (0.396, line Explore; every check passed); copied, sha256 matching. **Read
+        once at 16:49-16:51:**
+        - **the continuous plausibility** ([note](results/cplaus_frontier_note.md)): it ranks right tool letters better
+          (AUROC 0.947 against 0.913), and its median over 100 splits is −3.84 against the samples' −5.13; 12% of
+          splits reach −2. Below −2, so by the plan the bound on Qwen3 8B stands with this signal too;
+        - **the tool-conditioned confidence** ([note](results/tconf_frontier_note.md)): AUROC 0.908 against the
+          count's 0.855, but its medians fall to −5.22 to −5.34, against −3.88: the plan's outcome 3, no gain.
+        - **The plausibility read's agreement check was corrected at 16:52:** it had dropped the 640 blind runs
+          (their records carry the paired tool run's condition). It now covers all 800 runs (97.6% of 799). The fix in
+          `parsed_by_run` has a test, and 3 of 3 mutants are caught. The rerun changed only the check's two numbers.
+        - Table 6, §6 (a seventh signal), README and FIGURES are updated. **The base test chain's chunk 2 was
+          submitted in its place: 5561997** (16:49:08, `afterany:5471701,singleton`).
+    - **212.08 of 800** (M1 71.43, M3 23.05, E1 30.29, Btest 14.13; B4 22.26; Explore 0.40).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

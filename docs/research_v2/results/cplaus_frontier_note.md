@@ -103,6 +103,37 @@ frontier's halves.
 - **Unchanged:** the families, the plausibility frontier's halves, the agreement check and the readings, including
   what each outcome would mean.
 
-## Results
+## Results (read once Dec 30, 16:49, after job 5536667; the check corrected at 16:52)
 
-{{PENDING: computed after the Sol job}}
+- **The job:** 5536667, Qwen3 8B at bf16 (`b968826`), 1 A100, 16:22:53-16:46:39 (0.396 GPU-hours, line `Explore`).
+  Both sets' own checks passed: 800 of 800 no-tool runs scored, and 639 of 639 tool runs (the 640th made its own tool
+  call and is left out as planned). Copied to `results/research_v2/cplaus/`, sha256 matching.
+  [`cplaus_frontier_qwen3-8b.json`](cplaus_frontier_qwen3-8b.json).
+- **The agreement check passed:** each run's top letter is its parsed answer in 97.6% of the 799 runs with one (mean
+  letter mass 0.99998).
+  - **Corrected after the first read:** that read's check covered only B0's 160 no-tool runs (97.5%). The blind
+    runs' records carry the condition of the tool run they pair with, and the check kept condition "none" only, so
+    it dropped the 640 blind runs.
+  - The filter was fixed (`parsed_by_run`; one test, 3 of 3 mutants caught) and the read rerun at 16:52. Only the
+    check's two numbers changed.
+- **Each family:** in sample, the single cross-fit, and over the 100 splits the median (10th, 90th percentile) and
+  the share at −2 or above. The in-sample rules are not quoted as results.
+
+  | Family | In sample | Cross-fit | 100 splits |
+  |---|---|---|---|
+  | `cplaus` | −2.97 | −5.47 | −3.84 (−5.09, −1.84); 12% |
+  | `cbayes` | −6.72 | −7.84 | −8.97 (−10.09, −7.84); 0% |
+  | `cboth` | −2.97 | −5.47 | −3.84 (−5.09, −1.84); 12% |
+
+  - `cboth`'s best rules are `cplaus`'s with k = 1, so the sample count adds nothing to the probability.
+- **The AUROC of q̄(t) for a right tool letter is 0.947,** against the sample share's 0.913. Among tool letters never
+  sampled (44 right, 284 wrong), it is 0.761. The median q̄ is 3.8e-6 for the right ones and 3.7e-8 for the wrong ones.
+- **The oracle:** +5.91 (a_c 1.000, a_w 0.763).
+- **The reading, by the plan: below −2.** "The coarseness of 10 samples was not the limit. The bound on Qwen3 8B
+  stands with this signal too, and goes beside the others in §6."
+  - Beside the samples' own family (`either`, median −5.13 in [Table 6](../paper/tables/table6_frontier.md)), the
+    continuous signal moves the median to −3.84.
+  - That is level with B0's 4-run count (−3.88) and its thinking length (−3.84), and short of B3's committee
+    (−3.47). The signal is finer than 10 samples, but it doesn't reach −2 held out.
+- **Nothing follows on Sol.** The plan's bf16 check is this job itself. Olmo is not run.
+

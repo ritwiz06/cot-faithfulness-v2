@@ -139,7 +139,42 @@
   It waited 1,763 minutes from submit (Dec 29, 10:57:11) to start.
 - **The watcher restarted** at 16:36, with 5471701 and 5536667 counted as running.
 
-## 7. Errors
+## 7. 5536667 ended: two exploratory reads, once each; the base test chain's chunk 2 in (16:48-16:53)
+
+- **The watcher's notice** (16:48): 5536667 left the queue. **COMPLETED, 16:22:53-16:46:39** (1,426 s, 0.396
+  GPU-hours, sg019, line `Explore`). Both sets' dry passes and checks passed: 800 of 800 no-tool runs and 639 of 639
+  tool runs scored, 0 faults. The two files were copied to `results/research_v2/cplaus/` (gitignored), sha256
+  matching. The Mac's 4-bit file isn't read (amendment 2).
+- **The freed place:** the base test chain's chunk 2, **5561997** (16:49:08; gate.py: 7 live, 1 running;
+  `afterany:5471701,singleton`; chunk 1's command).
+- **The continuous plausibility, read once at 16:49:19-16:49:23** (§4's command;
+  [note](../../docs/research_v2/results/cplaus_frontier_note.md)):
+  - medians over 100 splits: `cplaus` −3.84 (−5.09, −1.84), 12% at −2 or above; `cbayes` −8.97; `cboth` −3.84;
+  - AUROC 0.947 for a right tool letter, against the sample share's 0.913;
+  - **by the plan: below −2.** The bound on Qwen3 8B stands with this signal too. Beside the samples' `either`
+    (−5.13), it is level with the counts (−3.84 to −3.88).
+- **The tool-conditioned confidence, read once at 16:49:43-16:51:01** (§4's command;
+  [note](../../docs/research_v2/results/tconf_frontier_note.md)):
+  - check 99.2% of 638;
+  - AUROC: p̄ 0.908, the count 0.855;
+  - medians: `tsplit` −5.34, `tsplit1` −5.22, `tq` −5.22, 1% at −2 or above each;
+  - **by the plan: outcome 3, no gain over −3.88.**
+- **The plausibility read's agreement check covered only B0's 160 no-tool runs** (97.5%), not all 800.
+  - **The cause:** `parsed_by_run` kept records of condition "none", and the blind runs' records carry the condition
+    of the tool run they pair with.
+  - **The fix:** keep every blind run (a test first, which failed before the fix; 3 of 3 mutants caught).
+  - **The rerun at 16:52:53:** a diff against the first read's JSON shows only the check's two numbers changed, now
+    799 runs with a letter, 97.6%. It is still above the tool-conditioned plan's 95% bar, so that read stands.
+- **Updated:** both notes' results, Table 6 (regenerated, 6 rows filled), §6 (a seventh signal), the results README,
+  FIGURES, the ledger, names and waits rows, and COMPUTE's Explore line. **212.08 of 800.** It waited 479 minutes
+  from submit to start.
+- **The watcher restarted** at 16:49, with 5471701 counted as running.
+- **Figure 6 refused the new job at first:** `paper_figs.py` maps every ledger job to one of PLAN §4's lines, and
+  Explore had none (2 tests failed). A row "Explore (Dec 30; not in PLAN §4)" was added with 0 planned, so PLAN's 721
+  stays. The tests pass (40), Figure 6 was redrawn and looked at, and §9's running total is now 212.08.
+- **E9 (5537102) started** (the watcher's notice at 16:55); the watcher was restarted.
+
+## 8. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.

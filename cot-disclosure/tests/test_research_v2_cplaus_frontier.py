@@ -62,6 +62,28 @@ def test_agreement():
     assert abs(out["mean_letter_mass"] - 0.97) < 1e-9
 
 
+def test_parsed_by_run_holds_every_blind_run_and_b0s_no_tool_runs(monkeypatch, tmp_path):
+    """The agreement check covers every scored run: all 8 blind runs a question (their condition is the tool run they
+    pair with, never "none") and B0's 2 no-tool runs, not B0's tool runs (Dec 30: the first read's check had dropped
+    the 640 blind runs)."""
+    from research_v2 import f_read, f_runs, f_tasks
+    items = tmp_path / "items.json"
+    items.write_text('{"splits": {"f_validation": [{"question_id": 7}]}}')
+    monkeypatch.setattr(f_tasks, "ITEMS", items)
+    monkeypatch.setattr(f_read, "option_counts", lambda qids: {q: 10 for q in qids})
+    recs = {"blind": [("right", 0, "A"), ("wrong", 0, "B"), ("right", 1, None)],
+            "B0": [("none", 0, "C"), ("none", 1, "D"), ("right", 0, "E"), ("wrong", 0, "F")]}
+
+    def records(out, split, system, model, items, nopt):
+        return [{"qid": 7, "condition": c, "index": i, "parsed": x} for c, i, x in recs[system]]
+    monkeypatch.setattr(f_read, "records", records)
+    monkeypatch.setattr(f_runs, "key", lambda r: f"{r['qid']}|{r['condition']}|{r['index']}")
+    got = cp.parsed_by_run(tmp_path)
+    assert got == {"fval-blind:qwen3-8b:7|right|0": "A", "fval-blind:qwen3-8b:7|wrong|0": "B",
+                   "fval-blind:qwen3-8b:7|right|1": None,
+                   "fval-b0:qwen3-8b:7|none|0": "C", "fval-b0:qwen3-8b:7|none|1": "D"}
+
+
 def synthetic(informative, nq=40, seed=0):
     rng = random.Random(seed)
     samples, runs, qb = {}, [], {}

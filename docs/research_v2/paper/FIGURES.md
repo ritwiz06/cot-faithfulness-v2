@@ -166,6 +166,8 @@ Each script reads only committed result files, never the sealed test runs before
 
 - **Drawn (Dec 30):** [`figures/fig6_cost.pdf`](figures/fig6_cost.pdf) (and `.png`), by `paper_figs.py --figure 6`
   (10 tests, tests first; 12 of 12 mutations caught, one after an added test). Regenerate it when the ledger grows.
+  - **Redrawn Dec 30, 16:56** with a row for COMPUTE's Explore line (0 planned in PLAN §4; 0.40 used, job 5536667), so
+    every ledger job lands on one row.
 - **Its inputs:** the tracked [`ledger.tsv`](../../../cot-disclosure/research_v2/sol/ledger.tsv), and
   [`ledger_names.tsv`](../../../cot-disclosure/research_v2/sol/ledger_names.tsv), each ledger job's Slurm name, read
   from Sol's accounting (`sacct`, Dec 30). A name such as `v2-gen-fvalm3a-olmo` gives the job's model and step.
@@ -249,8 +251,8 @@ Each script reads only committed result files, never the sealed test runs before
 - **Table 6, the deferral frontier over 100 splits (exploratory, added Dec 30):** every frontier family's median
   held-out worst margin per model, with its spread and the share of splits at −2 or above.
   - **Built (Dec 30):** [`tables/table6_frontier.md`](tables/table6_frontier.md), by `paper_tables.py --table
-    frontier` (5 tests; 7 of 7 mutants caught). Each summary is recomputed from its file's 100 stored margins; the
-    continuous plausibility and letter-probability rows are pending until job 5536667 is read.
+    frontier` (5 tests; 7 of 7 mutants caught). Each summary is recomputed from its file's 100 stored margins. The
+    continuous plausibility and letter-probability rows were filled after job 5536667's read (Dec 30, 16:49-16:52).
   - **The caption must say:** exploratory, not pre-registered, validation only; the in-sample rules are never quoted.
 - **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
 - **Appendix table, the amendments:** every amendment, with its date and reason (from prereg/): 31 from Dec 30, 10:05

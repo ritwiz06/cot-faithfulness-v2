@@ -126,6 +126,18 @@ After each phase, this folder gets:
   against −3.88 (short of the plan's gain). Olmo: B1's count gives +2.75 by median, every split at −2 or above, its best
   so far. The eight fixed rules are read once on F's
   sealed test in Phase 5, under F's amendment 12 (adopted Dec 30, 09:45; exploratory; `research_v2/frontier_test.py`).
+- **The continuous plausibility frontier (exploratory; Dec 30; plan and amendments committed before any letter
+  probability):** [`cplaus_frontier_note.md`](cplaus_frontier_note.md),
+  [`cplaus_frontier_qwen3-8b.json`](cplaus_frontier_qwen3-8b.json) (`research_v2/cplaus_frontier.py`; Sol job 5536667,
+  bf16). The probability Qwen3 8B gives each letter after its own no-tool reasoning, in place of 10 samples. It ranks
+  right tool letters better (AUROC 0.947 against 0.913), and its held-out median is −3.84 over 100 splits, against the
+  samples' −5.13. That is level with the counts, and only 12% of splits reach −2. Read once at 16:49; the agreement
+  check was corrected at 16:52 to cover all 800 runs, and nothing else changed.
+- **The tool-conditioned confidence frontier (exploratory; Dec 30; plan committed before any letter probability):**
+  [`tconf_frontier_note.md`](tconf_frontier_note.md), [`tconf_frontier_qwen3-8b.json`](tconf_frontier_qwen3-8b.json)
+  (`research_v2/tconf_frontier.py`; the same job). B0's own probability for the tool's letter, in place of its 4-run
+  count. It ranks better (AUROC 0.908 against 0.855), but its held-out medians fall to −5.22 to −5.34, against the
+  count's −3.88: no gain (the plan's outcome 3).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

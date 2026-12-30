@@ -17,9 +17,9 @@ A rule is chosen on one half and scored on the other; in-sample rules are never 
 | B0's and B1's 8 runs | `csplit8[B1]` | −3.75 (−6.47, −1.72); 27% | +1.63 (−0.63, +3.00); 98% |
 | B3's 4 runs | `xsplit4[B3]` | −3.47 (−6.25, −2.34); 0% | −1.63 (−4.38, +0.13); 63% |
 | B0's and B3's 8 runs | `csplit8[B3]` | −3.47 (−6.47, −1.50); 21% | −0.50 (−3.13, +1.00); 80% |
-| the continuous plausibility | `cplaus` | {{PENDING}} | not read |
-| the continuous plausibility, Bayes | `cbayes` | {{PENDING}} | not read |
-| the continuous plausibility and the samples | `cboth` | {{PENDING}} | not read |
-| B0's letter probability, 4-run mean | `tsplit` | {{PENDING}} | not read |
-| B0's letter probability, its run | `tsplit1` | {{PENDING}} | not read |
-| B0's letter probability and the continuous plausibility | `tq` | {{PENDING}} | not read |
+| the continuous plausibility | `cplaus` | −3.84 (−5.09, −1.84); 12% | not read |
+| the continuous plausibility, Bayes | `cbayes` | −8.97 (−10.09, −7.84); 0% | not read |
+| the continuous plausibility and the samples | `cboth` | −3.84 (−5.09, −1.84); 12% | not read |
+| B0's letter probability, 4-run mean | `tsplit` | −5.34 (−7.50, −3.09); 1% | not read |
+| B0's letter probability, its run | `tsplit1` | −5.22 (−7.41, −3.16); 1% | not read |
+| B0's letter probability and the continuous plausibility | `tq` | −5.22 (−6.97, −2.97); 1% | not read |

@@ -63,6 +63,35 @@ GPU-hours, from M4's features job, which read the same 639 runs in 538 s.
 caught after two boundary tests were added). `cplaus_frontier.py --repeat` adds the continuous plausibility frontier's
 100-split cross-fit (its amendment 2). The job is 5536667, submitted at 08:23:28.
 
-## Results
+## Results (read once Dec 30, 16:49-16:51, after job 5536667)
 
-{{PENDING: computed after the Sol job}}
+- **The job** is the continuous plausibility frontier's (5536667, bf16, 0.396 GPU-hours in all). The tool set: 639 of
+  639 planned rows; the 640th run made its own tool call and is left out as planned.
+  [`tconf_frontier_qwen3-8b.json`](tconf_frontier_qwen3-8b.json).
+- **The check passed:** each tool run's top letter is its parsed answer in 99.2% of the 638 runs with one. The no-tool
+  set's figure is 97.6% of 799 (the continuous plausibility note's corrected check; 97.5% of 160 at the first read).
+  Both are at least 95%, so the read goes on.
+- **AUROC, right against wrong tool runs:**
+
+  | | p̄ (4-run mean) | p_r (its run) | the 4-run count |
+  |---|---|---|---|
+  | all tool runs | 0.908 | 0.772 | 0.855 |
+  | tool letters never sampled | 0.879 | 0.738 | 0.860 |
+
+- **Each family:** in sample, the single cross-fit, and over the B0-signal note's 100 splits the median (10th, 90th
+  percentile) and the share at −2 or above.
+
+  | Family | Rules | In sample | Cross-fit | 100 splits |
+  |---|---|---|---|---|
+  | `tsplit` | 7,986 | −3.09 | −3.97 | −5.34 (−7.50, −3.09); 1% |
+  | `tsplit1` | 7,986 | −4.09 | −4.81 | −5.22 (−7.41, −3.16); 1% |
+  | `tq` | 4,356 | −3.84 | −3.97 | −5.22 (−6.97, −2.97); 1% |
+
+- **The reading, by the plan: outcome 3, no gain over −3.88.** "B0's confidence adds nothing beyond whether it took
+  the letter."
+  - Every median falls below the count's −3.88, to between −5.22 and −5.34.
+  - B0's 4-run probability ranks right letters better than the count (0.908 against 0.855). Its rules don't hold up
+    on held-out questions.
+  - A run's own probability (`tsplit1`, one run with the tool, as a deployed system has) ranks worse than the count.
+- **Nothing follows:** no amendment and no Sol job. Olmo is not run.
+
