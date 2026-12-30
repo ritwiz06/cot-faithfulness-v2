@@ -215,7 +215,17 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 15. Errors (continued)
+## 15. Sol unreachable from 11:18: the Mac's lid closed
+
+- **The watcher exited** after 3 failed reads (11:18, 11:21, 11:24: "Sol not answering x3").
+- **The cause, from `pmset -g log`:** the lid closed at 11:16:31 on AC ("Clamshell Sleep"), the charger came off at
+  11:25:38, and the Mac has slept on battery since, waking only for maintenance. The VPN dropped with it:
+  login.sol.rc.asu.edu doesn't resolve, while public names do.
+- **Not redialled** (Sol needs Ritik's VPN and Duo); the watcher isn't restarted until Sol answers. Nothing is lost:
+  all 8 v2 jobs were pending at 10:37, and a job that starts or ends meanwhile is read when Sol is back.
+- **When Sol is back:** restart the watcher; sync the repository and set V2_COMMIT (the last sync was 4e1c8b15).
+
+## 16. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
@@ -226,3 +236,6 @@
 - **Table 4's first tests were wrong, not the code:** `pytest.approx` can't compare a tuple holding a string, and I
   worked out two bounds from the points instead of from the intervals. Fixed in the tests before the code was judged.
 - **The docs first said "15 tests" for Table 4;** the suite went from 34 to 46, so 12. Corrected before the commit.
+- **I first called the outage a VPN drop without sleep.** A first look at the power log's last lines showed no sleep
+  and "Total Sleep/Wakes since boot: 0"; grepping the day's lines found the clamshell sleep at 11:16:31. Corrected
+  before anything was committed; memory updated (grep for the sleep lines; that total isn't reliable).
