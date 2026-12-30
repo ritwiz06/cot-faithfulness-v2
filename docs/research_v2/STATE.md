@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 12:01 MST, by Ritik.
+**Last updated:** 2026-12-30 16:23 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1434,6 +1434,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         are queued, and the rest are chained as places free, the first when the dry run ends. Its verdict, and the
         seal's opening, come Dec 31 at the earliest. The §9 read's command already refuses cleanly ("800 of 800 runs
         not saved").
+      - **16:20: M1 on Olmo's dry run (5478365) and Olmo's test chunk 1 (5471701) started** on sg021 (1 hour each, so
+        both end by about 17:20; [session log 1159](../../archive/sessions/2026-12-30/2026-12-30_1159_A_research-v2-sol-back.md)
+        §3). When the dry run ends: its checks, then M1's chunk 3 in its place. When chunk 1 ends: copied and sealed,
+        then the base test chain's chunk 2 in its place.
     - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

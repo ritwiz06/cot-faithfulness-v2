@@ -47,7 +47,30 @@
   - M1's line has used 71.21 of its 150 GPU-hours before a verdict, so 4 more one-hour chunks fit. v2 holds its 8
     places now; the dry run's end frees the first.
 
-## 3. Errors
+## 3. Two jobs started at 16:20; the watcher restarted (16:22-16:23)
+
+- **The watcher's notice** (16:22, exit 0): "started: 5471701 5478365". The other 6 v2 jobs are still pending.
+- **M1 on Olmo's dry run (5478365) and Olmo's test chunk 1 (5471701) started at 16:20:18 and 16:20:19** on sg021
+  (`squeue`), each 1 hour on 1 A100, so both end by about 17:20. Slurm's estimates at 11:59 were 23:55 and Dec 31,
+  07:55.
+- **Both engines were generating by 16:22** (their logs, read at 16:23), with no error lines: the dry run with M1's
+  adapter loaded, test chunk 1 on the base engine.
+- **Their submit lines** (`sacct -o SubmitLine`):
+  - the dry run: `GEN_CHECK=1`, `GEN_LORA=m1=out/m1-dpo-olmo/final/adapter`, the adapter's serving check
+    (`LORA_CHECK=in/f/lorachk-m1_olmo_dry5.jsonl.gz`), `fval-m1_olmo_dry2` to `out/fdry`, drain 10;
+  - test chunk 1: line `Btest`, the base chain's four files (`ftest-b0`, `-b1`, `-blind`, `-b6`) to `out/ftest`,
+    drain 30, no check (only the chain's last chunk has one).
+- **The watcher restarted** at 16:22 (background), with these two counted as running; it exits when either leaves
+  the queue.
+- **When each ends:**
+  - **the dry run:** its state, its `gen.py check`, the adapter's serving check, and its tokens a run for the test
+    plan's cost table. Then M1's chunk 3 (§2) through gate.py, in the place it frees: M1's steps first (Ritik,
+    Dec 19). M1's chunk 1 (5478405) starts on its own, afterok.
+  - **test chunk 1:** copied with sha256 compared, and its `ftest-` files sealed at once, unread (only the state and
+    the `gen.py check` counts are looked at). Then chunk 2 of Olmo's base test chain in the second place freed: chunk
+    1's command, chained after it.
+
+## 4. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
