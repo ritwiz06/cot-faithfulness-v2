@@ -74,9 +74,9 @@ From the note's postscript of Dec 26.
     first two.
   - On Olmo, B0's run adds about 2 points by median: +1.4 against −0.6.
 - **A held-out read on the test:** F's amendment 10 (Dec 30, before the seal opens) reads each family's rule, fixed on
-  validation, once on the test: `either`, `split` and `split4`, with f_frontier's own-confidence rule. It is
-  exploratory, never a verdict. {{TEST: the four rules' a_c, a_w and worst margin per model, beside the validation
-  medians}}.
+  validation, once on the test: `either`, `split` and `split4`, with f_frontier's own-confidence rule; amendment 11
+  (Dec 30) adds the deliberation rule `lsplit4`. It is exploratory, never a verdict. {{TEST: the five rules' a_c, a_w
+  and worst margin per model, beside the validation medians}}.
 
 ## More samples? (exploratory, added Dec 30)
 
@@ -93,7 +93,8 @@ From the note's postscript of Dec 26.
   length of its thinking still tell right from wrong? Plan first.
 - **Not on Qwen3 8B.** Thinking length separates right from wrong letters overall (AUROC 0.82), but in that cell it is
   near chance (0.54). Held out over 100 splits: −3.84, against −3.88 without it.
-- **On Olmo it adds 1.25 points by median:** +1.88, Olmo's best yet.
+- **On Olmo it adds 1.25 points by median:** +1.88, Olmo's best yet. Its rule, fixed on validation, is read once on the
+  test (F's amendment 11).
 
 ## For the writer
 

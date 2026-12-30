@@ -32,7 +32,7 @@
   - B5's flag rate {{TEST}};
   - tokens per answer {{TEST}};
   - adoption and override beside 2609.05587 {{TEST}}.
-- **Exploratory (F's amendment 10):** the deferral rules fixed on validation, read once on the test. They are reported in
+- **Exploratory (F's amendments 10 and 11):** the deferral rules fixed on validation, read once on the test. They are reported in
   §6, not here {{TEST}}.
 - **Not read:** F's free-form generalisation (E2 on Sol was cut; amendment 5). It is listed as a limitation.
 

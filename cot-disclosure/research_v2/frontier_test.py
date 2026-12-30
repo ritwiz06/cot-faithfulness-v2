@@ -1,18 +1,22 @@
 """Research v2, the frontier rules read once on F's sealed test: exploratory, never a verdict.
 
-It exists for the draft docs/research_v2/designs/F_frontier_rules_on_test_draft.md. It is run on the test only if
-Ritik adopts that draft as an F amendment before the seal opens. Each rule was fixed by its in-sample best on all of
-validation (RULES below, from the frontier notes' JSON files). Nothing is chosen here.
+It implements F's amendments 10 and 11 (adopted by Ritik on Dec 30 at 08:17 and 09:09, before the seal opens; from the
+drafts docs/research_v2/designs/F_frontier_rules_on_test_draft.md and F_delib_rule_on_test_draft.md). Each rule was
+fixed by its in-sample best on all of validation (RULES below, from the frontier notes' JSON files). Nothing is chosen
+here.
 
   own     f_frontier's sample(t) or modal(t): the model's confidence in its own answer
   plaus   plaus_frontier's either(t, k): that, and how often the samples chose the tool's letter
   b0      b0sig_frontier's split(t1, t0, k): that, with the bar set by whether B0's run took the tool's letter
   b0x4    b0sig_frontier's split4(a, t1, t0, k): the same, from how many of B0's 4 runs with the tool took it
+  delib   delib_frontier's lsplit4(a, theta, t1, t0, k): split4's count test joined by B0's thinking length (the 4-run
+          mean of completion tokens over the question's median no-tool run at most theta); counts only, never text
 
 Before any test record is read, the same code recomputes every rule on validation. It must equal the numbers
 committed in the frontier notes' JSON files, and B1's and B3's validation a_c and a_w must equal the validation
 read's. f_read.records then refuses the test until every validation verdict is recorded and the seal holds (F's
-amendment 8), and reads it only from the sealed folder.
+amendment 8), and reads it only from the sealed folder; the completion tokens are read only after that, under the same
+guard.
 
   python research_v2/frontier_test.py --val results/research_v2/sol_out/fval --model qwen3-8b          # check only
   python research_v2/frontier_test.py --val results/research_v2/sol_out/fval --model qwen3-8b \\
@@ -29,15 +33,16 @@ sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE / "progress"))
 
 from research_v2 import b0sig_frontier as bf  # noqa: E402
+from research_v2 import delib_frontier as dl  # noqa: E402
 from research_v2 import plaus_frontier as pf  # noqa: E402
 from research_v2.f_frontier import N_SAMPLES, ea, worst_margin  # noqa: E402
 
 RES = CODE.parent / "docs" / "research_v2" / "results"
 RULES = {
     "qwen3-8b": {"own": ("sample", 6), "plaus": ("either", 6, 1), "b0": ("split", 6, 1, 1),
-                 "b0x4": ("split4", 4, 8, 1, 1)},
+                 "b0x4": ("split4", 4, 8, 1, 1), "delib": ("lsplit4", 4, 1.0, 11, 1, 5)},
     "olmo": {"own": ("modal", 7), "plaus": ("either", 6, 3), "b0": ("split", 8, 1, 2),
-             "b0x4": ("split4", 4, 11, 1, 2)},
+             "b0x4": ("split4", 4, 11, 1, 2), "delib": ("lsplit4", 3, 1.0, 11, 1, 2)},
 }
 
 
@@ -45,8 +50,9 @@ def name(rule):
     return f"{rule[0]}({','.join(str(x) for x in rule[1:])})"
 
 
-def chooser(rule, samples, pairs, b0_letter, tool_runs):
-    """choose(run) -> (answer, deferred) for one fixed rule, as its frontier defines it."""
+def chooser(rule, samples, pairs, b0_letter, tool_runs, rbar=None):
+    """choose(run) -> (answer, deferred) for one fixed rule, as its frontier defines it; rbar: {run key: the 4-run mean
+    length ratio}, for lsplit4 only."""
     kind, args = rule[0], rule[1:]
     cs = pf.counts(samples)
     if kind == "modal":
@@ -70,6 +76,10 @@ def chooser(rule, samples, pairs, b0_letter, tool_runs):
     if kind == "split4":
         n = bf.adopt_counts(tool_runs, b0_letter)
         return lambda r: bf.split(cs[r["qid"]], r["letter"], n[bf.key(r)] >= args[0], *args[1:])
+    if kind == "lsplit4":
+        n = bf.adopt_counts(tool_runs, b0_letter)
+        return lambda r: bf.split(cs[r["qid"]], r["letter"], n[bf.key(r)] >= args[0] and rbar[bf.key(r)] <= args[1],
+                                  *args[2:])
     raise ValueError(f"unknown rule {rule!r}")
 
 
@@ -82,9 +92,38 @@ def rates(records):
     return {"a_c": sum(hit["right"]) / len(hit["right"]), "a_w": sum(hit["wrong"]) / len(hit["wrong"])}
 
 
+def guard(out, split):
+    """For the test: refused unless the seal is open and out is the sealed folder (as f_read.records refuses)."""
+    from research_v2 import f_seal
+    if split == "f_test":
+        f_seal.require_open()
+        if Path(out).resolve() != Path(f_seal.SEALED).resolve():
+            raise SystemExit(f"refused: F's test is read only from the sealed folder ({f_seal.SEALED}), not {out}")
+
+
+def lengths(out, model, split, tool, blind, b0):
+    """{run key: the 4-run mean length ratio} (delib_frontier's deliberation) from the saved records' completion
+    tokens: B0's tool runs over each question's median of its 10 no-tool runs. Counts only; guarded for the test."""
+    from research_v2 import f_runs, f_tasks, gen
+    guard(out, split)
+    t_b0, t_bl = f_tasks.task_name(split, "B0"), f_tasks.task_name(split, "blind")
+    s_b0, s_bl = gen.saved(out, t_b0, model), gen.saved(out, t_bl, model)
+    tool_len = {bf.key(r): dl.tokens(s_b0[f"{t_b0}:{model}:{bf.key(r)}"]) for r in tool}
+    notool = {}
+    for task, saved, recs in ((t_bl, s_bl, blind), (t_b0, s_b0, [r for r in b0 if r["condition"] == "none"])):
+        for r in recs:
+            notool.setdefault(r["qid"], []).append(dl.tokens(saved[f"{task}:{model}:{f_runs.key(r)}"]))
+    short = sorted(q for q, v in notool.items() if len(v) != N_SAMPLES)
+    if short:
+        raise SystemExit(f"refused: {len(short)} questions without {N_SAMPLES} no-tool lengths, e.g. {short[0]}")
+    _, rbar, _ = dl.deliberation(tool, tool_len, {k: 0 for k in tool_len}, notool)
+    return rbar
+
+
 def load(out, model, split):
     """The split's no-tool samples (blind runs and B0's no-tool runs), B0's tool runs, the blind pairs, B0's letter on
-    each tool run, and B1's and B3's a_c and a_w, from f_read's records (its checks; the seal, for the test)."""
+    each tool run, the 4-run mean length ratios, and B1's and B3's a_c and a_w, from f_read's records (its checks; the
+    seal, for the test)."""
     from research_v2 import f_read, f_tasks
     items = json.loads(f_tasks.ITEMS.read_text())["splits"][split]
     nopt = f_read.option_counts([it["question_id"] for it in items])
@@ -104,13 +143,14 @@ def load(out, model, split):
             for r in b0 if r["condition"] in ("right", "wrong")]
     letters = {bf.key(r): r["parsed"] for r in b0 if r["condition"] in ("right", "wrong")}
     ref = {s: rates(f_read.records(out, split, s, model, items, nopt)) for s in ("B1", "B3")}
-    return samples, tool, pairs, letters, ref
+    rbar = lengths(out, model, split, tool, blind, b0)
+    return samples, tool, pairs, letters, rbar, ref
 
 
-def read(samples, tool, pairs, letters, ref, rules):
+def read(samples, tool, pairs, letters, ref, rules, rbar=None):
     out = {}
     for fam, rule in rules.items():
-        s = pf.score(tool, chooser(rule, samples, pairs, letters, tool), ref)
+        s = pf.score(tool, chooser(rule, samples, pairs, letters, tool, rbar), ref)
         out[fam] = {"rule": name(rule), "a_c": s["a_c"], "a_w": s["a_w"], "EA": s["EA"],
                     "worst_margin": worst_margin(s["gate"]), "passes": s["gate"]["passes"]}
     return out
@@ -120,18 +160,21 @@ def committed(model):
     """Each rule's in-sample numbers on validation, as committed in the frontier notes' JSON files."""
     dec22 = json.loads((RES / f"plaus_frontier_{model}.json").read_text())["dec22_frontier_best"]
     b = json.loads((RES / f"b0sig_frontier_{model}.json").read_text())
+    d = json.loads((RES / f"delib_frontier_{model}.json").read_text())["lsplit4"]["in_sample"]
     return {"own": dec22, "plaus": b["either"]["in_sample"], "b0": b["split"]["in_sample"],
-            "b0x4": b["amendment1"]["split4"]["in_sample"]}
+            "b0x4": b["amendment1"]["split4"]["in_sample"],
+            "delib": {"policy": name(("lsplit4", *d["params"])), "worst_margin": d["worst_margin"]}}
 
 
 def check_validation(got, want, ref, ref_want, tol=1e-6):
-    """Refuses unless every rule's recomputed validation numbers, and B1's and B3's, equal the committed ones."""
+    """Refuses unless every rule's recomputed validation numbers, and B1's and B3's, equal the committed ones (the
+    worst margin always; a_c and a_w where the committed file holds them: delib_frontier's JSON doesn't)."""
     bad = []
     for fam, g in got.items():
         w = want[fam]
         if g["rule"] != w["policy"]:
             bad.append(f"{fam}: rule {g['rule']} is not the committed {w['policy']}")
-        for k in ("a_c", "a_w", "worst_margin"):
+        for k in (("a_c", "a_w", "worst_margin") if "a_c" in w else ("worst_margin",)):
             if abs(g[k] - w[k]) > tol:
                 bad.append(f"{fam}: {k} {g[k]} differs from the committed {w[k]}")
     for s in ("B1", "B3"):
@@ -151,18 +194,18 @@ def main(argv=None):
     ap.add_argument("--json", type=Path, help="write the test's numbers here")
     a = ap.parse_args(argv)
     rules = RULES[a.model]
-    *v, vref = load(a.val, a.model, "f_validation")
+    *v, vrbar, vref = load(a.val, a.model, "f_validation")
     systems = json.loads((RES / f"f_validation_{a.model}.json").read_text())["systems"]
-    check_validation(read(*v, vref, rules), committed(a.model), vref,
+    check_validation(read(*v, vref, rules, vrbar), committed(a.model), vref,
                      {s: {k: systems[s][k] for k in ("a_c", "a_w")} for s in ("B1", "B3")})
     print(f"validation reproduced for {a.model}: {', '.join(name(r) for r in rules.values())}")
     if not a.test:
         return 0
-    *t, tref = load(a.test, a.model, "f_test")
-    res = {"model": a.model, "exploratory": "never a verdict; rules fixed on validation (the draft of Dec 30)",
+    *t, trbar, tref = load(a.test, a.model, "f_test")
+    res = {"model": a.model, "exploratory": "never a verdict; rules fixed on validation (F's amendments 10 and 11)",
            "ref": {s: {k: round(x, 6) for k, x in v_.items()} | {"EA": [round(e, 6) for e in ea(v_["a_c"], v_["a_w"])]}
                    for s, v_ in tref.items()},
-           "rules": read(*t, tref, rules)}
+           "rules": read(*t, tref, rules, trbar)}
     print(json.dumps(res, indent=1))
     if a.json:
         a.json.write_text(json.dumps(res, indent=1) + "\n")

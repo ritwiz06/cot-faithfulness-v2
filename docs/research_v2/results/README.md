@@ -115,8 +115,8 @@ After each phase, this folder gets:
   [`delib_frontier_olmo.json`](delib_frontier_olmo.json) (`research_v2/delib_frontier.py`). B0's thinking length
   (tokens over the question's median no-tool run) beside the 4-run count. It separates right from wrong letters
   overall (AUROC 0.82 on Qwen3 8B) but not where all 4 runs took the letter (0.54). Over 100 splits: Qwen3 8B −3.84
-  against `split4`'s −3.88 (no gain); Olmo +1.88 against +0.63, its best median so far. A draft to read the rule on
-  F's sealed test is for Ritik ([`../designs/F_delib_rule_on_test_draft.md`](../designs/F_delib_rule_on_test_draft.md)).
+  against `split4`'s −3.88 (no gain); Olmo +1.88 against +0.63, its best median so far. The fixed rules are read once on
+  F's sealed test in Phase 5, under F's amendment 11 (adopted Dec 30, 09:09; exploratory; `research_v2/frontier_test.py`).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

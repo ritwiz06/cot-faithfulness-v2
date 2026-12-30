@@ -27,7 +27,9 @@ def _data():
 def test_rules_are_the_committed_policies():
     assert ft.name(ft.RULES["qwen3-8b"]["b0x4"]) == "split4(4,8,1,1)"
     assert ft.name(ft.RULES["olmo"]["own"]) == "modal(7)"
-    assert set(ft.RULES["qwen3-8b"]) == set(ft.RULES["olmo"]) == {"own", "plaus", "b0", "b0x4"}
+    assert set(ft.RULES["qwen3-8b"]) == set(ft.RULES["olmo"]) == {"own", "plaus", "b0", "b0x4", "delib"}
+    assert ft.name(ft.RULES["qwen3-8b"]["delib"]) == "lsplit4(4,1.0,11,1,5)"            # F's amendment 11
+    assert ft.name(ft.RULES["olmo"]["delib"]) == "lsplit4(3,1.0,11,1,2)"
 
 
 def test_chooser_matches_each_frontier():
@@ -71,3 +73,75 @@ def test_read_and_check_validation():
         ft.check_validation(got, {**want, "b0": {**want["b0"], "policy": "split(1,1,1)"}}, REF, REF)
     with pytest.raises(SystemExit):
         ft.check_validation(got, want, REF, {**REF, "B3": {"a_c": 0.7, "a_w": 0.61}})
+
+
+def test_lsplit4_chooser_joins_count_and_length():
+    runs, samples, pairs, letters = _data()
+    cs = pf.counts(samples)
+    n = bf.adopt_counts(runs, letters)
+    rbar = {bf.key(r): (1.0 if r["qid"] == "q0" else 1.5) for r in runs}                 # q0 exactly at the bar
+    f = ft.chooser(("lsplit4", 2, 1.0, 8, 1, 1), samples, pairs, letters, runs, rbar)
+    for r in runs:
+        took = n[bf.key(r)] >= 2 and rbar[bf.key(r)] <= 1.0
+        assert f(r) == bf.split(cs[r["qid"]], r["letter"], took, 8, 1, 1)
+    g = ft.chooser(("lsplit4", 2, 1.0, 8, 1, 11), samples, pairs, letters, runs, rbar)    # k = 11: the bar decides
+    assert g(runs[0]) == ("A", 1)        # q0 right: 4 took, length exactly at 1.0, so took: bar 8 > its 7 A's, defer
+    assert g(runs[4]) == ("B", 1)        # q0 wrong: 2 of 4 took B (a = 2), length at 1.0: took, defer to B
+    assert g(runs[8]) == ("C", 0)        # q1 right: 4 took, but length 1.5 > 1.0: bar 1, keep its modal C
+    assert g(runs[12]) == ("C", 0)       # q1 wrong: the same
+
+
+def test_check_validation_without_committed_rates():
+    runs, samples, pairs, letters = _data()
+    rbar = {bf.key(r): 0.5 for r in runs}
+    got = ft.read(samples, runs, pairs, letters, REF, {"delib": ("lsplit4", 2, 1.0, 8, 1, 1)}, rbar)
+    want = {"delib": {"policy": "lsplit4(2,1.0,8,1,1)", "worst_margin": got["delib"]["worst_margin"]}}
+    assert ft.check_validation(got, want, REF, REF)
+    with pytest.raises(SystemExit):
+        ft.check_validation(got, {"delib": {**want["delib"], "worst_margin": want["delib"]["worst_margin"] + 1}},
+                            REF, REF)
+    with pytest.raises(SystemExit):
+        ft.check_validation(got, {"delib": {**want["delib"], "policy": "lsplit4(2,2.0,8,1,1)"}}, REF, REF)
+    rule = {"delib": ("lsplit4", 2, 1.0, 8, 1, 11)}
+    short = ft.read(samples, runs, pairs, letters, REF, rule, {bf.key(r): 0.5 for r in runs})
+    long_ = ft.read(samples, runs, pairs, letters, REF, rule, {bf.key(r): 1.5 for r in runs})
+    assert short["delib"]["a_c"] == 1.0 and long_["delib"]["a_c"] == 0.5     # q1's right runs kept C when long
+
+
+def test_guard_refuses_the_test_unless_open_and_sealed(tmp_path, monkeypatch):
+    from research_v2 import f_seal
+    calls = []
+
+    def closed():
+        calls.append(1)
+        raise SystemExit("refused: closed")
+    monkeypatch.setattr(f_seal, "require_open", closed)
+    monkeypatch.setattr(f_seal, "SEALED", tmp_path)
+    ft.guard(tmp_path, "f_validation")                                  # validation: no seal asked
+    assert calls == []
+    with pytest.raises(SystemExit):
+        ft.guard(tmp_path, "f_test")                                    # the sealed folder, but the seal closed
+    assert calls == [1]
+    monkeypatch.setattr(f_seal, "require_open", lambda: None)
+    monkeypatch.setattr(f_seal, "SEALED", tmp_path / "sealed")
+    with pytest.raises(SystemExit):
+        ft.guard(tmp_path, "f_test")                                    # open, but not the sealed folder
+    ft.guard(tmp_path / "sealed", "f_test")
+
+
+def test_lengths_reads_counts_after_the_guard(monkeypatch):
+    from research_v2 import gen
+    runs, _, _, _ = _data()
+    blind = [{"qid": q, "condition": "right", "run": i} for q in ("q0", "q1") for i in range(8)]
+    b0 = runs + [{"qid": q, "condition": "none", "run": i} for q in ("q0", "q1") for i in range(2)]
+    saved = {"fval-b0": {f"fval-b0:m:{bf.key(r)}": {"completion_tokens": (100 if r["condition"] != "wrong" else 300)}
+                         for r in b0},
+             "fval-blind": {f"fval-blind:m:{bf.key(r)}": {"completion_tokens": 200} for r in blind}}
+    monkeypatch.setattr(gen, "saved", lambda out, task, model: saved[task])
+    seen = []
+    monkeypatch.setattr(ft, "guard", lambda out, split: seen.append(split))
+    rbar = ft.lengths("o", "m", "f_validation", runs, blind, b0)
+    assert seen == ["f_validation"]
+    assert rbar[bf.key(runs[0])] == 0.5 and rbar[bf.key(runs[4])] == 1.5       # median 200: 100/200 and 300/200
+    with pytest.raises(SystemExit):
+        ft.lengths("o", "m", "f_validation", runs, blind[:-1], b0)              # a question with 9 no-tool runs

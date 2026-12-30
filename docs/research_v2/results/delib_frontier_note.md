@@ -88,9 +88,10 @@ Numbers: [`delib_frontier_qwen3-8b.json`](delib_frontier_qwen3-8b.json),
   - wsplit4's in-sample best is split4 itself (ω = ∞).
   - The plan's outcomes were written for Qwen3 8B, where the question was open. On Olmo, split4 already reached −2 by
     median, so this is a gain on a rule that already passed, not a new candidate.
-- **A held-out read on the test** would need an F amendment before the seal opens, as amendment 10 did for the other
-  rules. A draft for Ritik: [`designs/F_delib_rule_on_test_draft.md`](../designs/F_delib_rule_on_test_draft.md).
-  Nothing is adopted here.
+- **A held-out read on the test** needed an F amendment before the seal opens, as amendment 10 did for the other
+  rules. The draft ([`designs/F_delib_rule_on_test_draft.md`](../designs/F_delib_rule_on_test_draft.md)) was
+  **adopted as [F's amendment 11](../prereg/F_fix-study.md)** (Ritik, Dec 30, 09:09). The two fixed `lsplit4` rules are
+  read once on the test with amendment 10's, in Phase 5 (`research_v2/frontier_test.py`, family `delib`).
 
 **Caveats.**
 - Each family holds 8 times split4's rules. The cross-fit pays for that choice, but the family itself was chosen

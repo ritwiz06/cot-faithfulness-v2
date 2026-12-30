@@ -605,3 +605,35 @@ read: the deferral rules fixed on validation are read once on the test, as an ex
   - Each family's other policies.
 - **Compute:** none.
 
+**11. Dec 30, 09:09 MST, before the seal opens (before M1 on Olmo's validation verdict) and before any test output is
+read: the deliberation rules fixed on validation are read once on the test with amendment 10's, as an exploratory
+reading, never a verdict (Ritik, Dec 30, 09:09).**
+
+- **Why:**
+  - The deliberation frontier (`docs/research_v2/results/delib_frontier_note.md`, exploratory, Dec 30) adds B0's
+    thinking length to the 4-run count: per question and condition, the mean over B0's 4 tool runs of each run's
+    completion tokens over the question's median no-tool run (its 10: the blind runs and B0's 2 no-tool runs).
+  - On Olmo it lifts the median held-out worst margin over 100 splits from +0.63 (`split4`) to +1.88; on Qwen3 8B it
+    adds nothing (−3.84 against −3.88).
+  - The test holds the runs it needs, as for amendment 10, and their completion tokens. No GPU-hours.
+- **The rules, fixed now** (the family `delib` in `RULES`, `research_v2/frontier_test.py`; `lsplit4`'s in-sample best on
+  all of validation):
+
+| Family | Qwen3 8B | Olmo 3 7B Think |
+|---|---|---|
+| B0's 4 runs and their length (delib_frontier) | `lsplit4(4,1.0,11,1,5)` | `lsplit4(3,1.0,11,1,2)` |
+
+  `lsplit4(a, θ, t1, t0, k)`: B0 took the letter when at least a of its 4 runs took it and their mean length ratio is
+  at most θ; then `split(t1, t0, k)`.
+- **Their validation numbers** (worst margin in EA points, in sample, then the median over 100 two-fold splits):
+  Qwen3 8B −1.38, −3.84; Olmo +6.38, +1.88.
+- **How it is read:** as amendment 10, in the same run of `frontier_test.py`.
+  - The check first: the rule and its in-sample worst margin are recomputed on validation and must equal
+    `delib_frontier_<model>.json`.
+  - The completion tokens are read on the test only after `f_read.records` has read that split's runs. So that happens
+    only once the seal is open, and only from the sealed folder. Only counts are read, never text.
+- **What it is not:** as amendment 10. Not on H1's list, no method added, never a verdict; reported in the paper's §6
+  beside the validation numbers, labelled exploratory.
+- **Expectation, written now:** on Qwen3 8B the rule fails §9's rule on point estimates on the test. On Olmo it passes.
+- **Numbering:** question 34's amendment (§13's values for M1 and B4 on Olmo), not yet written, takes the next number.
+- **Compute:** none.

@@ -16,6 +16,7 @@ file before what it names, and the full text, with its reasons, follows its head
 | F | 8 | Dec 22, 13:47 MST | before any test run | the baselines' test runs may be generated before every validation verdict is in. Nothing from the test is read until Phase 5, and a guard enforces it (Ritik, Dec 22; STATE's question 30). |
 | F | 9 | Dec 26, 17:41 MST | before any of M1's validation outputs on Olmo and before any M1 test run | if M1 passes on Olmo, its test seeds 1 and 2 retrain on seed 0's data, so M1's seeds measure training variance, not sampling variance (Ritik, Dec 26; STATE's question 24). |
 | F | 10 | Dec 30, 08:17 MST | before the seal opens (before M1 on Olmo's validation verdict) and before any test output is read | the deferral rules fixed on validation are read once on the test, as an exploratory reading, never a verdict (Ritik, Dec 30, 08:17). |
+| F | 11 | Dec 30, 09:09 MST | before the seal opens (before M1 on Olmo's validation verdict) and before any test output is read | the deliberation rules fixed on validation are read once on the test with amendment 10's, as an exploratory reading, never a verdict (Ritik, Dec 30, 09:09). |
 | E1 | 1 | Dec 13, 02:45 MST | before any E1 run | §9's wordings, tool and fields are fixed. |
 | E1 | 2 | Dec 13, 17:36 MST | before any E1 run | Gemma 4's revision. |
 | E1 | 3 | Dec 13, 19:03 MST | before any E1 rate is read | the reading's details. |
