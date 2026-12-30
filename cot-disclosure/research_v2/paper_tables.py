@@ -204,7 +204,7 @@ def render_table3(rows):
 
 PREREG = CODE.parent / "docs" / "research_v2" / "prereg"
 STUDIES = {"F": "F_fix-study.md", "E1": "E1_role-style-authority.md", "E2": "E2_free-form-corrupted-returns.md",
-           "E5": "E5_disclosure-judge.md"}
+           "E5": "E5_disclosure-judge.md", "E6": "E6_obey-vs-believe.md", "E7": "E7_where-hiding-comes-from.md"}
 STAMP = re.compile(r"(\w{3} \d{1,2}, \d\d:\d\d MST)(.*)", re.S)
 
 
@@ -241,7 +241,7 @@ HEADER_A = ("Study", "No.", "Dated", "Made before", "What it changes")
 def render_amendments(rows):
     out = ["# Appendix table: every amendment to the pre-registrations", "",
            "Written by `research_v2/paper_tables.py --table amendments` from each amendment's heading in",
-           "`docs/research_v2/prereg/` (F, E1, E2, E5); regenerate it, don't edit it. Each amendment is dated in the",
+           "`docs/research_v2/prereg/` (F, E1, E2, E5, E6, E7); regenerate it, don't edit it. Each amendment is dated in the",
            "file before what it names, and the full text, with its reasons, follows its heading there.", "",
            _line(HEADER_A), _line(["---"] * len(HEADER_A))]
     for r in rows:

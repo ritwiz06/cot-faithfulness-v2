@@ -155,10 +155,12 @@ Each script reads only committed result files, never the sealed test runs before
   --figure`; the five settings in the validated categorical slots 1–5, lines 1.5 pt, markers 6 pt.
 - **The caption must say:** exploratory, added Dec 28 after reading RELATED §8–§14; keyword counts until E5's judge
   passes; the hierarchy concerns instructions, these are claims.
-- **E6's figure** (the same axes, instruction against claim): {{PENDING: E6's read}}. Beside it, E6's amendment 1: its
+- **E6's figure** (the same axes, instruction against claim): E6 read Dec 30 ([`e6_note.md`](../results/e6_note.md));
+  {{PENDING: whether and how E6 appears, Ritik's decision with the paragraph}}. Beside it, E6's amendment 1: its
   plain-claim cells next to E1's plain, no-authority cells, role by role (descriptive).
-- **The amendments table** reads F, E1, E2 and E5 only (`paper_tables.STUDIES`); E6's amendment 1 (Dec 28) and any of
-  E7's join it when E6 and E7 are added to that list, with their plain-wording rows.
+- **The amendments table** reads F, E1, E2, E5, E6 and E7 (`paper_tables.STUDIES`, from Dec 30). E6's amendment 1
+  (Dec 28) is in it; E7 has none yet. E8's amendments use another heading form and aren't parsed: E8 is an
+  exploratory pilot, so it stays in Appendix A.
 
 ## Figure 6: cost
 

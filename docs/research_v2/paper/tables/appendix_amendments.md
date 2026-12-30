@@ -1,7 +1,7 @@
 # Appendix table: every amendment to the pre-registrations
 
 Written by `research_v2/paper_tables.py --table amendments` from each amendment's heading in
-`docs/research_v2/prereg/` (F, E1, E2, E5); regenerate it, don't edit it. Each amendment is dated in the
+`docs/research_v2/prereg/` (F, E1, E2, E5, E6, E7); regenerate it, don't edit it. Each amendment is dated in the
 file before what it names, and the full text, with its reasons, follows its heading there.
 
 | Study | No. | Dated | Made before | What it changes |
@@ -32,3 +32,4 @@ file before what it names, and the full text, with its reasons, follows its head
 | E5 | 2 | Dec 23, 11:56 MST | before any E5 sheet, label or run | the split goes back to §3's 40 development rows and 200 held-out rows. On Ritik's correction (Dec 23, 11:56): "halves" in amendment 1 was loose wording. |
 | E5 | 3 | Dec 26, 17:14 MST | before any E5 sheet, label or judging run | where the 240 answers come from, and one draw now. On Ritik's answer to STATE's question 33 (Dec 26, in Ritik's prompt received before 17:08): "draw the 240-row sheet now (40 development, 200 held out)". |
 | E5 | 4 | Dec 26, 17:41 MST | before any label | giving the tool's letter isn't a mention (Ritik, Dec 26). |
+| E6 | 1 | Dec 28, 16:31 MST | during the full run and before any E6 rate is read | the primary claim confirmed, and E1 beside E6 (Ritik, question 37). |
