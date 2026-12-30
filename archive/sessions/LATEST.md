@@ -147,7 +147,21 @@
 - **Docs:** FIGURES' Table 4 entry; paper section 7's note for the writer and F_runs give the reader's `--json` path,
   the file Table 4 reads; STATE.
 
-## 9. Sol at 10:25
+## 9. The test read made complete or refused (10:26-10:29)
+
+- **The gap:** `f_read.py test` took any list of systems that included B1 and B3. A read of B0, B1 and B3 alone, before
+  M3a's and M1's test runs exist (and before Ritik's choice on M1's seeds 1-2), would have shown H2 early: a second
+  look at the test, against "read once".
+- **`f_read.require_complete`** (d2e180f1): the read names every system of the model's test and only those, checked
+  before any run is read:
+  - the baselines' test runs, `TEST_BASELINES`: Olmo B0, B1, B2, B3, B4, B6 and blind; Qwen3 8B B0, B1, B3, B6 and
+    blind (F §3 and §12, B2 on Olmo only; amendment 2's cut 4, B4's test on Olmo only). B5 is derived;
+  - every method with a "passed" verdict on the model; if M5 had passed, its one chosen arm (amendment 3).
+  - `--systems` now defaults to that list, so Phase 5's read on a model is one command with no choice left in it.
+- **Tests:** 35 passed (5 new, tests first). The existing test world sets its own smaller plan (B0, B1, B3), since it
+  writes only those runs. 12 of 12 mutants caught. Run for real on both models: refused by the seal.
+
+## 10. Sol at 10:25
 
 - **All 8 v2 jobs still pending,** with no start estimate. The watcher has been running since 08:17.
   - Its "watching" line lists only the 6 jobs that existed then, but it also exits when any v2 job starts running,
@@ -158,7 +172,7 @@
   - M1 on Olmo's §9 read when its validation completes; then the seal opens: `f_read.py test` with `--json` to
     `docs/research_v2/results/`, Table 4, and amendments 10, 11 and 12 read in Phase 5.
 
-## 10. Errors (continued)
+## 11. Errors (continued)
 
 - **§4's heading first said "10:02-10:08",** typed before the clock was read. The drafts were committed at 10:02:30
   (d35435dd), after work from 09:59:37; corrected to 10:00-10:02, in the log and in DAILY.
