@@ -39,6 +39,13 @@ it as an F amendment before the seal opens. It is written so it can be adopted a
 ## Cost and what it needs
 
 - **GPU-hours:** none.
-- **Code:** a test-read wrapper over the existing frontier functions, with tests, committed before the seal opens.
+- **Code (written Dec 30, 03:04, ready if adopted):**
+  [`research_v2/frontier_test.py`](../../../cot-disclosure/research_v2/frontier_test.py), with 4 tests and 7 of 7
+  mutants caught. It holds the rules above as constants.
+  - Before any test record, it recomputes every rule on validation and refuses unless the numbers equal the committed
+    JSON files, and B1's and B3's rates equal the validation read's. Both models are reproduced.
+  - It reads the test only through `f_read.records`. That refuses until every validation verdict is recorded, and
+    refused at 03:04 ("none yet for M1 on olmo").
+  - Committing the code adopts nothing. Running it on the test is what the amendment would allow.
 - **Order:** adopted and committed before M1 on Olmo's validation verdict is recorded, since that verdict is the last
   one before the seal opens.
