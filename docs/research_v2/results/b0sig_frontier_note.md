@@ -46,6 +46,28 @@ answer):
 3. **No cross-fitted improvement.** B0's adoption adds nothing beyond the samples, which is one more negative for §6. A
    larger in-sample gain that vanishes cross-fitted is read as choice, not signal, as with `bayesprobe`.
 
+## Amendment 1 (Dec 30, 02:59, chosen after the results below were read, before any of its own)
+
+- **What changes.** B0 ran each question 4 times with the same tool letter, both right and wrong (checked: one letter
+  for each question and condition).
+  - How many of those 4 runs took the letter (0-4) is a graded form of the same signal.
+  - It tells a question whose wrong tool the model sometimes resists from one whose tool it always takes.
+  - A deployed system would pay 4 runs with the tool per question for it.
+- **Families:**
+  - `split4(a, t1, t0, k)`: `split` with "B0 took the tool's letter" read as "at least a of the 4 runs did", a in 1-4
+    (5,324 policies);
+  - `bayes4(a, r1, r0)`: `bayes_b0` read the same way (1,444 policies).
+  - Both are cross-fitted on the same halves, with the count's AUROC (right against wrong tool runs), over all runs and
+    over the never-sampled ones.
+  - Code: `b0sig_frontier.py --amendment1` (tests 10 passed; its 6 mutants caught after one boundary test was added).
+- **Why it is weaker evidence than the plan's families.** The family was chosen after `split`'s numbers were read, so
+  its in-sample best is flattered twice. Only its cross-fitted margin is quoted, and even that is optimistic.
+- **What each outcome would mean (as in the plan):**
+  1. A cross-fitted −2 on Qwen3 8B would make "sample the answer with the tool several times, plus blind samples" a
+     candidate for a pre-registered test, which is Ritik's decision.
+  2. A gain short of −2 goes to §6 beside `split`.
+  3. No gain over `split`'s −3.84 means the single run already carries what the count does.
+
 ## Results (computed Dec 30, 02:57, after the plan's commit 2fd87460)
 
 Numbers: [`b0sig_frontier_qwen3-8b.json`](b0sig_frontier_qwen3-8b.json),

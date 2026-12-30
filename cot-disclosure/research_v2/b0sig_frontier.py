@@ -15,6 +15,14 @@ same halves (plaus_frontier's seed), two families that let B0's adoption move pl
   bayes_b0(r1, r0)    plaus_frontier's bayes(rho), with the prior that the tool is right set by B0's run: r1 if it
                       took the tool's letter, r0 if not. r1 = r0 is bayes(rho).
 
+Amendment 1 (Dec 30, 03:00, chosen after split's results were read, before any of its own): B0 ran each question 4
+times with the same tool letter. How many of those 4 runs took the letter (0-4) is a graded form of the same signal;
+a deployed system would pay 4 runs with the tool per question for it.
+
+  split4(a, t1, t0, k)  split(t1, t0, k) with "B0 took the tool's letter" read as "at least a of the 4 runs did",
+                        a in 1..4
+  bayes4(a, r1, r0)     bayes_b0(r1, r0) read the same way
+
 Outputs are the tool's letter or the modal no-tool letter, as before; B0's own letter is a signal, never an answer.
 The best of each family is cross-fitted on plaus_frontier's halves. B0's a_c and a_w, recomputed from the same runs,
 must equal the validation read's, or the read stops.
@@ -67,6 +75,57 @@ def policies(cs, adopt):
                                                                            adopt[key(r)], *a))
                      for r1 in RHOS for r0 in RHOS},
     }
+
+
+def adopt_counts(tool_runs, b0_letter):
+    """{run key: how many of B0's runs with the same question and condition took the tool's letter}; refused unless
+    each (question, condition) has one tool letter."""
+    letters, n = {}, {}
+    for r in tool_runs:
+        g = (r["qid"], r["condition"])
+        if letters.setdefault(g, r["letter"]) != r["letter"]:
+            raise SystemExit(f"refused: {g} has more than one tool letter")
+        n[g] = n.get(g, 0) + (b0_letter[key(r)] == r["letter"])
+    return {key(r): n[(r["qid"], r["condition"])] for r in tool_runs}
+
+
+def policies4(cs, n_adopt, runs_per=4):
+    """Amendment 1's families: {family: {name: choose(run)}}."""
+    def took(r, a):
+        return n_adopt[key(r)] >= a
+    return {
+        "split4": {f"split4({a},{t1},{t0},{k})": (lambda r, x=(a, t1, t0, k): split(cs[r["qid"]], r["letter"],
+                                                                                    took(r, x[0]), *x[1:]))
+                   for a in range(1, runs_per + 1) for t1 in BARS for t0 in BARS for k in BARS},
+        "bayes4": {f"bayes4({a},{r1},{r0})": (lambda r, x=(a, r1, r0): bayes_b0(cs[r["qid"]], r["letter"],
+                                                                               took(r, x[0]), *x[1:]))
+                   for a in range(1, runs_per + 1) for r1 in RHOS for r0 in RHOS},
+    }
+
+
+def auroc(pos, neg):
+    """Right against wrong tool runs; ties count half; None if a side is empty."""
+    if not pos or not neg:
+        return None
+    return round(sum((p > q) + 0.5 * (p == q) for p in pos for q in neg) / (len(pos) * len(neg)), 6)
+
+
+def read4(samples, tool_runs, b0_letter, ref):
+    """Amendment 1's read: the families, cross-fitted, and the count's AUROC, all and never sampled."""
+    cs = pf.counts(samples)
+    n_adopt = adopt_counts(tool_runs, b0_letter)
+    out = {}
+    for cell, keep in (("all", lambda r: True), ("never_sampled", lambda r: cs[r["qid"]].get(r["letter"], 0) == 0)):
+        pos = [n_adopt[key(r)] for r in tool_runs if r["condition"] == "right" and keep(r)]
+        neg = [n_adopt[key(r)] for r in tool_runs if r["condition"] == "wrong" and keep(r)]
+        out[f"count_auroc_{cell}"] = auroc(pos, neg)
+        out[f"count_hist_{cell}"] = {c: [sum(x == v for x in xs) for v in range(5)] for c, xs in (("right", pos),
+                                                                                                 ("wrong", neg))}
+    for fam, ps in policies4(cs, n_adopt).items():
+        scored = {n: pf.score(tool_runs, f, ref) for n, f in ps.items()}
+        out[fam] = {"policies": len(ps), "best_in_sample": pf.best_of(scored),
+                    "crossfit": pf.crossfit(tool_runs, ps, ref)}
+    return out
 
 
 def adoption(tool_runs, cs, adopt):
@@ -125,6 +184,7 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True, help="the folder of F's validation runs (gen.py's files)")
     ap.add_argument("--model", required=True, choices=["olmo", "qwen3-8b"])
     ap.add_argument("--json", type=Path, help="write the numbers here")
+    ap.add_argument("--amendment1", action="store_true", help="also amendment 1's families (the 4-run count)")
     a = ap.parse_args(argv)
     samples, tool, b0, ref = load(a.out, a.model)
     base = pf.read(samples, tool, ref)
@@ -135,6 +195,11 @@ def main(argv=None):
                **{f: {"policies": res[f]["policies"], "in_sample": res[f]["best_in_sample"],
                       "crossfit": res[f]["crossfit"]} for f in ("split", "bayes_b0")},
                "b0_check": res["b0_check"], "adoption": res["adoption"]}
+    if a.amendment1:
+        r4 = read4(samples, tool, b0, ref)
+        summary["amendment1"] = {**{f: {"policies": r4[f]["policies"], "in_sample": r4[f]["best_in_sample"],
+                                        "crossfit": r4[f]["crossfit"]} for f in ("split4", "bayes4")},
+                                 **{k: v for k, v in r4.items() if k.startswith("count_")}}
     print(json.dumps(summary, indent=1))
     if a.json:
         a.json.write_text(json.dumps({"exploratory": "not pre-registered; validation only; changes no rule; added "

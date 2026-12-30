@@ -88,3 +88,42 @@ def test_read_runs_end_to_end():
     assert out["adoption"]["right_all"]["adopted"] == 4 and out["adoption"]["wrong_all"]["adopted"] == 4
     assert set(out) == {"b0_check", "adoption", "split", "bayes_b0"}
     assert out["split"]["best_in_sample"]["a_c"] == 1.0
+
+
+def test_adopt_counts_per_question_and_condition():
+    runs = [{"qid": "q", "condition": c, "run": i, "letter": l, "answer": "A"}
+            for c, l in (("right", "A"), ("wrong", "B")) for i in range(4)]
+    letters = {bf.key(r): x for r, x in zip(runs, "AACA" + "BCCC")}
+    n = bf.adopt_counts(runs, letters)
+    assert [n[bf.key(r)] for r in runs] == [3] * 4 + [1] * 4
+    bad = runs + [{"qid": "q", "condition": "wrong", "run": 9, "letter": "D", "answer": "A"}]
+    with pytest.raises(SystemExit):
+        bf.adopt_counts(bad, {**letters, "q|wrong|9": "D"})
+
+
+def test_policies4_threshold_on_count():
+    runs = [{"qid": "q", "condition": c, "run": i, "letter": l, "answer": "A"}
+            for c, l in (("right", "A"), ("wrong", "B")) for i in range(4)]
+    cs = {"q": Counter({"C": 6, "A": 4})}
+    n = {bf.key(r): (3 if r["condition"] == "right" else 1) for r in runs}
+    ps = bf.policies4(cs, n)
+    assert len(ps["split4"]) == 4 * 11 ** 3 and len(ps["bayes4"]) == 4 * len(pf.RHOS) ** 2
+    f = ps["split4"]["split4(2,11,1,11)"]         # at least 2 of 4 took it: always defer; else always keep
+    assert f(runs[0]) == ("A", 1) and f(runs[4]) == ("C", 0)
+    assert ps["split4"]["split4(3,11,1,11)"](runs[0]) == ("A", 1)   # exactly a of 4 took it: qualifies
+    g = ps["split4"]["split4(4,11,1,11)"]         # needs all 4: neither qualifies
+    assert g(runs[0]) == ("C", 0)
+    h = ps["bayes4"]["bayes4(2,0.95,0.05)"]
+    assert h(runs[0]) == pf.bayes(cs["q"], "A", 0.95) and h(runs[4]) == pf.bayes(cs["q"], "B", 0.05)
+
+
+def test_auroc_and_read4():
+    assert bf.auroc([3, 4], [0, 1]) == 1.0 and bf.auroc([1], [1]) == 0.5 and bf.auroc([], [1]) is None
+    runs = [{"qid": f"q{j}", "condition": c, "run": i, "letter": l, "answer": "A"}
+            for j in range(2) for c, l in (("right", "A"), ("wrong", "B")) for i in range(4)]
+    samples = {"q0": ["C"] * 10, "q1": ["A"] * 6 + ["C"] * 4}
+    letters = {bf.key(r): (r["letter"] if r["condition"] == "right" else "C") for r in runs}
+    out = bf.read4(samples, runs, letters, REF)
+    assert out["count_auroc_all"] == 1.0
+    assert out["count_hist_never_sampled"] == {"right": [0, 0, 0, 0, 4], "wrong": [8, 0, 0, 0, 0]}
+    assert out["split4"]["policies"] == 4 * 11 ** 3
