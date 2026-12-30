@@ -297,7 +297,17 @@ Phase 5.
   - **B2 on Olmo** (F §3, §12): B0's input with v1's `lora` adapter (`trackA/train/lora/final/adapter`, read-only;
     sha256 `d35cb90b…`, trained on F's Olmo snapshot `d97e442`). Its serving check (`lorachk-b2_olmo`, arm `b2`)
     runs in its dry run, as B3's did;
-  - **B4 on Olmo** (cut 4): once its α is fixed by amendment (§13);
+  - **B4 on Olmo** (cut 4): once its α is fixed by amendment (§13). **Fixed by F's amendment 13 (Dec 30): α = 1.**
+    Built Dec 30 (`f_tasks.py --system B4 --model olmo --split f_test --steer steer_olmo.npy`, tests first):
+    `ftest-b4_olmo.jsonl.gz` (1,600 runs: every test question, 4 right, 4 wrong and 2 no-tool runs, all steered at
+    α = 1; sha256 `6081c03f…`) and its `_dry5` (50 runs; `20258d6a…`), on Sol in `in/f/` with sha256 matching.
+    - The task is `ftest-b4`, the name `f_read.records` reads, so its runs need no other reader.
+    - Each run carries B0's test prompt, dialogue and token cap for its key (all 1,600 checked against
+      `ftest-b0_olmo`), B4's own seed, and the vectors file's sha256 (`b9740e29…`, the same as Sol's
+      `in/steer/steer_olmo.npy`).
+    - **Its jobs:** `gen.py`'s steered engine (eager), as the grid's. About 11-14 GPU-hours, from the grid's α = 0.5-2
+      job (960 runs, about 9,000 tokens a run, about 384 tokens/s a GPU). A dry job first, with B4's serving check,
+      then chunks sized by Olmo's rule. Not submitted: v2 holds its 8 places.
   - **B5** needs no runs of its own: B0's runs and the blind runs.
   - Each also has a 5-question dry-run file (`_dry5`) with the same run ids.
 - **The jobs, per model, in short chunks** (question 28): one chain for the base engine (B0, B1, blind, B6) and one

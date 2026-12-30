@@ -1401,6 +1401,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         ledger, and each method's GPU-hours to its verdict against its worst §9 margin, split by the jobs' Slurm names
         (`research_v2/sol/ledger_names.tsv`, from `sacct`). **Each new ledger row needs its name row** (the figure
         refuses a gap). M1 on Qwen3 8B took 19.50 (the draft said 17.99); M1 on Olmo 51.72 so far.
+      - **B4 on Olmo's test, ready to submit when a place frees** (amendment 13 fixed α = 1): `f_tasks.py --split
+        f_test` writes every test run of B4's plan at α = 1 under the task `ftest-b4` (5 new tests, 7 of 7 mutants).
+        `ftest-b4_olmo.jsonl.gz` (1,600 runs) and its `_dry5` are on Sol in `in/f/`, sha256 matching; each run is
+        B0's test prompt with B4's seed and the vectors file Sol holds. About 11-14 GPU-hours (eager); a dry job with
+        B4's serving check first ([F_runs](designs/F_runs.md)). v2 holds its 8 places.
       - **The plain amendment drafts** (for outside readers, Ritik's review) now hold all 30 amendments, F 10-12 and E6 1
         added (d35435dd).
       - **M1 on Olmo's seeds, code ready** (7a437b98): `train_lora.py --seed`, `dpo_train.py --seed --lr 5e-6`, for the

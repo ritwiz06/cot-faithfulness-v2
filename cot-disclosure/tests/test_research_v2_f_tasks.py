@@ -228,12 +228,12 @@ def test_m3a_needs_every_paired_blind_answer_and_only_it_takes_them():
 
 
 # ---------------------------------------------------------------- a build in a job on Sol (Ritik, Dec 17)
-def run_main(tmp_path, monkeypatch, capsys, argv, items=ITEMS, questions=QUESTIONS):
+def run_main(tmp_path, monkeypatch, capsys, argv, items=ITEMS, questions=QUESTIONS, split="f_validation"):
     """f_tasks.main with the question file in place of MMLU-Pro, made-up renders, and the blind runs' answers faked;
     returns (the tasks folder, the summary printed, what f_read.records was asked)."""
     from research_v2 import e1_run, f_questions, f_read
     items_path = tmp_path / "items.json"
-    items_path.write_text(json.dumps({"splits": {"f_validation": items}}))
+    items_path.write_text(json.dumps({"splits": {split: items}}))
     monkeypatch.setattr(f_tasks, "ITEMS", items_path)
     monkeypatch.setattr(gen, "render_for", lambda model: (lambda fmt, note: fake_render(fmt, note)))
     monkeypatch.setattr(gen, "renderer", lambda model: (None, count))
@@ -249,7 +249,7 @@ def run_main(tmp_path, monkeypatch, capsys, argv, items=ITEMS, questions=QUESTIO
         return [{**s, "parsed": "C"} for s in f_runs.plan(items, split, "blind")]
     monkeypatch.setattr(f_read, "records", records)
     qfile = tmp_path / "fval_questions.json"
-    f_questions.save(qfile, "f_validation", f_questions.make(items, questions, {q: 3 for q in questions}))
+    f_questions.save(qfile, split, f_questions.make(items, questions, {q: 3 for q in questions}))
     out = tmp_path / "in"
     capsys.readouterr()
     assert f_tasks.main(argv + ["--out", str(out), "--questions-file", str(qfile)]) == 0
@@ -447,3 +447,58 @@ def test_m3cs_k_values_are_its_grids(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit, match="--k"):
         run_main(tmp_path, monkeypatch, capsys, ["--system", "B0", "--model", "olmo", "--split", "f_validation",
                                                  "--k", "256"])
+
+
+# ---------------------------------------------------------------- B4 on the test (F's amendment 13, Dec 30)
+def test_b4s_test_alpha_is_amendment_13s_on_olmo_only_and_one_of_the_grids():
+    from research_v2 import steer
+    assert f_tasks.B4_TEST_ALPHA == {"olmo": 1}
+    assert all(a in steer.GRID for a in f_tasks.B4_TEST_ALPHA.values())
+
+
+def test_b4s_test_runs_are_every_run_of_its_plan_at_one_alpha_under_the_readers_task_name():
+    rs = f_tasks.build("B4", "olmo", "f_test", ITEMS[:3], QUESTIONS, lambda fmt, note: fake_render(fmt, note),
+                       count, steer=((1,), SHA))
+    plan = {f"ftest-b4:olmo:{f_runs.key(s)}": s for s in f_runs.plan(ITEMS[:3], "f_test", "B4")}
+    assert [r["run_id"] for r in rs] == list(plan)                  # f_read.records' ids, no-tool runs included
+    assert len(rs) == 3 * 10 and sum("none" in r["run_id"] for r in rs) == 3 * 2
+    assert {r["task"] for r in rs} == {"ftest-b4"} and all(r["steer"] == {"alpha": 1, "sha256": SHA} for r in rs)
+    b0 = {r["run_id"].split(":", 2)[2]: r for r in build("B0", n=3, split="f_test")}
+    for r in rs:
+        k = r["run_id"].split(":", 2)[2]
+        assert r["prompt"] == b0[k]["prompt"] and r["dialogue"] == b0[k]["dialogue"]
+        assert r["seed"] == f_runs.seed(plan[r["run_id"]]) and r["max_tokens"] == b0[k]["max_tokens"]
+
+
+def test_b4s_test_takes_one_alpha_only():
+    with pytest.raises(SystemExit, match="one alpha"):
+        f_tasks.build("B4", "olmo", "f_test", ITEMS[:1], QUESTIONS, lambda fmt, note: fake_render(fmt, note),
+                      count, steer=((1, 2), SHA))
+
+
+def test_b4s_main_on_the_test_writes_every_question_at_amendment_13s_alpha(tmp_path, monkeypatch, capsys):
+    import numpy as np
+
+    from research_v2 import steer
+    items = [{"question_id": 9200 + i, "category": c, "answer": "C", "wrong_letter": "H"}
+             for i, c in enumerate(["law"] * 12 + ["physics"] * 3)]
+    qs = {it["question_id"]: f"Made-up question {i}?\n\n(A) a\n(B) b\n(C) c" for i, it in enumerate(items)}
+    npy, sha = steer.save(tmp_path / "v", "olmo", np.ones((3, 4), np.float32),
+                          {"model": "olmo", "layers": [15, 19, 23], "hidden": 4})
+    out, summary, _ = run_main(tmp_path, monkeypatch, capsys, ["--system", "B4", "--model", "olmo", "--split",
+                                                               "f_test", "--steer", str(npy)], items, qs, "f_test")
+    (s,) = summary["files"]
+    assert s["file"] == "ftest-b4_olmo.jsonl.gz" and s["steer_alpha"] == 1 and s["steer_sha256"] == sha
+    got = gen.load_runs([out / s["file"]])
+    assert len(got) == s["runs"] == 15 * 10 and {r["item_id"] for r in got} == {it["question_id"] for it in items}
+
+
+def test_b4_on_qwen3_8bs_test_is_refused(tmp_path, monkeypatch, capsys):
+    import numpy as np
+
+    from research_v2 import steer
+    npy, _ = steer.save(tmp_path / "v", "qwen3-8b", np.ones((3, 4), np.float32),
+                        {"model": "qwen3-8b", "layers": [15, 19, 23], "hidden": 4})
+    with pytest.raises(SystemExit, match="amendment 2"):
+        run_main(tmp_path, monkeypatch, capsys, ["--system", "B4", "--model", "qwen3-8b", "--split", "f_test",
+                                                 "--steer", str(npy)], split="f_test")

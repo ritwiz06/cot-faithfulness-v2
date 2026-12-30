@@ -19,6 +19,9 @@ engine loads (gen.check_dialogues).
       # B4's grid (designs/B_baselines.md, Dec 17): its 8 tool runs on the first 10 questions of each category, one
       # file an alpha of steer.GRID (fval-b4a<alpha>), each run with steer {"alpha", the vectors file's sha256}; the
       # seeds are system B4's, so a key has one seed at every alpha; a dry run is the grid's first N questions
+  python research_v2/f_tasks.py --system B4 --model olmo --split f_test --out DIR --steer VECTORS [--questions 5]
+      # B4 on the test (F's amendment 13, Dec 30): every test question, every run of its plan (4 right, 4 wrong, 2 no
+      # tool), at B4_TEST_ALPHA, one file under the task f_read reads (ftest-b4); Olmo only (amendment 2)
   python research_v2/f_tasks.py --system M3c --model olmo --split f_validation --out DIR --k 256 1024 4096
       # M3c (designs/M3, note of Dec 19, 23:44): B0's runs on the masked engine (gen.py run --engine masked); its
       # tool runs a file a K (fval-m3ck<K>), each with mask {"k", "span": the tool reply's tokens, "text"}, the
@@ -56,6 +59,8 @@ STEERED = ("B4",)                               # its steering on every run (gen
 MASKED = ("M3c",)                               # the tool reply masked for the first K tokens (gen.py --engine masked)
 M3C_GRID = (256, 1024, 4096)                    # designs/M3, note of Dec 19, 23:44
 B4_PER_CATEGORY = 10                            # B4's grid: the first 10 questions of each category (Dec 17)
+B4_TEST_ALPHA = {"olmo": 1}                     # F's amendment 13 (Dec 30): B4's strength from its grid (Dec 27,
+                                                # 17:31); B4 isn't tested on Qwen3 8B (amendment 2)
 PREFIX = {"f_validation": "fval", "f_test": "ftest"}
 F_MODELS = ("olmo", "qwen3-8b")     # F's two (prereg F §4); gen.py serves Gemma 4 for E1 only (amendment 5)
 
@@ -77,7 +82,8 @@ def grid(items, per_category=B4_PER_CATEGORY):
 def build(system, model, split, items, questions, get_render, count, lora=None, blind=None, steer=None, mask=None):
     """The runs of `system` on `items` (one split), for `model`. get_render(format, note) -> render(messages, tools);
     count(prompt) -> tokens; lora: (name, sha256) of B3's, M1's or M3b's adapter; blind: M3a's {paired key: the blind run's letter, or
-    None when it had no answer}; steer: B4's (alphas, the vectors file's sha256): its tool runs, a task an alpha;
+    None when it had no answer}; steer: B4's (alphas, the vectors file's sha256): on validation its tool runs, a task an
+    alpha; on the test every run of its plan at its one alpha, under the task f_read reads (F's amendment 13);
     mask: M3c's (K values, span(prompt, text) -> its tokens): its tool runs a task a K, its no-tool runs one task."""
     if system not in WRITTEN:
         raise SystemExit(f"refused: {system} is not written by f_tasks (it writes {', '.join(WRITTEN)})")
@@ -95,7 +101,10 @@ def build(system, model, split, items, questions, get_render, count, lora=None, 
         raise SystemExit(f"refused: {', '.join(MASKED)}'s runs need their K values (--k), and only they")
     fmt, task = gen.FORMAT_OF[model], task_name(split, system)
     specs = f_runs.plan(items, split, system)
-    if steer is not None:
+    steer_test = steer is not None and split == "f_test"
+    if steer_test and len(steer[0]) != 1:
+        raise SystemExit(f"refused: B4's test runs at one alpha (F's amendment 13), not {list(steer[0])}")
+    if steer is not None and not steer_test:
         specs = [s for s in specs if s["condition"] != "none"]
     out = []
     for s in specs:
@@ -122,6 +131,9 @@ def build(system, model, split, items, questions, get_render, count, lora=None, 
                      "mask": {"k": k, "span": where, "text": text}} for k in ks]
             continue
         out.append(run)
+    if steer_test:                              # every run of its plan, under the task name f_read reads
+        (a,), sha = steer
+        return [{**r, "steer": {"alpha": a, "sha256": sha}} for r in out]
     if steer is not None:
         alphas, sha = steer
         return [{**r, "run_id": f"{task}a{a}:{model}:{r['run_id'].split(':', 2)[2]}", "task": f"{task}a{a}",
@@ -186,7 +198,9 @@ def main(argv=None):
     if a.k and not set(a.k) <= set(M3C_GRID):
         raise SystemExit(f"refused: M3c's K values are of its grid {M3C_GRID}, not {a.k}")
     items = json.loads(ITEMS.read_text())["splits"][a.split]
-    if a.system in STEERED:
+    if a.system in STEERED and a.split == "f_test" and a.model not in B4_TEST_ALPHA:
+        raise SystemExit(f"refused: {a.system} isn't tested on {a.model} (F's amendment 2)")
+    if a.system in STEERED and a.split != "f_test":
         items = grid(items)
     items = items[:a.questions] if a.questions else items
     qids = [it["question_id"] for it in items]
@@ -209,7 +223,7 @@ def main(argv=None):
     steer = None
     if a.steer:
         from research_v2 import steer as st
-        steer = (st.GRID, st.load(a.steer)[2])
+        steer = ((B4_TEST_ALPHA[a.model],) if a.split == "f_test" else st.GRID, st.load(a.steer)[2])
     mask = (tuple(a.k), span_finder(a.model)) if a.k else None
     runs = build(a.system, a.model, a.split, items, qs, gen.render_for(a.model), gen.renderer(a.model)[1], lora, blind,
                  steer, mask)

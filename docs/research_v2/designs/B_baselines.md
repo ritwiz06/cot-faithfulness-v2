@@ -185,6 +185,17 @@ serving check and the read. Code: `research_v2/steer.py`, `gen.py`'s steering, `
   - It is a tuning read, not a verdict: B4 is a baseline. B4 on Qwen3 8B's test isn't run (F's amendment 2, cut 4),
     but its grid is (amendment 2 keeps both models' grids).
 
+### Note of Dec 30, 10:10: B4 on Olmo's test, at α = 1 (F's amendment 13)
+
+- **The strength:** α = 1, the grid's choice on Olmo (Dec 27, 17:31), recorded by F's amendment 13 before any B4 test
+  run. B4 isn't tested on Qwen3 8B (amendment 2).
+- **The runs:** every one of B4's test runs in `f_runs.plan` (4 right, 4 wrong, 2 no-tool a question; 1,600), all
+  steered at α = 1. The grid left out the no-tool runs because its choice needs none; the test keeps the registered
+  layout ([`F_runs.md`](F_runs.md)), as PLAN §4 budgets it.
+- **The task file:** `f_tasks.py --split f_test` (Dec 30; 5 new tests, 7 of 7 mutants caught). It writes one file at
+  `B4_TEST_ALPHA`, under the task `ftest-b4` that `f_read.records` reads. It refuses another α count and Qwen3 8B.
+  Files and sizes: [`F_runs.md`](F_runs.md).
+
 ### Note of Dec 18, 09:20: an α that breaks generation (Ritik's answer to STATE's question 21)
 
 **Written before any of the grid's full runs had started or been read.** 4557061 (Qwen3 8B) and 4558194 (Olmo) were
