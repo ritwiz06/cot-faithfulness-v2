@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-29 18:51 MST, by Ritik.
+**Last updated:** 2026-12-29 20:35 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1297,7 +1297,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         restart and a `squeue` check wait for it; all 7 Sol jobs were pending at the last read (15:09).
       - **Memory:** with E6 and E8 finished, the rule holds nothing back (57% free, swap 5.78 of 7.17 GB, no model
         loaded). The Freefall demo waits for Ritik's decision.
-    - **211.23 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 13.90; B4 22.26).
+    - **Dec 29 20:09-20:35: Sol reconnected; the Olmo test resume done and sealed** ([session log 1849](../../archive/sessions/2026-12-29/2026-12-29_1849_A_research-v2-e6-complete-vpn-down.md), §5):
+      - **20:09:** the VPN was back; Ritik's Duo approval opened the connection at 20:10. Commit 6a4df041 was rsynced
+        and written to `V2_COMMIT`; the watcher was restarted.
+      - **5471691 ran 20:18:42-20:32:11** (0.225): it finished the 13 lost runs, and `GEN_CHECK` passed with 180 of 180
+        saved once. Its 2 files were copied and sealed at 20:33, unread (27 sealed, 0 problems). Chunk 1, 5471701, has
+        been eligible since 20:32.
+      - **`squeue --start` at 20:34:** M1's Olmo dry run at Dec 30 09:05; E1's chunk 7 at Jan 3 08:00; test chunk 1
+        at Jan 3 08:25.
+    - **211.46 of 800** (M1 71.21, M3 23.05, E1 30.29, Btest 14.13; B4 22.26).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

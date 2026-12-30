@@ -63,3 +63,23 @@ No message from Ritik since 15:15. Two events, recorded here as promised in the 
   - the §9 read with Ritik;
   - the DPO note beside its verdict.
 - **Olmo's test chain:** seal each chunk, unread, as it ends.
+
+## 5. After the commit: Sol reconnected; the Olmo test resume done and sealed (20:09-20:35)
+
+- **20:09:** the VPN was back. Sol asked for Duo, so this session stopped after one try. Ritik's approval opened the
+  shared connection at 20:10. Commit 6a4df041 was rsynced and written to `V2_COMMIT`; the watcher was restarted at
+  20:11.
+- **5471691, the Olmo base chain's dry job resumed, ran 20:18:42-20:32:11** on sg021 (0.225 GPU-hours, COMPLETED).
+  Slurm's 15:09 estimate had been Dec 30 13:00.
+  - It ran the 13 runs that 5356161 lost, in B6 and blind.
+  - **`GEN_CHECK` passed** on the whole dry file: 180 of 180 saved once (B0 50, B1 50, B6 40, blind 40), 0 missing,
+    0 saved twice.
+  - **Its 2 files were copied, sha256 matching, and sealed at 20:33, unread.** `f_seal.py check`: 27 sealed, 0
+    problems; the only verdict still missing is M1 on Olmo.
+  - Ledger and waits rows added (632.8 minutes from submit to start). **Ledger: 211.46 of 800** (Btest 14.13).
+  - Chunk 1, 5471701 (1:00), has been eligible since 20:32. No further chunk was chained: six v2 jobs are queued.
+- **`squeue --start` at 20:34:** M1's Olmo dry run (5478365) at Dec 30 09:05; E1's chunk 7 on Olmo (5266851) at Jan 3
+  08:00; test chunk 1 (5471701) at Jan 3 08:25. M1's chunks and E1's chunk 8 wait on their dependencies.
+  - Two jobs not from v2 are queued under the same user: `ntl-q14` and `ntl-phi4`, submitted 20:28 from another
+    chat, on `grp_hdavulcu`. They are not v2's account, so they don't affect v2's queue or ledger. Left alone.
+- The watcher was restarted at 20:34.
