@@ -3,7 +3,7 @@
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}` ([README](README.md)). Each entry
 says what it shows, where its numbers are, and what is read so far. **Drawn so far:** the validation panels of
 Figures 1 and 2, and Figures 3, 4 and 5 (Dec 28, [`paper_figs.py`](../../../cot-disclosure/research_v2/paper_figs.py)); Figure 6's script is still to write.
-**Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)), and Table 1 by hand; Tables 4 and 5 wait for the test and E5.
+**Built so far:** Tables 2 and 3 and the appendix's amendments table (Dec 28, [`paper_tables.py`](../../../cot-disclosure/research_v2/paper_tables.py)), and Table 1 by hand; Table 6 (Dec 30, exploratory); Tables 4 and 5 wait for the test and E5.
 Each script reads only committed result files, never the sealed test runs before the reader opens.
 
 ## Figure 1: expected accuracy against the tool's reliability (the headline figure, PLAN §1)
@@ -229,6 +229,12 @@ Each script reads only committed result files, never the sealed test runs before
   {{TEST: every cell}}.
 - **Table 5, E5's agreement:** each judge against Ritik, judge against judge, and the keywords against Ritik, on the four
   labels and on "discloses" {{PENDING: E5's held-out read}}.
+- **Table 6, the deferral frontier over 100 splits (exploratory, added Dec 30):** every frontier family's median
+  held-out worst margin per model, with its spread and the share of splits at −2 or above.
+  - **Built (Dec 30):** [`tables/table6_frontier.md`](tables/table6_frontier.md), by `paper_tables.py --table
+    frontier` (5 tests; 7 of 7 mutants caught). Each summary is recomputed from its file's 100 stored margins; the
+    continuous plausibility and letter-probability rows are pending until job 5536667 is read.
+  - **The caption must say:** exploratory, not pre-registered, validation only; the in-sample rules are never quoted.
 - **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
 - **Appendix table, the amendments:** F 1-9, E1's, E2's 4-6, E5's 1-4, with their dates and reasons (from prereg/).
   - **Built (Dec 28):** [`tables/appendix_amendments.md`](tables/appendix_amendments.md), by

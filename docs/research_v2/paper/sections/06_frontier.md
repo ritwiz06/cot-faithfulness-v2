@@ -35,6 +35,9 @@ From the note's postscript of Dec 26.
 - **Olmo:** {{PENDING: M1 on Olmo against the band}}. The postscript's rule applies there too: a dated addition,
   whatever it shows.
 
+**Every family in one place:** [Table 6](../tables/table6_frontier.md) gives each one's median over 100 splits on
+both models (exploratory; regenerated from the notes' JSON files).
+
 ## A second signal: the tool letter's plausibility (exploratory, added Dec 28 overnight)
 
 - **The question:** the frontier's policies use the model's confidence in its own answer. Do they get further if they

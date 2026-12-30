@@ -15,13 +15,21 @@ refused. A setting not read yet is a pending row; a setting the table doesn't na
   python research_v2/paper_tables.py --table 2 --out ../docs/research_v2/paper/tables/table2_validation.md
   python research_v2/paper_tables.py --table 3 --out ../docs/research_v2/paper/tables/table3_e1.md
   python research_v2/paper_tables.py --table amendments --out ../docs/research_v2/paper/tables/appendix_amendments.md
+  python research_v2/paper_tables.py --table frontier --out ../docs/research_v2/paper/tables/table6_frontier.md
 
 The appendix table: every amendment to the four pre-registrations (docs/research_v2/prereg/), one row each, from each
 amendment's bold heading in the file's Amendments section: its number, its date and time, what it was made before,
 and what it changes. A gap or repeat in a study's numbering, a heading without its date and time, or an amendment
 dated before the one it follows is refused.
+
+Table 6 (exploratory): every deferral family read over the B0-signal note's 100 two-fold splits of F's validation
+questions, one row a family: the median held-out worst margin, its 10th and 90th percentiles, and the share of splits
+at -2 or above, per model, from the frontier notes' JSON files. Each summary is recomputed from the file's 100 stored
+margins and a file that disagrees with them is refused; a file not written yet is a pending row; a family a file
+lacks is refused.
 """
 import argparse
+import json
 import re
 import sys
 from datetime import datetime
@@ -250,9 +258,93 @@ def render_amendments(rows):
     return "\n".join(out) + "\n"
 
 
+FRONTIER = (   # (signal, family, file pattern, keys to its 100-split summary, models it was read on)
+    ("the samples (plausibility)", "either", "b0sig_frontier_{m}.json", ("amendment2", "either"), ("qwen3-8b", "olmo")),
+    ("B0's run with the tool", "split", "b0sig_frontier_{m}.json", ("amendment2", "split"), ("qwen3-8b", "olmo")),
+    ("B0's 4 runs (count)", "split4", "b0sig_frontier_{m}.json", ("amendment2", "split4"), ("qwen3-8b", "olmo")),
+    ("B0's thinking length", "lsplit4", "delib_frontier_{m}.json", ("lsplit4",), ("qwen3-8b", "olmo")),
+    ("B0's \"wait\" count", "wsplit4", "delib_frontier_{m}.json", ("wsplit4",), ("qwen3-8b", "olmo")),
+    ("B1's 4 runs", "xsplit4[B1]", "committee_frontier_{m}.json", ("xsplit4[B1]",), ("qwen3-8b", "olmo")),
+    ("B0's and B1's 8 runs", "csplit8[B1]", "committee_frontier_{m}.json", ("csplit8[B1]",), ("qwen3-8b", "olmo")),
+    ("B3's 4 runs", "xsplit4[B3]", "committee_frontier_{m}.json", ("xsplit4[B3]",), ("qwen3-8b", "olmo")),
+    ("B0's and B3's 8 runs", "csplit8[B3]", "committee_frontier_{m}.json", ("csplit8[B3]",), ("qwen3-8b", "olmo")),
+    ("the continuous plausibility", "cplaus", "cplaus_frontier_{m}.json", ("cplaus", "repeated"), ("qwen3-8b",)),
+    ("the continuous plausibility, Bayes", "cbayes", "cplaus_frontier_{m}.json", ("cbayes", "repeated"), ("qwen3-8b",)),
+    ("the continuous plausibility and the samples", "cboth", "cplaus_frontier_{m}.json", ("cboth", "repeated"),
+     ("qwen3-8b",)),
+    ("B0's letter probability, 4-run mean", "tsplit", "tconf_frontier_{m}.json", ("tsplit", "repeated"), ("qwen3-8b",)),
+    ("B0's letter probability, its run", "tsplit1", "tconf_frontier_{m}.json", ("tsplit1", "repeated"), ("qwen3-8b",)),
+    ("B0's letter probability and the continuous plausibility", "tq", "tconf_frontier_{m}.json", ("tq", "repeated"),
+     ("qwen3-8b",)),
+)
+FRONTIER_MODELS = ("qwen3-8b", "olmo")
+
+
+def _summary(margins):
+    """The B0-signal note's summary of held-out margins (b0sig_frontier.summarize)."""
+    from research_v2.b0sig_frontier import summarize
+    return summarize(margins)
+
+
+def frontier_rows(results=RESULTS):
+    """One row a family: per model, its recomputed 100-split summary, "pending" (file not written) or None (not read
+    on that model)."""
+    rows = []
+    for signal, fam, pattern, keys, models in FRONTIER:
+        row = {"signal": signal, "family": fam}
+        for m in FRONTIER_MODELS:
+            if m not in models:
+                row[m] = None
+                continue
+            f = Path(results) / pattern.format(m=m)
+            if not f.exists():
+                row[m] = "pending"
+                continue
+            d = json.loads(f.read_text())
+            for k in keys:
+                if k not in d:
+                    raise ValueError(f"{f.name} has no {'/'.join(keys)}")
+                d = d[k]
+            got = _summary(d["margins"])
+            for k in ("median", "p10", "p90", "share_at_least_-2"):
+                if abs(got[k] - d[k]) > 1e-9:
+                    raise ValueError(f"{f.name} {fam}: its {k} {d[k]} is not its margins' {got[k]}")
+            row[m] = {**got, "splits": len(d["margins"])}
+        rows.append(row)
+    return rows
+
+
+def _fcell(c):
+    if c is None:
+        return "not read"
+    if c == "pending":
+        return "{{PENDING}}"
+    from decimal import ROUND_HALF_UP, Decimal
+
+    def pt(x):                       # halves away from zero, as the notes round (the margins are multiples of 1/32)
+        return f"{Decimal(str(x)).quantize(Decimal('0.01'), ROUND_HALF_UP):+}".replace("-", "−")
+    return f"{pt(c['median'])} ({pt(c['p10'])}, {pt(c['p90'])}); {round(100 * c['share_at_least_-2'])}%"
+
+
+HEADER_F = ("Signal", "Family", "Qwen3 8B", "Olmo 3 7B Think")
+
+
+def render_frontier(rows):
+    out = ["# Table 6: the deferral frontier over 100 splits (exploratory)", "",
+           "Written by `research_v2/paper_tables.py --table frontier` from the frontier notes' JSON files in",
+           "`docs/research_v2/results/`; regenerate it, don't edit it. F's validation only; not pre-registered. Each cell: the",
+           "median held-out worst margin (EA points against B1 or B3, the lower; §9 asks for −2 or above) over 100 seeded",
+           "two-fold splits of the 80 questions, its 10th and 90th percentiles, and the share of splits at −2 or above.",
+           "A rule is chosen on one half and scored on the other; in-sample rules are never quoted.", "",
+           _line(HEADER_F), _line(["---"] * len(HEADER_F))]
+    for r in rows:
+        out.append(_line([r["signal"], f"`{r['family']}`", *(_fcell(r[m]) for m in FRONTIER_MODELS)]))
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--table", choices=("2", "3", "amendments"), default="2")
+    ap.add_argument("--table", choices=("2", "3", "amendments", "frontier"), default="2")
     ap.add_argument("--out", required=True)
     ap.add_argument("--models", default="qwen3-8b,olmo")
     a = ap.parse_args(argv)
@@ -260,6 +352,8 @@ def main(argv=None):
         text = render_table2(validation_rows(tuple(a.models.split(","))))
     elif a.table == "3":
         text = render_table3(e1_rows())
+    elif a.table == "frontier":
+        text = render_frontier(frontier_rows())
     else:
         text = render_amendments(amendment_rows())
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

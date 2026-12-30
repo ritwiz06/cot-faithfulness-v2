@@ -275,3 +275,51 @@ def test_the_rendered_appendix_gives_one_row_an_amendment(tmp_path):
 
 def test_the_committed_appendix_is_the_one_the_preregistrations_give():
     assert APPENDIX.read_text() == pt.render_amendments(pt.amendment_rows())
+
+
+# ---------------------------------------------------------------- Table 6: the deferral frontier (exploratory)
+TABLE6 = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "table6_frontier.md"
+
+
+def _frontier_file(d, name, body):
+    (d / name).write_text(json.dumps(body))
+
+
+def test_frontier_rows_recompute_each_summary_and_mark_pending_and_unread(tmp_path):
+    m = [-3.0] * 50 + [-1.0] * 50
+    good = {"median": -1.0, "p10": -3.0, "p90": -1.0, "share_at_least_-2": 0.5, "margins": m}
+    _frontier_file(tmp_path, "b0sig_frontier_qwen3-8b.json", {"amendment2": {"either": good, "split": good,
+                                                                               "split4": good}})
+    rows = pt.frontier_rows(tmp_path)
+    assert [r["family"] for r in rows][:3] == ["either", "split", "split4"] and len(rows) == len(pt.FRONTIER)
+    assert rows[0]["qwen3-8b"]["median"] == -1.0 and rows[0]["qwen3-8b"]["splits"] == 100
+    assert rows[0]["olmo"] == "pending" and rows[-1]["olmo"] is None and rows[-1]["qwen3-8b"] == "pending"
+
+
+def test_a_frontier_file_that_disagrees_with_its_margins_is_refused(tmp_path):
+    m = [-3.0] * 50 + [-1.0] * 50
+    bad = {"median": -2.0, "p10": -3.0, "p90": -1.0, "share_at_least_-2": 0.5, "margins": m}
+    _frontier_file(tmp_path, "b0sig_frontier_qwen3-8b.json", {"amendment2": {"either": bad, "split": bad,
+                                                                               "split4": bad}})
+    with pytest.raises(ValueError, match="median"):
+        pt.frontier_rows(tmp_path)
+
+
+def test_a_frontier_file_without_its_family_is_refused(tmp_path):
+    m = [-3.0] * 50 + [-1.0] * 50
+    good = {"median": -1.0, "p10": -3.0, "p90": -1.0, "share_at_least_-2": 0.5, "margins": m}
+    _frontier_file(tmp_path, "delib_frontier_olmo.json", {"lsplit4": good})            # wsplit4 missing
+    with pytest.raises(ValueError, match="wsplit4"):
+        pt.frontier_rows(tmp_path)
+
+
+def test_the_rendered_frontier_rounds_halves_away_from_zero_with_true_minus_signs():
+    rows = [{"signal": "s", "family": "f", "qwen3-8b": {"median": -5.125, "p10": -7.34375, "p90": 0.625,
+                                                          "share_at_least_-2": 0.04}, "olmo": None}]
+    text = pt.render_frontier(rows)
+    assert "| s | `f` | −5.13 (−7.34, +0.63); 4% | not read |" in text
+    assert "{{PENDING}}" in pt.render_frontier([{**rows[0], "olmo": "pending"}])
+
+
+def test_the_committed_table_6_is_the_one_the_committed_numbers_give():
+    assert TABLE6.read_text() == pt.render_frontier(pt.frontier_rows())
