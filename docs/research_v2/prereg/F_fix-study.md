@@ -654,10 +654,10 @@ exploratory reading, never a verdict (Ritik, Dec 30, 09:45).**
 
 | Family | Qwen3 8B | Olmo 3 7B Think |
 |---|---|---|
-| B1's 4 runs | `xsplit4[B1](4,8,1,1)` | `xsplit4[B1](2,10,1,3)` |
-| B0's and B1's 8 runs | `csplit8[B1](8,11,1,1)` | `csplit8[B1](5,10,1,3)` |
-| B3's 4 runs | `xsplit4[B3](1,11,1,1)` | `xsplit4[B3](2,5,6,2)` |
-| B0's and B3's 8 runs | `csplit8[B3](4,8,1,1)` | `csplit8[B3](1,6,1,2)` |
+| B1's 4 runs | `xsplit4[B1] (4,8,1,1)` | `xsplit4[B1] (2,10,1,3)` |
+| B0's and B1's 8 runs | `csplit8[B1] (8,11,1,1)` | `csplit8[B1] (5,10,1,3)` |
+| B3's 4 runs | `xsplit4[B3] (1,11,1,1)` | `xsplit4[B3] (2,5,6,2)` |
+| B0's and B3's 8 runs | `csplit8[B3] (4,8,1,1)` | `csplit8[B3] (1,6,1,2)` |
 
 - **Their validation numbers** (worst margin in EA points, in sample, then the median over 100 two-fold splits):
   - Qwen3 8B: −1.59, −3.88; −0.59, −3.75; −1.34, −3.47; −1.84, −3.47.
