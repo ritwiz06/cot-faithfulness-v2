@@ -75,7 +75,21 @@ Taken as Ritik's instruction, as the reviewer's follow-up was on Dec 30 (1159 §
 - The note and the numbers file; the pre-registration's status; the results README; STATE (Running, question 39;
   last updated from the clock); DAILY (new), INDEX, LATEST; TODO line D23; STATUS and the Gantt regenerated.
 
-## 5. Errors
+## 5. Ritik: keep the hold; an outside review's E11 proposal held for a yes (07:31-07:32)
+
+- **Input (Ritik):** "keep the hold and keep going", then a paste: an outside reviewer's reading of E10 and three
+  decisions to send (keep the holds; E11, E10 replicated on Qwen3 8B with thinking on and off in the same weights,
+  pre-registered before any run, its GPU-hour estimate reported before any submission; the title and §4 unchanged,
+  OUTLINE to record the provisional reading).
+- **The hold is Ritik's decision** (STATE question 39.4, answered). The three test jobs stay held until M1's
+  validation is complete.
+- **E11 and the OUTLINE line wait for Ritik's yes** (question 40): his own words covered the hold, and the rest came
+  only in the paste, as on Dec 30 (1159 §11).
+- **The estimate, for that decision:** 3,200 runs; about 3.7 GPU-hours at E1's Qwen3 8B rate (job 4557058, 6,000 runs
+  in 6.84 GPU-hours), about 4-6 with 1-hour chunks and the dry run, in 5-6 jobs. E1's 8B numbers at E10's sentence:
+  tool − user −5.0 points with thinking on, +22.1 off (the tool always last there).
+
+## 6. Errors
 
 - **The note's first caveat said "E1's three Sol settings"**, written without looking them up. E1 on Sol has four:
   Qwen3 8B with thinking on and off, Gemma 4, and Olmo (still queued), three of which think. Corrected from

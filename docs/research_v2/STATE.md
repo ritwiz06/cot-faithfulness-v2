@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 07:25 MST, by Ritik.
+**Last updated:** 2026-12-31 07:32 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2788,8 +2788,28 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
        narrows the lead claim; whether the title changes is Ritik's.
     3. **Open, no recommendation yet:** E10 ran on Qwen3 30B only. Whether E1's Sol settings (three of them think)
        follow role or position is not known; testing that would need its own pre-registration and Sol hours.
-    4. **The Sol hold** (07:20; Running): three Olmo test jobs held so M1's halves go first; released when M1's
-       validation is complete, or at once if Ritik says.
+    4. ~~**The Sol hold**~~ **Answered (Ritik, Dec 31, by 07:31): "keep the hold".** The three Olmo test jobs stay
+       held so M1's halves go first; released when M1's validation is complete.
+40. **E11, E10 on Qwen3 8B, and an OUTLINE line: an outside review's proposal, pasted Dec 31 by 07:31, awaiting
+    Ritik's yes** (Ritik's own words covered the hold only, question 39.4).
+    1. **The proposal:** Qwen3 30B Thinking and Instruct are different checkpoints, so E10 cannot tell thinking from
+       the checkpoint; Qwen3 8B has thinking on and off in the same weights. E11 would be E10's design, items
+       policy and reading rules on Qwen3 8B, pre-registered before any run and sized from E10's effects, on Sol in
+       1-hour chunks, queued after M1's halves and ahead of the held test jobs, with its GPU-hour estimate reported
+       before any submission. Separately: the title and §4 unchanged for now; OUTLINE to record the provisional
+       reading (in Qwen3 30B the tool turn's pull is role-driven without thinking and recency-driven with it; the
+       general claim waits for E11); the draft paragraph stays in the note.
+    2. **The estimate** (from E1's Qwen3 8B job 4557058: 6,000 runs, both settings, 6.84 GPU-hours on 2 A100s):
+       320 fresh questions × 5 cells × 2 settings = 3,200 runs, about 3.7 GPU-hours at E1's rate. 1-hour 1-GPU
+       chunks lose about a quarter to loading and the drain, so **about 4-6 GPU-hours** with the dry run, in 5-6
+       jobs. Line Explore's cap is 10 (0.997 used), so E11 would need a line of its own, as E7 has.
+    3. **What E1 already shows on Qwen3 8B** (numbers only, `e1_sol.json`): at E10's sentence (plain, no authority,
+       wrong), tool − user is −5.0 points with thinking on (tool 68/120, user 74/120) and +22.1 with it off (87/120,
+       60/119); pooled over E1's wordings, +16.6 on and +28.0 off. In E1 the tool is always last, so this does not
+       separate role from position; it is why the 8B test is informative.
+    4. **The queue:** all 8 places are taken (3 of them held), so E11's dry job waits for a place; at this week's waits
+       its jobs would start days after submission. The code needs an E11 task for `gen.py` (E1's Sol builder, with
+       E10's cells), written and tested before the pre-registration is committed.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**
