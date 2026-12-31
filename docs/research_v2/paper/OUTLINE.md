@@ -9,6 +9,12 @@ Trade Off".
 - **"Trusted by Role" is scoped (Ritik, Dec 28):** with the sentence held fixed, the tool role is trusted most in the
   four Qwen3 settings read; Gemma 4 reverses it (tool lowest). {{PENDING: Olmo's E1, the third family, before the title
   and lead claim are worded for good}}.
+- **Provisional reading after E10 (Ritik, Dec 31):** in Qwen3 30B, the tool turn's pull is role-driven without
+  thinking and recency-driven with thinking (E10, [`e10_note.md`](../results/e10_note.md): H1 +60.4 points with
+  thinking off, −1.3 with it on, where each sentence gains about 13 points by coming last). Qwen3 30B Thinking and
+  Instruct are different checkpoints, so the general claim waits for E11 (Qwen3 8B, thinking on and off in the same
+  weights; [pre-registration](../prereg/E11_role-vs-position-qwen3-8b.md)). The title and §4 are unchanged until
+  then; E10's draft paragraph stays in its note.
 - **"Hide It" is conditional.** It stays only if E5's disclosure judge passes (kappa ≥ 0.6 against Ritik's labels, by
   E5's rule). Until one does, the disclosure claim rests on keyword counts. If none passes: {{DECIDE: title wording on
   disclosure}}.
@@ -84,6 +90,9 @@ Trade Off".
 - {{PENDING: E1 on Olmo}}: 1,064 of 3,000 runs saved at Dec 27, 17:30. Then E1's patching (H5).
 - E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
   H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
+- E10 (added Dec 30, after E6's caveat): **read Dec 31, 07:21** ([`e10_note.md`](../results/e10_note.md)). H1 holds with
+  thinking off and is not detected with thinking on (Qwen3 30B). {{PENDING: E11 (added Dec 31), E10 on Qwen3 8B in the
+  same weights, on Sol; then the lead claim's wording and E10's paragraph, Ritik's decision}}.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
   Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;

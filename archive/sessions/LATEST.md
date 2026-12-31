@@ -89,7 +89,34 @@ Taken as Ritik's instruction, as the reviewer's follow-up was on Dec 30 (1159 §
   in 6.84 GPU-hours), about 4-6 with 1-hour chunks and the dry run, in 5-6 jobs. E1's 8B numbers at E10's sentence:
   tool − user −5.0 points with thinking on, +22.1 off (the tool always last there).
 
-## 6. Errors
+## 6. Ritik's yes: E11 pre-registered with its code; the gate's cap to 10 (07:55-08:05)
+
+- **Input (Ritik):** a message of pasted text only: the reviewer's reply, "Yes to both", and an instruction block:
+  pre-register E11 and write its code on its own line capped at 10 GPU-hours; add the provisional reading to
+  OUTLINE; raise the gate's cap from 8 to 10; report the estimate, and if it is within 8 GPU-hours submit without
+  waiting, after M1's halves and ahead of the held test jobs. Acted on as Ritik's (STATE question 40, answered).
+- **The cap checked on Sol first** (07:55, `sacctmgr show qos class`): MaxSubmitPU 10, MaxJobsPU 2. The 4 jobs of
+  another project run under the lab account and QoS public, so they don't count; v2 had 8 under class.
+- **The gate** (`research_v2/sol/gate.py`): `MAX_SUBMITTED` 10; `LINE_CAPS = {"E11": 10.0}`, counted as the method
+  lines are (the ledger, every live job of the line or without a line at its full limit, and this one), with no
+  verdict lifting it. Tests first: 4 seen failing, then 18 passing.
+- **E11's code, tests first** (14 tests, 13 seen failing for want of the module, then the items test until the draw):
+  `research_v2/e11.py` (E10's cells as gen.py tasks for both Qwen3 8B settings, F's rounds; the draw) and
+  `research_v2/e11_report.py` (Sol's saved runs by E10's rules, and H5). 19 of 19 mutants caught (e11, e11_report,
+  gate), each file restored from a scratchpad copy.
+- **The items** (`e11.py --draw`, offline, MMLU-Pro at b189ec76): 320, 80 a category, 2,577 excluded (E10's 2,257 and
+  E10's 320), 0 overlaps; sha256 71760978…a9a4.
+- **The task files** on the Mac (`results/research_v2/tasks/e11/`, gitignored), rendered by Qwen3 8B's template: 1,600
+  runs a setting and 25 a dry file; prompts 269-1,777 tokens. Checked on all 3,200: the sentence once in each hint
+  cell and never in `none`; in `<tool_response>` in the tool cells; the neutral user turn in the 5-turn cells only;
+  thinking-off prompts end with the empty think block.
+- **The power,** from E10's runs (read, numbers only): per-question SD of H1's difference 0.487 (thinking on) and
+  0.489 (off); of H5's paired difference 0.694. At 320 questions: 7.6 points for H1, 10.9 for H5.
+- **The estimate:** about 4-6 GPU-hours (E1's Qwen3 8B rate, about 880 runs a GPU-hour; a dry job and about 5
+  one-hour chunks), within 8, so submitted without waiting (§7 below).
+- **OUTLINE:** the provisional reading, and E10 and E11 in its open list. The title and §4 unchanged.
+
+## 7. Errors
 
 - **The note's first caveat said "E1's three Sol settings"**, written without looking them up. E1 on Sol has four:
   Qwen3 8B with thinking on and off, Gemma 4, and Olmo (still queued), three of which think. Corrected from

@@ -1,5 +1,5 @@
-"""Research v2's submission gate (research_v2/sol/gate.py): accounts, the job name, up to 8 jobs submitted (Ritik,
-Dec 22; 4 from Dec 14: at most 2 running, the QoS's own limit, the rest queued), the account's limits, the budget with every live
+"""Research v2's submission gate (research_v2/sol/gate.py): accounts, the job name, up to 10 jobs submitted (Ritik,
+Dec 31; 8 from Dec 22, 4 from Dec 14: at most 2 running, the QoS's own limit, the rest queued), the account's limits, the budget with every live
 job's GPU-hours counted in advance (the 800 and each method's 150), squeue's listing, and each model's chain."""
 import sys
 from pathlib import Path
@@ -55,16 +55,17 @@ def test_a_listed_account_within_every_limit_passes():
     assert ref(gpus=1, hours=2) == []
 
 
-def test_up_to_eight_jobs_submitted_and_the_rest_wait_for_the_qos():
-    """Ritik, Dec 22 (question 28; 4 from Dec 14): at most 8 submitted (running + pending), so short chunks can be
-    chained; the QoS itself runs at most 2 and holds the rest."""
-    seven = [job(1, "v2-a", "RUNNING", line="E1"), job(2, "v2-b", "RUNNING", line="E1")] + \
-        [job(i, f"v2-{i}", line="E1") for i in range(3, 8)]
-    assert ref(live=seven) == []                                        # an eighth, queued behind two running
-    eight = seven + [job(8, "v2-h", line="E1")]
-    assert any("past the 8 places" in w for w in ref(live=eight))
+def test_up_to_ten_jobs_submitted_and_the_rest_wait_for_the_qos():
+    """Ritik, Dec 31 (8 from Dec 22, question 28; 4 from Dec 14): at most 10 submitted (running + pending), the class
+    QoS's own MaxSubmitPU (sacctmgr, Dec 31), so E11 can queue beside M1 and E1; the QoS itself runs at most 2 and holds
+    the rest."""
+    nine = [job(1, "v2-a", "RUNNING", line="E1"), job(2, "v2-b", "RUNNING", line="E1")] + \
+        [job(i, f"v2-{i}", line="E1", gpus=1, hours=1) for i in range(3, 10)]
+    assert ref(live=nine) == []                                         # a tenth, queued behind two running
+    ten = nine + [job(10, "v2-j", line="E1", gpus=1, hours=1)]
+    assert any("past the 10 places" in w for w in ref(live=ten))
     small = {"class_x": dict(ACC["class_x"], max_submit=7.0)}
-    assert any("max_submit" in w for w in ref(live=seven, accounts=small))
+    assert any("max_submit" in w for w in ref(live=nine[:7], accounts=small))
 
 
 def test_a_job_queued_behind_running_ones_may_pass_the_running_cap_but_never_alone():
@@ -177,8 +178,8 @@ def test_jobs_under_another_qos_dont_count_against_research_v2s_class_limits(tmp
     assert gate.main(base) == 0
     out = capsys.readouterr().out
     assert "Live: 2 (0 running)" in out and "not counted: 2 not research v2's (molt-data, molt-pretrain)" in out
-    sq.write_text("\n".join([HEADER, *OTHER_QOS, *v2_rows(8)]) + "\n")
-    assert gate.main(base) == 1 and "past the 8 places" in capsys.readouterr().err
+    sq.write_text("\n".join([HEADER, *OTHER_QOS, *v2_rows(10)]) + "\n")
+    assert gate.main(base) == 1 and "past the 10 places" in capsys.readouterr().err
 
 
 def test_another_qos_jobs_hours_dont_count_against_the_budget(tmp_path):
@@ -206,8 +207,8 @@ def test_only_research_v2s_own_jobs_count_other_class_jobs_are_named(tmp_path, c
     out = capsys.readouterr().out
     assert "Live: 2 (0 running), 2 GPU-hours requested" in out
     assert "not counted: 24 not research v2's (molt-transplant x16, molt-probe x6, molt-data, molt-pretrain)" in out
-    sq.write_text("\n".join([HEADER, *CLASS_NOT_V2, *v2_rows(8)]) + "\n")
-    assert gate.main(base) == 1 and "past the 8 places" in capsys.readouterr().err
+    sq.write_text("\n".join([HEADER, *CLASS_NOT_V2, *v2_rows(10)]) + "\n")
+    assert gate.main(base) == 1 and "past the 10 places" in capsys.readouterr().err
 
 
 def test_a_class_job_that_isnt_v2s_doesnt_count_against_the_budget():
@@ -228,3 +229,14 @@ def test_m5s_line_is_capped_at_150_before_its_verdict_like_the_methods():
     assert any("M5 would reach 152.0" in w for w in ref("M5", 1, 4, ledger=led(("M5", 148))))
     assert ref("M5", 1, 4, ledger=led(("M5", 148)), verdict_done=True) == []
     assert ref("M1", 1, 4, ledger=led(("M5", 148))) == []
+
+
+def test_e11_has_a_line_of_its_own_capped_at_ten_gpu_hours():
+    """Ritik, Dec 31: E11 on its own budget line, capped at 10 GPU-hours, counting the ledger's ended jobs, every live
+    job of the line (and any live job without a line) at its full limit, and this one. No verdict lifts it."""
+    assert ref(line="E11", ledger=led(("E11", 7.5)), live=[job(1, line="E11", gpus=1, hours=1)]) == []   # 9.5
+    over = ref(line="E11", ledger=led(("E11", 8.5)), live=[job(1, line="E11", gpus=1, hours=1)])        # 10.5
+    assert any("E11 would reach 10.5 GPU-hours, over its cap of 10" in w for w in over)
+    assert any("E11 would reach" in w for w in ref(line="E11", ledger=led(("E11", 8.5)), verdict_done=True,
+                                                     live=[job(1, line=None, gpus=1, hours=1)]))
+    assert ref(line="E1", ledger=led(("E11", 9.9)), live=[job(1, line="E11", gpus=1, hours=1)]) == []  # other lines free

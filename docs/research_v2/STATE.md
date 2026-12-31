@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 07:32 MST, by Ritik.
+**Last updated:** 2026-12-31 08:05 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1523,6 +1523,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         the most reads goes first) and F_runs' order (M1's steps first), the halves now lead v2's jobs after E1,
         which stays unheld (decision 6; a 2-hour job). A release resets a job's age: the three lose about 14 hours
         each. **They are released when M1's validation is complete,** or at once if Ritik says.
+      - **Dec 31, 07:55-08:05: E11 pre-registered, with its code** (Ritik's yes, question 40; session log 0718 §6):
+        [pre-registration](prereg/E11_role-vs-position-qwen3-8b.md), E10's design on Qwen3 8B with thinking on and
+        off in the same weights, on Sol by gen.py and F's rounds; 320 fresh items (`items_e11.json`, 71760978…,
+        excluding E10's 320 too); H1-H4 per setting by E10's rules and H5, the thinking contrast (H1 off minus H1
+        on, paired by question); minimum detectable differences 7.6 points (H1) and 10.9 (H5). `research_v2/e11.py`
+        and `e11_report.py`, tests first (14), the 3,200 prompts rendered by Qwen3 8B's template and checked. **The
+        gate now allows 10 submitted jobs** (the class QoS's MaxSubmitPU, `sacctmgr`; the lab account's jobs don't
+        count) **and caps line E11 at 10 GPU-hours** (`LINE_CAPS`; 18 gate tests; 19 of 19 mutants across both).
+        Estimate about 4-6 GPU-hours, so it is submitted without waiting. OUTLINE holds the provisional reading.
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2790,8 +2799,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
        follow role or position is not known; testing that would need its own pre-registration and Sol hours.
     4. ~~**The Sol hold**~~ **Answered (Ritik, Dec 31, by 07:31): "keep the hold".** The three Olmo test jobs stay
        held so M1's halves go first; released when M1's validation is complete.
-40. **E11, E10 on Qwen3 8B, and an OUTLINE line: an outside review's proposal, pasted Dec 31 by 07:31, awaiting
-    Ritik's yes** (Ritik's own words covered the hold only, question 39.4).
+40. ~~**E11, E10 on Qwen3 8B, and an OUTLINE line: an outside review's proposal, pasted Dec 31 by 07:31, awaiting
+    Ritik's yes**~~ **Answered (Ritik, Dec 31, by 07:55, a message of pasted text only): yes to both.** Pre-register
+    E11 and write its code, on its own budget line capped at 10 GPU-hours; add the provisional reading to OUTLINE;
+    raise the gate's cap from 8 to 10 submitted jobs so E11 can queue now; report the estimate, and if it is within 8
+    GPU-hours submit without waiting, queued after M1's validation halves and ahead of the held test jobs. Done
+    (Running, Dec 31). The rest of this question is kept as asked.
     1. **The proposal:** Qwen3 30B Thinking and Instruct are different checkpoints, so E10 cannot tell thinking from
        the checkpoint; Qwen3 8B has thinking on and off in the same weights. E11 would be E10's design, items
        policy and reading rules on Qwen3 8B, pre-registered before any run and sized from E10's effects, on Sol in

@@ -1,16 +1,17 @@
 """Research v2's submission gate (docs/research_v2/COMPUTE.md), stdlib only (Python 3.6 on Sol), run before every
 sbatch, on the Mac or on Sol. It reads the user's live jobs from squeue's own listing and refuses, naming every reason:
   - an account not in research_v2/sol/accounts.conf, and grp_hdavulcu always (the lab account);
-  - a ninth job submitted (running or pending): Ritik, Dec 22, question 28 (4 from Dec 14, 2 from Dec 13), so short
-    chunks can be chained. The QoS class runs at most 2 of a user's jobs (max_jobs) and holds the rest pending, so
-    up to 6 wait in the queue and start as others end;
+  - an eleventh job submitted (running or pending): Ritik, Dec 31, the class QoS's own MaxSubmitPU of 10 (sacctmgr),
+    so E11 can queue beside M1 and E1 (8 from Dec 22, question 28; 4 from Dec 14, 2 from Dec 13). The QoS class runs
+    at most 2 of a user's jobs (max_jobs) and holds the rest pending, so up to 8 wait in the queue and start as others
+    end;
   - a job name that doesn't start with "v2-" (research v2 submits and cancels only its own jobs);
   - more than the account's max_submit; a time limit over its max wall time; GPUs over its max; a job whose own
     GPU-minutes are over the account's running cap (it could never start). Running and queued jobs together may pass
     that cap: the QoS keeps a job pending until it fits, which is what a queued job is for;
   - a request that would take the phase past 800 GPU-hours, or a method's line past its 150 before its validation
-    verdict, counting the ledger's ended jobs, plus every live job (running or queued) at its full time limit, plus
-    this one. A live job's line is its sbatch comment ("line=M1"); a live job without one counts against every line;
+    verdict, or a capped line past its cap (E11's 10, Ritik, Dec 31; no verdict lifts it), counting the ledger's
+    ended jobs, plus every live job (running or queued) at its full time limit, plus this one. A live job's line is its sbatch comment ("line=M1"); a live job without one counts against every line;
   - only research v2's own jobs count, for every rule above and below: named "v2-..." and under the QoS of
     accounts.conf's accounts (class). Another project's jobs are named in the output, not counted. Ritik, Dec 15:
     not those under another QoS (two on the lab account, QoS public, had held 2 of the 4 places); Dec 16: not
@@ -38,10 +39,11 @@ HERE = Path(__file__).resolve().parent
 ACCOUNTS, LEDGER = HERE / "accounts.conf", HERE / "ledger.tsv"
 NEVER = {"grp_hdavulcu", "grp_davalcu"}
 TOTAL_CAP, METHOD_CAP = 800.0, 150.0
-MAX_SUBMITTED = 8      # Ritik, Dec 22 (question 28; 4 from Dec 14): running + pending. The QoS's max_jobs (2)
-                       # keeps the rest pending.
+MAX_SUBMITTED = 10     # Ritik, Dec 31 (8 from Dec 22, question 28; 4 from Dec 14): running + pending, the class
+                       # QoS's MaxSubmitPU. The QoS's max_jobs (2) keeps the rest pending.
 PREFIX = "v2-"
 METHOD_LINES = {"M1", "M2", "M3", "M4", "M5"}  # capped before their validation verdicts (M5: F's amendment 3)
+LINE_CAPS = {"E11": 10.0}  # a line with a cap of its own, whatever any verdict (E11: Ritik, Dec 31)
 COLUMNS = ("account", "partition", "qos", "gpu_run_min", "max_jobs", "max_submit", "max_wall_h", "max_gpus")
 SQUEUE_HEADER = ("JOBID", "NAME", "STATE", "TRES_PER_JOB", "TIME_LIMIT", "TIME_LEFT", "QOS", "COMMENT")
 
@@ -153,6 +155,10 @@ def refusals(account, line, gpus, hours, live, accounts, ledger, verdict_done=Fa
         mine = used(ledger, line) + sum(j["gpus"] * j["hours"] for j in live if j["line"] in (line, None)) + request
         if mine > METHOD_CAP:
             why.append(f"{line} would reach {mine:.1f} GPU-hours before its validation verdict, over {METHOD_CAP:g}")
+    if line in LINE_CAPS:
+        mine = used(ledger, line) + sum(j["gpus"] * j["hours"] for j in live if j["line"] in (line, None)) + request
+        if mine > LINE_CAPS[line]:
+            why.append(f"{line} would reach {mine:.1f} GPU-hours, over its cap of {LINE_CAPS[line]:g}")
     same = [j["id"] for j in live if name is not None and j["name"] == name]
     if same and after != max(same):
         why.append(f"{name} is live ({', '.join(map(str, sorted(same)))}): chain this one after the newest, "
