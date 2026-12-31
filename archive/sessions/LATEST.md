@@ -203,7 +203,21 @@ Decided autonomously, for Ritik's review (STATE question 41.9): the sections not
   redactions; Figure E's caption on Qwen3 8B's no-hint matches; the plan total 690 against 721).
 - **Sol:** v2's 10 jobs pending, nothing started since 08:09.
 
-## 11. Errors
+## 11. Appendix A drafted; E7's serving path checked by name (09:05-09:10)
+
+- **Appendix A** ([`A_exploratory_draft.md`](../../docs/research_v2/paper/drafts/A_exploratory_draft.md)): E8's pilot,
+  E9 and Figure E's analyses, each labelled as its source labels it (E8 and E9 pre-registered as exploratory; A.3 not
+  pre-registered); the frontier is left to §6's draft. A fresh check: 101 numbers, 0 wrong. The check changed E9's H2
+  to the JSON's "no difference detected or lower"; reverted to "no difference detected", since the interval (−4.8 to
+  +3.1) spans 0 and that string is `e9_read.py`'s one fallback for anything not above 0 (E9's note and status agree).
+  E8's amendment 2 (a label naming "MLX on the Mac") against the stub's ban on machine names is left to Ritik.
+- **E7's serving path by model name:** gen.py takes sampling from each snapshot's own generation config
+  (`get_default_sampling_params`, E7 §2), chooses the tool turn's stops by dialogue format, and keys nothing else by
+  model name but M1's seeds and the m1conf renderer; gen.sbatch uses one vLLM environment for all models. So
+  `olmo-sft` and `olmo-dpo` need nothing more.
+- **Sol:** v2's 10 jobs pending, nothing started since 08:09.
+
+## 12. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

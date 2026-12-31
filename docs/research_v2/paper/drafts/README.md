@@ -16,6 +16,7 @@
 | [`05_06_tradeoff_frontier_draft.md`](05_06_tradeoff_frontier_draft.md) | §5 the trade-off on validation, §6 the deferral frontier, the trained-vs-prompted note | for review; M1 on Olmo pending |
 | [`00_01_10_11_abstract_intro_discussion_limitations_draft.md`](00_01_10_11_abstract_intro_discussion_limitations_draft.md) | abstract, §1 introduction, §10 discussion, §11 limitations | for review; added autonomously (Ritik's "keep going") |
 | [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
+| [`A_exploratory_draft.md`](A_exploratory_draft.md) | Appendix A: E8's pilot, E9, Figure E's analyses (the frontier is §6's) | for review; added autonomously |
 
 ## Points for Ritik's review (found while drafting)
 
@@ -79,4 +80,11 @@
   - **Stale numbers fixed:** FIGURES' Figure 6b table and the §9 stub had M1 on Olmo at 51.72 GPU-hours (the ledger
     at Dec 30's 211.46); the ledger gives 52.70 (214.39 in all), by `paper_figs.method_costs`. The figure itself was
     drawn from the current ledger (Dec 30, 23:42) and is unchanged.
+- **Appendix A (checked 09:09: 101 numbers, 0 wrong):**
+  - **E8's amendment 2 asks for a label naming "MLX on the Mac";** the stub bans machine names, so the draft uses the
+    stub's shorter label. A pre-registered requirement against a paper rule: `{{DECIDE}}` in the draft.
+  - The stub's "passes narrowly (+0.5)" for Olmo is one split; the draft gives the 100-split median, −0.63, too.
+  - The stub's "§8's rule" and "§9" mean F's sections, not the paper's; reworded.
+  - A.3 (from `lit_explore`) isn't in the stub; it is labelled not pre-registered. Keep it?
+  - "v1 (our earlier study)" needs redaction for a double-blind venue.
 
