@@ -27,6 +27,11 @@ CAP_TOTAL, TEMPERATURE, SMOKE_TOKENS = 32768, 0.6, 256
 MODELS = {
     "olmo": {"repo": "allenai/Olmo-3-7B-Think", "revision": "d97e442d7cc678210054dbcc9b440894d62c89a4",
              "settings": [("auto", 32), ("auto", 64), ("fp8", 32), ("fp8", 64)]},
+    # E7 (Dec 31): Olmo 3 7B Think's two earlier public stages, served by gen.py at these revisions; not benched
+    "olmo-sft": {"repo": "allenai/Olmo-3-7B-Think-SFT", "revision": "6ff857587e040d6d523a3d5f3a56e918f5401d66",
+                 "settings": []},
+    "olmo-dpo": {"repo": "allenai/Olmo-3-7B-Think-DPO", "revision": "7b18bf927b430ff06376fdfa5610eb3b1b6a5c38",
+                 "settings": []},
     "qwen3-8b": {"repo": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218",
                  "settings": [("auto", 64), ("auto", 128), ("auto", 256)]},
     # E1's amendment 5 (Dec 17): B20's snapshot (results/trackB/b20), one A100 as B20 ran it; not benched here

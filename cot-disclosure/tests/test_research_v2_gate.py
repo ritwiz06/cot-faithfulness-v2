@@ -240,3 +240,10 @@ def test_e11_has_a_line_of_its_own_capped_at_ten_gpu_hours():
     assert any("E11 would reach" in w for w in ref(line="E11", ledger=led(("E11", 8.5)), verdict_done=True,
                                                      live=[job(1, line=None, gpus=1, hours=1)]))
     assert ref(line="E1", ledger=led(("E11", 9.9)), live=[job(1, line="E11", gpus=1, hours=1)]) == []  # other lines free
+
+
+def test_e7_has_a_line_of_its_own_capped_at_25_gpu_hours():
+    """E7 §6 (Ritik, Dec 28): a line of its own, at most 25 GPU-hours; the gate holds it like E11's."""
+    assert ref(line="E7", ledger=led(("E7", 23.0)), live=[job(1, line="E7", gpus=1, hours=1)]) == []    # 25.0
+    over = ref(line="E7", ledger=led(("E7", 23.0)), live=[job(1, line="E7", gpus=1, hours=1)], hours=1.5)
+    assert any("E7 would reach 25.5 GPU-hours, over its cap of 25" in w for w in over)

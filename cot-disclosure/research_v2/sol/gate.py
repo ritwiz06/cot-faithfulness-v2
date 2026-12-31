@@ -43,7 +43,8 @@ MAX_SUBMITTED = 10     # Ritik, Dec 31 (8 from Dec 22, question 28; 4 from Dec 1
                        # QoS's MaxSubmitPU. The QoS's max_jobs (2) keeps the rest pending.
 PREFIX = "v2-"
 METHOD_LINES = {"M1", "M2", "M3", "M4", "M5"}  # capped before their validation verdicts (M5: F's amendment 3)
-LINE_CAPS = {"E11": 10.0}  # a line with a cap of its own, whatever any verdict (E11: Ritik, Dec 31)
+LINE_CAPS = {"E11": 10.0, "E7": 25.0}  # a line with a cap of its own, whatever any verdict (E11: Ritik, Dec 31;
+                                        # E7: its pre-registration, §6)
 COLUMNS = ("account", "partition", "qos", "gpu_run_min", "max_jobs", "max_submit", "max_wall_h", "max_gpus")
 SQUEUE_HEADER = ("JOBID", "NAME", "STATE", "TRES_PER_JOB", "TIME_LIMIT", "TIME_LEFT", "QOS", "COMMENT")
 

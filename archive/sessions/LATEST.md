@@ -132,7 +132,40 @@ Taken as Ritik's instruction, as the reviewer's follow-up was on Dec 30 (1159 §
   GPU-hours, M1's line); a Phase 5 read if the seal opens and a model's test runs are all in; every rule as
   before; and the Mac work (E7's code, paper drafts for review, number checks), with a summary at 18:00.
 
-## 8. Errors
+## 8. E7's code and tests, not submitted (08:16-08:29)
+
+On Ritik's 08:09 instructions (part C1: E7's code and tests; not submitted; its queue rule stands).
+
+- **`research_v2/e7.py`:** B0's 800 validation runs on Olmo, each under a stage's task and model (`e7sft` on
+  `olmo-sft`, `e7dpo` on `olmo-dpo`, `e7final` on `olmo`), all else unchanged; refuses any other runs or stage; checks
+  the B0 file is F's whole B0 plan. The task files (gitignored, `results/research_v2/tasks/e7/`): 800 runs a stage
+  (right 320, wrong 320, none 160) and the 20-run dry files (2 questions). **All 2,400 prompts are byte-identical to
+  B0's and pass gen.py's render check** (`check_dialogues`) for each stage's model.
+- **`research_v2/e7_report.py`:** E7 §3 and §5 as written: adoption over answered wrong-hint runs; mentions by v1's
+  user-cue and tool-cue words in the reasoning and, apart, in the answer; H1 (predicted lower), H2 (predicted higher),
+  H3 per channel and inserted − pasted (no direction), each question's rate then the mean over questions, a 95%
+  clustered bootstrap (20,000, seed 0); SFT − DPO and DPO − final with no verdict; per stage a_c, a_w, EA(r),
+  no-hint accuracy, no answers, cuts; the final stage against B0's saved runs, rates only. Read only when all three
+  stages have 800 runs.
+- **The downloads:** `research_v2/sol/e7_download.sbatch` runs `e7.py --download`, which fetches the SFT and DPO
+  checkpoints at bench.MODELS' revisions into `$V2/cache/hf` and refuses any other folder; gen.sbatch reads that
+  cache for `olmo-sft` and `olmo-dpo` only. bench.MODELS and gen.FORMAT_OF gain the two stages.
+- **gate.py caps line E7 at 25 GPU-hours** (E7 §6), as E11's 10.
+- **Tests first:** 16 E7 tests (they failed before the code), 1 gate test; 27 of 27 mutants caught, files restored.
+  The v2 suite passes (1,107, 4 xfailed); 0 broken links.
+- **Decided autonomously, for Ritik's review** (STATE question 41.9): the checkpoints go to v2's own cache, not
+  `/scratch/ragarw68/hf` as E7 §6 says (the Sol rule); amendment 1 drafted, filed when E7 is queued. Not checked:
+  the two configs' context length against gen.py's 40,960 (Hugging Face doesn't answer from the Mac); E7's dry job
+  would find it.
+- **Sol:** nothing of v2's started since 08:09 (watcher, 08:24).
+
+## 9. Errors
+
+- **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
+  (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint
+  runs counted as adopting), a test was added for it, then 22 of 22, and 27 of 27 with the download and gate ones.
+- **08:24: the startup test refused the first download script** (a Python heredoc; every job script must run
+  `$PY cot-disclosure/research_v2/...`). The download moved into `e7.py --download`, test first.
 
 - **The note's first caveat said "E1's three Sol settings"**, written without looking them up. E1 on Sol has four:
   Qwen3 8B with thinking on and off, Gemma 4, and Olmo (still queued), three of which think. Corrected from

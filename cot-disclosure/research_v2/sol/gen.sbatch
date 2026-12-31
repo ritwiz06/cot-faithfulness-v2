@@ -32,6 +32,9 @@ case "$OUT" in /*) ;; *) OUT=$V2/$OUT ;; esac
 case "$OUT" in "$V2"/*) ;; *) echo "refused: $OUT is outside $V2" >&2; exit 1 ;; esac
 export HF_HOME=/scratch/$USER/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
 export VLLM_USE_FLASHINFER_SAMPLER=0      # vLLM's own sampler (no nvcc on Sol; v1, Oct 29)
+# E7's SFT and DPO stages (Dec 31) are in v2's own cache, downloaded by research_v2/sol/e7_download.sbatch (v2
+# writes only in cse598-v2); every other model is read from v1's cache above.
+case "$MODEL" in olmo-sft|olmo-dpo) export HF_HOME=$V2/cache/hf ;; esac
 . cot-disclosure/research_v2/sol/jobenv.sh
 v2_caches "$V2/cache"
 # A task file built here from an earlier job's outputs (Ritik, Dec 17): sbatch --export=ALL,F_BUILD=<spec in $V2>,

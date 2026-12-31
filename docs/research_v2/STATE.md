@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 08:10 MST, by Ritik.
+**Last updated:** 2026-12-31 08:29 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1537,6 +1537,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         files, `out/e11`), and **chunk 1, 5605486** (08:09:34, the full files, `afterok:5605431,singleton`), each
         through gate.py. v2 holds 10 places (3 held). Slurm's estimates at 08:09, after the hold: M1's halves Dec 31,
         22:10 and Jan 1, 05:15 (Jan 4 before it). The watcher restarted with E11's jobs (task bpvvvo9vo).
+      - **Dec 31, 08:16-08:28: E7's code and tests, not submitted** (question 41.7; session log 0718 §8):
+        `research_v2/e7.py` (B0's 800 validation runs on Olmo pointed at each stage, same prompts and seeds; the task
+        files built on the Mac, 800 a stage, and the 20-run dry files; all 2,400 prompts byte-identical to B0's and
+        through gen.py's render check), `research_v2/e7_report.py` (H1-H3 by §3 and §5: each question's rate, then the
+        mean over questions, clustered bootstrap; the secondary pairs with no verdict; a_c, a_w, EA(r), no-hint
+        accuracy and no answers per stage; the final stage against B0's saved runs, rates only),
+        `research_v2/sol/e7_download.sbatch` and `e7.py --download` (the SFT and DPO checkpoints into v2's own
+        cache), bench.MODELS' `olmo-sft` and `olmo-dpo` at E7's revisions, gen.FORMAT_OF, gen.sbatch reading v2's
+        cache for those two, and gate.py's line E7 capped at 25 (its §6). Tests first (16 E7 tests, 1 gate test);
+        27 of 27 mutants caught. E7's queue rule stands: after M1's Olmo validation and the test chunks.
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2856,6 +2866,17 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     8. **The Mac kept light** (no MLX, nothing heavy beside the watcher); commit, push and sync after each milestone;
        **at 18:00, one summary at the top of the session log** (what finished, every autonomous decision, every
        verdict read, the budget, what waits for Ritik).
+    9. **Decided autonomously, for Ritik's review:**
+       - **08:28, E7's checkpoints go to v2's own cache.** E7 §6 says the SFT and DPO checkpoints go to
+         `/scratch/ragarw68/hf`; the Sol rule lets v2 write only in `cse598-v2`, so they go to
+         `/scratch/ragarw68/cse598-v2/cache/hf` (`e7_download.sbatch`; `e7.py --download` refuses any other folder), and
+         gen.sbatch reads that cache for `olmo-sft` and `olmo-dpo` only. Nothing measured changes. Drafted as E7's
+         amendment 1, filed when E7 is queued, before its dry run: "§6, Downloads: the SFT and DPO checkpoints go to
+         v2's own Hugging Face cache on Sol (`/scratch/ragarw68/cse598-v2/cache/hf`), not `/scratch/ragarw68/hf`: v2
+         writes only in `cse598-v2` (Ritik's Sol rule). Nothing measured changes."
+       - **08:28, gate.py caps line E7 at 25 GPU-hours** (E7 §6's cap, held like E11's).
+       - **Not checked:** the SFT and DPO configs' context length against gen.py's 40,960 for F's rounds (Hugging
+         Face doesn't answer from the Mac here). E7's dry job would find a mismatch before any full run.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

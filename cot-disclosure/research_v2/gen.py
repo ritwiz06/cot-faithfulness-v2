@@ -71,7 +71,8 @@ sys.path.insert(0, str(CODE / "progress"))
 CAP_TOTAL, TEMPERATURE, IN_FLIGHT = 32768, 0.6, 64
 ROUNDS_MAX_MODEL_LEN = 40960      # F's runs: a later round's prompt carries the earlier replies and tool turns, past the
                                   # 32,768 counted from the first prompt (Qwen3 8B's own context; Olmo's is 65,536)
-FORMAT_OF = {"olmo": "olmo", "qwen3-8b": "qwen3", "gemma4": "gemma4"}   # a model's dialogue format (rounds.py)
+FORMAT_OF = {"olmo": "olmo", "qwen3-8b": "qwen3", "gemma4": "gemma4",   # a model's dialogue format (rounds.py);
+             "olmo-sft": "olmo", "olmo-dpo": "olmo"}                    # E7's stages: one rendering (E7 §2)
 KEEP_SPECIAL = ("gemma4",)     # decoded with their special tokens: Gemma 4's reasoning and calls are (E1's amendment 5)
 STOP_BEFORE_S = 60
 POOL = CODE / "finetune" / "data" / "pool.jsonl"
