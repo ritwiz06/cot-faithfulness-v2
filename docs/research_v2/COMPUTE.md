@@ -42,7 +42,10 @@ rows). Phase 2 is done (22.99 of PLAN's 36: `results/phase2_note.md`). No v2 job
 - **Before submitting:** a job that would push a line past its cap is not submitted. Ritik is asked instead.
 - **The gate:** `cot-disclosure/research_v2/sol/gate.py` runs before every sbatch. It reads the live jobs from squeue's
   own listing (its header required, so an ssh that read nothing is refused) and checks:
-  - the account against `research_v2/sol/accounts.conf`; `grp_hdavulcu` is refused always;
+  - the account against `research_v2/sol/accounts.conf`: a course account (`class_`), listed there, and with
+    `--sshare` still associated with Ritik's user (active); `--account auto` picks the active listed account with
+    the highest fair-share at submit time and prints it as `-A` (Ritik, Dec 31; Accounts, below); `grp_hdavulcu` is
+    refused always;
   - **only jobs under the QoS `class` count** for every check below (Ritik, Dec 15, 13:16; the change at 13:21). The
     listing carries squeue's `qos` column, and a listing without it is refused. A job under another QoS is named in
     the gate's output ("not counted") and takes none of the class QoS's places, limits or budget. Why: on Dec 15 two
@@ -137,16 +140,17 @@ associations. The four course accounts all use the QoS `class`, and none has lim
 
 | Account | Partition | QoS | Basis for use (as recorded) | May submit |
 |---|---|---|---|---|
-| `class_cse59888883fall2026` | public | class | CSE 598's course allocation, which this project belongs to. Ritik, Dec 13, 18:58: any project from the course may use the course's Sol allocation, with no separate permission ("We can do any project from the course Sol, no need of separate permission"). Recorded as Ritik's statement of the course's terms; no further grantor is named, and none is to be asked for again. v1 used it | **yes**; used first |
+| `class_cse59888883fall2026` | public | class | CSE 598's course allocation, which this project belongs to. Ritik, Dec 13, 18:58: any project from the course may use the course's Sol allocation, with no separate permission ("We can do any project from the course Sol, no need of separate permission"). Recorded as Ritik's statement of the course's terms; no further grantor is named, and none is to be asked for again. v1 used it | **yes** (used first until Dec 31; since then by fair-share) |
 | `class_cse598fall2026` | public | class | CSE 598's course allocation, which this project belongs to. Ritik, Dec 13, 18:58: any project from the course may use the course's Sol allocation, with no separate permission ("We can do any project from the course Sol, no need of separate permission"). Recorded as Ritik's statement of the course's terms; no further grantor is named, and none is to be asked for again | **yes** |
-| `class_cse57268549fall2026` | public | class | another course's allocation (CSE 572). **Not confirmed:** no grantor recorded | **no** |
-| `class_cse579spring2026` | public | class | another course's allocation (CSE 579). **Not confirmed:** no grantor recorded | **no** |
+| `class_cse57268549fall2026` | public | class | another course's allocation (CSE 572) on Ritik's user. Ritik, Dec 31: as a student under these courses, any course allocation on Ritik's Sol user may be used for this project. Recorded as Ritik's statement of basis (Dec 13 to 31: not confirmed, not used) | **yes**, from Dec 31 |
+| `class_cse579spring2026` | public | class | another course's allocation (CSE 579) on Ritik's user. Ritik, Dec 31: as a student under these courses, any course allocation on Ritik's Sol user may be used for this project. Recorded as Ritik's statement of basis (Dec 13 to 31: not confirmed, not used) | **yes**, from Dec 31 |
 | `grp_hdavulcu` | debug, private, public | — | the lab account. **Never submitted to.** The brief's "grp_davalcu" is read as this one | **never** |
 
 **Correction (Dec 13, 18:58).** The 17:42 entry ("rest all granted") was corrected on Ritik's instruction, so that the
 record says only what is true.
 - **The CSE 598 accounts:** Ritik's statement of the course's terms.
-- **CSE 572's and CSE 579's accounts:** not confirmed. They come out of `accounts.conf`, so `gate.py` refuses them.
+- **CSE 572's and CSE 579's accounts:** not confirmed until Dec 31, when Ritik gave the basis below. Until then they
+  stayed out of `accounts.conf`, so `gate.py` refused them.
   They would add no capacity anyway, because the limits below are per user.
 - **What ran:** only `class_cse59888883fall2026`.
 - **Until when:** the CSE 598 allocation's end date isn't known; Ritik is asking (Dec 14). Until it is, the plan
@@ -159,6 +163,40 @@ record says only what is true.
     evidence that the first account ended.
   - **If both have ended:** stop and ask Ritik.
   - **Excluded:** `grp_hdavulcu`, and CSE 572's and CSE 579's accounts.
+  - **Superseded Dec 31** by every course account (below): an ended account is skipped and the next active one used,
+    without asking.
+
+**Every course account on Ritik's user (Ritik, Dec 31; replaces the Dec 13 and Dec 23 limits above, which named
+CSE 598's two only and excluded CSE 572's and CSE 579's):**
+- **Basis, Ritik's:** "as a student under these courses, any course allocation on my Sol user may be used for this
+  project." Recorded once here and in `accounts.conf`; Ritik is not to be asked about accounts again.
+- **Allowed:** every active `class_` account on Ritik's user. `grp_hdavulcu` never.
+- **Which one:** a new job goes to the allowed account with the highest fair-share at submit time
+  (`gate.py --account auto --sshare <file>`, the file being `sshare -lP -U -u $USER`'s listing read just before).
+  An account the user no longer has an association with is inactive and skipped. The listing is read at every
+  submit, so the ranking is rechecked at least daily; a day without a submit gets one read-only reading.
+- **The ledger** records the account each job ran under: `sacct`'s `Account`, its own column in `ledger.tsv` and in
+  Jobs below (a test refuses a row whose account isn't an allowed course account).
+- **Read-only, Dec 31, 16:50-16:52** (`sacctmgr show assoc user=ragarw68`, `sshare -lP -U -u ragarw68`,
+  `scontrol show assoc_mgr`, `scontrol show partition public`, `sacctmgr show qos class`, and `sbatch --test-only`,
+  which submits nothing; `squeue -n v2-testonly` listed none afterwards):
+
+| | `class_cse579spring2026` | `class_cse57268549fall2026` | `class_cse598fall2026` | `class_cse59888883fall2026` |
+|---|---|---|---|---|
+| Course | CSE 579 | CSE 572 | CSE 598 | CSE 598 (v1's; v2's only account until Dec 31) |
+| Active | yes: an association on the user, no limits of its own; `--test-only` accepted | yes: the same | yes: the same | yes: the same |
+| Fair-share, Ritik's user | **0.991186** | 0.981359 | 0.217951 | 0.043954 |
+| Ritik's raw usage | 0 | 0 | 3,334,401 | 17,018,967 |
+| The account's raw usage, every user | 2,589,301 | 5,503,522 | 25,599,710 | 28,930,853 |
+| QoS | `class` | `class` | `class` | `class` |
+| Partitions | `public` (the only one whose `AllowQos` lists `class`; `AllowAccounts=ALL`) | `public` | `public` | `public` |
+| `--test-only` start, 1 A100 for 1 hour (Slurm's rough estimate) | at once (16:51:43) | at once | Jan 2, 02:20 | Jan 4, 08:45 |
+
+  `grp_hdavulcu`'s fair-share on the user was 0.530358 (excluded). Sol's priority is multifactor with classic
+  fair-share (`NO_FAIR_TREE`, half-life 7 days): fair-share weighs 100,000,000, age 10,000,000 (full at 7 days), and
+  the QoS `class` adds 0. So the account's fair-share decides v2's place: at 0.044 v2's jobs were at 4.9M to 7.7M,
+  while public's top pending job was at 97.6M, its 50th at 50.1M and its 100th at 27.6M (16:52). Usage lowers an
+  account's fair-share as v2 runs on it, so the pick moves on to the next account by itself.
 
 **The QoS `class`'s limits apply per user, across all four course accounts:**
 - 2 running jobs (`MaxJobsPU`), counting any job in the QoS, CPU-only ones included;

@@ -287,7 +287,40 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **E7's checkpoints' context length,** left open at 08:28: each pinned revision's `config.json` (SFT, DPO and the final
   model) has 65,536 positions, the same YaRN scaling, vocabulary and architecture. gen.py's 40,960 fits all three.
 
-## 16. Errors
+## 16. Every course account on Ritik's user (after 16:49-16:57)
+
+- **Ritik's message** (pasted text only, his decisions; STATE question 43): any course account on his Sol user but
+  `grp_hdavulcu` may be used, on his basis as a student under these courses; record it once, update `gate.py` and its
+  tests, report the accounts side by side, move v2's pending jobs to the highest fair-share keeping the order, pick
+  the account at each submit, record it in the ledger, report priorities and estimated starts before and after.
+- **Read only, 16:50-16:52** (COMPUTE.md's new table): four course accounts, all active (an association with the QoS
+  `class`, no limits of their own, `public` only, `--test-only` accepted, nothing submitted: `squeue -n v2-testonly`
+  listed none). Fair-share on Ritik's user: CSE 579 0.991186, CSE 572 0.981359, `class_cse598fall2026` 0.217951,
+  `class_cse59888883fall2026` 0.043954 (`grp_hdavulcu` 0.530358, excluded). Weights: fair-share 100M, age 10M (full at
+  7 days), QoS `class` 0. Public's pending priorities: the top 97.6M, the 50th 50.1M, the 100th 27.6M.
+- **Before (16:51:43), all on `class_cse59888883fall2026`:**
+
+| Job | Name | Priority | Age | Fair-share part | Estimated start |
+|---|---|---|---|---|---|
+| 5570883 | v2-gen-fvalm1a-olmo | 5,416,766 | 1,021,346 | 4,395,420 | Jan 1, 14:45 |
+| 5570885 | v2-gen-fvalm1b-olmo | 5,416,766 | 1,021,346 | 4,395,420 | Jan 2, 01:00 |
+| 5605431 | v2-gen-e11-qwen3-8b (dry) | 4,910,367 | 514,947 | 4,395,420 | Jan 2, 13:10 |
+| 5605486 | v2-gen-e11-qwen3-8b (chunk 1) | 4,395,420 | waits on 5605431 | | N/A |
+| 5579775 | v2-gen-ftestb4-olmo (dry) | 5,413,558 | 1,018,138 | 4,395,420 | Jan 2, 10:10 |
+| 5561997, 5564029, 5564031 | v2-gen-ftest{,b3,b2}-olmo | 0 (held) | | | N/A |
+| 5266851 | v2-gen-e1-olmo | 7,736,756 | 3,341,336 | 4,395,420 | Jan 3, 23:25 |
+| 5276277 | v2-gen-e1-olmo (next) | 4,395,420 | waits on 5266851 | | N/A |
+
+- **Code, test first:** `accounts.conf` lists the four; `gate.py` refuses an account that isn't `class_`, isn't
+  listed, or (with `--sshare`) has no association on the user, and `--account auto --sshare <file>` picks the highest
+  fair-share and prints it as `-A`. 5 new tests failed first, then 24 of 24; 8 of 8 mutants caught; a ledger test
+  guards the account column. The v2 suite: 1,143 passed, 4 xfailed. gate.py parses as Python 3.6.
+- **The move's plan** (decided autonomously, STATE 43.6): M1's halves and E11's jobs to CSE 579, B4's dry job and
+  the held test jobs to CSE 572, E1's two jobs to `class_cse598fall2026`, so Ritik's order holds against E1's age.
+  The job scripts check their account against `accounts.conf` when they start, so the list is synced before any job
+  moves.
+
+## 17. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

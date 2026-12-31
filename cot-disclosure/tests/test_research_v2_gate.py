@@ -29,20 +29,81 @@ def ref(line="smoke", gpus=1, hours=1, live=(), ledger=(), account="class_x", ac
     return gate.refusals(account, line, gpus, hours, list(live), accounts, list(ledger), **kw)
 
 
-def test_tracked_accounts_are_cse598s_only(tmp_path):
-    """Dec 13, 18:58: only the accounts with a recorded basis (CSE 598's); CSE 572's and 579's aren't confirmed."""
+FOUR = {"class_cse59888883fall2026", "class_cse598fall2026", "class_cse57268549fall2026", "class_cse579spring2026"}
+SSHARE = ("Account|User|RawShares|NormShares|RawUsage|NormUsage|EffectvUsage|FairShare|GrpTRESMins|TRESRunMins\n"
+          "grp_hdavulcu|ragarw68|1|0.000150|31339590|0.000926|0.001099|0.530358||cpu=443\n"
+          "class_cse57268549fall2026|ragarw68|1|0.000004|0|0.000000|0.000001|0.981359||cpu=0\n"
+          "class_cse579spring2026|ragarw68|1|0.000003|0|0.000000|0.000000|0.991186||cpu=0\n"
+          "class_cse59888883fall2026|ragarw68|1|0.000014|17018967|0.000503|0.000510|0.043954||cpu=0\n"
+          "class_cse598fall2026|ragarw68|1|0.000006|3334401|0.000099|0.000104|0.217951||cpu=0\n")
+
+
+def test_tracked_accounts_are_every_course_account_on_ritiks_user(tmp_path):
+    """Ritik, Dec 31: any course allocation on Ritik's Sol user may be used for this project, every active class_
+    account but grp_hdavulcu (Dec 13: CSE 598's two only)."""
     acc = gate.load_accounts()
-    assert set(acc) == {"class_cse59888883fall2026", "class_cse598fall2026"}
+    assert set(acc) == FOUR
     assert all(a["max_jobs"] == 2 and a["max_submit"] == 10 and a["gpu_run_min"] == 960 and a["max_gpus"] == 4
                for a in acc.values())
     sq = tmp_path / "squeue.txt"
     sq.write_text(HEADER + "\n")
     base = ["--line", "smoke", "--gpus", "1", "--hours", "0.5", "--squeue", str(sq)]
-    assert gate.main(["--account", "class_cse59888883fall2026", "--name", "v2-smoke-olmo", *base]) == 0
+    for a in sorted(FOUR):
+        assert gate.main(["--account", a, "--name", "v2-smoke-olmo", *base]) == 0
     assert gate.main(["--account", "grp_hdavulcu", "--name", "v2-smoke-olmo", *base]) == 1
     assert gate.main(["--account", "class_cse59888883fall2026", "--name", "trackA-feeder", *base]) == 1
-    for other in ("class_cse57268549fall2026", "class_cse579spring2026"):
-        assert gate.main(["--account", other, "--name", "v2-smoke-olmo", *base]) == 1
+    assert gate.main(["--account", "class_cse000spring2027", "--name", "v2-smoke-olmo", *base]) == 1   # not on the user
+
+
+def test_only_course_accounts_pass_even_if_listed():
+    acc = dict(ACC, grp_other=dict(ACC["class_x"], account="grp_other"))
+    assert any("isn't a course account" in w for w in ref(account="grp_other", accounts=acc))
+    assert ref(account="class_x", accounts=acc) == []
+
+
+def test_sshare_listing_gives_each_of_the_users_accounts_its_fair_share():
+    fs = gate.parse_sshare(SSHARE + " class_cse579spring2026||1|0.000749|2589301|0.000077|0.000077|||cpu=0\n")
+    assert fs["class_cse579spring2026"] == 0.991186 and fs["class_cse59888883fall2026"] == 0.043954
+    assert len(fs) == 5                                                 # an account's own row (no user) is skipped
+    with pytest.raises(ValueError, match="header"):
+        gate.parse_sshare("")                                          # ssh failed: nothing read, nothing assumed
+
+
+def test_new_jobs_go_to_the_active_course_account_with_the_highest_fair_share():
+    """Ritik, Dec 31: whichever allowed account has the highest fair-share at submit time; an account the user has no
+    association with any more (sshare lists none) is inactive and skipped; grp_hdavulcu never, whatever its share."""
+    acc = {a: dict(ACC["class_x"], account=a) for a in FOUR}
+    fs = gate.parse_sshare(SSHARE)
+    assert gate.pick(acc, fs) == "class_cse579spring2026"
+    del fs["class_cse579spring2026"]                                   # ended: its association is gone
+    assert gate.pick(acc, fs) == "class_cse57268549fall2026"
+    assert gate.pick(dict(acc, grp_hdavulcu=dict(ACC["class_x"], account="grp_hdavulcu")),
+                     {"grp_hdavulcu": 0.99, "class_cse598fall2026": 0.2}) == "class_cse598fall2026"
+    assert gate.pick(acc, {}) is None
+
+
+def test_the_cli_picks_the_account_at_submit_time_and_refuses_an_inactive_one(tmp_path, capsys):
+    sq, ss = tmp_path / "squeue.txt", tmp_path / "sshare.txt"
+    sq.write_text(HEADER + "\n")
+    ss.write_text(SSHARE)
+    base = ["--name", "v2-smoke-olmo", "--line", "smoke", "--gpus", "1", "--hours", "0.5", "--squeue", str(sq)]
+    assert gate.main(["--account", "auto", "--sshare", str(ss), *base]) == 0
+    out = capsys.readouterr().out
+    assert "-A class_cse579spring2026 " in out and "0.991186" in out
+    assert gate.main(["--account", "auto", *base]) == 1 and "--sshare" in capsys.readouterr().err
+    ss.write_text(SSHARE.replace("class_cse598fall2026|ragarw68|1|0.000006|3334401|0.000099|0.000104|0.217951||cpu=0\n",
+                                 ""))
+    assert gate.main(["--account", "class_cse598fall2026", "--sshare", str(ss), *base]) == 1
+    assert "inactive" in capsys.readouterr().err
+    assert gate.main(["--account", "class_cse598fall2026", *base]) == 0  # without --sshare: accounts.conf only
+    assert "-A class_cse598fall2026 " in capsys.readouterr().out
+
+
+def test_every_ledger_row_names_the_course_account_it_ran_under():
+    """Ritik, Dec 31: the ledger records which account each job ran under (sacct's Account)."""
+    acc = gate.load_accounts()
+    rows = gate.load_ledger()
+    assert rows and all(r["account"] in acc and r["account"] not in gate.NEVER for r in rows)
 
 
 def test_lab_account_is_never_used_even_if_listed():

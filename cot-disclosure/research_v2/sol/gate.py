@@ -1,6 +1,10 @@
 """Research v2's submission gate (docs/research_v2/COMPUTE.md), stdlib only (Python 3.6 on Sol), run before every
 sbatch, on the Mac or on Sol. It reads the user's live jobs from squeue's own listing and refuses, naming every reason:
-  - an account not in research_v2/sol/accounts.conf, and grp_hdavulcu always (the lab account);
+  - an account not in research_v2/sol/accounts.conf, one that isn't a course account (class_), and grp_hdavulcu
+    always (the lab account). Ritik, Dec 31: every course account on Ritik's Sol user may be used (Dec 13: CSE 598's
+    two only). With --sshare (`sshare -lP -U -u $USER`'s listing, header required) an account the user has no
+    association with any more is inactive and refused, and --account auto picks the active listed account with the
+    highest fair-share at submit time (Ritik, Dec 31); the account is printed with the sbatch flags;
   - an eleventh job submitted (running or pending): Ritik, Dec 31, the class QoS's own MaxSubmitPU of 10 (sacctmgr),
     so E11 can queue beside M1 and E1 (8 from Dec 22, question 28; 4 from Dec 14, 2 from Dec 13). The QoS class runs
     at most 2 of a user's jobs (max_jobs) and holds the rest pending, so up to 8 wait in the queue and start as others
@@ -25,7 +29,8 @@ sbatch, on the Mac or on Sol. It reads the user's live jobs from squeue's own li
   ssh <sol> 'squeue -u $USER -t R,PD -O "jobid:12 ,name:40 ,state:10 ,tres-per-job:40 ,timelimit:14 ,timeleft:14 ,qos:12 ,comment:40"' \
       | python research_v2/sol/gate.py --account A --name v2-gen-m1conf-olmo --line M1 --gpus 2 --hours 4 \
           --squeue - [--after JOBID [--ok]]
-  then sbatch with the flags it prints (--comment=line=<line> and the dependency). squeue's header is required, so an
+  or --account auto --sshare <file of `sshare -lP -U -u $USER`>; then sbatch with the flags it prints (-A <account>,
+  --comment=line=<line> and the dependency). squeue's header is required, so an
   ssh that read nothing is refused rather than read as no live jobs. Not `-o "%b"`: for a job submitted with -G it
   prints N/A (Dec 13, 21:11).
 """
@@ -38,6 +43,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ACCOUNTS, LEDGER = HERE / "accounts.conf", HERE / "ledger.tsv"
 NEVER = {"grp_hdavulcu", "grp_davalcu"}
+COURSE = "class_"      # Ritik, Dec 31: course accounts only, every one on Ritik's user but the lab account
+SSHARE_HEADER = ("Account", "User", "RawShares", "NormShares", "RawUsage", "NormUsage", "EffectvUsage", "FairShare")
 TOTAL_CAP, METHOD_CAP = 800.0, 150.0
 MAX_SUBMITTED = 10     # Ritik, Dec 31 (8 from Dec 22, question 28; 4 from Dec 14): running + pending, the class
                        # QoS's MaxSubmitPU. The QoS's max_jobs (2) keeps the rest pending.
@@ -108,6 +115,32 @@ def parse_squeue(text):
     return jobs
 
 
+def parse_sshare(text):
+    """{account: the user's fair-share factor} from `sshare -lP -U -u $USER` (header required). An account's own row
+    (no user) is skipped; an account missing from the listing has no association on the user: inactive."""
+    rows = [ln.split("|") for ln in text.splitlines() if ln.strip()]
+    if not rows or tuple(rows[0][:len(SSHARE_HEADER)]) != SSHARE_HEADER:
+        raise ValueError(f"sshare's header {'|'.join(SSHARE_HEADER)!r} wasn't read: nothing is assumed about the "
+                         "accounts")
+    out = {}
+    for f in rows[1:]:
+        if len(f) < len(SSHARE_HEADER):
+            raise ValueError(f"an sshare row that can't be read: {'|'.join(f)!r}")
+        if f[1].strip():
+            out[f[0].strip()] = float(f[7])
+    return out
+
+
+def allowed(account, accounts):
+    return account not in NEVER and account.startswith(COURSE) and account in accounts
+
+
+def pick(accounts, fairshare):
+    """The active allowed account with the highest fair-share (ties: accounts.conf's order), or None."""
+    live = [a for a in accounts if allowed(a, accounts) and a in fairshare]
+    return max(live, key=lambda a: fairshare[a]) if live else None
+
+
 def split_counted(jobs, accounts):
     """(research v2's own jobs: named "v2-..." and under the QoS of accounts.conf's accounts, the others): only the
     first count. Ritik, Dec 15: only the class QoS's jobs; Dec 16: only v2's own (another project's 22 jobs under
@@ -129,6 +162,8 @@ def refusals(account, line, gpus, hours, live, accounts, ledger, verdict_done=Fa
     why = []
     if account in NEVER:
         why.append(f"{account} is never used")
+    elif not account.startswith(COURSE):
+        why.append(f"{account} isn't a course account ({COURSE}...)")
     elif account not in accounts:
         why.append(f"{account} isn't in accounts.conf (no permission noted in COMPUTE.md)")
     acc = accounts.get(account)
@@ -169,7 +204,9 @@ def refusals(account, line, gpus, hours, live, accounts, ledger, verdict_done=Fa
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--account", required=True)
+    ap.add_argument("--account", required=True, help="a course account from accounts.conf, or auto (needs --sshare)")
+    ap.add_argument("--sshare", help="`sshare -lP -U -u $USER`'s listing (a file): refuses an inactive account; "
+                                     "with --account auto picks the highest fair-share")
     ap.add_argument("--name", required=True, help='the job name, "v2-..."')
     ap.add_argument("--line", required=True, help="the budget line: M1-M4, or another line's name from COMPUTE.md")
     ap.add_argument("--gpus", type=int, required=True)
@@ -189,6 +226,27 @@ def main(argv=None):
         print(f"refused: {e}", file=sys.stderr)
         return 1
     accounts = load_accounts()
+    fs_note = ""
+    if a.sshare:
+        try:
+            fairshare = parse_sshare(Path(a.sshare).read_text())
+        except ValueError as e:
+            print(f"refused: {e}", file=sys.stderr)
+            return 1
+        if a.account == "auto":
+            a.account = pick(accounts, fairshare)
+            if a.account is None:
+                print("refused: no active course account in accounts.conf (sshare lists none)", file=sys.stderr)
+                return 1
+        elif a.account not in fairshare:
+            print(f"refused: {a.account} is inactive: sshare lists no association on the user", file=sys.stderr)
+            return 1
+        fs_note = f"fair-share {fairshare[a.account]:g} (" + ", ".join(
+            f"{k} {fairshare[k]:g}" for k in sorted(fairshare, key=fairshare.get, reverse=True)
+            if allowed(k, accounts)) + "). "
+    elif a.account == "auto":
+        print("refused: --account auto picks from --sshare's listing: give --sshare", file=sys.stderr)
+        return 1
     live, other = split_counted(listed, accounts)
     why = refusals(a.account, a.line, a.gpus, a.hours, live, accounts, load_ledger(), a.verdict_done, a.name,
                    a.after)
@@ -200,7 +258,7 @@ def main(argv=None):
     print(f"ok: nothing submitted by this check. Live: {len(live)} ({running} running), "
           f"{sum(j['gpus'] * j['hours'] for j in live):g} GPU-hours requested. "
           + (f"not counted: {len(other)} not research v2's ({names(other)}). " if other else "")
-          + f"sbatch with --comment=line={a.line} --dependency={dep}")
+          + fs_note + f"sbatch with -A {a.account} --comment=line={a.line} --dependency={dep}")
     return 0
 
 

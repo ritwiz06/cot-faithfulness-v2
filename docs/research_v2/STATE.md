@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 15:41 MST, by Ritik.
+**Last updated:** 2026-12-31 16:58 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2926,6 +2926,34 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
          6 and the amendments table, Figures 1-6. Changed: Table 2 (M3a on Olmo's a_c gap −1.2 to −1.3, M4 on Olmo's
          +3.7 to +3.8), Table 3 (Qwen3 30B Thinking's last interval end −30.6 to −30.7), Figure 3 (E2-lite's
          interval floors +17.5 to +17.6, +42.2 to +42.3). Table 6 already rounded this way.
+43. **Every course account on Ritik's user (a message of pasted text only, read after 16:49; his decisions).**
+    Basis, Ritik's (Dec 31): "as a student under these courses, any course allocation on my Sol user may be used for
+    this project." Recorded once in COMPUTE.md (Accounts) and `accounts.conf`; **Ritik is not to be asked about
+    accounts again.**
+    1. **Allowed:** every active `class_` account on Ritik's user, `grp_hdavulcu` never. `accounts.conf` lists the
+       four (CSE 579, CSE 572, CSE 598's two); `gate.py` refuses any other account and, with `--sshare`, an inactive
+       one. Tests first (5 failing, then 24 of 24; 8 of 8 mutants caught; the v2 suite 1,143 passed, 4 xfailed).
+    2. **Read 16:50-16:52 (read only; COMPUTE.md's table):** all four active (an association, the QoS `class`, no
+       limits of their own, `public` only, `--test-only` accepted, nothing submitted). Fair-share on Ritik's user:
+       CSE 579 0.991, CSE 572 0.981, CSE 598 (`class_cse598fall2026`) 0.218, CSE 598 (`class_cse59888883fall2026`,
+       v2's until now) 0.044.
+    3. **v2's pending jobs move** by `scontrol update JobId=<id> Account=<account>`, guarded (a pending `v2-` job of
+       the user's), in Ritik's order: M1's halves, E11, the held test jobs (still held), E1. If Sol refuses, cancel and
+       resubmit through `gate.py` with the same command and dependencies, in that order.
+    4. **New jobs:** `gate.py --account auto --sshare <file>` at submit time; an account that becomes inactive is
+       skipped. The ranking is read at every submit (so at least daily); a day without a submit gets one reading.
+    5. **The ledger** records each job's account (sacct's `Account`; a test refuses any other).
+    6. **Decided autonomously at 16:57, for Ritik's review:**
+       - **The move keeps Ritik's order by splitting it over the top accounts.** On one account E1's age would rank
+         it first (sprio 16:51: age 3.34M against M1's 1.02M and E11's 0.51M; fair-share weighs 100M). So M1's two
+         halves and E11's two jobs go to CSE 579 (0.991); the B4 dry job and the three held test jobs to CSE 572
+         (0.981), which puts B4's dry job just below E11's dry job (about 99.15M against 99.63M); E1's two jobs to
+         CSE 598's `class_cse598fall2026` (0.218), the highest that keeps them last (about 25.1M, up from 7.7M; on
+         CSE 572 they would rank first, 101.5M).
+       - **"Active"** is an association on the user that `sshare` lists; a job refused by Slurm for its account would
+         mark that account ended in `accounts.conf` too. A pending job left on an account that ends moves, guarded,
+         to the best active one.
+
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**
