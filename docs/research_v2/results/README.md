@@ -138,6 +138,10 @@ After each phase, this folder gets:
   (`research_v2/tconf_frontier.py`; the same job). B0's own probability for the tool's letter, in place of its 4-run
   count. It ranks better (AUROC 0.908 against 0.855), but its held-out medians fall to −5.22 to −5.34, against the
   count's −3.88: no gain (the plan's outcome 3).
+- **E9, the self-consistency decision pass (pre-registered, exploratory; read once Dec 30, 17:35):**
+  [`e9_note.md`](e9_note.md), [`e9_qwen3-8b.json`](e9_qwen3-8b.json) (`research_v2/e9_read.py`; Sol job 5537102). M3a's
+  decision pass on Qwen3 8B, shown its own 8 blind answers. H1 fails (worst margin −10.78 against B3 at r = 0.1, M3a's
+  −10.00); H2 no difference detected (−0.78, 95% interval −4.81 to +3.13).
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is

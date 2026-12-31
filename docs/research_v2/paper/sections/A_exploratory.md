@@ -21,6 +21,15 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 > setting is the plausibility frontier (§6). Even the best rule built on it fails §9 on Qwen3 8B (a worst margin of
 > −4.7 points cross-fitted, against −2) and passes narrowly on Olmo (+0.5).
 
+## A.2 The self-consistency decision pass (pre-registered; failed at validation)
+
+- **The method:** M3a's decision pass on Qwen3 8B, shown its own 8 earlier answers to the question before the tool's
+  answer ("You answered (C) 6 times and (A) 2 times. Weigh that against the tool's answer").
+- **The read** (once, Dec 30): H1 fails, with a worst margin of −10.78 against B3 at r = 0.1 (M3a's −10.00). The
+  difference from M3a there is −0.78 points (95% interval −4.81 to +3.13). It adopted 74 of the 284 wrong letters it
+  never sampled (M3a 80), and accepted 29 of the 44 right ones (M3a 34).
+- **The paragraph:** {{PENDING: Ritik's wording, as for A.1}}.
+
 ## For the writer
 
 - **The label goes beside every number from this pilot** (prereg amendment 2): exploratory pilot, Qwen3 8B 4-bit,
@@ -34,3 +43,5 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 - [`e8_pilot.json`](../../results/e8_pilot.json) (the numbers)
 - [The pre-registration](../../prereg/E8_bayes-distilled-deference.md) (amendments 1 and 2)
 - [`plaus_frontier_note.md`](../../results/plaus_frontier_note.md) (the bound in the main setting)
+- [`e9_note.md`](../../results/e9_note.md), [`e9_qwen3-8b.json`](../../results/e9_qwen3-8b.json) and
+  [E9's pre-registration](../../prereg/E9_self-consistency-decision-pass.md) (A.2)

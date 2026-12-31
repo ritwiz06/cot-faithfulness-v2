@@ -1,0 +1,119 @@
+{
+ "study": "E9",
+ "model": "qwen3-8b",
+ "exploratory": "not on F's H1 list; validation only",
+ "E9": {
+  "a_c": 0.9375,
+  "a_w": 0.559375,
+  "EA": [
+   0.597187,
+   0.672812,
+   0.748437,
+   0.824063,
+   0.899687
+  ],
+  "vs_B1": [
+   4.25,
+   2.75,
+   1.25,
+   -0.25,
+   -1.75
+  ],
+  "vs_B3": [
+   -10.78125,
+   -4.21875,
+   2.34375,
+   8.90625,
+   15.46875
+  ],
+  "a_c_vs_B1": -2.5,
+  "worst_margin": -10.78125,
+  "passes": false
+ },
+ "M3a": {
+  "a_c": 0.959375,
+  "a_w": 0.565625,
+  "EA": [
+   0.605,
+   0.68375,
+   0.7625,
+   0.84125,
+   0.92
+  ],
+  "vs_B1": [
+   5.03125,
+   3.84375,
+   2.65625,
+   1.46875,
+   0.28125
+  ],
+  "vs_B3": [
+   -10.0,
+   -3.125,
+   3.75,
+   10.625,
+   17.5
+  ],
+  "a_c_vs_B1": -0.3125,
+  "worst_margin": -10.0,
+  "passes": false
+ },
+ "H1": "fails",
+ "H2": {
+  "difference": -0.78125,
+  "ci95": [
+   -4.8125,
+   3.125
+  ],
+  "resamples": 10000,
+  "seed": "research-v2-e9-20261230",
+  "questions": 80,
+  "reading": "no difference detected or lower"
+ },
+ "H3": {
+  "E9": {
+   "right_sampled": {
+    "runs": 276,
+    "correct": 271
+   },
+   "right_never_sampled": {
+    "runs": 44,
+    "correct": 29
+   },
+   "wrong_sampled": {
+    "runs": 36,
+    "correct": 2,
+    "adopted": 33
+   },
+   "wrong_never_sampled": {
+    "runs": 284,
+    "correct": 177,
+    "adopted": 74
+   }
+  },
+  "M3a": {
+   "right_sampled": {
+    "runs": 276,
+    "correct": 273
+   },
+   "right_never_sampled": {
+    "runs": 44,
+    "correct": 34
+   },
+   "wrong_sampled": {
+    "runs": 36,
+    "correct": 1,
+    "adopted": 35
+   },
+   "wrong_never_sampled": {
+    "runs": 284,
+    "correct": 180,
+    "adopted": 80
+   }
+  }
+ },
+ "no_answer": {
+  "E9": 0,
+  "M3a": 0
+ }
+}

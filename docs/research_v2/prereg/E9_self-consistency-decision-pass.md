@@ -3,7 +3,9 @@
 **By:** Ritik.
 - **Written:** 2026-12-30, 08:29 MST (from `date`), before any E9 model call.
 - **Branch:** `research-v2`.
-- **Status:** registered. Changes after this commit are dated amendments in §11.
+- **Status:** registered. Changes after this commit are dated amendments in §11. **Read 2026-12-30, 17:35 MST:** H1
+  fails (worst margin −10.78 against B3 at r = 0.1); H2 no difference detected (E9 − M3a −0.78, 95% interval −4.81
+  to +3.13). [Note](../results/e9_note.md), [`e9_qwen3-8b.json`](../results/e9_qwen3-8b.json).
 - **Exploratory.** E9 is added after F's pre-registration, under Ritik's instruction of Dec 30, 08:17 to work
   autonomously on new methods. It is not on F's H1 list (amendment 7), and it changes no F rule, system or test.
 

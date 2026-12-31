@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 17:21 MST, by Ritik.
+**Last updated:** 2026-12-30 17:37 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1467,7 +1467,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         - **At about 110 runs a 1-hour chunk,** the base chain needs about 50 more chunks (about 48 GPU-hours). With
           B3, B2, B4, M3a and M1's seeds, Olmo's test is about 140 one-hour chunks, run as parallel chains in the gate's
           8 places.
-    - **213.03 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 0.40).
+      - **17:30:54: E9 (5537102) COMPLETED** (0.601): `GEN_CHECK` passed, 640 of 640. **Read once at 17:35**
+        ([note](results/e9_note.md)): **H1 fails** (worst margin −10.78 against B3 at r = 0.1; M3a's −10.00); H2 no
+        difference detected (−0.78, 95% interval −4.81 to +3.13). Appendix A.2 holds the points; its paragraph is
+        Ritik's wording, as for A.1.
+      - **17:34: B3's test dry job resized to 2 questions.** 5563360 (50 runs) was short of the Olmo sizing rule's 2x
+        margin (about 36 of 60 minutes at 13,455 tokens a run and 327 tokens/s with an adapter). It was cancelled while
+        pending (guarded) and resubmitted as **5564029** on `ftest-b3_olmo_dry2` (20 runs, the full file's first 2
+        questions, sha256 00cb2d89…). **B2's test dry job, 5564031,** on `ftest-b2_olmo_dry2` (ec5c8b07…) with its
+        serving check (`lorachk-b2_olmo`), went into E9's place. v2 holds 8 places.
+    - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

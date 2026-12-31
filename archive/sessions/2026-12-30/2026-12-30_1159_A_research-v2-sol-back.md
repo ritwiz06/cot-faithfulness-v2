@@ -192,7 +192,33 @@
   1,188 minutes from becoming eligible (Dec 29, 20:32:11).
 - **The watcher restarted** at 17:20, watching the 8 live v2 jobs (E9 running).
 
-## 9. Errors
+## 9. E9 read once; B3's dry job resized; B2's dry job in (17:32-17:36)
+
+- **The watcher's notice** (17:32): 5537102 left the queue. **COMPLETED, 16:54:52-17:30:54** (2,162 s, 0.601
+  GPU-hours, sg019, line `Explore`). Copied by `fetch_job.py --job 5537102 --folder e9`, 3 files, sha256 matching.
+  **`GEN_CHECK` passed:** 640 of 640 saved once, 0 prompt or token differences, 640 stop, 640 answered.
+- **E9 read once at 17:35:07-17:35:11** (`e9_read.py`, unchanged since c3d4a3a1, 9 tests passing;
+  [note](../../../docs/research_v2/results/e9_note.md)):
+  - **H1 fails:** a_c 0.938, a_w 0.559, worst margin −10.78 against B3 at r = 0.1 (M3a −10.00 on the same runs);
+  - **H2: no difference detected:** E9 − M3a against B3 at r = 0.1, −0.78 (95% interval −4.81 to +3.13);
+  - **H3:** of the 284 wrong letters never sampled, E9 adopted 74 (M3a 80); of the 44 right ones, it accepted 29 (M3a 34).
+  - Recorded in the note, the pre-registration's status line, Appendix A.2 (points; the paragraph is Ritik's wording,
+    as for A.1), the results README and COMPUTE's Explore line.
+- **B3's test dry job resized before it started.** 5563360 (submitted 17:20:31) had 50 runs with an adapter: about
+  36 of its 60 minutes at chunk 1's 13,455 tokens a run and the adapter's 327 tokens/s, short of the Olmo sizing
+  rule's 2x margin (Dec 29; M1's dry job was cut to 2 questions for the same reason).
+  - `ftest-b3_olmo_dry2` and `ftest-b2_olmo_dry2` were written on the Mac with gen.py's writer, each the full file's first
+    2 questions (20 runs; the same runs as the 5-question files' first 2 questions; adapters `158f0edf…` and
+    `d35cb90b…`). Copied to Sol's `in/f/`, sha256 matching (00cb2d89…, ec5c8b07…).
+  - 5563360 was cancelled at 17:34:20 while pending (guarded on its name and state), then resubmitted as **5564029**
+    (17:34:42).
+  - **B2's test dry job, 5564031** (17:34:53), went into E9's place: B2's adapter, with its serving check
+    (`lorachk-b2_olmo`). Both were checked by gate.py first; v2 holds 8 places.
+- **Ledger rows** (E9 0.601; 5563360 booked at 0, as cancelled jobs before it; names, waits): **213.63 of 800**,
+  Explore 1.00. Figure 6 redrawn; paper §9 213.63.
+- **The watcher restarted** at 17:35.
+
+## 10. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
@@ -204,6 +230,12 @@
   DAILY; the figures now come from the ledger's sums.
 - **The 16:57 commit missed the two reads' JSON files** (`git add -u` takes tracked files only). They went in a
   commit of their own at 16:58 (b8f15792).
+- **B3's test dry job was submitted at 50 runs** (17:20), against the Olmo sizing rule; caught at 17:33, before it
+  started, and resized (§9).
+- **E9's note first gave B3's validation a_w as 0.758**, written without looking it up. The file says 0.700;
+  corrected before the commit.
+- **B2's first gate check was run with `--hours 2`** for a 1-hour job; rerun with 1 after B3's submission (both
+  passed).
 - **A gate check got the adapter folder's listing on its input** (17:20): two ssh commands were piped together, and
   gate.py refused the stray line. Nothing was submitted; the check was rerun on squeue alone and passed.
 - **This session's working list of what Olmo's test still needs left out B3 and B2** (it named the base chain, B4,

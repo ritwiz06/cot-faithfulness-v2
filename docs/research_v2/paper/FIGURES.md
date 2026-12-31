@@ -166,8 +166,8 @@ Each script reads only committed result files, never the sealed test runs before
 
 - **Drawn (Dec 30):** [`figures/fig6_cost.pdf`](figures/fig6_cost.pdf) (and `.png`), by `paper_figs.py --figure 6`
   (10 tests, tests first; 12 of 12 mutations caught, one after an added test). Regenerate it when the ledger grows.
-  - **Redrawn Dec 30, 16:56** with a row for COMPUTE's Explore line (0 planned in PLAN §4; 0.40 used, job 5536667), so
-    every ledger job lands on one row.
+  - **Redrawn Dec 30, 16:56** with a row for COMPUTE's Explore line (0 planned in PLAN §4; jobs 5536667 and 5537102), so
+    every ledger job lands on one row; redrawn as the ledger grows.
 - **Its inputs:** the tracked [`ledger.tsv`](../../../cot-disclosure/research_v2/sol/ledger.tsv), and
   [`ledger_names.tsv`](../../../cot-disclosure/research_v2/sol/ledger_names.tsv), each ledger job's Slurm name, read
   from Sol's accounting (`sacct`, Dec 30). A name such as `v2-gen-fvalm3a-olmo` gives the job's model and step.
