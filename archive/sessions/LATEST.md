@@ -217,6 +217,9 @@
 - **Ledger rows** (E9 0.601; 5563360 booked at 0, as cancelled jobs before it; names, waits): **213.63 of 800**,
   Explore 1.00. Figure 6 redrawn; paper §9 213.63.
 - **The watcher restarted** at 17:35.
+- **B4's 2-question dry file too** (17:37): `ftest-b4_olmo_dry2` (20 runs, α = 1, vectors `b9740e29…`), built the same
+  way and copied to Sol, sha256 matching (675e447d…). 50 runs would need about 31 minutes on the steered engine
+  (384 tokens/s). F_runs records the 2-question rule for Olmo's adapter and steering dry jobs.
 
 ## 10. Errors
 

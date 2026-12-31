@@ -1475,7 +1475,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         margin (about 36 of 60 minutes at 13,455 tokens a run and 327 tokens/s with an adapter). It was cancelled while
         pending (guarded) and resubmitted as **5564029** on `ftest-b3_olmo_dry2` (20 runs, the full file's first 2
         questions, sha256 00cb2d89…). **B2's test dry job, 5564031,** on `ftest-b2_olmo_dry2` (ec5c8b07…) with its
-        serving check (`lorachk-b2_olmo`), went into E9's place. v2 holds 8 places.
+        serving check (`lorachk-b2_olmo`), went into E9's place. v2 holds 8 places. B4's 2-question dry file is on
+        Sol too (`ftest-b4_olmo_dry2`, 675e447d…), for its dry job when a place frees ([F_runs](designs/F_runs.md)).
     - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

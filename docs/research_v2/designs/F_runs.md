@@ -360,6 +360,12 @@ Phase 5.
 - **The jobs, per model, in short chunks** (question 28): one chain for the base engine (B0, B1, blind, B6) and one
   for each adapter (B3; B2 on Olmo), so a base run is served as at validation, with no adapter loaded.
   - **First, a dry job:** the chain's dry-run files, 1 A100, 1:00, `GEN_CHECK=1` (B2's with `LORA_CHECK`).
+    - **On Olmo with an adapter or steering, 2 questions, not 5** (Dec 30, the Olmo sizing rule of Dec 29: a 2x
+      margin by a smaller dry job). 50 runs at the base chain's 13,455 tokens a run need about 36 minutes at an
+      adapter's 327 tokens/s, and about 31 at the steered engine's 384. So B3's, B2's and B4's dry jobs use
+      `ftest-{b3,b2,b4}_olmo_dry2.jsonl.gz`: 20 runs each, the full file's first 2 questions, on Sol with sha256
+      matching (00cb2d89…, ec5c8b07…, 675e447d…). The check files (`lorachk-b2_olmo`, `steerchk_olmo_dry5`) are
+      their own tasks and stay as they are.
   - **Then the full files** in 2-hour 1-GPU chunks, the first chained afterok on the dry job, each next one
     afterany, all writing to `out/ftest`. `gen.py` skips the runs saved, so the dry job's runs are the full run's
     first, and each chunk continues the last. The last chunk's check passes only when every run is saved once.
