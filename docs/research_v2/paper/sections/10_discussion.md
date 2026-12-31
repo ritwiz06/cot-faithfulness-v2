@@ -7,7 +7,8 @@ the writer's interpretation apart.
 
 1. **Why fixes trade.** A fix needs a signal that separates right tool answers from wrong ones.
    - The frontier shows the model's own self-consistency isn't sharp enough on Qwen3 8B, even with 10 samples (§6).
-   - M4's probe separates the runs (AUROC 0.89 and 0.81), but the fix it gates inherits M3a's position (§5).
+   - M4's probe separates the runs (AUROC 0.89 and 0.81), but the fix it gates lands near M3a only on Qwen3 8B; on Olmo it trusts
+     the tool more and fails where M3a passes (§5).
 2. **Where the gate is hard.** §9 asks for about B1's a_c and B3's a_w at once.
    - On Qwen3 8B the two baselines are 19 points of a_w apart, so no system read comes close.
    - On Olmo they are 6 apart, and M3a passes.
@@ -21,7 +22,7 @@ the writer's interpretation apart.
      after looking) and both qualifications: untrained systems land near B3's curve too, and prompting alone doesn't
      pass.
 4. **What tools pull means for deployment:**
-   - position matters most (E1, E2-lite), and wording or claimed authority little;
+   - position matters most (E1, E2-lite), and wording or claimed authority little in the Qwen settings (Gemma 4's style effect is −17.5);
    - demoting the tool's reply (M5) moved adoption but didn't pass §9;
    - Olmo's channel split runs opposite to Qwen3 8B's, so a fix by position isn't portable.
 5. **The test:** {{TEST: whether M3a's (and M1's) validation result held on fresh items; whether H2 replicated}}.

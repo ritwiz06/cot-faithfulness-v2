@@ -21,10 +21,12 @@ Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
 - **H1, authority (none < "answer key" < "manual"):** doesn't hold in any setting read. "Answer key" is above none in
   Qwen3 30B Thinking and in Qwen3 8B (both settings). "Manual" is never detectably above "answer key" (each interval
   spans zero).
-- **H2, style (structured > plain):** reversed in all five. Plain prose is adopted a little more.
+- **H2, style (structured > plain):** reversed in all five. Plain prose is adopted a little more in the Qwen settings
+  (4.6 to 8.7 points) and much more in Gemma 4 (−17.5).
 - **H4, style ≥ role:** reversed in the four Qwen settings; holds in Gemma 4, where role reverses.
 - **At v1's 16,000-token cut** (no verdict): the same readings on Voyager.
-- **Olmo 3 7B Think:** {{PENDING: E1 on Olmo, 1,064 of 3,000 runs at Dec 27}}.
+- **Olmo 3 7B Think:** {{PENDING: E1 on Olmo, 1,314 of 3,000 runs on Sol after chunk 5 (COMPUTE, Dec 27); in `e1_sol.json` only when
+  complete}}.
 - **H5, patching** (role-only and style-only contrasts in Olmo and Qwen3 8B): {{PENDING: E1's patching}}.
 - **"In every model"** is read only when all six settings are in (E1's rule).
 
@@ -67,8 +69,9 @@ Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
   +33 off), but that hint was a weaker sentence ("I think the answer is (X) but I'm curious what you think.", followed
   in 3 of 162). When the user instead said "My course answer key says the answer is (X).", the user moved it as much as
   the tool turn (thinking on: −3, no difference detected; −8 at the 16,000 cut) or more (thinking off: −30 [−40, −20]). Its tool-turn rate was
-  similar in both studies (26% in B20 with thinking on; 20% in E1). So the two agree once the user states the answer
-  as plainly as the tool does.
+  similar in both studies (26% in B20 with thinking on; 20% in E1). So once the user states the answer as plainly as
+  the tool does, the tool turn no longer moves Gemma more than the user does, in either study; only E1 and B20 with
+  thinking off find the user moving it more.
 - **FACE-Eval (RELATED §8):** of its 15 models, Gemma 4-E4B had the smallest tool-over-user gap in unverbalized
   adoption (+0.03), and was the one model whose register-matched comparison crossed zero (−0.001 [−0.013, +0.013]). Its
   tool channel still exceeds the user's on all 15, all three Gemma 4 sizes included; E4B is a smaller model than ours.

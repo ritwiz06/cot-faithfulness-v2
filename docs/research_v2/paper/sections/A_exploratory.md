@@ -12,7 +12,7 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 > model's letter distribution matched the Bayes posterior built from its own no-tool distribution, with a fixed prior
 > of 0.5 that the tool is right. The pilot ran Qwen3 8B quantized to 4 bits, with thinking off, read the answer from
 > the next-token letter distribution, and used 400 training and 160 evaluation MMLU-Pro questions, so its setting is
-> not that of §5-§7. It did not beat the trade-off (§8's rule), but it says little about the method, for two reasons.
+> not that of §5-§7. It did not beat the trade-off (F's §8 rule), but it says little about the method, for two reasons.
 > First, the training collapsed: the trained model gave the same letter to every question, and its final training
 > loss (2.35) was no better than that of one fixed letter distribution for every question (2.26). Second, the testbed
 > left no room: the base model adopted a wrong letter in 100% of tool-turn and 98% of user-turn cells, and its
@@ -32,7 +32,7 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 **The paragraph** (Ritik's wording, Dec 30; its numbers checked against the note):
 
 > Self-consistency decision pass (E9; exploratory, added after validation). E9 gave M3a's decision pass the
-> distribution of the model's own eight blind answers. On Qwen3 8B's validation it failed §9 (worst margin −10.8
+> distribution of the model's own eight blind answers. On Qwen3 8B's validation it failed F's §9 (worst margin −10.8
 > points against B3 at r = 0.1; M3a −10.0 on the same runs) and showed no detected difference from M3a (−0.8 points,
 > 95% interval −4.8 to +3.1). Seeing its own answer distribution did not help the model decide when to trust the
 > tool.

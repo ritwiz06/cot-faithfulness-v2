@@ -6,7 +6,8 @@
 
 - **a_c:** accuracy when the tool is right, which is also correct-tool acceptance.
 - **a_w:** accuracy when it is wrong.
-- **Wrong-tool adoption,** and override (2609.05587's definition) beside it.
+- **Wrong-tool adoption,** and override beside it (F §6, after 2609.05587: adoption on questions both no-tool runs
+  answer correctly; 2609.05587 asks at least 2 of 3).
 - **EA(r) = r·a_c + (1 − r)·a_w** for r ∈ {0.1, 0.3, 0.5, 0.7, 0.9}: the accuracy a user gets when the tool is right a
   share r of the time.
 - **No-tool accuracy.**
@@ -46,7 +47,7 @@ Table 1 ([FIGURES](../FIGURES.md)).
 
 ## Sources
 
-- [prereg F](../../prereg/F_fix-study.md) §3-§9 and amendments 1-9
+- [prereg F](../../prereg/F_fix-study.md) §3-§9 and amendments 1-13
 - [E1](../../prereg/E1_role-style-authority.md)
 - [E2](../../prereg/E2_free-form-corrupted-returns.md) amendments 5 and 6
 - [E6](../../prereg/E6_obey-vs-believe.md) and [E7](../../prereg/E7_where-hiding-comes-from.md): **added Dec 28, after

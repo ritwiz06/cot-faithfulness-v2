@@ -259,7 +259,26 @@ Decided autonomously, for Ritik's review (STATE question 41.9): the sections not
   trained-vs-prompted note's M3a cell at r = 0.5, +3.7 to +3.8 (recomputed from the validation files). The drafts
   already had 17.6, 42.3 and −30.7. No other mismatch found. The result notes keep the rounding they were written with.
 
-## 14. Errors
+## 14. The drafts README's other points: stubs made to match their files (15:35-15:37)
+
+Ritik's decision 6: where a draft or stub disagrees with a source file, it is made to match; the points that need his
+judgment go into the 18:00 summary. The drafts README now has a status section ("After Ritik's review decisions").
+- **RELATED's short version:** one added paper checks its judge against humans (§12: 120 shift cases, κ 0.73), and the
+  instruction hierarchy's paper trains a fix, for instructions (§14).
+- **§3 stub:** F's amendments 1-13 (was 1-9); override as F §6 defines it (both no-tool runs right; 2609.05587 asks
+  2 of 3).
+- **§4 stub, draft and OUTLINE:** E1 on Olmo at 1,314 of 3,000 after chunk 5 (COMPUTE, Dec 27, 19:34; was 1,064);
+  style's reversal "a little" only in the Qwen settings (4.6 to 8.7 points), Gemma 4 −17.5 (`e1_sol.json`); the Gemma
+  sentence now says what both studies show (the tool turn no longer moves Gemma more than a plainly stated user claim).
+- **§5 and §10 stubs:** M4's gated fix lands near M3a only on Qwen3 8B (on Olmo 88.8, 51.9 against 83.8, 55.0, and it
+  fails where M3a passes); M3a's pass is by point estimates, its intervals crossing −2; "wording matters little"
+  scoped to the Qwen settings.
+- **Appendix A stub:** "F's §8 rule" and "F's §9". **The trained-vs-prompted note:** B5 on Qwen3 8B is just outside its
+  own 4-point line (4.7).
+- **Checked on Sol (reads only):** M1's DPO validation pairs (16 on Qwen3 8B, 5 on Olmo; the jobs' logs) and losses
+  (0.7166 on both, `chosen.json`; 0.717 as written).
+
+## 15. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

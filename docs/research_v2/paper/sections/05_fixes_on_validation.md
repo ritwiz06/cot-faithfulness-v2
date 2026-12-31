@@ -9,7 +9,7 @@ method's §8 reading and §9 verdict (Table 2).
 |---|---|---|
 | M1, calibrated deference (SFT, DPO) | failed: a_c 17.5 below B1's; EA −14.3 against B1 at r = 0.9 | {{PENDING: M1 on Olmo}} |
 | M2, reliability-randomised RL | not run (F's amendment 2, budget) | not run |
-| M3a, blind-first, prompted | failed: −10.0 against B3 at r = 0.1 | **passed** (worst margin −1.1; a_c 1.3 below B1's) |
+| M3a, blind-first, prompted | failed: −10.0 against B3 at r = 0.1 | **passed** (worst margin −1.1, by point estimates as §9 reads them; its intervals cross −2; a_c 1.3 below B1's) |
 | M3b, blind-first, trained adjudicator | not run (amendment 7) | failed: a_c 15.6 below B1's; EA −13.4 against B1 at r = 0.9 |
 | M3c, masking | out of the study (amendment 7) | out of the study |
 | M4, probe-gated re-solve | failed: −10.2 against B3 at r = 0.1 | failed: −3.4 against B3 at r = 0.1 |
@@ -28,8 +28,9 @@ method's §8 reading and §9 verdict (Table 2).
   - "no better" for M1 on Qwen3 8B, and for M3a, M3b, M4 and M5s on Olmo.
 - **H4, M4's probe** (secondary): tool-wrong AUROC 0.892 on Qwen3 8B and 0.805 on Olmo, both above 0.8. The cutoff was
   tuned on these runs, with trigger rates of 77.2% and 35.0%.
-  - A probe that separates the runs still didn't give a fix that passes. The gated re-solve is M3a's, and it inherits
-    M3a's position.
+  - A probe that separates the runs still didn't give a fix that passes. The gated re-solve is M3a's. On Qwen3 8B it lands
+    near M3a (a_c 96.6, a_w 56.3 against 95.9, 56.6); on Olmo it trusts the tool more (88.8, 51.9 against 83.8, 55.0)
+    and fails where M3a passes.
 
 ## The plane
 

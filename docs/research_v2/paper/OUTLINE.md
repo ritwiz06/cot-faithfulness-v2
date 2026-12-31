@@ -90,7 +90,7 @@ Trade Off".
 - {{PENDING: M1's §9 verdict on Olmo}}: the last validation verdict before Phase 5.
 - {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
   before any M1 or B4 test run.
-- {{PENDING: E1 on Olmo}}: 1,064 of 3,000 runs saved at Dec 27, 17:30. Then E1's patching (H5).
+- {{PENDING: E1 on Olmo}}: 1,314 of 3,000 runs saved after chunk 5 (Dec 27, 19:34; COMPUTE). Then E1's patching (H5).
 - E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
   H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
 - E10 (added Dec 30, after E6's caveat): **read Dec 31, 07:21** ([`e10_note.md`](../results/e10_note.md)). H1 holds with

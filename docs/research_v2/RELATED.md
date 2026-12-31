@@ -19,8 +19,10 @@ stated. v1's findings are cited as F-numbers from [`docs/FINDINGS.md`](../FINDIN
 - **Added Dec 28 (§8–§14):** FACE-Eval, three papers by Young, Duzan and Cooper Stickland, role relabeling
   (2606.05976) and the instruction hierarchy. They show tool-delivered cues are verbalized less (FACE-Eval, on
   preference tailoring with no right answer) and that reasoning mentions hints the answer leaves out (Young). None
-  has a right answer with correct-hint controls in a tool role, a disclosure measure checked against human labels, a
-  fix, or a test of the instruction hierarchy's order on beliefs. E6 and E7 were added after reading them.
+  has a right answer with correct-hint controls in a tool role, or a test of the instruction hierarchy's order on
+  beliefs. Only one checks its disclosure judge against humans, on shift cases only (§12: 120 cases, κ 0.73), and the
+  only fix among them is the instruction hierarchy's training (§14), for instructions, not beliefs (corrected Dec 31
+  to match §12 and §14). E6 and E7 were added after reading them.
   E1's role order (tool > user > system) is a Qwen3 finding so far: Gemma 4 reverses it, and FACE-Eval's smallest
   channel gap was also a Gemma 4 model (§8). Olmo's E1 is the third family.
 - **So the paper's centre should be the trade-off and the signal that breaks it** (v1's reading, item 7: every fix

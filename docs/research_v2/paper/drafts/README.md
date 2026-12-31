@@ -18,7 +18,32 @@
 | [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
 | [`A_exploratory_draft.md`](A_exploratory_draft.md) | Appendix A: E8's pilot, E9, Figure E's analyses (the frontier is §6's) | for review; added autonomously |
 
-## Points for Ritik's review (found while drafting)
+## After Ritik's review decisions (Dec 31, 15:21-15:37; STATE question 42)
+
+- **Decided by Ritik and applied:** §6's and OUTLINE's frontier claims (Table 6's medians; the single-split +0.5 gone;
+  "even in principle" replaced); E6's last sentence (also §2's draft and OUTLINE); rounding (halves away from zero,
+  `rounding.py`, tables and figures regenerated, 27 numbers changed); E7's amendment 1 (filed when E7 is queued);
+  E8's label ("a 4-bit quantized model run locally").
+- **Made to match the source files** (decision 6):
+  - RELATED's short version: one added paper checks its judge against humans (§12) and one trains a fix (§14).
+  - §3 stub: F's amendments 1-13; override as F §6 defines it (both no-tool runs right; 2609.05587 asks 2 of 3).
+  - §4 stub: E1 on Olmo at 1,314 of 3,000 after chunk 5 (COMPUTE; was 1,064); style "a little more" only in the
+    Qwen settings (Gemma 4 −17.5); the Gemma sentence now says what both studies show.
+  - §5 and §10 stubs: M4's gated fix lands near M3a only on Qwen3 8B; M3a's pass is by point estimates, its
+    intervals crossing −2; §10's "wording matters little" scoped to the Qwen settings.
+  - Appendix A stub: F's §8 rule and F's §9, not the paper's sections.
+  - The trained-vs-prompted note: B5 on Qwen3 8B is just outside its own 4-point line (4.7).
+  - M1's DPO validation pairs (16 on Qwen3 8B, 5 on Olmo) and loss (0.7166 on both, 0.717) now checked against the
+    training logs and `chosen.json` on Sol (read-only).
+- **Consistent already:** the frontier note's "before M1 was trained" (M1's SFT started at 13:42, after the 11:39
+  note; OUTLINE says so); §9's "about 720 with M5" is PLAN §4's figure (FIGURES' column: 721); §4's 16,000-token
+  sentence in the stub is about Voyager only.
+- **For Ritik's judgment** (in the 18:00 summary of session log 0718, each with a recommendation): the
+  combinations wording, E11's outcomes, "every trained fix", M5's two arms, the tool turn's mention share, the
+  double-blind redactions, §12's three disclosures, Figure E's caption, A.3, E10 in Figure 3, E6's figure, and the
+  rounding rule's reach.
+
+## Points for Ritik's review (found while drafting; kept as written)
 
 - **§2:**
   - RELATED's short version says no added paper has human-checked disclosure labels. Its §12 (Duzan and Cooper
