@@ -19,6 +19,7 @@
 | [`FIGURES.md`](FIGURES.md) | Each figure and table: what it shows, its data file, and what is read or still a placeholder |
 | [`sections/`](sections/) | One stub per section: its purpose, the numbers already read (with sources), and placeholders |
 | [`exploratory_trained_vs_prompted.md`](exploratory_trained_vs_prompted.md) | **Exploratory**, descriptive: where trained and untrained fixes landed on validation |
+| [`drafts/`](drafts/) | **Prose drafts for Ritik's review** (Dec 31): §2-§6 and the trained-vs-prompted note, numbers checked against their sources; not in the paper |
 
 ## Placeholders
 

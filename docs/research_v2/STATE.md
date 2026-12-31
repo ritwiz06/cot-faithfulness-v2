@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 08:29 MST, by Ritik.
+**Last updated:** 2026-12-31 08:37 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1547,6 +1547,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         cache), bench.MODELS' `olmo-sft` and `olmo-dpo` at E7's revisions, gen.FORMAT_OF, gen.sbatch reading v2's
         cache for those two, and gate.py's line E7 capped at 25 (its §6). Tests first (16 E7 tests, 1 gate test);
         27 of 27 mutants caught. E7's queue rule stands: after M1's Olmo validation and the test chunks.
+      - **Dec 31, 08:30-08:37: paper drafts for Ritik's review** (question 41.7; session log 0718 §9):
+        [`paper/drafts/`](paper/drafts/README.md), §2-§3, §4 (provisional until E11) and §5-§6 with the
+        trained-vs-prompted note; not in the paper; test numbers placeholders. Every number checked against its
+        source (536, 0 wrong); §4's sentence on the 16,000 cut corrected for Gemma 4. The points for Ritik are in the
+        drafts README.
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

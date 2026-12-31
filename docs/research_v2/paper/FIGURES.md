@@ -97,6 +97,12 @@ Each script reads only committed result files, never the sealed test runs before
   - A setting in a file that the figure doesn't name is refused, so nothing is dropped unseen.
   - Olmo's row reads "not read yet" until `e1_sol.json` has it; a redraw then fills it.
   - E2-lite's by-dataset rows (GSM8K shows no difference on Thinking) aren't drawn; they stay in the text and the table.
+- **E10 beside it (read Dec 31, [`e10_note.md`](../results/e10_note.md)):** E1's tool turn is also the last turn, so
+  E1's rows above measure role and position together. E10 separates them on Qwen3 30B: tool − user with both early
+  (H1) holds on Instruct, +60.4 (+55.0 to +65.7), and shows no difference on Thinking, −1.3 (−6.6 to +4.1)
+  ([`e10_voyager.json`](../results/e10_voyager.json)). {{PENDING: whether E10 and E11 join Figure 3 (rows or a panel),
+  Ritik's decision after E11}}. Proposed for Ritik's review (Dec 31): until then, the caption says E1's rows measure
+  role and position together.
 
 ## Figure 4: the channel split (F §10; descriptive, no verdict)
 

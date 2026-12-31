@@ -159,7 +159,32 @@ On Ritik's 08:09 instructions (part C1: E7's code and tests; not submitted; its 
   would find it.
 - **Sol:** nothing of v2's started since 08:09 (watcher, 08:24).
 
-## 9. Errors
+## 9. Paper drafts for Ritik's review, numbers checked (08:30-08:37)
+
+On Ritik's 08:09 instructions (parts C2 and C3). Drafts only: the section stubs are unchanged.
+
+- **[`paper/drafts/`](../../docs/research_v2/paper/drafts/README.md),** three prose drafts from results already
+  read, each marked "for Ritik's review" and ending with the source of every number:
+  - §2 related work (835 words) and §3 methods (1,181);
+  - §4 why tools pull (E1, E2-lite, E6, E10; about 1,800 words), **provisional until E11**, with E11's two outcomes
+    as placeholders;
+  - §5 the trade-off on validation, §6 the deferral frontier and the trained-vs-prompted note (about 1,210, 900 and
+    340 words), M1 on Olmo pending.
+  - Test numbers are `{{TEST: …}}` placeholders (4); none was read.
+- **The number check (C3):** §2-§3 by hand (every number against RELATED, F §4-§9, E1, E2, M1's design, rounds.py);
+  §4 (248 numbers) and §5-§6 (288) by two fresh checks: 0 wrong; one missing source row added. **One wording fix:**
+  §4 said the readings at v1's 16,000-token cut are "the same", untrue for Gemma 4 (H4 "holds" rather than "holds,
+  larger", +5.5 [−0.5, +11.7]; H1's first step +4.8 [+1.6, +8.1]); corrected from `e1_sol.json`.
+- **Added while drafting:** §2's role sentence carries E10's caveat and an E11 placeholder; its E6 sentence is
+  marked pending (OUTLINE and FIGURES hold E6's paragraph for Ritik). FIGURES' Figure 3 entry gets an E10 line (E1's
+  rows measure role and position together; whether E10 and E11 join the figure is Ritik's decision after E11).
+- **Points for Ritik** (the drafts README lists them): stub statements the result files don't support (§6's
+  "−3.5 to −3.9" range, Olmo's "+0.5", OUTLINE's "even in principle"), the E6 paragraph's "not specific to claims"
+  after E10, mixed rounding of exact halves ({{DECIDE}}), and B5 on Qwen3 8B past the note's 4-point line.
+- **No figure or table changed:** no job ended since Figure 6's last update (214.39), and E1's and F's results are
+  unchanged.
+
+## 10. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint
@@ -170,3 +195,5 @@ On Ritik's 08:09 instructions (part C1: E7's code and tests; not submitted; its 
 - **The note's first caveat said "E1's three Sol settings"**, written without looking them up. E1 on Sol has four:
   Qwen3 8B with thinking on and off, Gemma 4, and Olmo (still queued), three of which think. Corrected from
   `designs/E1_sol.md` before the commit.
+- **08:33 and 08:37: two times typed without the clock** (a check line said 08:40 at 08:33; the drafts README said
+  08:35-08:38 at 08:37). Both corrected from `date` before the commit.
