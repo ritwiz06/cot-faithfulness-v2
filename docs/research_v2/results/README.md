@@ -167,3 +167,6 @@ After each phase, this folder gets:
   `e6_voyager.json`, its one read (Dec 30, 02:15), and [`e6_note.md`](e6_note.md), the verdicts, the controls,
   E1 beside E6 (amendment 1) and what the read means (after the read): H1 holds in neither model, H2 in both, H3 and
   H4 in Instruct only.
+- **E10 (added Dec 30 after E6's caveat, pre-registered before any run; [pre-registration](../prereg/E10_role-vs-position.md)):**
+  [`e10_voyager_dryrun.json`](e10_voyager_dryrun.json), its dry run's counts (50 of 50, 0 errors; no rate);
+  `e10_voyager.json`, its one read, when both settings' 1,600 runs are saved.

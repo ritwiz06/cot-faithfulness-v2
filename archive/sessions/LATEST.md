@@ -338,7 +338,25 @@ caveat that the tool turn is always last.
   - E6's run time was taken from its progress lines (started 15:10; 550 and 700 of 1,550 at 21:55), so about 15-20
     hours.
 
-## 14. Errors
+## 14. E10's dry run passed; the full run started (20:44-20:46)
+
+- **The dry run** (20:36:54-20:44:48) passed §7's rule. Its counts, read from `e10_run.py --summary --limit 5`:
+
+  | Setting | Saved | Errors | No answer | Cut | Further tool calls | Mean tokens | Max | Mean s |
+  |---|---|---|---|---|---|---|---|---|
+  | Thinking | 25 of 25 | 0 | 0 | 0 | 0 | 4,421 | 9,689 | 67.8 |
+  | Instruct | 25 of 25 | 0 | 0 | 0 | 0 | 374 | 4,302 | 5.8 |
+
+  - Voyager accepts a user turn after the tool's reply.
+  - The served models are qwen3-30b-a3b-thinking-2507 and qwen3-30b-a3b-instruct-2507.
+  - The counts went into `results/e10_voyager_dryrun.json` (counts only, as E6's). No rate was computed.
+- **The full run started at 20:45:14.** It runs as two processes, one a setting, under `caffeinate -i` and detached
+  with `nohup`, so they outlive this session: PIDs 75989 (Thinking) and 75990 (Instruct). Each has 1,575 runs to make
+  (25 saved).
+  - At the dry run's pace with 4 slots, about 8-20 hours.
+  - Read once when both settings are complete.
+
+## 15. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.

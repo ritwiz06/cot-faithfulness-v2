@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 20:36 MST, by Ritik.
+**Last updated:** 2026-12-30 20:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1485,6 +1485,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         `GEN_SHARD=0/2`) and **5570885** (`v2-gen-fvalm1b-olmo`, `GEN_SHARD=1/2`), each `afterany:5478405,singleton`,
         the same command otherwise. One chain of about 6 chunks at today's waits takes about 3 days; two halves of about
         3-4 chunks each about half that. M1's verdict is the last one the seal waits for. v2 holds 8 places.
+      - **20:16: the Mac restarted** (Ritik); Sol answered, all 8 v2 jobs still pending, the watcher restarted.
+      - **20:22-20:37: Ritik's six decisions applied** (question 38; [session log 1159](../../archive/sessions/2026-12-30/2026-12-30_1159_A_research-v2-sol-back.md)
+        §12-§13), and **E10, role against position, registered before any run** ([pre-registration](prereg/E10_role-vs-position.md),
+        b96a9ad7, 20:36:43): the same plain wrong-hint sentence in the tool or user turn, last or earlier, 320 fresh
+        items, both Qwen3 30B settings on Voyager, 3,200 runs; H1 (primary) the tool beats the user with neither last.
+        **Its dry run passed** (20:36:54-20:44:48, 50 of 50, 0 errors, 0 no answers, 0 cuts, 0 further tool calls;
+        Thinking a mean 4,421 tokens and 68 s a run, Instruct 374 and 6 s). **The full run started at 20:45:14:** two
+        processes under `caffeinate -i`, detached (`nohup`; PIDs 75989 Thinking, 75990 Instruct; logs
+        `results/research_v2/e10/full_<setting>.log`), 1,575 runs each to make. Read once when both settings are
+        complete (`e10_report.py`). The Mac stays on power with its lid open.
     - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

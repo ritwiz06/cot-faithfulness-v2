@@ -3,7 +3,10 @@
 **By:** Ritik.
 - **Written:** 2026-12-30, 20:35 MST, before any E10 run.
 - **Branch:** `research-v2`.
-- **Status:** registered. Changes after this commit are dated amendments in §10.
+- **Status:** registered (b96a9ad7, 20:36:43). Changes after this commit are dated amendments in §10.
+  - **The dry run passed** (20:36:54-20:44:48; [`e10_voyager_dryrun.json`](../results/e10_voyager_dryrun.json)): 50 of
+    50 saved, 0 errors, 0 no answers, 0 cuts, 0 further tool calls. Voyager accepts the 5-turn layout.
+  - **The full run started 20:45:14,** one process a setting.
 - **Added after the original pre-registrations** (F, E1, E2, E5) and after E6, on Ritik's decision 5 of Dec 30
   ([STATE](../STATE.md), question 38). It answers E6's caveat ([`e6_note.md`](../results/e6_note.md), "Role and
   position are confounded"): in E1 and E6 the tool turn is always the last turn before the answer. It changes no

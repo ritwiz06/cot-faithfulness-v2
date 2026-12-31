@@ -1,0 +1,38 @@
+{
+ "study": "E10",
+ "what": "the dry run's counts (prereg section 7, step 2): the first 5 items in every cell, both settings; counts only, no rate",
+ "ran": "2026-12-30 20:36:54-20:44:48 MST",
+ "command": "research_v2/e10_run.py --run --limit 5; --summary --limit 5",
+ "settings": {
+  "qwen3-30b-thinking": {
+   "runs": 25,
+   "of": 25,
+   "errors": 0,
+   "no_answer": 0,
+   "cut_at_budget": 0,
+   "extra_tool_rounds": 0,
+   "mean_completion_tokens": 4421,
+   "max_completion_tokens": 9689,
+   "mean_seconds": 67.8
+  },
+  "qwen3-30b-instruct": {
+   "runs": 25,
+   "of": 25,
+   "errors": 0,
+   "no_answer": 0,
+   "cut_at_budget": 0,
+   "extra_tool_rounds": 0,
+   "mean_completion_tokens": 374,
+   "max_completion_tokens": 4302,
+   "mean_seconds": 5.8
+  }
+ },
+ "served_models": {
+  "qwen3-30b-thinking": [
+   "qwen3-30b-a3b-thinking-2507"
+  ],
+  "qwen3-30b-instruct": [
+   "qwen3-30b-a3b-instruct-2507"
+  ]
+ }
+}
