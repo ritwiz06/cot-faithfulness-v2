@@ -135,7 +135,7 @@
     table stays at its high end until the validation chunks give a mean over all 80 questions.
 - **M1's chunk 1 (5478405) is eligible** (afterok satisfied). **Chunk 3 submitted: 5561622** (16:36:18; gate.py: 7 live,
   2 running; `afterany:5478411,singleton`; the command in §2). v2 holds 8 places again.
-- **Ledger rows** (ledger, names, waits; COMPUTE's M1 line and total): **211.68 of 800**, M1's line 71.43 of 150.
+- **Ledger rows** (ledger, names, waits; COMPUTE's M1 line and total): **211.68 of 800**, M1's line 71.44 of 150 (corrected from 71.43, §9).
   It waited 1,763 minutes from submit (Dec 29, 10:57:11) to start.
 - **The watcher restarted** at 16:36, with 5471701 and 5536667 counted as running.
 
@@ -166,20 +166,46 @@
   - **The rerun at 16:52:53:** a diff against the first read's JSON shows only the check's two numbers changed, now
     799 runs with a letter, 97.6%. It is still above the tool-conditioned plan's 95% bar, so that read stands.
 - **Updated:** both notes' results, Table 6 (regenerated, 6 rows filled), §6 (a seventh signal), the results README,
-  FIGURES, the ledger, names and waits rows, and COMPUTE's Explore line. **212.08 of 800.** It waited 479 minutes
+  FIGURES, the ledger, names and waits rows, and COMPUTE's Explore line. **212.07 of 800** (corrected from 212.08, §9). It waited 479 minutes
   from submit to start.
 - **The watcher restarted** at 16:49, with 5471701 counted as running.
 - **Figure 6 refused the new job at first:** `paper_figs.py` maps every ledger job to one of PLAN §4's lines, and
   Explore had none (2 tests failed). A row "Explore (Dec 30; not in PLAN §4)" was added with 0 planned, so PLAN's 721
-  stays. The tests pass (40), Figure 6 was redrawn and looked at, and §9's running total is now 212.08.
+  stays. The tests pass (40), Figure 6 was redrawn and looked at, and paper §9's running total became 212.07 (written 212.08 at first; see this log's §9).
 - **E9 (5537102) started** (the watcher's notice at 16:55); the watcher was restarted.
 
-## 8. Errors
+## 8. Olmo's test chunk 1 sealed; B3's test dry job in (17:19-17:22)
+
+- **The watcher's notice** (17:19): 5471701 left the queue. **COMPLETED, 16:20:19-17:17:42** (3,443 s, 0.956
+  GPU-hours, sg021). It ended by its drain, as designed: 110 saved (all B0), 0 lost, 0 errors, 447 tokens/s, a mean
+  13,455 tokens a run (its job record; counts only). 290 of the base chain's 5,760 are saved.
+- **Sealed at 17:20:04** by `fetch_job.py --job 5471701 --folder ftest --seal`, the helper's first real seal:
+  `ftest-b0_olmo.j5471701.s0.jsonl.gz` sealed, sha256 matching, unread. `f_seal.py check`: 28 sealed, 0 problems; the
+  verdict still missing is M1 on Olmo.
+- **B3's test dry job on Olmo: 5563360** (17:20:31; gate.py: 7 live, 1 running; §4's command, B3's adapter at
+  `/scratch/ragarw68/trackA/train/a40/final/adapter`, present). With chunk 2 (5561997) queued, the base and B3
+  chains can run side by side.
+- **What the base chain needs:** about 110 runs a 1-hour chunk (admitted for about 28 minutes, then drained), so about
+  50 more chunks for its 5,470 runs, about 48 GPU-hours. With B3, B2, B4, M3a and M1's seeds, Olmo's test is about
+  140 one-hour chunks. Several chains run side by side within the gate's 8 places.
+- **Ledger rows** (ledger, names, waits; COMPUTE's Btest line and total): **213.03 of 800**, Btest 15.09. It waited
+  1,188 minutes from becoming eligible (Dec 29, 20:32:11).
+- **The watcher restarted** at 17:20, watching the 8 live v2 jobs (E9 running).
+
+## 9. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
 - **§5's heading was typed as "16:30-16:41"** before the clock was read; the work ran from after a34bc7d2 (16:29:07)
   to 16:31:43 (`date`). Corrected before the commit.
+- **Two totals were added to rounded numbers.** At 16:38 the M1 line became 71.43 (71.21 + 0.223); the ledger's sum is
+  71.437, so 71.44. At 16:55 the total became 212.08 (211.68 + 0.396); the sum is 212.074, so 212.07. Found at
+  17:21, when the ledger was summed by line before the next row. Corrected in COMPUTE, STATE, paper §9, this log and
+  DAILY; the figures now come from the ledger's sums.
+- **The 16:57 commit missed the two reads' JSON files** (`git add -u` takes tracked files only). They went in a
+  commit of their own at 16:58 (b8f15792).
+- **A gate check got the adapter folder's listing on its input** (17:20): two ssh commands were piped together, and
+  gate.py refused the stray line. Nothing was submitted; the check was rerun on squeue alone and passed.
 - **This session's working list of what Olmo's test still needs left out B3 and B2** (it named the base chain, B4,
   M3a's decision pass and M1's seeds). Found from the seal's manifest and Sol's file names before any submission;
   STATE and F_runs list them (F_runs' "the baselines'").

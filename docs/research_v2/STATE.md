@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 16:56 MST, by Ritik.
+**Last updated:** 2026-12-30 17:21 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1460,7 +1460,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
           `parsed_by_run` has a test, and 3 of 3 mutants are caught. The rerun changed only the check's two numbers.
         - Table 6, §6 (a seventh signal), README and FIGURES are updated. **The base test chain's chunk 2 was
           submitted in its place: 5561997** (16:49:08, `afterany:5471701,singleton`).
-    - **212.08 of 800** (M1 71.43, M3 23.05, E1 30.29, Btest 14.13; B4 22.26; Explore 0.40).
+      - **17:17:42: Olmo's test chunk 1 (5471701) COMPLETED** (0.956), ended by its drain: 110 saved (all B0), 0 lost,
+        0 errors, 447 tokens/s; 290 of the base chain's 5,760. **Sealed at 17:20:04** by `fetch_job.py --seal`, unread
+        (28 sealed, 0 problems). **B3's test dry job on Olmo submitted in its place: 5563360** (17:20:31,
+        `GEN_CHECK=1`, B3's adapter).
+        - **At about 110 runs a 1-hour chunk,** the base chain needs about 50 more chunks (about 48 GPU-hours). With
+          B3, B2, B4, M3a and M1's seeds, Olmo's test is about 140 one-hour chunks, run as parallel chains in the gate's
+          8 places.
+    - **213.03 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 0.40).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

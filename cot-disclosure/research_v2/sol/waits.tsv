@@ -164,3 +164,4 @@ job_id	gpus	submit	start	wait_min	note
 5471691	1	2026-12-29T09:45:54	2026-12-29T20:18:42	632.80	v2-gen-ftest-olmo, the base chain's dry job resumed (drain 5); limit 1 h; submitted 09:45:54, eligible at once; started on sg021
 5478365	1	2026-12-29T10:57:11	2026-12-30T16:20:18	1763.12	v2-gen-fdrym1-olmo, M1's validation dry job on Olmo, resized (drain 10); limit 1 h; submitted 10:57:11, eligible at once; started on sg021
 5536667	1	2026-12-30T08:23:26	2026-12-30T16:22:53	479.45	v2-cplaus-qwen3-8b, the letter-probability scoring job (line Explore); limit 1 h; submitted 08:23:26, singleton, eligible at once; started on sg019
+5471701	1	2026-12-29T20:32:11	2026-12-30T16:20:19	1188.13	v2-gen-ftest-olmo chunk 1, the baselines' test on Olmo, base chain (drain 30); limit 1 h; chained afterok on 5471691 (submitted Dec 29, 09:46:06), counted from its end; started on sg021
