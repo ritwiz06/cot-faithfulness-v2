@@ -116,7 +116,23 @@ Taken as Ritik's instruction, as the reviewer's follow-up was on Dec 30 (1159 §
   one-hour chunks), within 8, so submitted without waiting (§7 below).
 - **OUTLINE:** the provisional reading, and E10 and E11 in its open list. The title and §4 unchanged.
 
-## 7. Errors
+## 7. E11 submitted; Ritik's instructions to 18:00 (08:08-08:10)
+
+- **Registered at 138ba9af** (08:08:29), before any E11 job. The 4 task files went to Sol's `in/e11/` by rsync,
+  sha256 matching.
+- **The dry job 5605431** (08:09:12) and **chunk 1, 5605486** (08:09:34, `afterok:5605431,singleton`), both
+  `v2-gen-e11-qwen3-8b`, line E11, 1 A100, 1:00, drain 10, `GEN_CHECK=1`, `out/e11`; gate.py passed each (9, then
+  10 live). The line's live hours: 2 of its 10.
+- **Slurm's estimates at 08:09:** M1's halves Dec 31, 22:10 and Jan 1, 05:15 (Jan 4, 10:35 before the hold); B4's
+  dry Jan 1, 06:10; E1 Jan 4, 06:50.
+- **The watcher restarted** (task bpvvvo9vo; the old one, which didn't watch E11's jobs, stopped by its task id).
+- **Ritik's message (08:09, pasted text only):** his decisions to 18:00, recorded as STATE question 41: E11 run and
+  read once; OUTLINE's line; M1's halves chained, the held jobs released when M1's validation is complete, then
+  the §9 read, and **if M1 passes, its test seeds 1-2 trained and run without waiting** (option (a), at most 60
+  GPU-hours, M1's line); a Phase 5 read if the seal opens and a model's test runs are all in; every rule as
+  before; and the Mac work (E7's code, paper drafts for review, number checks), with a summary at 18:00.
+
+## 8. Errors
 
 - **The note's first caveat said "E1's three Sol settings"**, written without looking them up. E1 on Sol has four:
   Qwen3 8B with thinking on and off, Gemma 4, and Olmo (still queued), three of which think. Corrected from

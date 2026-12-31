@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 08:05 MST, by Ritik.
+**Last updated:** 2026-12-31 08:10 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1532,6 +1532,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         gate now allows 10 submitted jobs** (the class QoS's MaxSubmitPU, `sacctmgr`; the lab account's jobs don't
         count) **and caps line E11 at 10 GPU-hours** (`LINE_CAPS`; 18 gate tests; 19 of 19 mutants across both).
         Estimate about 4-6 GPU-hours, so it is submitted without waiting. OUTLINE holds the provisional reading.
+        **Registered at 138ba9af** (08:08:29). The 4 task files copied to Sol's `in/e11/`, sha256 matching. **The dry
+        job, 5605431** (08:09:12, `v2-gen-e11-qwen3-8b`, line E11, 1 A100, 1:00, drain 10, `GEN_CHECK=1`, both `_dry5`
+        files, `out/e11`), and **chunk 1, 5605486** (08:09:34, the full files, `afterok:5605431,singleton`), each
+        through gate.py. v2 holds 10 places (3 held). Slurm's estimates at 08:09, after the hold: M1's halves Dec 31,
+        22:10 and Jan 1, 05:15 (Jan 4 before it). The watcher restarted with E11's jobs (task bpvvvo9vo).
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2823,6 +2828,34 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     4. **The queue:** all 8 places are taken (3 of them held), so E11's dry job waits for a place; at this week's waits
        its jobs would start days after submission. The code needs an E11 task for `gen.py` (E1's Sol builder, with
        E10's cells), written and tested before the pre-registration is committed.
+41. **Ritik's instructions for Dec 31, 08:09-18:00 (a message of pasted text only, his decisions made then; he is
+    asleep until about 18:00; nothing is asked of him meanwhile).** Where something isn't covered, the option that
+    best keeps the pre-registrations and the read-once rules is chosen and recorded here as "decided autonomously at
+    HH:MM, for Ritik's review".
+    1. **E11:** pre-register, code and tests, dry job, then the full run in 1-hour chunks; its own line capped at 10;
+       the gate at 10; after M1's halves and ahead of the held test jobs; read once when complete, reported, its
+       paper paragraph drafted in its note only. (Done to the submission at 08:09; question 40.)
+    2. **OUTLINE's provisional reading;** the title and §4 unchanged. (Done at 08:05.)
+    3. **M1 on Olmo:** keep chaining its halves; when its validation is complete, release the three held test jobs,
+       then the §9 read with the DPO note. **If it passes, train and run its test seeds 1-2 by the draft test plan
+       with option (a), on M1's line, at most 60 GPU-hours, without waiting for Ritik** (this replaces "ask before
+       submitting" in the Dec 30 standing instruction).
+    4. **If the seal opens** and a model's test runs are all in and sealed: that model's Phase 5 read once by F_runs'
+       order (`f_read.py test`, Table 4, then the exploratory frontier read), reported in the session log.
+    5. **Every existing rule stands:** no lab or other courses' accounts; main and tags untouched; nothing cancelled
+       but v2's own pending jobs, guarded; Olmo jobs sized from Olmo's rates; at most 2 retries a job, then log and
+       move on; no new frontier families; budget caps as in COMPUTE.
+    6. **Sol:** seal every test chunk unread as it ends; chain each chain's next chunk; keep v2's places full in
+       F_runs' order (M1's steps, then E11, then Olmo's test chains, then E1 on Olmo). If Sol stops answering or a
+       check meets Duo: stop every Sol call (no repeated Duo pushes), record it, carry on with the Mac work.
+    7. **The Mac work, in order, between Sol events:** E7's code and tests (pre-registered; not submitted; its queue
+       rule stands); paper drafts for Ritik's review from results already read (§2, §3, §4 with E1, E2-lite, E6 and
+       E10, provisional until E11, §5, §6, the trained-vs-prompted note), every test number a placeholder and
+       nothing put into a section as final wording; then every draft number checked against its source, and the
+       figures and tables that changed fixed.
+    8. **The Mac kept light** (no MLX, nothing heavy beside the watcher); commit, push and sync after each milestone;
+       **at 18:00, one summary at the top of the session log** (what finished, every autonomous decision, every
+       verdict read, the budget, what waits for Ritik).
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**
