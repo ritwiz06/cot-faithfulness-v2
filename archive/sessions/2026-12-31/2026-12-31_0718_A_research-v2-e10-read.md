@@ -278,7 +278,16 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **Checked on Sol (reads only):** M1's DPO validation pairs (16 on Qwen3 8B, 5 on Olmo; the jobs' logs) and losses
   (0.7166 on both, `chosen.json`; 0.717 as written).
 
-## 15. Errors
+## 15. The Jan 3 estimate prepared; E7's context length checked (15:38-15:41)
+
+- **The Jan 3 estimate** (STATE question 38.6; nothing cut): B2 and B4 have 1,600 Olmo test runs each. At the Olmo
+  test's own rate (447 tokens/s, a mean 13,455 tokens a run) that is about 13.4 GPU-hours each, 26.8 for both, about
+  15 one-hour chunks each; at the sizing rule's figures, 9.1 each, 18.3 for both. They are 3,200 of the 10,270 Olmo
+  test runs left (31%).
+- **E7's checkpoints' context length,** left open at 08:28: each pinned revision's `config.json` (SFT, DPO and the final
+  model) has 65,536 positions, the same YaRN scaling, vocabulary and architecture. gen.py's 40,960 fits all three.
+
+## 16. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 15:37 MST, by Ritik.
+**Last updated:** 2026-12-31 15:41 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2813,6 +2813,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     6. **The queue:** the cap stays at 8, and E1 on Olmo keeps running. **On Jan 3,** report Olmo's test progress and
        what cutting B2's and B4's Olmo test runs (by amendment, before the read) would save. Nothing is cut until
        Ritik says.
+       - **Prepared Dec 31, 15:38 (an estimate for the Jan 3 report; nothing cut):** B2 and B4 have 1,600 Olmo test
+         runs each (their task files). At the Olmo test's own rate so far (447 tokens/s, a mean 13,455 tokens a run,
+         base chain chunk 1) that is about 13.4 GPU-hours each, 26.8 for both, about 15 one-hour chunks each; at the
+         sizing rule's figures (480 tokens/s, a mean 9,878) 9.1 each, 18.3 for both. They are 3,200 of the 10,270
+         Olmo test runs left (31%): the base chain 5,470 of 5,760, B3, B2 and B4 1,600 each. With two v2 jobs running
+         at most, a cut saves about 29 chunk places in the queue. On Jan 3, redo it with that day's counts.
 39. **E10's read (Dec 31, 07:21): the paper paragraph and the lead claim** (Ritik's; nothing is in the paper yet).
     1. **The paragraph:** a draft is in [`e10_note.md`](results/e10_note.md) (its last section). Its wording, and where
        it goes (§4, beside E6's paragraph, is the natural place), are Ritik's.
@@ -2885,8 +2891,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
          v2's own Hugging Face cache on Sol (`/scratch/ragarw68/cse598-v2/cache/hf`), not `/scratch/ragarw68/hf`: v2
          writes only in `cse598-v2` (Ritik's Sol rule). Nothing measured changes."
        - **08:28, gate.py caps line E7 at 25 GPU-hours** (E7 §6's cap, held like E11's).
-       - **Not checked:** the SFT and DPO configs' context length against gen.py's 40,960 for F's rounds (Hugging
-         Face doesn't answer from the Mac here). E7's dry job would find a mismatch before any full run.
+       - ~~**Not checked:** the SFT and DPO configs' context length against gen.py's 40,960 for F's rounds (Hugging
+         Face doesn't answer from the Mac here). E7's dry job would find a mismatch before any full run.~~
+         **Checked Dec 31, 15:40** (each pinned revision's `config.json`, fetched from the Mac): SFT, DPO and the final
+         model all have 65,536 positions with the same YaRN scaling (factor 8 over 8,192), vocabulary (100,278) and
+         architecture (32 layers, 4,096 wide). gen.py's 40,960 fits all three.
        - **09:01, the paper sections not on part C's list are drafted too** (Ritik's "keep going, do not stop",
          just after 08:38, with parts C1-C3 done and Sol full): the abstract, §1, §8 disclosure, §9 cost, §10 discussion, §11
          limitations and §12 reproducibility, in `paper/drafts/` like the others (for review, placeholders, every
