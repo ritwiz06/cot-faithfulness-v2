@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 22:55 MST, by Ritik.
+**Last updated:** 2026-12-30 23:43 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1498,7 +1498,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         **M1 on Olmo's validation chunk 1 (5478405) started at 22:53:18** on sg028, 6.3 hours after it became
         eligible (16:33:40; waits row); the halves 5570883 and 5570885 wait on it. E10 at 22:54: Thinking 325 of
         1,575 runs, Instruct 875; both processes alive. The watcher restarted (task bmagtpmqd).
-    - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
+        **23:38:45: M1 on Olmo's validation chunk 1 (5478405) ended by its drain** (0.758), FAILED only by its own
+        `GEN_CHECK` as a chunk with runs left must: 118 of 800 saved, 0 lost, 0 errors, 474.7 tokens/s, a mean 10,387
+        tokens a run; copied by `fetch_job.py`, sha256 matching. The halves 5570883 and 5570885 (341 runs each, about 3
+        chunks each) are now eligible. **B4's test dry job on Olmo submitted in its place: 5579775** (23:41:59,
+        `v2-gen-ftestb4-olmo`, line Btest, `GEN_CHECK=1`, `GEN_STEER=in/steer/steer_olmo.npy`,
+        `STEER_CHECK=in/f/steerchk_olmo_dry5.jsonl.gz`, `ftest-b4_olmo_dry2` (20 runs, α = 1), through gate.py), as
+        F_runs orders: a test job takes a place no M1 step needs at the time (each half's next chunk is chained when
+        that half ends). v2 holds 8 places. 214.39 of 800; Figure 6 redrawn; paper §9 214.39.
+    - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

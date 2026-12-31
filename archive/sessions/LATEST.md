@@ -365,7 +365,24 @@ caveat that the tool turn is always last.
   75989, 75990); no sleep since the start (`pmset -g log`).
 - **The watcher restarted** (task bmagtpmqd), watching the same 8 v2 jobs.
 
-## 16. Errors
+## 16. M1's chunk 1 ended; B4's test dry job in its place (23:39-23:43)
+
+- **5478405 ended at 23:38:45** (the watcher's notice, 23:39), by its drain, and FAILED only by its own `GEN_CHECK`, as a
+  chunk with runs left must (`job_5478405_s0.json`: stopped by drain, 118 admitted and saved, 682 not admitted, 0 lost,
+  0 errors, 474.7 tokens/s; the check: 117 stop, 1 at the cap, 682 missing, nothing else). Copied by `fetch_job.py
+  --folder fval`, sha256 matching (3 files). At about 118 runs a chunk, each half's 341 runs need about 3 chunks.
+- **Ledger rows** (0.758; names; no waits row until a job starts): **214.39 of 800**, M1 72.20 (the ledger's sums,
+  214.389 and 72.195). COMPUTE's M1 line, Figure 6 redrawn, paper §9 214.39.
+- **The free place:** F_runs' order is M1's steps first, and a test job takes only a place no M1 step needs at the time.
+  Both halves are in the queue and eligible; a successor chained now would gain no age (Slurm counts it from
+  eligibility), so each half's next chunk is chained when that half ends. The place went to **B4's test dry job on
+  Olmo, 5579775** (23:41:59, `v2-gen-ftestb4-olmo`, line Btest, 1 A100, 1:00, drain 10, `GEN_CHECK=1`,
+  `GEN_STEER=in/steer/steer_olmo.npy` and `STEER_CHECK=in/f/steerchk_olmo_dry5.jsonl.gz`, on `ftest-b4_olmo_dry2`, 20
+  runs at α = 1), the next in the recorded order after B3's and B2's. gate.py passed it first; both input files'
+  sha256 on Sol checked first (675e447d…, b9740e29…). v2 holds 8 places.
+- Decision 6 (cut nothing until Ritik says on Jan 3) leaves B4's test in the plan; its dry job costs at most 1 GPU-hour.
+
+## 17. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
