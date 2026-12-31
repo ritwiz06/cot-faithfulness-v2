@@ -65,14 +65,16 @@
   - `sol/train.sbatch` and `sol/dpo.sbatch` already forward these options.
   - Tests: 5 new (30 in the two files); 8 of 8 non-equivalent mutants caught.
   - Each seed's data bytes are checked against seed 0's inputs files (`--inputs`, as now).
-- **A decision for Ritik: the training check (PLAN §2) and the seeds.**
+- **The training check (PLAN §2) and the seeds: (a), Ritik's decision (Dec 30, by 20:22).** The SFT stage's check
+  applies; the DPO stage's result is reported beside it without excluding the seed, since seed 0 would fail it too.
+  The options as they were put:
   - Seeds 1 and 2 are trained after Dec 29, so the check applies to them.
   - **Their DPO stage is expected to fail it**, as seed 0's did: validation DPO loss 0.7166 against ln 2 = 0.693, and
     the check needs at most 0.624.
   - **Read literally,** seeds 1 and 2 would then be failed training runs, though they are trained exactly as the
     validated seed 0, whose verdict stands (Ritik, Dec 29, 15:08).
   - **Options:**
-    - **(a), recommended:** for M1's seeds, the check applies to the SFT stage (token-level, against the unigram
+    - **(a), recommended and chosen:** for M1's seeds, the check applies to the SFT stage (token-level, against the unigram
       loss, with the starting model's loss beside it). The DPO stage's check is reported beside it without excluding
       the seed. The three seeds are then trained and judged alike, as amendment 9's training variance needs.
     - **(b):** both stages, literally. Seeds 1 and 2 would likely be excluded, M1's test would have seed 0 alone, and

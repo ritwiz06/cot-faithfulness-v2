@@ -1,8 +1,7 @@
-<!-- DRAFT (Dec 28, 2026), for review before use. Written by hand from each amendment's full text in
-docs/research_v2/prereg/, not generated. The record stays appendix_amendments.md (paper_tables.py --table amendments);
-these rows were checked against it: the same 31 amendments, numbers and dates (26 on Dec 28; F 10-13 and
-E6 1 added Dec 30). The anonymized copy is
-appendix_amendments_plain_anon.md. Remove this comment once the wording is approved. -->
+<!-- Approved by Ritik, Dec 30, 2026. Written by hand from each amendment's full text in docs/research_v2/prereg/,
+not generated; the record stays appendix_amendments.md (paper_tables.py --table amendments). A test
+(tests/test_research_v2_paper_tables.py) fails when an amendment has no row here or in the anonymized copy,
+appendix_amendments_plain_anon.md. -->
 
 # Appendix: every change to the pre-registered plans
 

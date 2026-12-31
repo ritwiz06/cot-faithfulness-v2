@@ -278,7 +278,33 @@ and ends with a reply for Ritik to paste.
   result on Qwen3 8B is "3.5–3.9 points short". The best median held out is −3.84 (`cplaus`; Table 6), which is 1.84
   points short of the −2 bar.
 
-## 12. Errors
+## 12. Ritik's six decisions applied (20:22-20:27)
+
+Ritik sent the reviewer's follow-up (a paste only). It corrects the number §11 flagged: the best rules fall short of
+the −2 bar by about 1.5-1.9 points, not 3.5-3.9. It also says sending it means "Yes, apply all six decisions from
+that reply as mine." Taken as Ritik's go (STATE's question 38).
+
+1. **M1's seeds 1-2: option (a)**, recorded in [M1's test plan](../../../docs/research_v2/designs/M1_olmo_test_plan_draft.md).
+   Submitting still waits for Ritik's yes after M1's read (the standing instruction).
+2. **The paragraphs:** E6's in §4, and E9's in Appendix A.2 (A.1's form, a quotation), as Ritik's wording. Minus signs
+   are set as the paper's "−".
+3. **The plain amendment wording, approved.** The DRAFT comment is replaced by a provenance note in the plain copy, and
+   removed from the anonymized copy (it named Ritik).
+   - **The new test** (`test_every_amendment_has_one_plain_row_with_its_date`, both copies) checks the plain rows
+     against `paper_tables.amendment_rows()`: every amendment has a row, no extra rows or repeats, and the date matches
+     (MST, and UTC = MST + 7 hours in the anonymized copy).
+   - Its first run failed on F's amendment 5. That was the test's pattern, not the table: the date cell carries
+     "(committed Dec 16, 08:40)". The pattern now allows a note.
+   - Mutants caught 5 of 5: a row dropped from either copy, a wrong UTC date, a repeated row, an extra row.
+   - The tables were restored from scratchpad copies; `git diff` was empty before the edit.
+4. **No new frontier families:** in §6's writer notes. Table 6 reports every family; at the test read, every fixed
+   rule's result is reported.
+5. **E10:** next (§13), pre-registered before any run.
+6. **The queue:** cap 8, and E1 on Olmo stays. The Jan 3 report is in STATE's question 38 and TODO.
+
+The v2 suite passes: 1,052, 4 xfailed.
+
+## 13. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.

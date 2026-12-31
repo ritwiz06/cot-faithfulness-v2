@@ -455,3 +455,42 @@ TABLE4 = CODE.parent / "docs" / "research_v2" / "paper" / "tables" / "table4_tes
 
 def test_the_committed_table_4_is_the_one_the_committed_test_files_give():
     assert TABLE4.read_text() == pt.render_table4(pt.test_rows(("qwen3-8b", "olmo")))
+
+
+# ---------------------------------------------------------------- the plain-wording appendix: a row for every amendment
+# Ritik, Dec 30 (approving the plain wording): a test fails when an amendment has no plain row. The plain tables are
+# written by hand, so this checks them against the record (amendment_rows): the same studies and numbers, each once,
+# the plain copy's date in MST and the anonymized copy's in UTC (MST + 7 hours).
+PLAIN = APPENDIX.parent / "appendix_amendments_plain.md"
+PLAIN_ANON = APPENDIX.parent / "appendix_amendments_plain_anon.md"
+
+
+def plain_rows(path):
+    """[(study, number, 'Mon D, HH:MM')] from a plain table's rows, in order."""
+    import re
+    rows = []
+    for ln in path.read_text().splitlines():
+        m = re.match(r"\| (F|E\d+) \| (\d+) \| ([A-Z][a-z]{2} \d{1,2}, \d\d:\d\d)(?: \([^|]*\))? \|", ln)
+        if m:
+            rows.append((m[1], int(m[2]), m[3]))
+    return rows
+
+
+def record_dates(hours=0):
+    import datetime as dt
+    out = []
+    for r in pt.amendment_rows():
+        t = dt.datetime.strptime("2026 " + r["date"].removesuffix(" MST"), "%Y %b %d, %H:%M") + dt.timedelta(hours=hours)
+        out.append((r["study"], r["number"], f"{t:%b} {t.day}, {t:%H:%M}"))
+    return out
+
+
+@pytest.mark.parametrize("path,hours", [(PLAIN, 0), (PLAIN_ANON, 7)], ids=["plain", "plain_anon"])
+def test_every_amendment_has_one_plain_row_with_its_date(path, hours):
+    got, want = plain_rows(path), record_dates(hours)
+    missing = sorted(set((s, n) for s, n, _ in want) - set((s, n) for s, n, _ in got))
+    extra = sorted(set((s, n) for s, n, _ in got) - set((s, n) for s, n, _ in want))
+    assert not missing, f"{path.name}: no plain row for {missing}"
+    assert not extra, f"{path.name}: rows for amendments the record lacks: {extra}"
+    assert len(got) == len(set((s, n) for s, n, _ in got)), f"{path.name}: an amendment has two rows"
+    assert sorted(got) == sorted(want), f"{path.name}: a date differs: {sorted(set(got) ^ set(want))}"

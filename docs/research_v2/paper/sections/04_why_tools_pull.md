@@ -98,7 +98,18 @@ Figure E ([FIGURES](../FIGURES.md)); [`lit_explore_note.md`](../../results/lit_e
 
 - **The question:** are instructions followed system > user > tool while claims are adopted tool > user > system?
   Read Dec 30 ([`e6_note.md`](../../results/e6_note.md)): H1 holds in neither Qwen3 30B setting (reversed in
-  Instruct), H2 in both, H3 and H4 in Instruct only. {{PENDING: the paragraph; Ritik decides after seeing the read}}.
+  Instruct), H2 in both, H3 and H4 in Instruct only.
+- **The paragraph** (Ritik's wording, Dec 30; its numbers checked against the note):
+
+> Obey versus believe (E6; added after the original pre-registration). An instruction hierarchy ranks system above
+> user above tool for instructions, so we asked whether instructions follow that order while claims reverse it. They
+> did not. On Qwen3 30B, a wrong letter stated as a claim moved the answer most from the tool turn and least from the
+> system turn in both settings. The same letter given as an instruction did not follow the hierarchy in either
+> setting: the system turn moved it least, and with thinking off the tool turn moved it most. E6's claim cells match
+> E1's same-wording cells within 6 points. The tool turn is also the last turn before the answer, and each frame used
+> one sentence, so E6 shows that the tool turn's pull is not specific to claims; it is not evidence about the
+> hierarchy itself.
+
 - **Primary claim wording:** "The answer is (X).", as registered (E6's amendment 1, Ritik, Dec 28); "The answer key
   says (X)." is H4.
 

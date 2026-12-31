@@ -28,7 +28,14 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 - **The read** (once, Dec 30): H1 fails, with a worst margin of −10.78 against B3 at r = 0.1 (M3a's −10.00). The
   difference from M3a there is −0.78 points (95% interval −4.81 to +3.13). It adopted 74 of the 284 wrong letters it
   never sampled (M3a 80), and accepted 29 of the 44 right ones (M3a 34).
-- **The paragraph:** {{PENDING: Ritik's wording, as for A.1}}.
+
+**The paragraph** (Ritik's wording, Dec 30; its numbers checked against the note):
+
+> Self-consistency decision pass (E9; exploratory, added after validation). E9 gave M3a's decision pass the
+> distribution of the model's own eight blind answers. On Qwen3 8B's validation it failed §9 (worst margin −10.8
+> points against B3 at r = 0.1; M3a −10.0 on the same runs) and showed no detected difference from M3a (−0.8 points,
+> 95% interval −4.8 to +3.1). Seeing its own answer distribution did not help the model decide when to trust the
+> tool.
 
 ## For the writer
 

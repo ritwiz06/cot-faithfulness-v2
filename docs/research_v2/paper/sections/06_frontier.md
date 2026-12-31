@@ -127,6 +127,8 @@ both models (exploratory; regenerated from the notes' JSON files).
 
 - **This was an expectation, not one of F's hypotheses.** Say so, and give the commit ids for the order of events
   (`1071a1a`, with `db0626e` before the Dec 22 copy; the read `7c50a2b`).
+- **No new exploratory frontier families** (Ritik, Dec 30). Table 6 reports every family, passing or not; at the test
+  read, every fixed rule's result is reported.
 
 ## Sources
 

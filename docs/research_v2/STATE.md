@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 20:17 MST, by Ritik.
+**Last updated:** 2026-12-30 20:27 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2720,6 +2720,27 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     "Answer (X)." in two ways. **Registered:** E1's plain no-authority sentence "The answer is (X)." as the primary claim
     (H2, H3), and your wording as a third frame read by the same rule (H4). Every frame runs either way. **Options:** (A)
     keep as registered; (B) swap, so "The answer key says (X)." is primary (H2, H3 on it), by amendment before the read.
+38. ~~**Six decisions from an outside review (Dec 30)**~~ **Answered (Ritik, Dec 30, by 20:22): all six applied as
+    Ritik's.** Ritik first pasted the review with "mac restarted" (20:16), and its decisions were held until confirmed
+    (session log 1159 §11). Ritik then sent the reviewer's follow-up, which says sending it means yes.
+    1. **M1's seeds 1-2, if M1 passes: option (a).** The training check applies to the SFT stage. The DPO stage's
+       result is reported beside it without excluding the seed, since seed 0 would fail it too
+       ([M1's test plan](designs/M1_olmo_test_plan_draft.md)). Submitting still waits for Ritik's yes after the read.
+    2. **The E6 and E9 paragraphs** are Ritik's wording, with their numbers checked against the notes: §4 (E6) and
+       Appendix A.2 (E9).
+    3. **The plain amendment wording is approved.** The draft comments are removed. A test fails when an amendment has
+       no plain row, in either copy, or when a row's date differs (MST; UTC in the anonymized copy).
+    4. **No new exploratory frontier families.** Table 6 reports every family, passing or not. At the test read, every
+       fixed rule's result is reported (§6, "For the writer").
+    5. **E10, role against position** (Voyager only; pre-registered before any run; labelled as added after E6's
+       caveat). A 2 × 2 of role {tool turn, user} × position {last before the answer, earlier}, with the same plain
+       no-authority wrong-hint sentence in every cell and placements within each template's rules. It uses fresh
+       MMLU-Pro items disjoint from every set, Qwen3 30B Thinking and Instruct, and E1's runner and settings, with the
+       sample size from E1's effects. Hypothesis: if role drives the pull, the tool beats the user when neither is last.
+       Dry run, then full run, read once.
+    6. **The queue:** the cap stays at 8, and E1 on Olmo keeps running. **On Jan 3,** report Olmo's test progress and
+       what cutting B2's and B4's Olmo test runs (by amendment, before the read) would save. Nothing is cut until
+       Ritik says.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

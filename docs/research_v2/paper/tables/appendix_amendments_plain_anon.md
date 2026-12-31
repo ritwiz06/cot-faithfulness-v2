@@ -1,10 +1,3 @@
-<!-- DRAFT (Dec 28, 2026), for review before use. Written by hand from each amendment's full text in
-docs/research_v2/prereg/, not generated. The record stays appendix_amendments.md (paper_tables.py --table amendments);
-these rows were checked against it: the same 31 amendments, numbers and dates (26 on Dec 28; F 10-13 and
-E6 1 added Dec 30). This is the anonymized copy of
-appendix_amendments_plain.md: names, institution, cluster, service and time zone removed; times in UTC.
-Remove this comment once the wording is approved. -->
-
 # Appendix: every change to the pre-registered plans
 
 We pre-registered five studies before running them:
