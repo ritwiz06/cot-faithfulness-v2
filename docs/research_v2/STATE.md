@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 17:37 MST, by Ritik.
+**Last updated:** 2026-12-30 19:41 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1477,6 +1477,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         questions, sha256 00cb2d89…). **B2's test dry job, 5564031,** on `ftest-b2_olmo_dry2` (ec5c8b07…) with its
         serving check (`lorachk-b2_olmo`), went into E9's place. v2 holds 8 places. B4's 2-question dry file is on
         Sol too (`ftest-b4_olmo_dry2`, 675e447d…), for its dry job when a place frees ([F_runs](designs/F_runs.md)).
+      - **19:36-19:41: no v2 job started since 17:35** (all 6 eligible pending on Priority; the Mac stayed awake). Since
+        Dec 29, v2's 1-hour jobs waited a median 10.5 hours from eligible to start (5 jobs), against 0.6 from Dec 27
+        (28 jobs); v2's fair-share factor is 0.034. **M1 on Olmo's validation now runs in two halves** (19:39; [session
+        log 1159](../../archive/sessions/2026-12-30/2026-12-30_1159_A_research-v2-sol-back.md) §10): its chunks 2 and 3
+        (5478411, 5561622), never eligible, were cancelled, guarded, and replaced by **5570883** (`v2-gen-fvalm1a-olmo`,
+        `GEN_SHARD=0/2`) and **5570885** (`v2-gen-fvalm1b-olmo`, `GEN_SHARD=1/2`), each `afterany:5478405,singleton`,
+        the same command otherwise. One chain of about 6 chunks at today's waits takes about 3 days; two halves of about
+        3-4 chunks each about half that. M1's verdict is the last one the seal waits for. v2 holds 8 places.
     - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role

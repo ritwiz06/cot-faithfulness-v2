@@ -221,7 +221,40 @@
   way and copied to Sol, sha256 matching (675e447d…). 50 runs would need about 31 minutes on the steered engine
   (384 tokens/s). F_runs records the 2-question rule for Olmo's adapter and steering dry jobs.
 
-## 10. Errors
+## 10. M1's validation in two halves (19:36-19:41)
+
+Ritik: "keep going" (about 19:36).
+
+- **No v2 job started since 17:35.** At 19:37, all 6 eligible jobs were pending on Priority, and the Mac stayed awake (pmset shows
+  no sleep). The watcher is still running.
+- **Queue waits have grown.** Since Dec 29, v2's 1-hour jobs waited a median 10.5 hours from eligible to start (5
+  jobs), against 0.6 hours from Dec 27 (28 jobs). v2's fair-share factor is 0.034 (`sshare`). `squeue --start`
+  gives no estimate (N/A).
+- **M1 on Olmo's validation is what the seal waits for.** It needs about 6 more one-hour chunks. Run in one chain at
+  today's waits, that is about 3 days.
+  - `gen.sbatch` already splits a 1-GPU job's runs into halves (`GEN_SHARD`, E1's option C, prepared Dec 26). Halves
+    split by run id, never overlap, and each runs under its own job name.
+  - So at 19:39:37, M1's chunks 2 and 3 (5478411, 5561622) were cancelled. Each was first checked as still pending
+    on its dependency, with the right name; neither was ever eligible.
+  - **Two halves were submitted at 19:39:59** through `gate.py` (both passed):
+    - **5570883**: `v2-gen-fvalm1a-olmo`, `GEN_SHARD=0/2`;
+    - **5570885**: `v2-gen-fvalm1b-olmo`, `GEN_SHARD=1/2`.
+  - Both are chained `afterany:5478405,singleton`, so neither runs beside the unsplit chunk 1. Otherwise the
+    command is unchanged:
+    `sbatch -A class_cse59888883fall2026 -p public -q class -t 1:00:00 -G a100:1 -c 8 --mem=74G -J v2-gen-fvalm1<a|b>-olmo
+    --comment=line=M1 --dependency=afterany:<newest of that name, or 5478405>,singleton
+    --export=ALL,GEN_CHECK=1,GEN_SHARD=<0|1>/2,GEN_LORA=m1=out/m1-dpo-olmo/final/adapter
+    cot-disclosure/research_v2/sol/gen.sbatch olmo 30 out/fval in/f/fval-m1_olmo.jsonl.gz`.
+  - Each half's next chunk keeps its own name and shard.
+  - `GEN_CHECK` covers the whole file, so a half's check fails while the other half still has runs. That is expected
+    and harmless under `afterany`. The last chunk's check is the one that counts.
+  - Each half has about 345 runs, so about 3-4 chunks, which is about half the time on the calendar. The GPU-hours
+    are unchanged apart from one more engine start per chunk (about 2.5 minutes).
+- **Ledger:** two rows with 0 hours for the cancelled chunks, as for 5563360. COMPUTE's M1 line records the
+  halves. The totals are unchanged: 213.63; M1 71.44.
+- v2 still holds 8 places: E1 ×2, M1 ×3, the base test chain, and B3's and B2's dry jobs.
+
+## 11. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
