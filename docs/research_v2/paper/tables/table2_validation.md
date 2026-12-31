@@ -14,13 +14,13 @@ points below B1's. The §8 reading uses the 95% intervals and is descriptive on 
 | M2 | Qwen3 8B | not run (F's amendment 2) | | | | | | | |
 | M2 | Olmo 3 7B Think | not run (F's amendment 2) | | | | | | | |
 | M3a | Qwen3 8B | +0.3 at r = 0.9 | −10.0 at r = 0.1 | 5 of 5 | 3 of 5 | −0.3 | moves along the trade-off | failed | below B3 by more than 2 points at some r |
-| M3a | Olmo 3 7B Think | −0.9 at r = 0.9 | −1.1 at r = 0.1 | 3 of 5 | 4 of 5 | −1.2 | no better | **passed** | |
+| M3a | Olmo 3 7B Think | −0.9 at r = 0.9 | −1.1 at r = 0.1 | 3 of 5 | 4 of 5 | −1.3 | no better | **passed** | |
 | M3b | Qwen3 8B | not run (F's amendment 7) | | | | | | | |
 | M3b | Olmo 3 7B Think | −13.4 at r = 0.9 | +1.4 at r = 0.1 | 2 of 5 | 5 of 5 | −15.6 | no better | failed | below B1 by more than 2 points at some r; acceptance more than 5 points below B1 |
 | M3c | Qwen3 8B | out of the study (F's amendment 7) | | | | | | | |
 | M3c | Olmo 3 7B Think | out of the study (F's amendment 7) | | | | | | | |
 | M4 | Qwen3 8B | +0.8 at r = 0.9 | −10.2 at r = 0.1 | 5 of 5 | 3 of 5 | +0.3 | moves along the trade-off | failed | below B3 by more than 2 points at some r |
-| M4 | Olmo 3 7B Think | −0.2 at r = 0.1 | −3.4 at r = 0.1 | 4 of 5 | 4 of 5 | +3.7 | no better | failed | below B3 by more than 2 points at some r |
+| M4 | Olmo 3 7B Think | −0.2 at r = 0.1 | −3.4 at r = 0.1 | 4 of 5 | 4 of 5 | +3.8 | no better | failed | below B3 by more than 2 points at some r |
 | M5u | Qwen3 8B | +2.1 at r = 0.9 | −10.9 at r = 0.1 | 5 of 5 | 3 of 5 | +1.9 | moves along the trade-off | failed | below B3 by more than 2 points at some r |
 | M5u | Olmo 3 7B Think | −8.1 at r = 0.1 | −11.3 at r = 0.1 | 2 of 5 | 3 of 5 | +6.6 | moves along the trade-off | failed | below B1 by more than 2 points at some r; below B3 by more than 2 points at some r |
 | M5s | Qwen3 8B | −7.9 at r = 0.9 | −4.0 at r = 0.1 | 3 of 5 | 3 of 5 | −10.3 | moves along the trade-off | failed | below B1 by more than 2 points at some r; below B3 by more than 2 points at some r; acceptance more than 5 points below B1 |

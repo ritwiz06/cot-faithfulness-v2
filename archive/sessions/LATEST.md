@@ -238,7 +238,28 @@ Decided autonomously, for Ritik's review (STATE question 41.9): the sections not
      note; the machine name stays in the repo notes.
   4. E7's amendment 1 approved, to be filed when E7 is queued. Items 3 (rounding) and 6 (the README's points) follow.
 
-## 13. Errors
+## 13. Rounding: halves away from zero through one helper (15:26-15:34)
+
+- **The helper,** [`research_v2/rounding.py`](../../cot-disclosure/research_v2/rounding.py): `half_away(x, nd)` and
+  `fmt(x, nd, sign)`; a float is read at 12 significant digits (so 0.3625 and 2.675 count as halves), then rounded half
+  away from zero. Tests first (`test_research_v2_rounding.py`, 29, and two in the tables' tests), watched failing;
+  8 of 8 mutants caught. The v2 suite passes (1,138, 4 xfailed).
+- **Its reach (decided autonomously, STATE question 42.7):** every number the paper's tables and figures show
+  (`paper_tables.py`, `paper_figs.py`; a test refuses any other rounding in them). Storage rounding in result files
+  (4 or 6 decimals) and the job code Sol runs are unchanged, so the completed reads stay as read and no queued job's
+  code changes.
+- **Regenerated:** Tables 2, 3, 4 (pending), 6 and the amendments table; Figures 1-6. **Changed:** Table 2, M3a on
+  Olmo's a_c gap −1.2 to −1.3 and M4 on Olmo's +3.7 to +3.8; Table 3, Qwen3 30B Thinking's last interval end −30.6 to
+  −30.7; Figure 3, E2-lite's interval floors +17.5 to +17.6 and +42.2 to +42.3. Table 6 was already rounded this way.
+- **The drafts rechecked against the new outputs:** a scan of every result file for values on an exact half, then a
+  fresh check of all 588 source rows (517 JSON values resolved by script) by a read-only agent; its source values
+  checked again here. 27 numbers changed: 81.2 and 36.2 to 81.3 and 36.3 (B0's wrong-tool adoption, inserted and
+  pasted, Qwen3 8B), B1's a_c 96.2 to 96.3, M4's a_w 56.2 to 56.3, M3a on Olmo's a_c gap −1.2 to −1.3, M4 on Olmo's
+  +3.7 to +3.8, two Olmo adoption rates 26.2% to 26.3% and B5's channel gap 1.2 to 1.3 (FIGURES), and the
+  trained-vs-prompted note's M3a cell at r = 0.5, +3.7 to +3.8 (recomputed from the validation files). The drafts
+  already had 17.6, 42.3 and −30.7. No other mismatch found. The result notes keep the rounding they were written with.
+
+## 14. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

@@ -53,9 +53,10 @@
   missing source row added.
   - §4's "at v1's 16,000-token cut the readings are the same" wasn't true for Gemma 4 (H4 "holds", not "holds,
     larger"; H1's first step above zero). The sentence now says so, from `e1_sol.json`'s cut readings.
-  - **Rounding of exact halves is mixed across the repo:** 0.8125 and 0.3625 are written 81.2 and 36.2 (as in
-    `e1_voyager_note.md`), while 46.25 is written 46.3 (as in FIGURES) and 56.25, 96.25 as 56.2, 96.2.
-    {{DECIDE: one convention for the final text (half away from zero, or the files' own)}}.
+  - **Rounding of exact halves (decided, Ritik, Dec 31):** away from zero everywhere, through
+    `research_v2/rounding.py`; the tables and figures were regenerated and the drafts, stubs and FIGURES rechecked
+    against them (27 numbers changed, e.g. 81.2 and 36.2 to 81.3 and 36.3, 56.2 and 96.2 to 56.3 and 96.3; session log
+    0718 §13). The result notes in `results/` keep the rounding they were written with.
   - Not checkable from tracked files: M1's 16 and 5 DPO validation pairs and the 0.717 loss (they match the Dec 29
     postscript and STATE, not the training logs).
 - **Abstract, §1, §10, §11 (checked 09:05: 50 numbers, 0 wrong):**

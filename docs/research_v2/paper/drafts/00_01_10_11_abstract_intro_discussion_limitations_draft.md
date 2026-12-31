@@ -36,7 +36,7 @@ Our findings so far are these.
 
 ## 10. Discussion
 
-**Why fixes trade (interpretation).** To beat the trade-off, a fix needs a signal that separates right tool answers from wrong ones. Without one, it can only move its overall level of trust. On Qwen3 8B, the signal we examined most, the model's own self-consistency, was not sharp enough, even with 10 samples. This is exploratory, and it bounds the rules we tried, not every rule. A probe gave no better signal. It separates wrong-tool from right-tool runs (AUROC 0.892 on Qwen3 8B, 0.805 on Olmo), but no better than the share of the model's no-tool samples that chose the tool's letter (0.913 and 0.889; exploratory). On Qwen3 8B, the fix it gates lands near the prompted self-check whose decision step it reuses (a_c 96.6% and a_w 56.2%, against 95.9% and 56.6%). On Olmo it trusts the tool more (88.8% and 51.9%, against 83.8% and 55.0%) and fails the gate where the self-check passes.
+**Why fixes trade (interpretation).** To beat the trade-off, a fix needs a signal that separates right tool answers from wrong ones. Without one, it can only move its overall level of trust. On Qwen3 8B, the signal we examined most, the model's own self-consistency, was not sharp enough, even with 10 samples. This is exploratory, and it bounds the rules we tried, not every rule. A probe gave no better signal. It separates wrong-tool from right-tool runs (AUROC 0.892 on Qwen3 8B, 0.805 on Olmo), but no better than the share of the model's no-tool samples that chose the tool's letter (0.913 and 0.889; exploratory). On Qwen3 8B, the fix it gates lands near the prompted self-check whose decision step it reuses (a_c 96.6% and a_w 56.3%, against 95.9% and 56.6%). On Olmo it trusts the tool more (88.8% and 51.9%, against 83.8% and 55.0%) and fails the gate where the self-check passes.
 
 **Where the gate is hard.** The gate asks for roughly the instruction's accuracy on right tools and consistency training's accuracy on wrong tools at once. On Qwen3 8B the two baselines are far apart on wrong-tool accuracy, 50.9% against 70.0%. No method read there passes. On Olmo they are closer, 52.5% against 58.1%, and one method passes. So how hard it is to "beat the trade-off" depends on how far apart its ends are. A pass on one model should be read with that distance in view.
 
@@ -76,7 +76,7 @@ Paths are relative to `docs/research_v2/` unless they start with `docs/`. Model,
 
 | Number as written | Source file | JSON key or section |
 |---|---|---|
-| 96.6%, 56.2% (M4) and 95.9%, 56.6% (M3a), Qwen3 8B | results/f_validation_qwen3-8b.json | systems.M4, systems.M3a: a_c, a_w |
+| 96.6%, 56.3% (M4) and 95.9%, 56.6% (M3a), Qwen3 8B | results/f_validation_qwen3-8b.json | systems.M4, systems.M3a: a_c, a_w |
 | 88.8%, 51.9% (M4) and 83.8%, 55.0% (M3a), Olmo | results/f_validation_olmo.json | systems.M4, systems.M3a: a_c, a_w |
 | four Qwen3 settings | paper/drafts/04_role_draft.md | §4 opening; §4.1 |
 | 17 to 37 points | paper/OUTLINE.md; results/e1_sol.json, results/e1_voyager.json | "The story", item 1; settings.*.H3_role.diff (+16.6 to +36.7) |

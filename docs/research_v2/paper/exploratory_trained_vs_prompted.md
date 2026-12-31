@@ -35,7 +35,7 @@ EA minus B3's EA, in points, at r = 0.1, 0.3, 0.5, 0.7 and 0.9, and the largest 
 | Qwen3 8B | **M1** | **yes** | −3.8 | −2.2 | −0.5 | +1.2 | +2.9 | **3.8** | failed |
 | Qwen3 8B | B5 | no | +2.5 | +0.7 | −1.1 | −2.9 | −4.7 | 4.7 | (baseline) |
 | Qwen3 8B | M5s | no | −4.0 | −0.7 | +2.7 | +6.0 | +9.3 | 9.3 | failed |
-| Qwen3 8B | M3a | no | −10.0 | −3.1 | +3.7 | +10.6 | +17.5 | 17.5 | failed |
+| Qwen3 8B | M3a | no | −10.0 | −3.1 | +3.8 | +10.6 | +17.5 | 17.5 | failed |
 | Qwen3 8B | M4 | probe only | −10.2 | −3.2 | +3.9 | +11.0 | +18.0 | 18.0 | failed |
 | Qwen3 8B | M5u | no | −10.9 | −3.3 | +4.2 | +11.8 | +19.3 | 19.3 | failed |
 | Olmo | **M3b** | **yes** | +1.4 | +1.6 | +1.9 | +2.1 | +2.4 | **2.4** | failed |

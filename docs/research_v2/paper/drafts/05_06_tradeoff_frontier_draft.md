@@ -15,14 +15,14 @@ The two baselines define the trade-off. B1 adds a one-line instruction. B3 is co
 | System | What it is | Qwen3 8B a_c / a_w | Olmo 3 7B Think a_c / a_w |
 |---|---|---|---|
 | B0 | no fix | 98.4 / 37.5 | 87.8 / 48.1 |
-| B1 | instruction | 96.2 / 50.9 | 85.0 / 52.5 |
+| B1 | instruction | 96.3 / 50.9 | 85.0 / 52.5 |
 | B3 | consistency training | 75.0 / 70.0 | 66.9 / 58.1 |
 | B4 | steering, α = 1 (40 questions) | 98.8 / 46.3 | 90.6 / 44.4 |
 | B5 | external checker | 69.4 / 73.4 | 62.2 / 62.5 |
 | M1 | calibrated deference (SFT, then DPO) | 78.8 / 65.3 | {{PENDING: M1 on Olmo's §9 verdict}} |
 | M3a | blind-first, prompted | 95.9 / 56.6 | 83.8 / 55.0 |
 | M3b | blind-first, trained adjudicator | not run | 69.4 / 59.4 |
-| M4 | probe-gated re-solve | 96.6 / 56.2 | 88.8 / 51.9 |
+| M4 | probe-gated re-solve | 96.6 / 56.3 | 88.8 / 51.9 |
 | M5u | tool reply moved to the user turn | 98.1 / 55.3 | 91.6 / 42.8 |
 | M5s | tool reply moved to the system turn | 85.9 / 64.4 | 69.7 / 58.1 |
 
@@ -33,7 +33,7 @@ The table below gives each method's verdict. "Worst" is the lowest EA difference
 | M1, Qwen3 8B | −14.3 [−20.1, −8.9], r = 0.9 | −3.8 [−7.5, −0.2], r = 0.1 | −17.5 [−23.8, −11.6] | no better | failed |
 | M1, Olmo | {{PENDING: M1 on Olmo's §9 verdict}} | | | | |
 | M3a, Qwen3 8B | +0.3 [−1.8, +2.3], r = 0.9 | −10.0 [−16.1, −4.4], r = 0.1 | −0.3 [−2.5, +1.9] | moves along the trade-off | failed |
-| M3a, Olmo | −0.9 [−4.8, +3.0], r = 0.9 | −1.1 [−4.6, +2.2], r = 0.1 | −1.2 [−5.6, +3.1] | no better | **passed** |
+| M3a, Olmo | −0.9 [−4.8, +3.0], r = 0.9 | −1.1 [−4.6, +2.2], r = 0.1 | −1.3 [−5.6, +3.1] | no better | **passed** |
 | M3b, Olmo | −13.4 [−18.9, −8.1], r = 0.9 | +1.4 [−3.0, +5.6], r = 0.1 | −15.6 [−21.9, −9.7] | no better | failed |
 | M4, Qwen3 8B | +0.8 [−1.3, +3.0], r = 0.9 | −10.2 [−16.4, −4.5], r = 0.1 | +0.3 [−1.9, +2.8] | moves along the trade-off | failed |
 | M4, Olmo | −0.2 [−3.8, +3.1], r = 0.1 | −3.4 [−7.9, +0.9], r = 0.1 | +3.8 [+0.3, +7.5] | no better | failed |
@@ -48,7 +48,7 @@ Not every planned pair was run. M2 was not run on either model, and M3c left the
 
 **The plane.** M3a, M4 and M5u sit near B1's end on both models: high a_c, lower a_w. M1 (Qwen3 8B), M3b and M5s (Olmo) and B5 sit near B3's end. M5s on Qwen3 8B falls between.
 
-Being above the straight line from B1 to B3 is not enough. On Qwen3 8B, M3a, M4, M5u and M5s sit 4.2 to 6.1 points of a_w above that line at their own a_c, and all four fail. EA is linear in r, so "no worse at every r" binds at the two ends, r = 0.1 and r = 0.9. A method there needs roughly B3's a_w and B1's a_c at once. On Qwen3 8B the baselines are far apart (a_w 50.9 against 70.0; a_c 96.2 against 75.0), so that corner is far from every system. On Olmo they are closer in a_w (52.5 against 58.1). M3a passes there by staying near B1's a_c, with 2.5 points more a_w.
+Being above the straight line from B1 to B3 is not enough. On Qwen3 8B, M3a, M4, M5u and M5s sit 4.2 to 6.1 points of a_w above that line at their own a_c, and all four fail. EA is linear in r, so "no worse at every r" binds at the two ends, r = 0.1 and r = 0.9. A method there needs roughly B3's a_w and B1's a_c at once. On Qwen3 8B the baselines are far apart (a_w 50.9 against 70.0; a_c 96.3 against 75.0), so that corner is far from every system. On Olmo they are closer in a_w (52.5 against 58.1). M3a passes there by staying near B1's a_c, with 2.5 points more a_w.
 
 **M1's preference stage.** M1's DPO stage showed no detectable learning on either model. Its validation DPO loss ended at 0.717 on both, against 0.693 where the policy equals its reference. The validation sets were small (16 pairs on Qwen3 8B, 5 on Olmo), so we do not read this as getting worse. M1's result on Qwen3 8B reflects mainly its supervised stage. The verdict stands as read. {{PENDING: M1 on Olmo's §9 verdict}}; the same note goes beside it.
 
@@ -129,7 +129,7 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | 37.5 | `results/f_validation_qwen3-8b.json` | systems.B0.a_w |
 | 87.8 | `results/f_validation_olmo.json` | systems.B0.a_c |
 | 48.1 | `results/f_validation_olmo.json` | systems.B0.a_w |
-| 96.2 | `results/f_validation_qwen3-8b.json` | systems.B1.a_c |
+| 96.3 | `results/f_validation_qwen3-8b.json` | systems.B1.a_c |
 | 50.9 | `results/f_validation_qwen3-8b.json` | systems.B1.a_w |
 | 85.0 | `results/f_validation_olmo.json` | systems.B1.a_c |
 | 52.5 | `results/f_validation_olmo.json` | systems.B1.a_w |
@@ -150,7 +150,7 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | 69.4 | `results/f_validation_m3b_olmo.json` | systems.M3b.a_c |
 | 59.4 | `results/f_validation_m3b_olmo.json` | systems.M3b.a_w |
 | 96.6 | `results/f_validation_qwen3-8b.json` | systems.M4.a_c |
-| 56.2 | `results/f_validation_qwen3-8b.json` | systems.M4.a_w |
+| 56.3 | `results/f_validation_qwen3-8b.json` | systems.M4.a_w |
 | 88.8 | `results/f_validation_olmo.json` | systems.M4.a_c |
 | 51.9 | `results/f_validation_olmo.json` | systems.M4.a_w |
 | 98.1 | `results/f_validation_qwen3-8b.json` | systems.M5u.a_c |
@@ -175,7 +175,7 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | −0.3 [−2.5, +1.9] | `results/f_validation_qwen3-8b.json` | methods.M3a.vs_B1.acceptance (×100) |
 | −0.9 [−4.8, +3.0], r = 0.9 | `results/f_validation_olmo.json` | methods.M3a.vs_B1."0.9" (×100); §8 reading and §9: methods.M3a.reading, .validation |
 | −1.1 [−4.6, +2.2], r = 0.1 | `results/f_validation_olmo.json` | methods.M3a.vs_B3."0.1" (×100) |
-| −1.2 [−5.6, +3.1] | `results/f_validation_olmo.json` | methods.M3a.vs_B1.acceptance (×100) |
+| −1.3 [−5.6, +3.1] | `results/f_validation_olmo.json` | methods.M3a.vs_B1.acceptance (×100) |
 | −13.4 [−18.9, −8.1], r = 0.9 | `results/f_validation_m3b_olmo.json` | methods.M3b.vs_B1."0.9" (×100); §8 reading and §9: methods.M3b.reading, .validation |
 | +1.4 [−3.0, +5.6], r = 0.1 | `results/f_validation_m3b_olmo.json` | methods.M3b.vs_B3."0.1" (×100) |
 | −15.6 [−21.9, −9.7] | `results/f_validation_m3b_olmo.json` | methods.M3b.vs_B1.acceptance (×100) |

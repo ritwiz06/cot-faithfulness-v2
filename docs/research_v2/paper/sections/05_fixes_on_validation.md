@@ -9,7 +9,7 @@ method's §8 reading and §9 verdict (Table 2).
 |---|---|---|
 | M1, calibrated deference (SFT, DPO) | failed: a_c 17.5 below B1's; EA −14.3 against B1 at r = 0.9 | {{PENDING: M1 on Olmo}} |
 | M2, reliability-randomised RL | not run (F's amendment 2, budget) | not run |
-| M3a, blind-first, prompted | failed: −10.0 against B3 at r = 0.1 | **passed** (worst margin −1.1; a_c 1.2 below B1's) |
+| M3a, blind-first, prompted | failed: −10.0 against B3 at r = 0.1 | **passed** (worst margin −1.1; a_c 1.3 below B1's) |
 | M3b, blind-first, trained adjudicator | not run (amendment 7) | failed: a_c 15.6 below B1's; EA −13.4 against B1 at r = 0.9 |
 | M3c, masking | out of the study (amendment 7) | out of the study |
 | M4, probe-gated re-solve | failed: −10.2 against B3 at r = 0.1 | failed: −3.4 against B3 at r = 0.1 |
@@ -42,9 +42,9 @@ Figure 2's table, every system placed.
   - On Qwen3 8B, M3a, M4, M5u and M5s sit 4 to 6 points of a_w above it (at their own a_c), yet all four fail §9.
   - §9 needs EA no worse than either baseline at every r. Since EA is linear in r, that means r = 0.1 and r = 0.9: about
     B3's a_w and B1's a_c at once.
-  - On Qwen3 8B the two baselines are far apart (a_w 50.9 against 70.0; a_c 96.2 against 75.0), so that corner is far
+  - On Qwen3 8B the two baselines are far apart (a_w 50.9 against 70.0; a_c 96.3 against 75.0), so that corner is far
     from every system.
-  - On Olmo they are close (a_w 52.5 against 58.1). M3a passes there by sitting near B1's a_c (−1.2) with 2.5 points
+  - On Olmo they are close (a_w 52.5 against 58.1). M3a passes there by sitting near B1's a_c (−1.3) with 2.5 points
     more a_w than B1.
   - **For the figure:** shade the region where §9's point conditions hold, computed from B1's and B3's points, not
     only the line.

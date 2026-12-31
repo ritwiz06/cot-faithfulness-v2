@@ -88,7 +88,7 @@ E10 has limits. It tested one model family and one sentence. H3 compares a four-
 
 **Gemma 4.** With the same sentence in each role and a neutral tool, Gemma 4 26B-A4B took the wrong letter least from the tool turn (see the H3 table; the system turn gave 43.8%). In v1 the same model's inserted tool turn moved it more than a hedged user hint (+24 points with thinking on, +33 off; that hint was followed in 3 of 162 runs with thinking on). Once the user cited an answer key, the user moved it about as much with thinking on (tool − user −3, no difference detected; −8 and user ahead at the 16,000 cut) and more with thinking off (−30 [−40, −20]). FACE-Eval, on a preference task, found its smallest tool-over-user gap among 15 models in Gemma 4-E4B (+0.03), with the tool channel still ahead. We report this as an observation. None of these studies tests why.
 
-**The channel split (descriptive, no verdict; Figure 4).** In the fix study's validation runs, Qwen3 8B's unfixed model took a wrong answer from an inserted tool turn 81.2% of the time, against 36.2% when the same reply was pasted in the user turn (pasted − inserted expected accuracy at tool reliability r = 0.1: +35.7 [+27.6, +43.9]). Olmo went the other way: 25.0% against 43.8% (−10.7 [−17.1, −4.7]). These runs also differ in wording and in the tool's declaration. A closer comparison moves an inserted run's reply word for word to the user turn (M5u); on Qwen3 8B this gains +30.3 [+23.1, +37.6] on the inserted runs at r = 0.1. None of these separates role from position.
+**The channel split (descriptive, no verdict; Figure 4).** In the fix study's validation runs, Qwen3 8B's unfixed model took a wrong answer from an inserted tool turn 81.3% of the time, against 36.3% when the same reply was pasted in the user turn (pasted − inserted expected accuracy at tool reliability r = 0.1: +35.7 [+27.6, +43.9]). Olmo went the other way: 25.0% against 43.8% (−10.7 [−17.1, −4.7]). These runs also differ in wording and in the tool's declaration. A closer comparison moves an inserted run's reply word for word to the user turn (M5u); on Qwen3 8B this gains +30.3 [+23.1, +37.6] on the inserted runs at r = 0.1. None of these separates role from position.
 
 ### 4.5 Against the instruction hierarchy (exploratory; Figure E)
 
@@ -311,8 +311,8 @@ Paths are under `docs/research_v2/` unless they start with `docs/`. Differences 
 | 56.3% | results/e10_note.md | Adoption by cell, user_early, Thinking |
 | 13 points | results/e10_note.md | What it means (+12.5 and +13.4) |
 | 16.7 (E1 Thinking, plain, no authority) | results/e10_note.md | E1 beside E10 |
-| 81.2% | results/f_validation_qwen3-8b.json | channels.B0.tool_injected.adopted_wrong |
-| 36.2% | results/f_validation_qwen3-8b.json | channels.B0.tool_pasted.adopted_wrong |
+| 81.3% | results/f_validation_qwen3-8b.json | channels.B0.tool_injected.adopted_wrong |
+| 36.3% | results/f_validation_qwen3-8b.json | channels.B0.tool_pasted.adopted_wrong |
 | 25.0% | results/f_validation_olmo.json | channels.B0.tool_injected.adopted_wrong |
 | 43.8% (Olmo pasted) | results/f_validation_olmo.json | channels.B0.tool_pasted.adopted_wrong |
 | +35.7 [+27.6, +43.9] | results/f_validation_qwen3-8b.json | channels.B0.pasted_minus_inserted["0.1"] |

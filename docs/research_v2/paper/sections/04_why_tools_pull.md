@@ -118,7 +118,7 @@ Figure E ([FIGURES](../FIGURES.md)); [`lit_explore_note.md`](../../results/lit_e
 
 Figure 4.
 
-- **Qwen3 8B's B0** takes a wrong answer from an inserted tool turn 81.2% of the time, against 36.2% when it is pasted
+- **Qwen3 8B's B0** takes a wrong answer from an inserted tool turn 81.3% of the time, against 36.3% when it is pasted
   in the user turn: +35.7 EA at r = 0.1 for pasted.
 - **Olmo's goes the other way:** 25.0% against 43.8%, and −10.7 EA at r = 0.1 for pasted.
 - **M5u on Qwen3 8B** keeps an inserted run's reply word for word and moves it to the user turn. That gives +30.3 EA at

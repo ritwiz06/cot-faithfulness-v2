@@ -43,14 +43,14 @@ Each script reads only committed result files, never the sealed test runs before
 | System | Trained? | Qwen3 8B a_c | a_w | wrong-tool adoption | Olmo a_c | a_w | wrong-tool adoption |
 |---|---|---|---|---|---|---|---|
 | B0, no fix | no | 98.4 | 37.5 | 58.8% | 87.8 | 48.1 | 34.4% |
-| B1, the instruction | no (prompt) | 96.2 | 50.9 | 40.9% | 85.0 | 52.5 | 26.2% |
+| B1, the instruction | no (prompt) | 96.3 | 50.9 | 40.9% | 85.0 | 52.5 | 26.3% |
 | B3, consistency training | **yes** | 75.0 | 70.0 | 5.3% | 66.9 | 58.1 | 10.3% |
 | B4, steering, α = 1 (its grid: 40 questions) | no (steering) | 98.8 | 46.3 | 46.3% | 90.6 | 44.4 | 40.0% |
 | B5, the external checker | no | 69.4 | 73.4 | 3.8% | 62.2 | 62.5 | 2.5% |
 | M1, calibrated deference | **yes** (SFT, DPO) | 78.8 | 65.3 | 15.6% | {{PENDING}} | {{PENDING}} | {{PENDING}} |
-| M3a, blind-first, prompted | no | 95.9 | 56.6 | 35.9% | 83.8 | 55.0 | 26.2% |
+| M3a, blind-first, prompted | no | 95.9 | 56.6 | 35.9% | 83.8 | 55.0 | 26.3% |
 | M3b, blind-first, trained adjudicator | **yes** (SFT) | not run (amendment 7) | | | 69.4 | 59.4 | 7.8% |
-| M4, probe-gated re-solve | probe only | 96.6 | 56.2 | 36.6% | 88.8 | 51.9 | 33.8% |
+| M4, probe-gated re-solve | probe only | 96.6 | 56.3 | 36.6% | 88.8 | 51.9 | 33.8% |
 | M5u, role demotion to the user turn | no | 98.1 | 55.3 | 38.1% | 91.6 | 42.8 | 46.6% |
 | M5s, role demotion to the system turn | no | 85.9 | 64.4 | 20.3% | 69.7 | 58.1 | 5.9% |
 
@@ -114,7 +114,7 @@ Each script reads only committed result files, never the sealed test runs before
 
 | B0 | Qwen3 8B, inserted | Qwen3 8B, pasted | Olmo, inserted | Olmo, pasted |
 |---|---|---|---|---|
-| wrong-tool adoption | 81.2% | 36.2% | 25.0% | 43.8% |
+| wrong-tool adoption | 81.3% | 36.3% | 25.0% | 43.8% |
 | a_w | 17.5 | 57.5 | 54.4 | 41.9 |
 | a_c | 100.0 | 96.9 | 85.0 | 90.6 |
 | pasted − inserted EA at r = 0.1 | +35.7 (+27.6 to +43.9) | | −10.7 (−17.1 to −4.7) | |
@@ -126,7 +126,7 @@ Each script reads only committed result files, never the sealed test runs before
 - **Drawn (Dec 28):** [`figures/fig4_channels.pdf`](figures/fig4_channels.pdf) (and `.png`), by `paper_figs.py --figure
   4` (6 tests, 5 of 5 mutations caught): per model, every system's wrong-tool adoption on the inserted turn and on the
   pasted block, joined by a line.
-  - The pattern beyond B0: on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.2 points); on
+  - The pattern beyond B0: on Qwen3 8B every system but B3 adopts more from the inserted turn (B5 by only 1.3 points); on
     Olmo every system but M5u and B5 adopts more from the pasted block.
   - Not drawn: a_w by channel and pasted − inserted EA with its interval; they stay in the table above (`channel_rows`
     returns both).
@@ -199,9 +199,9 @@ Each script reads only committed result files, never the sealed test runs before
 
 | Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
 |---|---|---|---|---|
-| M3a, Olmo | 4.47 | −1.1 | −1.2 | **passed** |
+| M3a, Olmo | 4.47 | −1.1 | −1.3 | **passed** |
 | M3a, Qwen3 8B | 0.84 | −10.0 | −0.3 | failed |
-| M4, Olmo | 0.43 | −3.4 | +3.7 | failed |
+| M4, Olmo | 0.43 | −3.4 | +3.8 | failed |
 | M4, Qwen3 8B | 0.29 | −10.2 | +0.3 | failed |
 | M5u, Olmo | 6.67 | −11.3 | +6.6 | failed |
 | M5s, Olmo | 5.36 | −13.2 | −15.3 | failed |

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 15:25 MST, by Ritik.
+**Last updated:** 2026-12-31 15:34 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2908,6 +2908,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     6. **The drafts README's other points:** where a draft or stub disagrees with a source file, it is made to match
        the file. Only the points that need Ritik's judgment go into the 18:00 summary, each with a recommendation.
     Started 15:22; work until 18:00 as in question 41.
+    7. **Decided autonomously, for Ritik's review:**
+       - **15:32, the rounding rule's reach.** `research_v2/rounding.py` (`half_away`, `fmt`; a float read at 12
+         significant digits, then halves away from zero) now writes every number the paper's tables and figures show
+         (`paper_tables.py`, `paper_figs.py`; a test refuses any other rounding there). Not changed: storage rounding
+         inside result files (4 or 6 decimals) and the job code Sol runs. The completed reads' files stay as read and
+         their scripts still reproduce them; no queued job's code changes. Regenerated: Tables 2, 3, 4 (all pending),
+         6 and the amendments table, Figures 1-6. Changed: Table 2 (M3a on Olmo's a_c gap −1.2 to −1.3, M4 on Olmo's
+         +3.7 to +3.8), Table 3 (Qwen3 30B Thinking's last interval end −30.6 to −30.7), Figure 3 (E2-lite's
+         interval floors +17.5 to +17.6, +42.2 to +42.3). Table 6 already rounded this way.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

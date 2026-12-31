@@ -47,7 +47,7 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE / "progress"))
 
-from research_v2 import ea  # noqa: E402
+from research_v2 import ea, rounding  # noqa: E402
 from research_v2.e1_report import reading as e1_reading  # noqa: E402
 from research_v2.paper_figs import NAMES, RESULTS, ROLE_ROWS, _read, _validation_files  # noqa: E402
 
@@ -106,7 +106,7 @@ def validation_rows(models, results=RESULTS):
 
 
 def _pts(x):
-    return f"{x * 100:+.1f}".replace("-", "−")
+    return rounding.fmt(x * 100, 1, sign=True).replace("-", "−")
 
 
 def _line(cells):
@@ -327,11 +327,9 @@ def _fcell(c):
         return "not read"
     if c == "pending":
         return "{{PENDING}}"
-    from decimal import ROUND_HALF_UP, Decimal
-
-    def pt(x):                       # halves away from zero, as the notes round (the margins are multiples of 1/32)
-        return f"{Decimal(str(x)).quantize(Decimal('0.01'), ROUND_HALF_UP):+}".replace("-", "−")
-    return f"{pt(c['median'])} ({pt(c['p10'])}, {pt(c['p90'])}); {round(100 * c['share_at_least_-2'])}%"
+    def pt(x):                       # the margins are multiples of 1/32, so halves occur; rounding.py's rule
+        return rounding.fmt(x, 2, sign=True).replace("-", "−")
+    return f"{pt(c['median'])} ({pt(c['p10'])}, {pt(c['p90'])}); {rounding.half_away(100 * c['share_at_least_-2'])}%"
 
 
 HEADER_F = ("Signal", "Family", "Qwen3 8B", "Olmo 3 7B Think")
@@ -444,8 +442,8 @@ def render_table4(t):
     for r in t["h3"]:
         name = NAMES.get(r["model"], r["model"])
         if r["status"] == "read":
-            out.append(_line((name, "no method read" if r["mean_with"] is None else f"{r['mean_with']:.3f}",
-                              f"{r['mean_without']:.3f}", "" if r["difference"] is None else _pts(r["difference"]))))
+            out.append(_line((name, "no method read" if r["mean_with"] is None else rounding.fmt(r["mean_with"], 3),
+                              rounding.fmt(r["mean_without"], 3), "" if r["difference"] is None else _pts(r["difference"]))))
         else:
             out.append(_line((name, f"{{{{TEST: {name}}}}}", "", "")))
     return "\n".join(out) + "\n"

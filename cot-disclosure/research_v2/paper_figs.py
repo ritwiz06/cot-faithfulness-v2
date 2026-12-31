@@ -39,6 +39,7 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
 sys.path.insert(0, str(CODE / "progress"))
 
+from research_v2 import rounding  # noqa: E402
 from research_v2.ea import R_GRID, VAL_ACCEPT, VAL_FLOOR, ea  # noqa: E402
 
 RESULTS = CODE.parent / "docs" / "research_v2" / "results"
@@ -276,7 +277,8 @@ def draw_role(out_stem, results=RESULTS):
             c = colour[r["study"]]
             ax.plot([100 * r["low"], 100 * r["high"]], [y, y], color=c, lw=2, solid_capstyle="round", zorder=2)
             ax.scatter(100 * r["diff"], y, s=42, color=c, edgecolors="white", linewidths=1, zorder=3)
-            text = (f"{100 * r['diff']:+.1f} ({100 * r['low']:+.1f} to {100 * r['high']:+.1f}), "
+            p1 = [rounding.fmt(100 * r[k], 1, sign=True) for k in ("diff", "low", "high")]
+            text = (f"{p1[0]} ({p1[1]} to {p1[2]}), "
                     f"{r['reading']}").replace("-", "\u2212")
         ax.text(hi + 2, y, text, va="center", ha="left", fontsize=7.5, color=INK if r["diff"] is not None else INK2)
     ax.set_yticks(ys)
@@ -708,7 +710,7 @@ def draw_cost(models, out_stem, results=RESULTS, jobs=None):
     ax.barh(ys, [r["planned"] for r in rows], height=0.72, color=PLANNED_FILL, lw=0, zorder=1)
     ax.barh(ys, [r["used"] for r in rows], height=0.36, color=USED_FILL, lw=0, zorder=2)
     for y, r in zip(ys, rows):
-        text = f"{r['used']:.1f} of {r['planned']}" if r["note"] is None else f"{r['note']}; {r['planned']} planned"
+        text = f"{rounding.fmt(r['used'], 1)} of {r['planned']}" if r["note"] is None else f"{r['note']}; {r['planned']} planned"
         ax.text(max(r["planned"], r["used"]) + 4, y, text, va="center", fontsize=6.3, color=INK2,
                 style="normal" if r["note"] is None else "italic")
     ax.set_yticks(ys)
@@ -721,7 +723,7 @@ def draw_cost(models, out_stem, results=RESULTS, jobs=None):
         ax.spines[side].set_visible(False)
     total = sum(j["hours"] for j in jobs)
     ax.set_title(f"(a) Planned against used, by PLAN §4's line\nplanned after the cuts "
-                 f"{sum(r['planned'] for r in rows)}; used {total:.1f} of 800 (the ledger)", fontsize=7.5, color=INK,
+                 f"{sum(r['planned'] for r in rows)}; used {rounding.fmt(total, 1)} of 800 (the ledger)", fontsize=7.5, color=INK,
                  loc="left")
     ax.legend(handles=[Patch(facecolor=PLANNED_FILL, label="planned"), Patch(facecolor=USED_FILL, label="used")],
               loc=(0.66, 0.5), frameon=False, fontsize=7, labelcolor=INK2)
@@ -743,7 +745,7 @@ def draw_cost(models, out_stem, results=RESULTS, jobs=None):
             col = COLOUR[kind(p["method"])]
             if p["verdict"] == "pending":
                 bx.axvline(p["hours"], color=col, lw=1.2, ls=(0, (1, 2)), zorder=2)
-                bx.annotate(f"{p['method']}: pending,\n{p['hours']:.1f} so far", (p["hours"], -6),
+                bx.annotate(f"{p['method']}: pending,\n{rounding.fmt(p['hours'], 1)} so far", (p["hours"], -6),
                             xytext=(-4, 0), textcoords="offset points", ha="right", va="center", fontsize=6.3,
                             color=INK2)
                 continue

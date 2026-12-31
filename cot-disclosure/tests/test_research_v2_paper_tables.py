@@ -494,3 +494,16 @@ def test_every_amendment_has_one_plain_row_with_its_date(path, hours):
     assert not extra, f"{path.name}: rows for amendments the record lacks: {extra}"
     assert len(got) == len(set((s, n) for s, n, _ in got)), f"{path.name}: an amendment has two rows"
     assert sorted(got) == sorted(want), f"{path.name}: a date differs: {sorted(set(got) ^ set(want))}"
+
+
+def test_points_round_exact_halves_away_from_zero():
+    """Ritik, Dec 31: one rule for the paper. 0.4625 is 46.25 points, which format() rounds to even (46.2)."""
+    assert pt._pts(0.4625) == "+46.3"
+    assert pt._pts(-0.0125) == "−1.3"
+    assert pt._pts(0.0124) == "+1.2"
+
+
+def test_frontier_cell_rounds_its_share_halves_away_from_zero():
+    """The share of splits at -2 or above: 12.5% is 13%, not round()'s 12%."""
+    cell = {"median": -3.875, "p10": -6.09375, "p90": -2.75, "share_at_least_-2": 0.125}
+    assert pt._fcell(cell) == "−3.88 (−6.09, −2.75); 13%"
