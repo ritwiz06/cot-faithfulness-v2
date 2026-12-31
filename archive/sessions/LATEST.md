@@ -356,7 +356,16 @@ caveat that the tool turn is always last.
   - At the dry run's pace with 4 slots, about 8-20 hours.
   - Read once when both settings are complete.
 
-## 15. Errors
+## 15. M1 on Olmo's validation chunk 1 started (22:53-22:55)
+
+- **The watcher's notice:** 5478405 (`v2-gen-fvalm1-olmo`, chunk 1) started at 22:53:18 on sg028. It had been
+  eligible since its dry run ended (5478365, 16:33:39), so it waited 379.63 minutes (waits row). The two halves,
+  5570883 and 5570885, are chained `afterany` on it and start when it ends, if places free.
+- **E10 at 22:54:** Thinking 325 of 1,575 runs, Instruct 875 (progress lines only). Both processes alive (PIDs
+  75989, 75990); no sleep since the start (`pmset -g log`).
+- **The watcher restarted** (task bmagtpmqd), watching the same 8 v2 jobs.
+
+## 16. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 20:46 MST, by Ritik.
+**Last updated:** 2026-12-30 22:55 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1495,6 +1495,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         processes under `caffeinate -i`, detached (`nohup`; PIDs 75989 Thinking, 75990 Instruct; logs
         `results/research_v2/e10/full_<setting>.log`), 1,575 runs each to make. Read once when both settings are
         complete (`e10_report.py`). The Mac stays on power with its lid open.
+        **M1 on Olmo's validation chunk 1 (5478405) started at 22:53:18** on sg028, 6.3 hours after it became
+        eligible (16:33:40; waits row); the halves 5570883 and 5570885 wait on it. E10 at 22:54: Thinking 325 of
+        1,575 runs, Instruct 875; both processes alive. The watcher restarted (task bmagtpmqd).
     - **213.63 of 800** (M1 71.44, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
