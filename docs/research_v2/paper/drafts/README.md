@@ -1,7 +1,7 @@
 # Paper drafts for Ritik's review
 
 **By:** Ritik.
-- **Written:** 2026-12-31, from 08:30 MST, on Ritik's instructions to 18:00 (STATE question 41, part C2): prose drafts
+- **Written:** 2026-12-31, from 08:30 MST (the abstract, §1 and §8-§12 after 08:38, decided autonomously after Ritik's "keep going, do not stop"; §7 stays a stub, all test), on Ritik's instructions to 18:00 (STATE question 41, part C2): prose drafts
   from results already read. **Not in the paper:** the section stubs in [`../sections/`](../sections/) are unchanged,
   and nothing here is final wording.
 - **Every test number is a `{{TEST: …}}` placeholder;** unread results are `{{PENDING: …}}`; Ritik's choices are
@@ -14,6 +14,8 @@
 | [`02_03_related_and_methods_draft.md`](02_03_related_and_methods_draft.md) | §2 related work, §3 methods | for review |
 | [`04_role_draft.md`](04_role_draft.md) | §4 why tools pull (E1, E2-lite, E6, E10) | for review; **provisional until E11** |
 | [`05_06_tradeoff_frontier_draft.md`](05_06_tradeoff_frontier_draft.md) | §5 the trade-off on validation, §6 the deferral frontier, the trained-vs-prompted note | for review; M1 on Olmo pending |
+| [`00_01_10_11_abstract_intro_discussion_limitations_draft.md`](00_01_10_11_abstract_intro_discussion_limitations_draft.md) | abstract, §1 introduction, §10 discussion, §11 limitations | for review; added autonomously (Ritik's "keep going") |
+| [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
 
 ## Points for Ritik's review (found while drafting)
 
@@ -55,4 +57,26 @@
     {{DECIDE: one convention for the final text (half away from zero, or the files' own)}}.
   - Not checkable from tracked files: M1's 16 and 5 DPO validation pairs and the 0.717 loss (they match the Dec 29
     postscript and STATE, not the training logs).
+- **Abstract, §1, §10, §11 (checked 09:05: 50 numbers, 0 wrong):**
+  - "One of eight method-model pairs" counts M5's two arms once (OUTLINE); the draft doesn't say so.
+  - §10 scopes "wording matters little" to the style and authority E1 crossed; "little" holds for Qwen3, while
+    Gemma 4's style effect is −17.5 (H2 reversed).
+  - §10's probe sentence now says the gated fix lands near the self-check on Qwen3 8B only; on Olmo it trusts the
+    tool more and fails where the self-check passes (corrected from the validation files).
+  - The lowest mention share for the tool turn (§4.5) carries the same role-and-position confound as E1's H3.
+  - The v1 contributions sentence (Track A Ritik, Track B Arsha, Track C Shrey) identifies the authors: redact it for
+    a double-blind venue.
+- **§8, §9, §12 (checked 09:05: 87 numbers, 0 wrong):**
+  - §8's "every disclosure number is a keyword count" now covers our numbers only (M1's opener match is text
+    matching; the related work's figures are the papers' own, some from judges).
+  - No committed result gives disclosure by system on validation; left `{{PENDING}}`.
+  - On Qwen3 8B with thinking on, the tool turn's keyword share (2.0%) is below the no-hint match rate (3.3%);
+    Figure E's caption may need to say so.
+  - The plan total: the §9 stub says "690, about 720 with M5"; FIGURES' column sums to 721.
+  - New in §12, for Ritik to check: the registrations are in the repository, not an external registry; raw outputs
+    aren't released, so not everything can be recomputed; the history was rewritten (COMMIT_MAP). Its Availability
+    paragraph names both repositories: replace it for a double-blind venue.
+  - **Stale numbers fixed:** FIGURES' Figure 6b table and the §9 stub had M1 on Olmo at 51.72 GPU-hours (the ledger
+    at Dec 30's 211.46); the ledger gives 52.70 (214.39 in all), by `paper_figs.method_costs`. The figure itself was
+    drawn from the current ledger (Dec 30, 23:42) and is unchanged.
 

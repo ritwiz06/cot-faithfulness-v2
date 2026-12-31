@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 08:37 MST, by Ritik.
+**Last updated:** 2026-12-31 09:05 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1552,6 +1552,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         trained-vs-prompted note; not in the paper; test numbers placeholders. Every number checked against its
         source (536, 0 wrong); §4's sentence on the 16,000 cut corrected for Gemma 4. The points for Ritik are in the
         drafts README.
+      - **Dec 31, after 08:38-09:05: the rest of the paper drafted** (question 41.9, decided autonomously; session log
+        0718 §10): the abstract, §1, §8-§12 (§7 stays a stub); 137 numbers checked, 0 wrong. FIGURES' Figure 6b table
+        and the §9 stub now give M1 on Olmo 52.70 GPU-hours to date (51.72 was the ledger at 211.46).
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2882,6 +2885,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
        - **08:28, gate.py caps line E7 at 25 GPU-hours** (E7 §6's cap, held like E11's).
        - **Not checked:** the SFT and DPO configs' context length against gen.py's 40,960 for F's rounds (Hugging
          Face doesn't answer from the Mac here). E7's dry job would find a mismatch before any full run.
+       - **09:01, the paper sections not on part C's list are drafted too** (Ritik's "keep going, do not stop",
+         just after 08:38, with parts C1-C3 done and Sol full): the abstract, §1, §8 disclosure, §9 cost, §10 discussion, §11
+         limitations and §12 reproducibility, in `paper/drafts/` like the others (for review, placeholders, every
+         number's source, checked). §7 stays a stub: it is all test numbers. No pre-registration or test output is
+         touched.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

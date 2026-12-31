@@ -13,7 +13,7 @@
     features 0.29 and 0.43; M5 2.39 on Qwen3 8B (both arms in one job), and 6.67 (M5u) and 5.36 (M5s) on Olmo, each
     with the shared dry run.
   - **The trained ones cost more:** M1 on Qwen3 8B 19.50, with its confidence runs; M3b on Olmo 17.74; M1 on Olmo
-    51.72 so far {{PENDING}}.
+    52.70 so far (the ledger to Dec 30, 23:38) {{PENDING}}.
   - **The only pass so far, M3a on Olmo, is among the cheapest.**
 - **Queue waits aren't in the paper** (Ritik, Dec 27, 18:38): they are operational, not scientific. The appendix's
   compute line gives GPU-hours and hardware only (§12). The waits stay in the repository's records (`waits.tsv`,

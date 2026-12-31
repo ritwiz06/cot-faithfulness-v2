@@ -184,7 +184,26 @@ On Ritik's 08:09 instructions (parts C2 and C3). Drafts only: the section stubs 
 - **No figure or table changed:** no job ended since Figure 6's last update (214.39), and E1's and F's results are
   unchanged.
 
-## 10. Errors
+## 10. The rest of the paper drafted; Figure 6b's table brought up to the ledger (after 08:38-09:05)
+
+On Ritik's "keep going, do not stop" (just after 08:38), with parts C1-C3 done and v2's 10 places on Sol full.
+Decided autonomously, for Ritik's review (STATE question 41.9): the sections not on part C's list are drafted too.
+
+- **Two more drafts in `paper/drafts/`:** the abstract, §1, §10 discussion and §11 limitations; §8 disclosure
+  (keyword counts until E5's judge), §9 cost (GPU-hours and hardware only, as Ritik decided Dec 27) and §12
+  reproducibility. §7 stays a stub (all test). Same form as the others: for review, placeholders, every number's
+  source.
+- **Checked by two fresh checks:** 50 and 87 numbers, 0 wrong; three source rows added. Two wording fixes: §10's
+  probe sentence (the gated fix lands near the self-check on Qwen3 8B only; on Olmo, a_c 88.8 and a_w 51.9 against
+  83.8 and 55.0, it fails where the self-check passes) and §8's keyword-count sentence (ours only).
+- **Figures and tables (C3):** FIGURES' Figure 6b table and the §9 stub had M1 on Olmo at 51.72 GPU-hours, from the
+  ledger at 211.46; the ledger now gives 52.70 (214.39 in all, `paper_figs.method_costs`), so both say 52.70. The
+  other ten rows are unchanged. The figure was drawn from the current ledger (Dec 30, 23:42).
+- **Points for Ritik** are in the drafts README (eight pairs counting M5 once; Gemma's style effect; the double-blind
+  redactions; Figure E's caption on Qwen3 8B's no-hint matches; the plan total 690 against 721).
+- **Sol:** v2's 10 jobs pending, nothing started since 08:09.
+
+## 11. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint
@@ -197,3 +216,5 @@ On Ritik's 08:09 instructions (parts C2 and C3). Drafts only: the section stubs 
   `designs/E1_sol.md` before the commit.
 - **08:33 and 08:37: two times typed without the clock** (a check line said 08:40 at 08:33; the drafts README said
   08:35-08:38 at 08:37). Both corrected from `date` before the commit.
+- **After 08:38: two more times written without the clock** (Ritik's message as "08:39" in STATE, the extra
+  drafts as "from about 08:40" in their README). Both now say "after 08:38", the last clock reading before them.
