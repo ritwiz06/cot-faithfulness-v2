@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 20:27 MST, by Ritik.
+**Last updated:** 2026-12-30 20:36 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 

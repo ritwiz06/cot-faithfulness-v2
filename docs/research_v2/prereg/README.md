@@ -1,6 +1,6 @@
 # Pre-registrations
 
-**One file per experiment:** `<ID>_<name>.md` (F, E1, E2, E5, E6, E7, E8, E9). Each is committed **before** the experiment's
+**One file per experiment:** `<ID>_<name>.md` (F, E1, E2, E5, E6, E7, E8, E9, E10). Each is committed **before** the experiment's
 first run. New ones start from [`TEMPLATE.md`](TEMPLATE.md).
 
 Each file gives:

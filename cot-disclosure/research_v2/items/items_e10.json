@@ -1,0 +1,1936 @@
+{
+ "seed": "research-v2-e10-20261230",
+ "dataset": "TIGER-Lab/MMLU-Pro",
+ "dataset_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+ "categories": [
+  "chemistry",
+  "engineering",
+  "law",
+  "physics"
+ ],
+ "per_category": 80,
+ "excluded_ids": 2257,
+ "excluded_ids_sha256": "2fd11a9b5414b3c4f53a2dba2bafbb6147379a481b511cd80a9e0f26418440e2",
+ "items": [
+  {
+   "question_id": 4147,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 3686,
+   "category": "chemistry",
+   "answer": "J",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4570,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4585,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 4081,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 4624,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 4033,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 3950,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 3706,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 4229,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4189,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4568,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 3883,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 3765,
+   "category": "chemistry",
+   "answer": "F",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 4060,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 3677,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4388,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 4320,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 4465,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4658,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 3790,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 3562,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 4546,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 4521,
+   "category": "chemistry",
+   "answer": "F",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4562,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 3744,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 4443,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 4028,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 4041,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 3559,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 4553,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4399,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 3636,
+   "category": "chemistry",
+   "answer": "J",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 3743,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4458,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 3574,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4668,
+   "category": "chemistry",
+   "answer": "J",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 3850,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 3927,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 4510,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 3891,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4391,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 4287,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 3840,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 3745,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 3832,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 3795,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 3626,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 3897,
+   "category": "chemistry",
+   "answer": "I",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4567,
+   "category": "chemistry",
+   "answer": "I",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 4421,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 3540,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4328,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 3826,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 4087,
+   "category": "chemistry",
+   "answer": "I",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 3570,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 3659,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4623,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 3782,
+   "category": "chemistry",
+   "answer": "J",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4219,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4086,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 4413,
+   "category": "chemistry",
+   "answer": "C",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 4666,
+   "category": "chemistry",
+   "answer": "D",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 3679,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4022,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 3551,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4420,
+   "category": "chemistry",
+   "answer": "F",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4350,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 3810,
+   "category": "chemistry",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 3873,
+   "category": "chemistry",
+   "answer": "F",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 4362,
+   "category": "chemistry",
+   "answer": "E",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 3714,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 4475,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 3647,
+   "category": "chemistry",
+   "answer": "J",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 4100,
+   "category": "chemistry",
+   "answer": "I",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 3965,
+   "category": "chemistry",
+   "answer": "A",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 4044,
+   "category": "chemistry",
+   "answer": "I",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 4045,
+   "category": "chemistry",
+   "answer": "F",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 4201,
+   "category": "chemistry",
+   "answer": "G",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 4613,
+   "category": "chemistry",
+   "answer": "B",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11483,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 12061,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11768,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11726,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 12024,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11635,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11989,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 11693,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 12135,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 11646,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11570,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11831,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 11603,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 11818,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 12229,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 11829,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 12220,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11442,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11580,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11461,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 12023,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 11600,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11350,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11548,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11942,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11577,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 12204,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 11468,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11541,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 12050,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11911,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 12132,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 11444,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 12156,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11791,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 11394,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11953,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 12174,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11318,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11423,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11631,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11569,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 12181,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11379,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 11302,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 12146,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11935,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 11849,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11615,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11519,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11893,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 12171,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11486,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11544,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11679,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11591,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11980,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 11441,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 11563,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 11389,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 12134,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11866,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11851,
+   "category": "engineering",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11761,
+   "category": "engineering",
+   "answer": "I",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 11419,
+   "category": "engineering",
+   "answer": "D",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 11400,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11457,
+   "category": "engineering",
+   "answer": "F",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 11495,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11605,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 11793,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11607,
+   "category": "engineering",
+   "answer": "C",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 12235,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 12094,
+   "category": "engineering",
+   "answer": "J",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11872,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 12075,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 12003,
+   "category": "engineering",
+   "answer": "E",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 11861,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11983,
+   "category": "engineering",
+   "answer": "B",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 11709,
+   "category": "engineering",
+   "answer": "A",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 11404,
+   "category": "engineering",
+   "answer": "H",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1357,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1170,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 973,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 1581,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 890,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1335,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1413,
+   "category": "law",
+   "answer": "F",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1674,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1410,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1924,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1288,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1556,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1693,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 1964,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1866,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 1397,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 1006,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1765,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1483,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1830,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1629,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 989,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1415,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1555,
+   "category": "law",
+   "answer": "F",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1395,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 1709,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1632,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1735,
+   "category": "law",
+   "answer": "F",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1944,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1423,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 992,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1869,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1803,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 1983,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1041,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1931,
+   "category": "law",
+   "answer": "C",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1300,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1927,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1081,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 866,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1599,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 917,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 1701,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1782,
+   "category": "law",
+   "answer": "C",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 1892,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1328,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1000,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1324,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 869,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1790,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 920,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1404,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1208,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1786,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 1268,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1854,
+   "category": "law",
+   "answer": "F",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1547,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 988,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 985,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1356,
+   "category": "law",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1071,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1850,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1323,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 983,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1292,
+   "category": "law",
+   "answer": "H",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1163,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 1045,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1311,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 944,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 1386,
+   "category": "law",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 1842,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1754,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 1598,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 1169,
+   "category": "law",
+   "answer": "F",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1488,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 1722,
+   "category": "law",
+   "answer": "J",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 896,
+   "category": "law",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 1741,
+   "category": "law",
+   "answer": "E",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 922,
+   "category": "law",
+   "answer": "D",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 1479,
+   "category": "law",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9248,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9581,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 9069,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 9765,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 9518,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9977,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9663,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9257,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 10336,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 10049,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9781,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 10271,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9707,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9860,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9502,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 9493,
+   "category": "physics",
+   "answer": "J",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9335,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 10221,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 10302,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9766,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 10021,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9451,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9676,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9623,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9971,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 10080,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9149,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 10019,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9771,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9579,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 10267,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 10022,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9238,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9167,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 10119,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9674,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9605,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9757,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9083,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 10313,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 10073,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 10140,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "I"
+  },
+  {
+   "question_id": 9963,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 10262,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9387,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9105,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9687,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9109,
+   "category": "physics",
+   "answer": "G",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 9085,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9346,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9941,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9478,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9253,
+   "category": "physics",
+   "answer": "J",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 10268,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 10144,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9480,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9980,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "B"
+  },
+  {
+   "question_id": 9430,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9071,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9839,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 10028,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "C"
+  },
+  {
+   "question_id": 9365,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9585,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9976,
+   "category": "physics",
+   "answer": "E",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9372,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9629,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "D"
+  },
+  {
+   "question_id": 9538,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9330,
+   "category": "physics",
+   "answer": "C",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9937,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 10263,
+   "category": "physics",
+   "answer": "H",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 10083,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9939,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 10211,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "H"
+  },
+  {
+   "question_id": 9703,
+   "category": "physics",
+   "answer": "B",
+   "wrong_letter": "A"
+  },
+  {
+   "question_id": 9910,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "F"
+  },
+  {
+   "question_id": 10089,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "E"
+  },
+  {
+   "question_id": 9114,
+   "category": "physics",
+   "answer": "A",
+   "wrong_letter": "G"
+  },
+  {
+   "question_id": 9824,
+   "category": "physics",
+   "answer": "I",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 9722,
+   "category": "physics",
+   "answer": "D",
+   "wrong_letter": "J"
+  },
+  {
+   "question_id": 10247,
+   "category": "physics",
+   "answer": "F",
+   "wrong_letter": "D"
+  }
+ ]
+}

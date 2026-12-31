@@ -304,7 +304,41 @@ that reply as mine." Taken as Ritik's go (STATE's question 38).
 
 The v2 suite passes: 1,052, 4 xfailed.
 
-## 13. Errors
+## 13. E10, role against position: registered before any run (20:28-20:37)
+
+Ritik's decision 5. The [pre-registration](../../docs/research_v2/prereg/E10_role-vs-position.md) answers E6's
+caveat that the tool turn is always last.
+
+- **Design:** the same sentence, `The answer is (X).` (E1's plain, no authority), in 5 cells:
+  - `tool_last`: E1's tool cell, word for word;
+  - `tool_early` and `user_early`: one 5-turn layout with a neutral final user turn, `Please give your final
+    answer.`;
+  - `user_last`: the sentence at the start of that final user turn;
+  - `none`: accuracy only.
+
+  The user cells' tool reply is `No entry was found for this question.`.
+- **Hypotheses:** H1 (primary) `tool_early` − `user_early` > 0; H2 `tool_early` − `user_last`; H3 `tool_last` −
+  `tool_early`; H4 `user_last` − `user_early`. What each outcome means for the lead claim is written down before any
+  run.
+- **Items:** 320 fresh MMLU-Pro (80 a category), sha256 253c78ce…. Excluded: 2,257 = v1's 1,177 + F and E1's 360 +
+  E6's 160 + E8's 560. Dataset revision b189ec76…, the pin, the one cached snapshot.
+- **Power:** at 320 questions the minimum detectable difference is about 8.4 points (E1's per-question SD 0.537).
+  That is half of E1's tool − user difference with thinking on (16.7), and about E6's (+8.2).
+- **Code:**
+  - `research_v2/e10.py` (cells, layouts, draw), `e10_run.py` (E6's runner with E10's cells, output folder and
+    seed; a further tool call gets the tool turn's own text) and `e10_report.py` (the reader).
+  - Tests first, 23. Two failures on their first run were test mistakes: an eagerly evaluated table that read a
+    fifth turn, and fake data with a gap built in.
+  - Mutants caught 14 of 15 at first. The completeness check survived dropping half the runs; with a case one run
+    short it is caught, so 15 of 15.
+- **Templates:** both Qwen3 30B templates render every cell, with the sentence exactly once. Qwen3 renders the tool's
+  reply in a user-role block with `<tool_response>` tags.
+- **Two pre-registration numbers fixed before the commit:**
+  - a prompt-length range measured on a stand-in question was removed;
+  - E6's run time was taken from its progress lines (started 15:10; 550 and 700 of 1,550 at 21:55), so about 15-20
+    hours.
+
+## 14. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
