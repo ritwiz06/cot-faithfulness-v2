@@ -254,7 +254,31 @@ Ritik: "keep going" (about 19:36).
   halves. The totals are unchanged: 213.63; M1 71.44.
 - v2 still holds 8 places: E1 ×2, M1 ×3, the base test chain, and B3's and B2's dry jobs.
 
-## 11. Errors
+## 11. The Mac restarted; a pasted set of decisions, not yet confirmed (20:16-20:18)
+
+Ritik: "mac restarted", with a pasted message from an outside review. That message recommends decisions for Ritik
+and ends with a reply for Ritik to paste.
+
+- **The restart:** powerd started at 20:08:22. At 20:16 the Mac had been up 9 minutes, on AC power. The ssh master to
+  Sol was running, and Sol answered at 20:16:39.
+  - All 8 v2 jobs were still pending (6 on Priority, 2 on Dependency), so nothing ended while the Mac was down.
+  - The watcher was restarted at 20:16.
+- **The pasted message's decisions are not applied.** They are written for Ritik to adopt: M1's seeds 1-2 option (a),
+  the E6 and E9 paragraphs, the plain amendment wording, no new frontier families, a new study E10 (role against
+  position, on Voyager), and the queue. Ritik's own words were only "mac restarted", so I asked whether to apply them
+  as Ritik's decisions.
+- **The two draft paragraphs were checked against the notes,** read only:
+  - **E6:** its numbers match `results/e6_note.md`. Claims run tool > user > system in both settings. With thinking
+    off, the instruction frame puts the tool turn most (73.8%) and the system turn least (6.3%); with thinking on,
+    the system turn is least (5.0%). E1's same-wording cells agree within 6 points, and the note names the role and
+    position confound.
+  - **E9:** its numbers match `results/e9_note.md`: −10.78 and −10.00 on the same runs; −0.78 [−4.81, +3.13]; 8
+    blind answers.
+- **One number in the pasted message's own text (not in its reply) is wrong.** It says the best typical frontier
+  result on Qwen3 8B is "3.5–3.9 points short". The best median held out is −3.84 (`cplaus`; Table 6), which is 1.84
+  points short of the −2 bar.
+
+## 12. Errors
 
 - **§2's heading was typed as "12:03-12:06"** before the clock was read; the work ran from 12:00:34 (b8f3bff6) to
   12:01. Corrected in the log and DAILY before the commit.
