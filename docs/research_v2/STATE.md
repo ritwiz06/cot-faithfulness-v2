@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-30 23:43 MST, by Ritik.
+**Last updated:** 2026-12-31 07:25 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1506,6 +1506,23 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         `STEER_CHECK=in/f/steerchk_olmo_dry5.jsonl.gz`, `ftest-b4_olmo_dry2` (20 runs, α = 1), through gate.py), as
         F_runs orders: a test job takes a place no M1 step needs at the time (each half's next chunk is chained when
         that half ends). v2 holds 8 places. 214.39 of 800; Figure 6 redrawn; paper §9 214.39.
+      - **Dec 31, 07:18-07:25: E10 complete and read once** (session log
+        [0718](../../archive/sessions/2026-12-31/2026-12-31_0718_A_research-v2-e10-read.md)), on Ritik's instruction (a
+        paste, 07:18: read it by its pre-registration without waiting for him; report; draft the paper paragraph for
+        his review, not in the paper). Instruct was complete by 01:02 and Thinking by 04:44, the Mac awake throughout.
+        Thinking's 8 runs with Voyager errors (HTTP 500) were remade at 07:20; then 1,600 of 1,600 each, 0 errors.
+        **Read at 07:21** ([note](results/e10_note.md)): **H1 holds with thinking off** (+60.4 [+55.0, +65.7]; H2
+        holds, +14.4; H3 reversed, −12.5; H4 holds, +45.9) and **is not detected with thinking on** (−1.3 [−6.6, +4.1];
+        H2 reversed, −14.7; H3 and H4 hold, +12.5 and +13.4). By §3's outcomes, the role reading stands for Qwen3 30B
+        with thinking off; with thinking on, E1's order cannot be told apart from recency, and the lead claim narrows.
+        The paragraph is a draft in the note for Ritik (question 39); the paper is unchanged.
+      - **Dec 31, 07:20:10: three Olmo test jobs held** (5561997 base chain, 5564029 B3 dry, 5564031 B2 dry; guarded,
+        pending `v2-gen-ftest*` only). Nothing started overnight. Slurm's 07:18 estimates put them first (Jan 1-3),
+        ahead of M1's halves (Jan 4, 10:35) by about 6 hours of age, while v2's fair-share keeps every v2 job behind
+        other users. M1's verdict is the last the seal waits for, so by Ritik's Dec 16 rule (the job that unblocks
+        the most reads goes first) and F_runs' order (M1's steps first), the halves now lead v2's jobs after E1,
+        which stays unheld (decision 6; a 2-hour job). A release resets a job's age: the three lose about 14 hours
+        each. **They are released when M1's validation is complete,** or at once if Ritik says.
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2762,6 +2779,17 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     6. **The queue:** the cap stays at 8, and E1 on Olmo keeps running. **On Jan 3,** report Olmo's test progress and
        what cutting B2's and B4's Olmo test runs (by amendment, before the read) would save. Nothing is cut until
        Ritik says.
+39. **E10's read (Dec 31, 07:21): the paper paragraph and the lead claim** (Ritik's; nothing is in the paper yet).
+    1. **The paragraph:** a draft is in [`e10_note.md`](results/e10_note.md) (its last section). Its wording, and where
+       it goes (§4, beside E6's paragraph, is the natural place), are Ritik's.
+    2. **The lead claim and the title:** "Trusted by Role" holds for Qwen3 30B with thinking off (H1 +60.4, and the
+       tool's earlier sentence beats the user's last one, H2 +14.4). With thinking on, E1's order cannot be told apart
+       from recency (H1 −1.3, −6.6 to +4.1; H3 +12.5 and H4 +13.4). E10's pre-registration (§3) says the paper
+       narrows the lead claim; whether the title changes is Ritik's.
+    3. **Open, no recommendation yet:** E10 ran on Qwen3 30B only. Whether E1's Sol settings (three of them think)
+       follow role or position is not known; testing that would need its own pre-registration and Sol hours.
+    4. **The Sol hold** (07:20; Running): three Olmo test jobs held so M1's halves go first; released when M1's
+       validation is complete, or at once if Ritik says.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

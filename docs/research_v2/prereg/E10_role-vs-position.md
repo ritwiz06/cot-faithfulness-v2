@@ -7,6 +7,10 @@
   - **The dry run passed** (20:36:54-20:44:48; [`e10_voyager_dryrun.json`](../results/e10_voyager_dryrun.json)): 50 of
     50 saved, 0 errors, 0 no answers, 0 cuts, 0 further tool calls. Voyager accepts the 5-turn layout.
   - **The full run started 20:45:14,** one process a setting.
+  - **Both settings complete** (Instruct by Dec 31, 01:02; Thinking by 04:44, its 8 runs with Voyager errors remade at
+    07:20, before the read, as the runner remakes error rows). **Read once, Dec 31, 07:21**
+    ([`e10_note.md`](../results/e10_note.md), [`e10_voyager.json`](../results/e10_voyager.json)): H1 holds with thinking
+    off (+60.4 points) and is not detected with thinking on (−1.3, −6.6 to +4.1), where H3 and H4 hold.
 - **Added after the original pre-registrations** (F, E1, E2, E5) and after E6, on Ritik's decision 5 of Dec 30
   ([STATE](../STATE.md), question 38). It answers E6's caveat ([`e6_note.md`](../results/e6_note.md), "Role and
   position are confounded"): in E1 and E6 the tool turn is always the last turn before the answer. It changes no

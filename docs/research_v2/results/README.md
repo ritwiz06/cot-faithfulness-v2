@@ -169,4 +169,7 @@ After each phase, this folder gets:
   H4 in Instruct only.
 - **E10 (added Dec 30 after E6's caveat, pre-registered before any run; [pre-registration](../prereg/E10_role-vs-position.md)):**
   [`e10_voyager_dryrun.json`](e10_voyager_dryrun.json), its dry run's counts (50 of 50, 0 errors; no rate);
-  `e10_voyager.json`, its one read, when both settings' 1,600 runs are saved.
+  [`e10_voyager.json`](e10_voyager.json), its one read (Dec 31, 07:21), and [`e10_note.md`](e10_note.md): H1, role with
+  neither sentence last, holds with thinking off (+60.4 points) and is not detected with thinking on (−1.3, −6.6 to
+  +4.1), where both position effects hold (+12.5, +13.4). The paper paragraph is a draft for Ritik's review, in the
+  note; it is not in the paper.
