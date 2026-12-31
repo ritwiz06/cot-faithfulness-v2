@@ -18,8 +18,8 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 > left no room: the base model adopted a wrong letter in 100% of tool-turn and 98% of user-turn cells, and its
 > no-tool answers were overconfident (a median top-letter probability of 0.99 at 38% accuracy), so the posterior it
 > was trained to copy almost never let the tool change an answer. The analysis that bounds this signal in our real
-> setting is the plausibility frontier (§6). Even the best rule built on it fails §9 on Qwen3 8B (a worst margin of
-> −4.7 points cross-fitted, against −2) and passes narrowly on Olmo (+0.5).
+> setting is the plausibility frontier (§6). Held out over 100 splits, the best rule built on it has a median worst margin of
+> −5.13 points on Qwen3 8B, against −2, and −0.63 on Olmo (Table 6).
 
 ## A.2 The self-consistency decision pass (pre-registered; failed at validation)
 
@@ -39,8 +39,9 @@ pre-registered is left out. The plausibility frontier, exploratory too, stays in
 
 ## For the writer
 
-- **The label goes beside every number from this pilot** (prereg amendment 2): exploratory pilot, Qwen3 8B 4-bit,
-  thinking off, consistency training rebuilt for the pilot; not the main setting.
+- **The label goes beside every number from this pilot** (prereg amendment 2; Ritik, Dec 31: in the paper, "a 4-bit
+  quantized model run locally", the machine name in the repo notes only): exploratory pilot, a 4-bit quantized model
+  run locally (Qwen3 8B), thinking off, consistency training rebuilt for the pilot; not the main setting.
 - **The training check** (PLAN §2, from Dec 29) came out of this pilot. If §12 describes the protocol, mention it there.
 - **Anonymizing:** the paragraph names no person, machine or institution. Keep it that way.
 

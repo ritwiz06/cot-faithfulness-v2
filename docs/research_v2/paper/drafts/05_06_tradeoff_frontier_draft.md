@@ -83,7 +83,7 @@ On Olmo the expectation is still open: {{PENDING: M1 on Olmo against the band}}.
 | continuous plausibility (letter probabilities) | −3.84 | not read |
 | B0's probability for the tool's letter | −5.34 | not read |
 
-On Qwen3 8B no family reaches −2 by median. The best, among B3-based committees, is −3.47.
+On Qwen3 8B the best families reach −3.47 to −3.88 (median over 100 splits); none reaches −2. Table 6 gives every family's full range: medians from −3.47 to −8.97, each with its 10th and 90th percentiles.
 
 - **The tool letter's plausibility** helps over own-confidence alone. But 13.8% of right tool letters were never chosen in 10 samples, and acceptance is lost there.
 - **M4's probe beside the samples** ranks right tool letters better (AUROC 0.934 against 0.913), but its cross-fitted margins on a single split (−5.0 to −6.4) are below the samples-only −4.7.
@@ -95,7 +95,7 @@ On Qwen3 8B no family reaches −2 by median. The best, among B3-based committee
 
 One possible reason is that §9's margin is set at its two ends, so a better average ranking need not move it. On Qwen3 8B, these signals stay below the line. This bounds the rules we tried, not every rule or signal. Several families were chosen after earlier results had been read, and in-sample bests are not quoted.
 
-On Olmo the picture differs: several families are at or above −2 by median, the highest being B1's 4 runs at +2.75.
+On Olmo the picture differs. By medians over 100 splits, the samples alone give −0.63, the 4-run count (`split4`) +0.63, deliberation (the count with B0's thinking length) +1.88, and the B1 committee rule +2.75.
 
 **On the test.** Nine rules, fixed on validation, are read once on the test (F's amendments 10-12, written before any test output was read). They are never a verdict: {{TEST: the nine rules' a_c, a_w and worst margin per model, beside the validation medians}}. The amendments record the expectation that every rule fails on Qwen3 8B.
 
@@ -248,6 +248,7 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | −3.88 (xsplit4[B1]) | `paper/tables/table6_frontier.md` | row `xsplit4[B1]` |
 | +2.75 | `paper/tables/table6_frontier.md` | row `xsplit4[B1]` |
 | −3.47 | `paper/tables/table6_frontier.md` | row `xsplit4[B3]` |
+| −8.97 (lowest median) | `paper/tables/table6_frontier.md` | row `cbayes` |
 | −1.63 | `paper/tables/table6_frontier.md` | row `xsplit4[B3]` |
 | −3.84 | `paper/tables/table6_frontier.md` | row `cplaus` |
 | −5.34 | `paper/tables/table6_frontier.md` | row `tsplit` |

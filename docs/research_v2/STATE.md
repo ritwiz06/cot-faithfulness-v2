@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 09:10 MST, by Ritik.
+**Last updated:** 2026-12-31 15:25 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2892,6 +2892,22 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
          limitations and §12 reproducibility, in `paper/drafts/` like the others (for review, placeholders, every
          number's source, checked). §7 stays a stub: it is all test numbers. No pre-registration or test output is
          touched.
+42. **Ritik's review decisions on the drafts (a message of pasted text only, read at 15:21; his decisions).**
+    1. **Overstatements fixed to match the files:** §6 and OUTLINE say "the best families reach −3.47 to −3.88 on
+       Qwen3 8B (median over 100 splits); none reaches −2", with every family's full range in Table 6. Olmo gets
+       100-split medians (the samples alone −0.63; split4 +0.63, deliberation +1.88, the B1 committee rule +2.75);
+       the single-split "+0.5" goes wherever it appears. "Even in principle" becomes "none of the 20 policies
+       tested, nor any combination of the seven signals, passes on Qwen3 8B".
+    2. **E6's paragraph** ends: "So E6 shows that the tool turn's pull is not specific to claims. Whether that pull
+       comes from the role or from the tool turn being last is a separate question: E10 found it was role without
+       thinking and position with thinking in Qwen3 30B (E11 tests Qwen3 8B)."
+    3. **Rounding:** exact halves round away from zero everywhere, through one helper; every table and figure that
+       rounds is regenerated, and the drafts' numbers are checked again against the new outputs.
+    4. **E7's checkpoints in v2's own cache: approved** (question 41.9); amendment 1 is filed when E7 is queued.
+    5. **E8's label in the paper:** "a 4-bit quantized model run locally"; the machine name stays in the repo notes.
+    6. **The drafts README's other points:** where a draft or stub disagrees with a source file, it is made to match
+       the file. Only the points that need Ritik's judgment go into the 18:00 summary, each with a recommendation.
+    Started 15:22; work until 18:00 as in question 41.
 ## Rules (the brief, Dec 13)
 
 - **Tracked files:**

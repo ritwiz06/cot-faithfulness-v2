@@ -38,8 +38,10 @@ Trade Off".
    self-check. The other seven failed the gate.
    - M1 on Olmo is the ninth, still to be read.
    - Five pairs weren't run: M2 on both models, M3b on Qwen3 8B, and M3c on both (F's amendments 2 and 7).
-4. **A dated prediction held.** An exploratory frontier, written before M1 on Qwen3 8B was trained, said no
-   confidence-based deferral could pass there even in principle. M1's read confirmed it.
+4. **A dated prediction held.** An exploratory frontier, written before M1 on Qwen3 8B was trained, said M1 would
+   likely fail there. M1's read confirmed it. None of the 20 policies tested, nor any combination of the seven
+   signals, passes on Qwen3 8B: the best families reach −3.47 to −3.88 (median over 100 splits); none reaches −2
+   (Table 6 gives every family's full range).
 5. **The test,** read once: {{TEST: the baselines' H2 replication, and H1 for each method that passed validation}}.
 
 ## What is new against the closest work (Dec 28, after [RELATED.md](../RELATED.md) §8–§14)
@@ -50,7 +52,8 @@ Trade Off".
    (E1); claims believed in the reverse of the instruction hierarchy's order in the four Qwen3 settings, with Gemma 4
    putting the tool last (the exploratory note's (d), Figure E; Olmo's E1 pending); and the tool's pull with the model's own call, not only a prefilled one
    (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: no; E6 (added Dec 28, read Dec 30) finds the
-   instruction's order runs the same way as the claim's ({{PENDING: the paragraph, Ritik's decision}}).
+   instruction's order runs the same way as the claim's (the paragraph in §4, Ritik's wording of Dec 30, its last sentence of Dec 31:
+   role or position is E10's question, and E11's on Qwen3 8B).
 2. **The provenance gap.** Young finds hints mentioned in thinking and left out of the answer (55.4% of influenced
    cases), by keywords; FACE-Eval by two LLM judges; neither checks its labels against humans, and Young's own
    classifiers disagree (κ 0.28). **New here:** the tool role has the lowest mention share among adopting answers in

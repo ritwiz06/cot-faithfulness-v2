@@ -47,7 +47,7 @@ both models (exploratory; regenerated from the notes' JSON files).
   questions, scored on the other).
 - **Qwen3 8B:** the best worst margin moves from −6.1 to −4.7 cross-fitted. Still no pass. 13.8% of right tool
   letters were never sampled in 10 draws, and that is where acceptance is lost.
-- **Olmo:** from +0.25 to +0.5 cross-fitted; the passing band widens.
+- **Olmo:** held out over 100 splits, the samples' median worst margin is −0.63 (81% of splits at −2 or above; Table 6).
 - **What it adds to the explanation:** part of Qwen3 8B's limit is how coarse 10 samples are, not only what the model
   knows. E8, a pre-registered pilot of a continuous, learned version of the signal, was uninformative: its training
   collapsed and its 4-bit, thinking-off testbed left no room ([Appendix A.1](A_exploratory.md)).
@@ -62,7 +62,7 @@ both models (exploratory; regenerated from the notes' JSON files).
 - **Why:** §9's margin is set at its ends (a_c near B1's at r = 0.9, a_w near B3's at r = 0.1). A better average
   ranking doesn't reach both ends, and the oracle's +5.9 stays out of reach of these signals.
 - **What it adds:** with every signal available on validation, Qwen3 8B's bound stays below §9's line. On Olmo the
-  samples alone stay best (+0.5).
+  samples alone give −0.63 by median over 100 splits (Table 6).
 
 ## A fourth signal: the deployed system's own run (exploratory, added Dec 30 overnight)
 
@@ -121,7 +121,8 @@ both models (exploratory; regenerated from the notes' JSON files).
   - B0's own probability ranks better than its count (0.908 against 0.855), but its rules fall to −5.2 and −5.3 held
     out.
 - **What it adds:** the coarseness of 10 samples was part of the samples' gap, not the binding limit. On Qwen3 8B
-  every signal so far stops between −3.5 and −3.9 by median.
+  the best families reach −3.47 to −3.88 (median over 100 splits); none reaches −2. Table 6 gives every family's
+  full range (medians from −3.47 to −8.97).
 
 ## For the writer
 

@@ -217,7 +217,28 @@ Decided autonomously, for Ritik's review (STATE question 41.9): the sections not
   `olmo-sft` and `olmo-dpo` need nothing more.
 - **Sol:** v2's 10 jobs pending, nothing started since 08:09.
 
-## 12. Errors
+## 12. Ritik: keep going; his review decisions on the drafts; the text fixed (15:20-15:25)
+
+- **09:10-15:20:** the session waited on the watcher; no v2 job started or ended (the watcher's last change, 08:09).
+- **Ritik, read at 15:20:** "keep going, do not stop". A background timer wakes the session at 18:00 for the summary.
+- **Sol at 15:20-15:21 (reads only):** v2's 10 jobs pending (3 held); priorities E1 on Olmo 7,563,098, M1's halves
+  5,243,108, B4's dry job 5,239,900, E11's dry job 4,736,709; `--start` gives N/A. 284 jobs wait for an A100 in
+  `public`, 235 of them above M1's halves, with 54 running: the queue is deep, not stuck on v2. The `ntl-` jobs are
+  another project's, on another account.
+- **Ritik's review decisions, read at 15:21** (pasted text only; his decisions; STATE question 42):
+  1. **§6, OUTLINE, the stubs:** "the best families reach −3.47 to −3.88 on Qwen3 8B (median over 100 splits); none
+     reaches −2", Table 6 giving every family's range (medians to −8.97). Olmo by 100-split medians (samples −0.63,
+     `split4` +0.63, deliberation +1.88, the B1 committee +2.75); the single-split "+0.5" removed from the §6 and
+     Appendix A stubs and the Appendix A draft. OUTLINE's "even in principle" replaced by Ritik's wording; its
+     prediction now quotes the note ("would likely fail"). Table 6 already rounds halves away from zero
+     (`ROUND_HALF_UP`), so these numbers stand.
+  2. **E6's last sentence** is Ritik's, in the §4 stub and draft; §2's draft and OUTLINE's E6 placeholders now follow
+     it (E10's role-without-thinking, position-with-thinking reading; E11 for Qwen3 8B).
+  5. **E8's label:** "a 4-bit quantized model run locally (Qwen3 8B)" in the Appendix A draft and the stub's writer
+     note; the machine name stays in the repo notes.
+  4. E7's amendment 1 approved, to be filed when E7 is queued. Items 3 (rounding) and 6 (the README's points) follow.
+
+## 13. Errors
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint
