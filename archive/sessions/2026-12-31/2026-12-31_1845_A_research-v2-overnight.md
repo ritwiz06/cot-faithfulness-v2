@@ -69,3 +69,16 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
 - **B4's pace:** about 115 runs an hour-long chunk, so about 13 more chunks for its 1,465 left; Olmo's base test chain
   (5,760 runs) will be longer. Recorded for the release (section 1's plan): nothing changes before then.
 - **Ledger, names and waits rows;** 222.56 of 800 (Btest 16.27). Watcher restarted 19:26.
+
+## 5. M1's half b on Olmo complete (19:29-19:30)
+
+- **The watcher (19:29):** 5631935 (M1's half b, CSE 572) stopped at 19:28:35 because its shard was done: 71
+  admitted, 71 saved, 0 lost, 0 errors, 416.5 tokens/s. Shard b: 394 of 394. Its check reads the whole file, so it
+  failed while shard a runs: 744 of 800 saved once, 0 twice, 0 prompt or token differences, the 56 missing all shard
+  a's. Fetched, sha256 matching.
+- **Shard a:** 5631933 (started 18:58) drains from about 19:27 and ends by about 19:58; 5634819 (`afterany:5631933`)
+  takes what it leaves. M1's validation should reach 800 about 20:00-20:45.
+- **The freed place is kept for M1's next step:** seed 0's test dry job if M1 passes §9 on Olmo, otherwise the
+  released test chains'. B4's and E1's chains each already have a chunk in line, and a second pending job behind a
+  singleton chain would add nothing. 9 submitted.
+- **Ledger, names and waits rows;** 223.18 of 800 (M1 76.58; M1 on Olmo 57.08 so far). Watcher restarted 19:30.
