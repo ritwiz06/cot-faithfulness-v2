@@ -287,7 +287,7 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **E7's checkpoints' context length,** left open at 08:28: each pinned revision's `config.json` (SFT, DPO and the final
   model) has 65,536 positions, the same YaRN scaling, vocabulary and architecture. gen.py's 40,960 fits all three.
 
-## 16. Every course account on Ritik's user (after 16:49-17:13)
+## 16. Every course account on Ritik's user (after 16:49-17:21)
 
 - **Ritik's message** (pasted text only, his decisions; STATE question 43): any course account on his Sol user but
   `grp_hdavulcu` may be used, on his basis as a student under these courses; record it once, update `gate.py` and its
@@ -355,6 +355,11 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **17:12: M1's next half a, 5629856,** chained `afterany:5629386,singleton` through `gate.py --account auto`, which
   picked `class_cse57268549fall2026` (0.981385): CSE 579's share fell to 0.923527 after ten minutes of five jobs, so
   the pick moves on as planned. v2 holds 10 places. 214.44 of 800; Figure 6 redrawn.
+- **17:20: B4's test dry job (5629396) passed its checks:** 20 of 20 saved once, 0 errors; the steering check passed.
+  Sealed unread (`fetch_job.py --seal`: 29 sealed, 0 problems; only the check files' counts read); 0.281 GPU-hours;
+  ledger, names and waits rows (a 1.2-minute wait). **M1's next half b, 5630233,** chained on
+  `class_cse57268549fall2026` (0.981398; CSE 579 at 0.808647). B4's chunks wait for a place after M1's and E11's
+  steps. 214.72 of 800; Figure 6 redrawn; the watcher restarted (task bjxwg7wkj).
 
 ## 17. Errors
 
