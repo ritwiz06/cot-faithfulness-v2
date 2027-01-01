@@ -10,7 +10,7 @@ points below B1's. The §8 reading uses the 95% intervals and is descriptive on 
 | Method | Model | Worst against B1 | Worst against B3 | r ahead of B1 | r ahead of B3 | a_c − B1's | §8 reading | §9 | Why it failed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M1 | Qwen3 8B | −14.3 at r = 0.9 | −3.8 at r = 0.1 | 2 of 5 | 2 of 5 | −17.5 | no better | failed | below B1 by more than 2 points at some r; below B3 by more than 2 points at some r; acceptance more than 5 points below B1 |
-| M1 | Olmo 3 7B Think | {{PENDING: M1 on Olmo 3 7B Think}} | | | | | | | |
+| M1 | Olmo 3 7B Think | −12.5 at r = 0.9 | −0.8 at r = 0.1 | 1 of 5 | 4 of 5 | −14.4 | no better | failed | below B1 by more than 2 points at some r; ahead of B1 at fewer than two r; acceptance more than 5 points below B1 |
 | M2 | Qwen3 8B | not run (F's amendment 2) | | | | | | | |
 | M2 | Olmo 3 7B Think | not run (F's amendment 2) | | | | | | | |
 | M3a | Qwen3 8B | +0.3 at r = 0.9 | −10.0 at r = 0.1 | 5 of 5 | 3 of 5 | −0.3 | moves along the trade-off | failed | below B3 by more than 2 points at some r |

@@ -70,6 +70,23 @@ After each phase, this folder gets:
   start, where the policy equals its reference. With so few
     pairs, that reads as no detectable learning, not as getting worse. M1's results reflect mainly its SFT stage. The
     verdict stands as read under F's rules; the training check (PLAN §2) applies to runs trained from Dec 29 on.
+- [`f_validation_m1_olmo.json`](f_validation_m1_olmo.json): M1's §9 read on Olmo (B0, B1, B3, M1;
+  `research_v2/f_read.py summary`, Dec 31, 20:41, read once when complete, by Ritik's standing instruction of Dec 31,
+  08:09; M1's validation runs 5478405, 5629386, 5629387, 5629856, 5630233, 5631933, 5631935 and 5634819, 800 of 800,
+  in two shards). B0's, B1's and B3's numbers equal [`f_validation_olmo.json`](f_validation_olmo.json)'s. **M1 fails §9
+  on Olmo:** a_c 70.6 (B1 85.0, B3 66.9), a_w 56.9 (B1 52.5, B3 58.1), wrong-tool adoption 11.3% (B1 26.3%, B3
+  10.3%). Against B1, EA is +2.5 points at r = 0.1 [−2.6, +7.5], but −1.3 at 0.3, −5.0 at 0.5, −8.8 at 0.7 and −12.5 at
+  0.9 [−17.4, −7.9], and its a_c is 14.4 points below B1's (the gate allows 5). Against B3, it is −0.8 to +3.3 points at
+  every r, each interval spanning zero. So it is "failed at validation" there (the read's reasons: below B1 by more
+  than 2 points at some r; ahead of B1 at fewer than two r; acceptance more than 5 points below B1), and §8's reading
+  is "no better": M1 lands on B3's curve on Olmo too. With this row every method has a verdict on both models, and F's
+  test seal opens (`f_seal.py check`).
+  - **Note (Ritik, Dec 29): M1's DPO stage showed no detectable learning.** On Olmo its validation DPO loss ended at
+    0.717 (0.7166 at 5e-6 on 5 validation pairs), against ln 2 = 0.693 at the start, where the policy equals its
+    reference. With so few pairs, that reads as no detectable learning, not as getting worse. M1's results reflect
+    mainly its SFT stage. The verdict stands as read under F's rules.
+  - M1's Olmo test plan draft ([`designs/M1_olmo_test_plan_draft.md`](../designs/M1_olmo_test_plan_draft.md)) is
+    withdrawn, as it said it would be on a fail: no seeds 1 and 2 are trained.
 - [`f_validation_m3b_olmo.json`](f_validation_m3b_olmo.json): M3b's §9 read on Olmo (B0, B1, B3, the blind runs and M3b;
   `research_v2/f_read.py summary`, Dec 27, 17:31, read once at Ritik's next prompt, as he asked on Dec 26, 17:08; M3b's
   validation runs 5189443, 5189453, 5197814, 5200037, 5202939 and 5205650, 640 of 640). B0's, B1's, B3's and B5's

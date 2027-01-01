@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:23 MST, by Ritik.
+**Last updated:** 2026-12-31 20:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -669,7 +669,18 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         At 20:22:44 **the halves 5637812 and 5637814 and M1's last 11 runs (5634819) started** together. Each half's
         next chunk chained: **5638744** (`afterany:5637812`, `GEN_SHARD=0/2`) and **5638745** (`afterany:5637814`,
         `GEN_SHARD=1/2`), CSE 572. 10 submitted, 4 running.
-    - **225.11 of 800** (M1 77.56, M3 23.05, E1 32.16, Btest 17.22; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 20:38: M1's validation on Olmo complete** (5634819 redid the 11: 800 of 800 saved once, the check
+        passed; the Mac's copy 800 distinct, 0 twice). By question 41's item 3, **the three held Olmo test jobs were
+        released at 20:41:29** (guarded: 5629397 the base chain, 5629401 B3's dry job, 5629403 B2's dry job; left on
+        CSE 579, where the 17:02 move put them), then **M1's §9 read on Olmo, once, at 20:41:
+        failed at validation** (`results/f_validation_m1_olmo.json`): a_c 70.6 (B1 85.0, B3 66.9), a_w 56.9; against
+        B1 +2.5 at r = 0.1 but −12.5 at 0.9, a_c 14.4 below B1's (the gate allows 5); against B3 −0.8 to +3.3, every
+        interval spanning zero; §8's reading "no better". B0's, B1's and B3's numbers equal the Olmo read's.
+        `f_verdicts.tsv`'s row; the results README's entry with Ritik's Dec 29 DPO note (0.7166 at 5e-6 on 5 pairs);
+        M1's Olmo test plan withdrawn (no seeds trained); Table 2 regenerated; Figures 1, 2, 4, 5 and 6 redrawn; three
+        figure tests that named M1 on Olmo as pending now name its verdict, the pending case kept on toy data.
+        **`f_seal.py check`: verdicts still missing: none. F's test seal is open.** M1 on Olmo cost 58.34 GPU-hours.
+    - **225.38 of 800** (M1 77.83, M3 23.05, E1 32.16, Btest 17.22; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8

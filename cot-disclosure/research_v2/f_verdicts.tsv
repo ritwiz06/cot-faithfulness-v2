@@ -12,3 +12,4 @@ M5	qwen3-8b	failed at validation	Dec 16, by 08:55	docs/research_v2/results/f_val
 M5	olmo	failed at validation	Dec 17, 15:42	docs/research_v2/results/f_validation_olmo.json
 M1	qwen3-8b	failed at validation	Dec 26, 17:10	docs/research_v2/results/f_validation_m1_qwen3-8b.json
 M3b	olmo	failed at validation	Dec 27, 17:31	docs/research_v2/results/f_validation_m3b_olmo.json
+M1	olmo	failed at validation	Dec 31, 20:41	docs/research_v2/results/f_validation_m1_olmo.json

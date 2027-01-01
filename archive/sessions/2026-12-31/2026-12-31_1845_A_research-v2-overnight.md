@@ -123,3 +123,29 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   `afterany:5637812`) and **5638745** (`v2-gen-ftestb4b-olmo`, `afterany:5637814`), CSE 572. 10 submitted, 4
   running.
 - **Ledger, names and waits rows;** 225.11 of 800 (Btest 17.22). Watcher restarted 20:23.
+
+## 9. M1's validation on Olmo complete; the held test jobs released; M1's §9 read: failed; the seal opens (20:41-20:46)
+
+- **The watcher (20:41):** 5634819 (CSE 572) redid the 11 lost runs and stopped by done at 20:38:56: 11 saved, 0
+  errors. `fval-m1_olmo`: 800 of 800 saved once, 0 twice, the check passed. Fetched, sha256 matching; the Mac holds
+  800 distinct runs from 8 jobs (5478405, 5629386, 5629387, 5629856, 5630233, 5631933, 5631935, 5634819).
+- **Released at 20:41:29** (STATE question 41, item 3: "When validation is complete: release the three held Olmo test
+  jobs"), each guarded on name, state, reason and user: 5629397 (the base chain: B0, B1, blind, B6), 5629401 (B3's dry
+  job), 5629403 (B2's dry job). They stay on CSE 579: Ritik's rule sends *new* jobs to the highest fair-share, and the
+  base chain's first chunk already stood at the queue's head (Resources).
+- **M1's §9 read on Olmo, once (20:41:42):** `f_read.py summary --model olmo --systems B0 B1 B3 M1 --json
+  ../docs/research_v2/results/f_validation_m1_olmo.json`.
+  - **Failed at validation.** a_c 70.6 (B1 85.0, B3 66.9), a_w 56.9 (B1 52.5, B3 58.1), wrong-tool adoption 11.3%.
+  - Against B1: EA +2.5 at r = 0.1 [−2.6, +7.5], −1.3 at 0.3, −5.0 at 0.5, −8.8 at 0.7, −12.5 at 0.9 [−17.4, −7.9];
+    a_c 14.4 points below B1's (the gate allows 5).
+  - Against B3: −0.8, +0.3, +1.3, +2.3, +3.3 at r = 0.1-0.9, each interval spanning zero. §8's reading: "no better".
+  - The read's reasons: below B1 by more than 2 points at some r; ahead of B1 at fewer than two r; acceptance more
+    than 5 points below B1. B0's, B1's and B3's numbers equal `f_validation_olmo.json`'s.
+  - Every number above from `rounding.fmt` on the read's file.
+- **Recorded with the read:** `f_verdicts.tsv`'s row; the results README's entry with Ritik's Dec 29 DPO note beside
+  the verdict (0.7166 at 5e-6 on 5 validation pairs, against ln 2 = 0.693); M1's Olmo test plan draft withdrawn, as it
+  said it would be on a fail, so no seeds are trained (question 41's item 3 has no "if it passes" branch left); Table 2
+  regenerated (its test failed until then); Figures 1, 2, 4, 5 and 6 redrawn and looked at. Three figure tests named
+  M1 on Olmo as pending; they now name its verdict, and the pending case is tested on toy data instead (40 pass).
+- **The seal:** `f_seal.py check`: 31 sealed, 0 problems, **verdicts still missing: none**. F's test seal is open.
+- **Ledger, names and waits rows** for 5634819; 225.38 of 800; M1 on Olmo 58.34 in all.

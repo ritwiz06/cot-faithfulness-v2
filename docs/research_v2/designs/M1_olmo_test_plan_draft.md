@@ -1,6 +1,9 @@
 # M1 on Olmo's test: a draft plan, used only if M1 passes §9 on Olmo
 
 **By:** Ritik.
+- **Withdrawn Dec 31, 20:41: M1 failed §9 on Olmo** ([`results/f_validation_m1_olmo.json`](../results/f_validation_m1_olmo.json);
+  [`results/README.md`](../results/README.md)). As this plan said, it is withdrawn on a fail; nothing below was run,
+  and no seeds 1 and 2 are trained. Kept as written for the record.
 - **Status: draft** (Dec 30 overnight), written before M1's validation on Olmo has run.
   - If M1 fails §9 on Olmo, this file is withdrawn.
   - **Nothing here is submitted without Ritik's yes** (Ritik, Dec 30, 02:14: "If it passes, prepare its test plan

@@ -176,7 +176,8 @@ def test_drawing_figure_3_writes_a_pdf_and_a_png(tmp_path):
 def test_channel_rows_list_each_models_systems_in_a_fixed_order():
     assert [r["system"] for r in pf.channel_rows("qwen3-8b")] == ["B0", "B1", "B3", "B5", "M1", "M3a", "M4", "M5u",
                                                                   "M5s"]
-    assert [r["system"] for r in pf.channel_rows("olmo")] == ["B0", "B1", "B3", "B5", "M3a", "M3b", "M4", "M5u", "M5s"]
+    assert [r["system"] for r in pf.channel_rows("olmo")] == ["B0", "B1", "B3", "B5", "M1", "M3a", "M3b", "M4", "M5u",
+                                                              "M5s"]            # M1 on Olmo read Dec 31, 20:41
 
 
 def test_channel_rows_carry_b0s_split_as_recorded():
@@ -254,7 +255,7 @@ def test_each_methods_cell_says_what_is_drawn_or_why_not():
     assert pf.ea_cell("qwen3-8b", "M1")["verdict"] is False
     assert pf.ea_cell("olmo", "M3a")["verdict"] is True
     assert pf.ea_cell("qwen3-8b", "M3b") == {"note": "not run\n(F's amendment 7)"}
-    assert pf.ea_cell("olmo", "M1") == {"note": "pending"}
+    assert pf.ea_cell("olmo", "M1")["verdict"] is False                   # read Dec 31, 20:41: failed at validation
 
 
 def test_the_floor_is_two_points_under_the_higher_baseline_at_each_r():
@@ -355,9 +356,14 @@ def test_cost_points_take_the_worst_margin_over_both_baselines_and_every_r(tmp_p
     assert (pts["M3a"]["hours"], pts["M1"]["hours"]) == (0.5, 3.0)
 
 
-def test_a_method_with_cost_but_no_validation_point_is_pending_and_one_never_run_is_absent():
+def test_a_method_with_cost_but_no_validation_point_is_pending_and_one_never_run_is_absent(tmp_path):
+    small_world(tmp_path)                           # M4 has a cost on toy but no validation point there
+    jobs = [{"job_id": "1", "line": "M4", "step": "m4feat", "model": "toy", "hours": 1.0}]
+    toy = {p["method"]: p for p in pf.cost_points(["toy"], tmp_path, jobs)}
+    assert toy["M4"]["verdict"] == "pending" and toy["M4"]["worst"] is None and toy["M4"]["ac_minus_b1"] is None
+    assert pf.ea_cell("toy", "M4", tmp_path) == {"note": "pending"}
     pts = {(p["method"], p["model"]): p for p in pf.cost_points(MODELS)}
-    assert pts[("M1", "olmo")]["verdict"] == "pending" and pts[("M1", "olmo")]["worst"] is None
+    assert pts[("M1", "olmo")]["verdict"] is False and pts[("M1", "olmo")]["worst"] < -2   # read Dec 31, 20:41
     assert ("M3b", "qwen3-8b") not in pts
     assert pts[("M3a", "olmo")]["verdict"] is True and pts[("M3a", "olmo")]["worst"] >= -2
 
