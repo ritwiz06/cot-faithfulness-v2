@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 18:06 MST, by Ritik.
+**Last updated:** 2026-12-31 18:34 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1583,7 +1583,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         M1's next halves **5631933** (`afterany:5629856`) and **5631935** (`afterany:5630233`), and **E11's chunk 2,
         5631937** (eligible at once; likely the last: 188 thinking-on runs and 1,575 short thinking-off runs). v2
         holds 10 places (3 held). M1 on Olmo's cost so far 54.67 (§9 stub, FIGURES' 6b table, the §9 draft).
-    - **217.63 of 800** (M1 74.17, M3 23.05, E1 30.29, Btest 15.37; B4 22.26; Explore 1.00; E11 0.99).
+      - **Dec 31, 18:27-18:30: E11 complete and read once** (Ritik's decision 1, question 41; session log 0718 §18;
+        [note](results/e11_note.md), [`e11_sol.json`](results/e11_sol.json)). Chunk 2 (5631937, CSE 572) finished
+        both settings, 1,600 of 1,600 each, 0 errors. **§3's outcome: "E10's split, in the same weights."** H1
+        (primary) holds with thinking off, +34.0 [+28.9, +39.3], and is reversed with thinking on, −10.6 [−15.3,
+        −6.3]; H5 (primary) holds, +44.7 [+37.7, +51.6]. Thinking on: H2 reversed (−5.9), H3 holds (+8.8), H4 not
+        detected (−4.7). Thinking off: H2 0.0 (two cells at the ceiling, 320 of 320), H3 reversed (−23.8), H4 holds
+        (+34.0). The paragraph is a draft in the note; the §4 draft's E11 part is filled as a draft; OUTLINE lists
+        the read; the paper and title are unchanged (question 39). **B4's test chunk 1, 5633659** (18:30:14, CSE 572,
+        0.836), took the place E11 left (F_runs' order). 218.00 of 800.
+    - **218.00 of 800** (M1 74.17, M3 23.05, E1 30.29, Btest 15.37; B4 22.26; Explore 1.00; E11 1.36).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

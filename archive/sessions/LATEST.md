@@ -492,7 +492,38 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
   the §9 stub, FIGURES' 6b table and the §9 draft (the ledger's 201 rows); Figure 6 redrawn; the watcher restarted
   (task buwmwvwo5).
 
-## 18. Errors
+## 18. E11 complete and read once (18:29-18:34)
+
+- **The watcher's notice (18:29):** 5631937, E11's chunk 2, left the queue: COMPLETED, exit 0 (18:05:02-18:27:18,
+  CSE 572's account): 1,763 saved, 0 errors, 823.4 tokens/s; both settings 1,600 of 1,600 saved once (its check).
+  Fetched, sha256 matching.
+- **The place it left** went to B4's test chunk 1 on Olmo, **5633659** (18:30:14; 1:00, drain 30, `GEN_STEER`,
+  `ftest-b4_olmo`; CSE 572 at 0.835763), by F_runs' order (M1's next halves were already chained). The watcher
+  restarted (task bzfh3qk02).
+- **The read, once (18:30:28-18:31:01):** `e11_report.py --sol results/research_v2/sol_out/e11 --out
+  ../docs/research_v2/results/e11_sol.json`, as pre-registered (§3, §5), on Ritik's decision 1 (read once when
+  complete, report, the paragraph in its note only).
+
+| | Thinking on | Thinking off |
+|---|---|---|
+| H1 (primary) `tool_early` − `user_early` | **reversed**, −10.6 [−15.3, −6.3] | **holds**, +34.0 [+28.9, +39.3] |
+| H2 `tool_early` − `user_last` | reversed, −5.9 [−10.9, −0.9] | no difference detected, 0.0 [0.0, 0.0] |
+| H3 `tool_last` − `tool_early` | holds, +8.8 [+4.1, +13.4] | reversed, −23.8 [−28.4, −19.1] |
+| H4 `user_last` − `user_early` | no difference detected, −4.7 [−9.4, 0.0] | holds, +34.0 [+28.9, +39.3] |
+
+- **H5 (primary), the thinking contrast:** holds, +44.7 [+37.7, +51.6] (318 questions). At the 16,000 cut every
+  reading is the same.
+- **§3's outcome:** "E10's split, in the same weights" (H1 holds off, reversed on, H5 holds): "the split goes with
+  thinking, not only with the checkpoint."
+- **Written after the read, for Ritik's review:** [`e11_note.md`](../../docs/research_v2/results/e11_note.md)
+  (adoption by cell, mentions, E1 beside E11, what it means, caveats: the thinking-off ceiling, one family, one
+  sentence; the draft paragraph, in the note only). The §4 draft's two E11 placeholders are replaced by a draft from
+  the outcome (15 source rows); OUTLINE's status list names the read, its PENDING for the wording kept. 26 contrast
+  numbers and every cell rate checked against the JSON with `rounding.fmt`: 0 wrong.
+- **Records:** ledger, names and waits rows for 5631937 (0.371); E11's line 1.36 of 10; 218.00 of 800; the §9 stub
+  and draft totals; Figure 6 redrawn.
+
+## 19. Errors
 
 - **18:04: the first fetch loop ran under zsh,** whose `set -- $a` doesn't split a string (a known trap, in memory),
   so `fetch_job.py` got no arguments and fetched nothing. Rerun under `bash -c`; all three fetched.

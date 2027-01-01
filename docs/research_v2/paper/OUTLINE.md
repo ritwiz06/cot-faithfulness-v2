@@ -94,8 +94,11 @@ Trade Off".
 - E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
   H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
 - E10 (added Dec 30, after E6's caveat): **read Dec 31, 07:21** ([`e10_note.md`](../results/e10_note.md)). H1 holds with
-  thinking off and is not detected with thinking on (Qwen3 30B). {{PENDING: E11 (added Dec 31), E10 on Qwen3 8B in the
-  same weights, on Sol; then the lead claim's wording and E10's paragraph, Ritik's decision}}.
+  thinking off and is not detected with thinking on (Qwen3 30B).
+- E11 (added Dec 31, E10 on Qwen3 8B in the same weights): **read Dec 31, 18:30**
+  ([`e11_note.md`](../results/e11_note.md)). H1 holds with thinking off (+34.0) and is reversed with thinking on
+  (−10.6); H5, the thinking contrast, holds (+44.7): §3's outcome "E10's split, in the same weights". {{PENDING: the
+  lead claim's wording, the title, and E10's and E11's paragraphs (drafts in their notes), Ritik's decision}}.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
   Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;

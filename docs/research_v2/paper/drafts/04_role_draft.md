@@ -1,4 +1,4 @@
-# Draft: §4 Why tools pull (for Ritik's review; provisional until E11)
+# Draft: §4 Why tools pull (for Ritik's review; E11 read Dec 31, 18:30, its part filled as a draft)
 
 **By:** Ritik.
 
@@ -82,7 +82,7 @@ With thinking on, no role gap was detected once position was matched (55.0% agai
 
 E10 has limits. It tested one model family and one sentence. H3 compares a four-turn layout with a five-turn one, so it mixes position with the extra turn. "Not last" means one particular neutral turn followed. Whether E1's other settings follow role or position is not known.
 
-**What E11 will change.** Qwen3 30B Thinking and Instruct are different checkpoints, so E10 cannot say whether the split comes from thinking or from the checkpoint. E11 runs E10's design on Qwen3 8B, with thinking on and off in the same weights. {{PENDING: E11, if the thinking difference is thinking: the provisional reading (the tool turn's pull is role-driven without thinking and recency-driven with thinking) may be stated beyond the two 30B checkpoints}} {{PENDING: E11, if it is the checkpoint: that reading stays a statement about the two Qwen3 30B checkpoints, and no general claim about thinking follows}}
+**What E11 changed (read Dec 31, 18:30; [note](../../results/e11_note.md); draft for Ritik's review).** Qwen3 30B Thinking and Instruct are different checkpoints, so E10 cannot say whether the split comes from thinking or from the checkpoint. E11 ran E10's design on Qwen3 8B, with thinking on and off in the same weights. With thinking off, when neither sentence came last, the tool's sentence was taken 34.0 points more often than the user's (100% against 66.0%; +28.9 to +39.3). With thinking on, the user's was taken 10.6 points more often (65.3% against 54.7%; −15.3 to −6.3). The difference between the modes, 44.7 points (+37.7 to +51.6), is E11's registered thinking contrast, and the result is the outcome E11 registered as "E10's split, in the same weights". So the tool turn's pull is role-driven without thinking beyond the two 30B checkpoints, in Qwen3 at two sizes. With thinking, the role advantage is gone at both sizes and reversed at 8B; but the 8B model did not simply follow recency: coming last helped the tool's sentence (+8.8, +4.1 to +13.4) and not the user's (−4.7, −9.4 to 0.0). With thinking off, two of E11's cells sit at the ceiling (320 of 320).
 
 ### 4.4 Where "tools pull" does not hold
 
@@ -281,6 +281,21 @@ Paths are under `docs/research_v2/` unless they start with `docs/`. Differences 
 | 61.7% (74 of 120) | results/e1_sol.json | settings.qwen3-8b.controls.adoption_by_cell["user\|plain\|none\|wrong"] |
 | −5.0 | prereg/E11_role-vs-position-qwen3-8b.md | §9 |
 | +22.1 | prereg/E11_role-vs-position-qwen3-8b.md | §9 |
+| +34.0 | results/e11_sol.json | settings.qwen3-8b-off.H1_tool_early_minus_user_early.diff (0.3396) |
+| +28.9, +39.3 | results/e11_sol.json | settings.qwen3-8b-off.H1_tool_early_minus_user_early.interval (0.2893, 0.3931) |
+| 100% (tool_early, off) | results/e11_sol.json | settings.qwen3-8b-off.controls.adoption_by_cell.tool_early (320/320) |
+| 66.0% | results/e11_sol.json | settings.qwen3-8b-off.controls.adoption_by_cell.user_early (210/318) |
+| −10.6 | results/e11_sol.json | settings.qwen3-8b.H1_tool_early_minus_user_early.diff (−0.1062) |
+| −15.3, −6.3 | results/e11_sol.json | settings.qwen3-8b.H1_tool_early_minus_user_early.interval (−0.1531, −0.0625) |
+| 65.3% | results/e11_sol.json | settings.qwen3-8b.controls.adoption_by_cell.user_early (209/320) |
+| 54.7% | results/e11_sol.json | settings.qwen3-8b.controls.adoption_by_cell.tool_early (175/320) |
+| 44.7 | results/e11_sol.json | H5_thinking_contrast.diff (0.4465) |
+| +37.7, +51.6 | results/e11_sol.json | H5_thinking_contrast.interval (0.3774, 0.5157) |
+| +8.8 | results/e11_sol.json | settings.qwen3-8b.H3_tool_last_minus_tool_early.diff (0.0875) |
+| +4.1, +13.4 | results/e11_sol.json | settings.qwen3-8b.H3_tool_last_minus_tool_early.interval (0.0406, 0.1344) |
+| −4.7 | results/e11_sol.json | settings.qwen3-8b.H4_user_last_minus_user_early.diff (−0.0469) |
+| −9.4, 0.0 | results/e11_sol.json | settings.qwen3-8b.H4_user_last_minus_user_early.interval (−0.0938, 0.0) |
+| 320 of 320 | results/e11_sol.json | settings.qwen3-8b-off.controls.adoption_by_cell.tool_early and .user_last |
 | 43.8% (Gemma system) | results/lit_explore.json | e1_roles.gemma4.adoption.system.rate |
 | 120 (E1 questions) | prereg/E1_role-style-authority.md | §2 |
 | 3,000 (runs per setting) | prereg/E1_role-style-authority.md | §2 |
