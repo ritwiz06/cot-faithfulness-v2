@@ -46,7 +46,7 @@ The table gives each method's GPU-hours to its validation verdict on each model.
 
 | Method | Qwen3 8B | verdict | Olmo 3 7B Think | verdict |
 |---|---|---|---|---|
-| M1, calibrated deference (SFT, DPO) | 19.50 | failed | 58.34 so far | {{PENDING: M1 on Olmo's §9 verdict}} |
+| M1, calibrated deference (SFT, DPO) | 19.50 | failed | 58.34 | failed |
 | M3a, blind-first, prompted | 0.84 | failed | 4.47 | **passed** |
 | M3b, blind-first, trained | not run | | 17.74 | failed |
 | M4, probe gate | 0.29 | failed | 0.43 | failed |

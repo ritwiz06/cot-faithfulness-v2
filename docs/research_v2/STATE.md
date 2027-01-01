@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:54 MST, by Ritik.
+**Last updated:** 2026-12-31 20:58 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -694,6 +694,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         `158f0edf…` as on validation; sealed unread, 32 sealed). **B3's full runs chained as halves** (STATE 44.1's
         reasoning; no unsharded chunk follows the dry job): **5640582** (`GEN_SHARD=0/2`) and **5640586** (`1/2`),
         `afterok:5629401`, 1:00, drain 30, CSE 572 at 0.420. 10 submitted, 6 running.
+      - **Dec 31, 20:56-21:05: M1 on Olmo's verdict written into the paper's drafts and notes** (for Ritik's review,
+        as the other drafts): §5's stub and the §5-6 draft (the table rows with intervals, the DPO note beside the
+        verdict, the band's dated addition: M1 didn't reach it, a_c 15.6 below modal(7)'s, inside the frontier by 5.3
+        points of a_w), dated postscripts to the trained-vs-prompted note (within 3.3 of B3, the one trained fix read
+        after the line was drawn) and to the frontier note, §6, §9 and its draft, FIGURES, OUTLINE, the abstract,
+        introduction and discussion stubs and drafts ("one of nine pairs"), and the methods draft. 15 source rows.
+        Every number from `rounding.fmt`. The cost helper no longer rewrites M1 on Olmo's "so far" lines (final 58.34).
     - **225.55 of 800** (M1 77.83, M3 23.05, E1 32.16, Btest 17.39; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built

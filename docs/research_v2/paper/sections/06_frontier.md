@@ -32,8 +32,9 @@ From the note's postscript of Dec 26.
   0.653.
 - **The failure has two parts:** the frontier's ceiling, and M1's shortfall from it. Keep them apart in the text.
 - **The acceptance gap's 95% interval** is −23.8 to −11.6 points.
-- **Olmo:** {{PENDING: M1 on Olmo against the band}}. The postscript's rule applies there too: a dated addition,
-  whatever it shows.
+- **Olmo (dated addition, Dec 31):** M1 failed §9 and didn't reach the narrow band (a_c 70.6, 15.6 below modal(7)'s);
+  it lands inside the base model's frontier there too (a_w 5.3 below the single-sample policies at its a_c), so on
+  Olmo its shortfall from the frontier is the whole failure ([`f_frontier_note.md`](../../results/f_frontier_note.md)).
 
 **Every family in one place:** [Table 6](../tables/table6_frontier.md) gives each one's median over 100 splits on
 both models (exploratory; regenerated from the notes' JSON files).

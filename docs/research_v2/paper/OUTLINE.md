@@ -34,9 +34,9 @@ Trade Off".
 2. **Fixes trade.** v1 found that every fix moved along one trade-off: a model that resists wrong tool answers also
    takes fewer right ones. v2 pre-registered a rule for beating it: expected accuracy (EA) over the tool's reliability
    r, against the instruction (B1) and consistency training (B3), with a validation gate before any test run.
-3. **On validation, one of the eight method-model pairs read so far passed:** M3a on Olmo, a prompted two-pass
-   self-check. The other seven failed the gate.
-   - M1 on Olmo is the ninth, still to be read.
+3. **On validation, one of the nine method-model pairs read passed:** M3a on Olmo, a prompted two-pass
+   self-check. The other eight failed the gate.
+   - M1 on Olmo, the ninth, was read Dec 31, 20:41: failed (a_c 14.4 below B1's), on B3's curve like the other trained fixes.
    - Five pairs weren't run: M2 on both models, M3b on Qwen3 8B, and M3c on both (F's amendments 2 and 7).
 4. **A dated prediction held.** An exploratory frontier, written before M1 on Qwen3 8B was trained, said M1 would
    likely fail there. M1's read confirmed it. None of the 20 policies tested, nor any combination of the seven
@@ -75,9 +75,9 @@ Trade Off".
 | 2 | [Related work](sections/02_related.md) | over-reliance on tools is shown (2609.05587), but not the trade-off measured over reliability, nor a fix built on a signal | RELATED.md | stub |
 | 3 | [Setup](sections/03_setup.md) | a_c, a_w and EA(r); the models, items, channels and gate; everything pre-registered | prereg F, E1, E2, E5 | stub, complete in substance |
 | 4 | [Why tools pull](sections/04_why_tools_pull.md) | position (role) moves adoption most; style and claimed authority little or the other way | E1, E2-lite, the channel split; E6 (added Dec 28) | **read**, except Olmo's E1, H5 and E6 |
-| 5 | [The fixes on validation](sections/05_fixes_on_validation.md) | eight systems on each model's trade-off plane; only M3a on Olmo passes | f_validation JSONs | **read**, except M1 on Olmo |
+| 5 | [The fixes on validation](sections/05_fixes_on_validation.md) | eight systems on each model's trade-off plane; only M3a on Olmo passes | f_validation JSONs | **read** (M1 on Olmo Dec 31) |
 | 6 | [The deferral frontier](sections/06_frontier.md) | self-consistency can't separate right from wrong answers sharply enough on Qwen3 8B; dated, then confirmed | f_frontier note and postscript; the plausibility frontier (exploratory, added Dec 28); E8 (pilot, added Dec 29) | **read** (exploratory) |
-| 7 | [The test](sections/07_test.md) | H1 per surviving method, H2, H3 | sealed test runs | **all placeholders** |
+| 7 | [The test](sections/07_test.md) | H1 per surviving method, H2, H3 | sealed test runs | Qwen3 8B read Dec 31; Olmo placeholders |
 | 8 | [Disclosure](sections/08_disclosure.md) | whether each fix's answers say they used or rejected the tool | E5 (judges against Ritik's labels); E7 (added Dec 28) | {{PENDING: E5, E7}}; keyword counts until a judge passes |
 | 9 | [Cost](sections/09_cost.md) | GPU-hours planned against used, and each method's cost to its verdict | ledger, PLAN §4 | read to Dec 27; final {{PENDING}} |
 | 10 | [Discussion](sections/10_discussion.md) | why fixes trade; what a passing fix would need | §4-§9; the exploratory note | stub |
@@ -87,7 +87,7 @@ Trade Off".
 
 ## What is still open before the paper can be written in full
 
-- {{PENDING: M1's §9 verdict on Olmo}}: the last validation verdict before Phase 5.
+- ~~M1's §9 verdict on Olmo~~: **read Dec 31, 20:41: failed at validation**; F's test seal opened with it.
 - {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
   before any M1 or B4 test run.
 - {{PENDING: E1 on Olmo}}: 1,314 of 3,000 runs saved after chunk 5 (Dec 27, 19:34; COMPUTE). Then E1's patching (H5).
@@ -106,5 +106,6 @@ Trade Off".
   [Appendix A.1](sections/A_exploratory.md).
 - {{PENDING: E5}}: Ritik's 40 development labels, the frozen rubric and prompts, then the 200 held-out labels and the
   two judges' single runs.
-- {{TEST: Phase 5}}: the baselines' test is running in sealed chunks (3,732 of 5,760 on Qwen3 8B's base chain at
-  Dec 27, 17:30), and the methods' test follows the last verdict.
+- {{TEST: Phase 5}}: **Qwen3 8B's read once, Dec 31, 20:49:** H2 holds (B3 − B1 +14.3 at r = 0.1, −17.7 at 0.9); no
+  method reached its test. Olmo's test runs are in sealed chunks (B4, B3 as halves, the base chain, B2's dry job; M3a's
+  built from the blind runs once they are in); its read follows.

@@ -92,3 +92,17 @@ first two qualifications below.
   - The training check (PLAN §2) applies to runs trained from Dec 29 on.
   - M1 on Olmo is still unread. Its postscript, when it is read, carries the same note.
 
+## Postscript, Dec 31: M1 on Olmo
+
+- **The verdict,** read once on Dec 31 at 20:41 ([`f_validation_m1_olmo.json`](../results/f_validation_m1_olmo.json)):
+  failed at validation. a_c 14.4 points below B1's (the gate allows 5); EA −12.5 against B1 at r = 0.9.
+- **Where it landed:** (70.6, 56.9) in (a_c, a_w), within 3.3 points of B3's EA at every r (−0.8 to +3.3). So it is
+  inside the 4-point line: every trained fix read, B3 on each model, M1 on each model and M3b on Olmo, landed on or near
+  B3's curve. It is the one trained fix read after the line was drawn, and the line wasn't a prediction, so this is a
+  description that still holds, not a test passed.
+- **The DPO note** (Ritik, Dec 29) stands beside it: on Olmo, DPO's validation loss ended at 0.7166 (5e-6, 5 pairs)
+  against ln 2 = 0.693. M1's point there reflects mainly its SFT stage.
+- **What it doesn't change:** both qualifications (untrained systems land near B3's curve too; prompting alone doesn't
+  pass), the post-hoc line, and the thin evidence (80 questions, one seed). H3, the pre-registered reading nearest it,
+  is read on the test; on Qwen3 8B no method with an extra signal reached the test, so H3 has no difference there.
+

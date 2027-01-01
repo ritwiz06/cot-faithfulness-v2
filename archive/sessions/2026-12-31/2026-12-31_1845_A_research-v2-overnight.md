@@ -193,3 +193,22 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
   `GEN_SHARD=1/2`), `afterok:5629401,singleton`, 1:00, drain 30, CSE 572 at 0.420 (CSE 579 0.299). No unsharded
   chunk follows the dry job, so the halves never overlap one. 10 submitted, 6 running.
 - **Ledger, names and waits rows** for 5629401 (its wait counted from the release); 225.55 of 800 (Btest 17.39).
+
+## 12. M1 on Olmo's verdict in the paper's drafts and notes (20:56-20:58)
+
+- **The watcher (20:56):** B3's halves 5640582 and 5640586 started; 7 v2 jobs running. Restarted.
+- **Written** (drafts for Ritik's review; every number from `rounding.fmt` on the committed files):
+  - §5's stub: M1 on Olmo's cell (failed: a_c 14.4 below B1's; EA −12.5 against B1 at r = 0.9), the DPO note beside
+    it, "no better" for M1 on both models, M1 near B3's end on both.
+  - §5-6 draft: M1 on Olmo's a_c / a_w (70.6 / 56.9) and its verdict row with intervals; the DPO paragraph; **the band's
+    dated addition**: the frontier note gave M1 a narrow chance on Olmo; it didn't reach the band (a_c 15.6 below
+    modal(7)'s; the passing policies 83.8 to 88.1), and at its a_c the single-sample policies keep a_w near 62.2 against
+    its 56.9 (sample(2), at 75.0 / 61.3, beats it on both), so on Olmo its shortfall from the frontier is the whole
+    failure; the trained-vs-prompted paragraph (every trained fix within 4 points; M1 on Olmo within 3.3, read after the
+    line was drawn). 15 source rows.
+  - Dated postscripts (Dec 31): `exploratory_trained_vs_prompted.md` and `results/f_frontier_note.md`; the results
+    README's two descriptions.
+  - §6, §9 and its draft (58.34, final), FIGURES (Figure 2's table, 5's point, 6b's row, Table 2's line), OUTLINE (the
+    nine pairs; M1 read; Phase 5's Qwen3 8B read), the abstract, introduction and discussion stubs and the draft ("one of
+    nine method-model pairs"; M1 failed on both models), and the methods draft's seeds sentence.
+- **The cost helper** no longer rewrites M1 on Olmo's "so far" lines (its cost is final at 58.34).

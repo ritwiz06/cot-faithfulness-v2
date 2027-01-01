@@ -17,7 +17,8 @@ the writer's interpretation apart.
    only pass is prompted.
    - Training M3's second pass moved it from passing to failing on Olmo
      ([`../exploratory_trained_vs_prompted.md`](../exploratory_trained_vs_prompted.md)).
-   - Present it as a pattern to test, not a finding. {{PENDING: M1 on Olmo, added as a dated postscript}}
+   - Present it as a pattern to test, not a finding. M1 on Olmo, read Dec 31 after the line was drawn, landed inside
+     it too (3.3 points at most) and failed; the note's dated postscript adds it.
    - **Keep, in the final text** (Ritik, Dec 27): the post-hoc definition (within 4 points of B3's EA, a line drawn
      after looking) and both qualifications: untrained systems land near B3's curve too, and prompting alone doesn't
      pass.

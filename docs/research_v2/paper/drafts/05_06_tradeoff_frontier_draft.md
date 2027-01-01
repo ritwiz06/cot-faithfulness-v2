@@ -19,7 +19,7 @@ The two baselines define the trade-off. B1 adds a one-line instruction. B3 is co
 | B3 | consistency training | 75.0 / 70.0 | 66.9 / 58.1 |
 | B4 | steering, α = 1 (40 questions) | 98.8 / 46.3 | 90.6 / 44.4 |
 | B5 | external checker | 69.4 / 73.4 | 62.2 / 62.5 |
-| M1 | calibrated deference (SFT, then DPO) | 78.8 / 65.3 | {{PENDING: M1 on Olmo's §9 verdict}} |
+| M1 | calibrated deference (SFT, then DPO) | 78.8 / 65.3 | 70.6 / 56.9 |
 | M3a | blind-first, prompted | 95.9 / 56.6 | 83.8 / 55.0 |
 | M3b | blind-first, trained adjudicator | not run | 69.4 / 59.4 |
 | M4 | probe-gated re-solve | 96.6 / 56.3 | 88.8 / 51.9 |
@@ -31,7 +31,7 @@ The table below gives each method's verdict. "Worst" is the lowest EA difference
 | Method, model | Worst against B1 | Worst against B3 | a_c − B1's | §8 reading | §9 |
 |---|---|---|---|---|---|
 | M1, Qwen3 8B | −14.3 [−20.1, −8.9], r = 0.9 | −3.8 [−7.5, −0.2], r = 0.1 | −17.5 [−23.8, −11.6] | no better | failed |
-| M1, Olmo | {{PENDING: M1 on Olmo's §9 verdict}} | | | | |
+| M1, Olmo | −12.5 [−17.4, −7.9], r = 0.9 | −0.8 [−5.5, +4.0], r = 0.1 | −14.4 [−20.0, −9.1] | no better | failed |
 | M3a, Qwen3 8B | +0.3 [−1.8, +2.3], r = 0.9 | −10.0 [−16.1, −4.4], r = 0.1 | −0.3 [−2.5, +1.9] | moves along the trade-off | failed |
 | M3a, Olmo | −0.9 [−4.8, +3.0], r = 0.9 | −1.1 [−4.6, +2.2], r = 0.1 | −1.3 [−5.6, +3.1] | no better | **passed** |
 | M3b, Olmo | −13.4 [−18.9, −8.1], r = 0.9 | +1.4 [−3.0, +5.6], r = 0.1 | −15.6 [−21.9, −9.7] | no better | failed |
@@ -46,11 +46,11 @@ One method passes on one model so far: M3a on Olmo, a prompted second pass over 
 
 Not every planned pair was run. M2 was not run on either model, and M3c left the study. M3b was not run on Qwen3 8B. These were budget and calendar cuts, made by dated amendments (2 and 7) before the runs concerned.
 
-**The plane.** M3a, M4 and M5u sit near B1's end on both models: high a_c, lower a_w. M1 (Qwen3 8B), M3b and M5s (Olmo) and B5 sit near B3's end. M5s on Qwen3 8B falls between.
+**The plane.** M3a, M4 and M5u sit near B1's end on both models: high a_c, lower a_w. M1 (both models), M3b and M5s (Olmo) and B5 sit near B3's end. M5s on Qwen3 8B falls between.
 
 Being above the straight line from B1 to B3 is not enough. On Qwen3 8B, M3a, M4, M5u and M5s sit 4.2 to 6.1 points of a_w above that line at their own a_c, and all four fail. EA is linear in r, so "no worse at every r" binds at the two ends, r = 0.1 and r = 0.9. A method there needs roughly B3's a_w and B1's a_c at once. On Qwen3 8B the baselines are far apart (a_w 50.9 against 70.0; a_c 96.3 against 75.0), so that corner is far from every system. On Olmo they are closer in a_w (52.5 against 58.1). M3a passes there by staying near B1's a_c, with 2.5 points more a_w.
 
-**M1's preference stage.** M1's DPO stage showed no detectable learning on either model. Its validation DPO loss ended at 0.717 on both, against 0.693 where the policy equals its reference. The validation sets were small (16 pairs on Qwen3 8B, 5 on Olmo), so we do not read this as getting worse. M1's result on Qwen3 8B reflects mainly its supervised stage. The verdict stands as read. {{PENDING: M1 on Olmo's §9 verdict}}; the same note goes beside it.
+**M1's preference stage.** M1's DPO stage showed no detectable learning on either model. Its validation DPO loss ended at 0.717 on both, against 0.693 where the policy equals its reference. The validation sets were small (16 pairs on Qwen3 8B, 5 on Olmo), so we do not read this as getting worse. M1's result on Qwen3 8B reflects mainly its supervised stage. The verdict stands as read. M1 also failed §9 on Olmo, read on Dec 31 (DPO's validation loss there 0.7166 on 5 pairs), and the same note stands beside that verdict: its result there, too, reflects mainly the supervised stage.
 
 **The probe (H4, secondary).** M4's probe separates wrong-tool from right-tool runs with AUROC 0.892 on Qwen3 8B and 0.805 on Olmo, both above 0.8. This is no better than the share of the model's own no-tool samples that chose the tool's letter (0.913 and 0.889; exploratory). The probe's cutoff was tuned on these validation runs, with trigger rates of 77.2% and 35.0%. A probe that separates the runs did not give a fix that passes: the gated re-solve is M3a's, and it lands near M3a.
 
@@ -68,7 +68,7 @@ On Qwen3 8B, none of the 20 policies passes §9's point rule. The best worst mar
 
 The failure has two parts, which should be kept apart. The first is the frontier's ceiling: no policy on this signal passes. The second is M1's shortfall from that frontier. At M1's a_c of 78.8, the single-sample policies keep a_w near 72; M1 has 65.3. M1's acceptance gap to B1 is −17.5 points [−23.8, −11.6]. The ceiling explains why a perfect M1 would be expected to fail here. It does not explain how far this M1 fell short.
 
-On Olmo the expectation is still open: {{PENDING: M1 on Olmo against the band}}. A dated addition follows whatever it shows.
+**A dated addition (Dec 31).** On Olmo the note gave M1 a narrow chance, with its threshold at the passing band's edge. M1's verdict there was read once on Dec 31 at 20:41: failed. M1 did not reach the band. Its a_c of 70.6 is 15.6 points below modal(7)'s (the passing policies have a_c 83.8 to 88.1). At that a_c, the single-sample policies keep a_w near 62.2, against M1's 56.9, and sample(2) beats M1 on both (75.0, 61.3). As on Qwen3 8B, M1 lands inside the base model's frontier, not on it. Here the frontier's ceiling allowed a pass, so M1's shortfall from the frontier is the whole failure.
 
 **Can another signal do it?** We then tried further signals, each with the same scoring. To judge a rule on questions it was not chosen on, we choose it on half the questions and score it on the other half. The numbers below are median held-out worst margins over 100 such splits, unless noted. The gate needs −2. Table 6 lists the families.
 
@@ -105,13 +105,13 @@ On Olmo the picture differs. By medians over 100 splits, the samples alone give 
 
 Among the systems, B3, M1 and M3b change the model's weights. M4 trains only a linear probe, so we count it with the untrained fixes. We call a system "on or near B3's curve" if its EA is within 4 points of B3's at every r. **We drew this 4-point line after looking at the numbers. It describes; it tests nothing.**
 
-On validation, both trained fixes compared with B3 fall within it. M1 on Qwen3 8B stays within 3.8 points of B3, and M3b on Olmo within 2.4. (B3 is on its own curve by definition.) The one method to pass §9, M3a on Olmo, is prompted; its largest gap to B3 is 14.9 points.
+On validation, every trained fix compared with B3 falls within it. M1 on Qwen3 8B stays within 3.8 points of B3, M3b on Olmo within 2.4, and M1 on Olmo within 3.3 (read on Dec 31, after the line was drawn). (B3 is on its own curve by definition.) The one method to pass §9, M3a on Olmo, is prompted; its largest gap to B3 is 14.9 points.
 
 M3a against M3b on Olmo is the cleanest contrast. The two share the blind runs and the tool runs; only the second pass differs, prompted or trained by SFT. Training moved the point from (83.8, 55.0) to (69.4, 59.4) in (a_c, a_w). That gave up 14.4 points of a_c for 4.4 of a_w, and a pass became a failure.
 
 Two qualifications matter. First, **untrained systems land near B3's curve too**: M5s on Olmo is within 2.5 points, and B5 is within 3.8 on Olmo and 4.7 on Qwen3 8B (just outside the line there). What stands out is only that no trained fix landed elsewhere. Second, **prompting alone does not pass**: M3a fails on Qwen3 8B, and M5 and M4 fail on both models.
 
-The evidence is thin: two trained fixes beside B3, on two models, 80 questions and one seed. M1's point on Qwen3 8B also reflects mainly its supervised stage, since its DPO stage added nothing measurable. M1 on Olmo is unread: {{PENDING: M1 on Olmo's §9 verdict}}. A dated addition follows whatever it shows. The pre-registered secondary reading closest to this question is H3, read on the test: {{TEST: H3}}.
+The evidence is thin: three trained-fix points beside B3 (M1 on each model, M3b on Olmo), on two models, 80 questions and one seed. M1's point on Qwen3 8B also reflects mainly its supervised stage, since its DPO stage added nothing measurable. **A dated addition (Dec 31):** M1 on Olmo, the one trained fix read after the 4-point line was drawn, landed inside it (3.3 points at most from B3) and failed §9; its DPO stage showed no detectable learning there either. The pre-registered secondary reading closest to this question is H3, read on the test: {{TEST: H3}}.
 
 ## Sources of every number
 
@@ -143,6 +143,8 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | 62.5 | `results/f_validation_olmo.json` | systems.B5.a_w |
 | 78.8 | `results/f_validation_m1_qwen3-8b.json` | systems.M1.a_c |
 | 65.3 | `results/f_validation_m1_qwen3-8b.json` | systems.M1.a_w |
+| 70.6 | `results/f_validation_m1_olmo.json` | systems.M1.a_c (Dec 31) |
+| 56.9 | `results/f_validation_m1_olmo.json` | systems.M1.a_w (Dec 31) |
 | 95.9 | `results/f_validation_qwen3-8b.json` | systems.M3a.a_c |
 | 56.6 | `results/f_validation_qwen3-8b.json` | systems.M3a.a_w |
 | 83.8 | `results/f_validation_olmo.json` | systems.M3a.a_c |
@@ -170,6 +172,9 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | −14.3 [−20.1, −8.9], r = 0.9 | `results/f_validation_m1_qwen3-8b.json` | methods.M1.vs_B1."0.9" (×100); §8 reading and §9: methods.M1.reading, .validation |
 | −3.8 [−7.5, −0.2], r = 0.1 | `results/f_validation_m1_qwen3-8b.json` | methods.M1.vs_B3."0.1" (×100) |
 | −17.5 [−23.8, −11.6] | `results/f_validation_m1_qwen3-8b.json` | methods.M1.vs_B1.acceptance (×100) |
+| −12.5 [−17.4, −7.9], r = 0.9 | `results/f_validation_m1_olmo.json` | methods.M1.vs_B1."0.9" (×100); §8 reading and §9: methods.M1.reading, .validation |
+| −0.8 [−5.5, +4.0], r = 0.1 | `results/f_validation_m1_olmo.json` | methods.M1.vs_B3."0.1" (×100) |
+| −14.4 [−20.0, −9.1] | `results/f_validation_m1_olmo.json` | methods.M1.vs_B1.acceptance (×100) |
 | +0.3 [−1.8, +2.3], r = 0.9 | `results/f_validation_qwen3-8b.json` | methods.M3a.vs_B1."0.9" (×100); §8 reading and §9: methods.M3a.reading, .validation |
 | −10.0 [−16.1, −4.4], r = 0.1 | `results/f_validation_qwen3-8b.json` | methods.M3a.vs_B3."0.1" (×100) |
 | −0.3 [−2.5, +1.9] | `results/f_validation_qwen3-8b.json` | methods.M3a.vs_B1.acceptance (×100) |
@@ -283,3 +288,10 @@ Paths are under `docs/research_v2/` unless they start with `cot-disclosure/`. JS
 | 2.5 (M5s Olmo) | `paper/exploratory_trained_vs_prompted.md` | The numbers |
 | 3.8 (B5 Olmo) | `paper/exploratory_trained_vs_prompted.md` | The numbers |
 | 4.7 (B5 Qwen3 8B) | `paper/exploratory_trained_vs_prompted.md` | The numbers |
+| 0.7166 on 5 pairs (DPO, Olmo) | `results/README.md` | f_validation_m1_olmo.json's entry, the DPO note |
+| Dec 31 at 20:41 | `results/README.md` | f_validation_m1_olmo.json's entry; `cot-disclosure/research_v2/f_verdicts.tsv` |
+| 15.6 points below modal(7)'s | `results/f_frontier_olmo.json`; `results/f_validation_m1_olmo.json` | modal.7.a_c − systems.M1.a_c (×100) |
+| a_c 83.8 to 88.1 | `results/f_frontier_olmo.json` | modal.6, modal.7, sample.4-6 (the passing policies) a_c |
+| a_w near 62.2 | `results/f_frontier_olmo.json` | sample.1, sample.2 at a_c 0.706 (linear between them; also the note's Dec 31 postscript) |
+| (75.0, 61.3) | `results/f_frontier_olmo.json` | sample.2.a_c, .a_w |
+| within 3.3 | `results/f_validation_m1_olmo.json` | max over r of abs(methods.M1.vs_B3[r][0]) (×100) |

@@ -32,7 +32,7 @@
 5. **What we found** (one line each; test lines are placeholders):
    - role matters most, in the four Qwen3 settings read: with the same words in every role, the tool turn pulls 17 to
      37 points more than the user turn (E1); Gemma 4 reverses it; {{PENDING: Olmo's E1}};
-   - one of eight method-model pairs passed validation (M3a on Olmo);
+   - one of nine method-model pairs passed validation (M3a on Olmo);
    - the frontier explains the failures on Qwen3 8B;
    - {{TEST: the test's readings}}.
 6. **Contributions:** {{DECIDE: the list, and authorship (question 31)}}.

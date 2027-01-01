@@ -25,8 +25,8 @@ Each script reads only committed result files, never the sealed test runs before
     scales: one grid, a row per model and a column per method, every cell on shared axes (r from 5% to 95%, EA from 40% to 100%;
     `paper_figs.py`, `sharex`/`sharey`).
   - Each line is computed from a_c and a_w and tested against the EA recorded in the validation files.
-  - Empty cells say why: M3b on Qwen3 8B "not run (F's amendment 7)"; M1 on Olmo "pending" until its validation file is
-    committed, when a redraw fills it.
+  - Empty cells say why: M3b on Qwen3 8B "not run (F's amendment 7)". M1 on Olmo's cell was "pending" until its
+    validation file was committed (Dec 31, 20:41); redrawn then, it shows M1 failed.
 
 ## Figure 2: the trade-off plane, every system placed (PLAN §1's second figure)
 
@@ -47,7 +47,7 @@ Each script reads only committed result files, never the sealed test runs before
 | B3, consistency training | **yes** | 75.0 | 70.0 | 5.3% | 66.9 | 58.1 | 10.3% |
 | B4, steering, α = 1 (its grid: 40 questions) | no (steering) | 98.8 | 46.3 | 46.3% | 90.6 | 44.4 | 40.0% |
 | B5, the external checker | no | 69.4 | 73.4 | 3.8% | 62.2 | 62.5 | 2.5% |
-| M1, calibrated deference | **yes** (SFT, DPO) | 78.8 | 65.3 | 15.6% | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+| M1, calibrated deference | **yes** (SFT, DPO) | 78.8 | 65.3 | 15.6% | 70.6 | 56.9 | 11.3% |
 | M3a, blind-first, prompted | no | 95.9 | 56.6 | 35.9% | 83.8 | 55.0 | 26.3% |
 | M3b, blind-first, trained adjudicator | **yes** (SFT) | not run (amendment 7) | | | 69.4 | 59.4 | 7.8% |
 | M4, probe-gated re-solve | probe only | 96.6 | 56.3 | 36.6% | 88.8 | 51.9 | 33.8% |
@@ -67,8 +67,7 @@ Each script reads only committed result files, never the sealed test runs before
     each recorded pass lies inside it, and each failure on the floor or on acceptance outside.
   - **The caption must say:** the shading leaves out §9's "more than 0 at two or more r", so a point inside could still
     fail. On validation the only system inside is M3a on Olmo, which passed.
-  - **Not drawn yet:** the frontier's policies and the oracle (Figure 5's), and M1 on Olmo, which appears by itself once
-    `f_validation_m1_olmo.json` is committed.
+  - **Not drawn yet:** the frontier's policies and the oracle (Figure 5's). M1 on Olmo is drawn since Dec 31, 20:41.
 - **Test panels:** {{TEST: a_c and a_w for every system on the test}}.
 
 ## Figure 3: where the hint sits (E1's H3, with E2-lite beside it)
@@ -140,7 +139,7 @@ Each script reads only committed result files, never the sealed test runs before
 - **Read:** [`f_frontier_qwen3-8b.json`](../results/f_frontier_qwen3-8b.json),
   [`f_frontier_olmo.json`](../results/f_frontier_olmo.json) (`modal`, `sample`, `oracle`, `best`);
   [`f_frontier_note.md`](../results/f_frontier_note.md).
-- **Olmo's M1 point:** {{PENDING: M1 on Olmo}}.
+- **Olmo's M1 point:** (70.6, 56.9), drawn Dec 31 (inside the frontier, below the passing band).
 - **Drawn (Dec 28):** [`figures/fig5_frontier.pdf`](figures/fig5_frontier.pdf) (and `.png`), by `paper_figs.py --figure
   5` (3 tests, 4 of 4 mutations caught): per model, modal(t) and sample(t) over their thresholds, the oracle, B1, B3 and
   M1 where validated, the B1-B3 line and §9's point region.
@@ -148,8 +147,7 @@ Each script reads only committed result files, never the sealed test runs before
   - The best policy is ringed and named: sample(6) fails on Qwen3 8B (worst margin −6.1 points), modal(7) passes on
     Olmo (+0.25).
   - **The caption must say:** exploratory, not pre-registered, validation only.
-  - Not drawn: the inset timeline (the caption carries the dates); M1 on Olmo, which appears once its validation file is
-    committed.
+  - Not drawn: the inset timeline (the caption carries the dates). M1 on Olmo is drawn since Dec 31, 20:41.
 
 ## Figure E: E1's adoption by role beside the instruction hierarchy (exploratory, added Dec 28)
 
@@ -209,7 +207,7 @@ Each script reads only committed result files, never the sealed test runs before
 | M5s, Qwen3 8B | 2.39 | −7.9 | −10.3 | failed |
 | M3b, Olmo | 17.74 | −13.4 | −15.6 | failed |
 | M1, Qwen3 8B | 19.50 (with its confidence runs) | −14.3 | −17.5 | failed |
-| M1, Olmo | 58.34 so far (with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+| M1, Olmo | 58.34 (with its confidence runs) | −12.5 | −14.4 | failed |
 
   - **What the job names changed** against the drafts typed from the ledger's notes (Dec 27): the 3.28 GPU-hours of
     M1's line that no note tagged with a model are four dry runs of the confidence runs on Dec 14: Olmo's 1.77 and
@@ -226,7 +224,7 @@ Each script reads only committed result files, never the sealed test runs before
       points.
     - B2 and B6 have no validation runs (§11: "B0–B6 on validation where needed"); they run on the test only.
 - **Table 2, the validation verdicts:** each method on each model, with its §8 reading, §9 pass or fail and the reasons
-  (f_validation JSONs, `methods.<M>`); M1 on Olmo {{PENDING}}.
+  (f_validation JSONs, `methods.<M>`); M1 on Olmo's row filled Dec 31, 20:41.
   - **Built (Dec 28):** [`tables/table2_validation.md`](tables/table2_validation.md), by
     `paper_tables.py --table 2` (11 tests; 10 of 10 mutations caught).
     - Each row gives the worst point difference against B1 and B3 and its r, the r ahead of each, a_c's gap to B1's,

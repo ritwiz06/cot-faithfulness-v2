@@ -112,7 +112,8 @@ After each phase, this folder gets:
   one (M3a, a_c 83.8 on Olmo, which passed), and lands just above B3's curve.
 - **F's deferral frontier (exploratory, not pre-registered; Dec 22):** [`f_frontier_note.md`](f_frontier_note.md), the
   short note (with a postscript of Dec 26: its Qwen3 8B expectation came before M1 was trained there, and M1's §9
-  read confirmed it; M1 also lands inside the base model's frontier); [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
+  read confirmed it; M1 also lands inside the base model's frontier; and one of Dec 31: on Olmo M1 didn't reach the
+  narrow band and lands inside the frontier there too); [`f_frontier_qwen3-8b.json`](f_frontier_qwen3-8b.json), [`f_frontier_olmo.json`](f_frontier_olmo.json),
   its numbers (`research_v2/f_frontier.py`, validation only). How far "defer only when unsure" could get, with
   confidence from each question's 10 no-tool samples, against §9: no setting passes on Qwen3 8B (the best policy's worst
   margin is −6.1 points; the gate allows −2), a narrow band passes on Olmo, and the oracle passes on both.
@@ -176,7 +177,8 @@ After each phase, this folder gets:
 - **Trained against prompted fixes on validation (exploratory, descriptive; Dec 27):**
   [`../paper/exploratory_trained_vs_prompted.md`](../paper/exploratory_trained_vs_prompted.md). Every trained fix read so far
   (B3, M1 on Qwen3 8B, M3b on Olmo) lands within 4 points of B3's EA at every r; the only pass (M3a on Olmo) is
-  prompted. Untrained systems reach B3's curve too (M5s and B5 on Olmo). Written before M1's Olmo verdict.
+  prompted. Untrained systems reach B3's curve too (M5s and B5 on Olmo). Written before M1's Olmo verdict; its
+  postscript of Dec 31 adds it: M1 on Olmo lands within 3.3 points of B3 and fails §9.
 - [`e1_voyager_dryrun.json`](e1_voyager_dryrun.json): E1's Voyager dry run, plumbing numbers only.
 - **E2-lite (E2's amendments 5 and 6; secondary and exploratory beside E1; read once Dec 23, 10:46):**
   [`e2lite_note.md`](e2lite_note.md), the note; [`e2lite.json`](e2lite.json), its numbers. E1's role contrast on E2's

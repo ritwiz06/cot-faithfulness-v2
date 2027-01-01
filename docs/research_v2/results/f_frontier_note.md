@@ -97,3 +97,17 @@ was an exploratory expectation, not one of F's hypotheses, and F's rules decided
   ([`f_validation_m1_qwen3-8b.json`](f_validation_m1_qwen3-8b.json)); its acceptance gap's 95% interval is −23.8 to
   −11.6 points, so the failure isn't noise.
 - **Olmo is still open.** The note gave M1 a narrow band there. M1's Olmo validation hasn't run yet.
+
+## Postscript, Dec 31, 20:41: the Olmo expectation against M1's §9 read
+
+- **The verdict:** M1 fails §9 on Olmo ([`f_validation_m1_olmo.json`](f_validation_m1_olmo.json)): a_c 70.6, a_w
+  56.9; its acceptance is 14.4 points below B1's (§9 allows 5), and its EA is −12.5 against B1 at r = 0.9.
+- **The narrow chance didn't come about.** The passing band's policies have a_c 83.8 to 88.1; M1's is 15.6 points below
+  modal(7)'s. M1's 6-of-8 threshold lay between modal(7) and modal(8), so its target policy would have sat near the
+  band; M1 learned a policy that defers far more often.
+- **M1 lands inside the base model's frontier on Olmo too.** At its a_c (0.706), the single-sample policies keep a_w
+  at about 0.622, against M1's 0.569 (5.3 points lower); sample(2) beats M1 on both a_c and a_w (0.750, 0.613).
+  - On Olmo the frontier's ceiling allowed a pass, so the whole failure is M1's shortfall from the frontier, as the Dec
+    26 postscript's two-part reading separates it.
+  - M1's DPO stage showed no detectable learning here either (0.7166 on 5 pairs; Ritik's note of Dec 29).
+- **Caveats:** as above; M1's acceptance gap's 95% interval is −20.0 to −9.1 points.
