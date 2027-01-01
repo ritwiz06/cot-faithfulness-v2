@@ -175,3 +175,7 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
   delib lsplit4(4,1.0,11,1,5) −5.2 (a_c 94.4, a_w 61.9); xb1 −3.7; cb1 −4.4; xb3 −5.5; cb3 −3.7.
 - **Written:** the results README's two entries; §7's stub (Qwen3 8B's H2 and H3; M1 on Olmo off the test). Every
   number from `rounding.fmt` on the files. Olmo's Phase 5 read waits for its test runs.
+- **A slip, fixed in the next commit:** aedf8e5d went in with 2 broken links. The link checker read the rule name
+  `xsplit4[B1]` followed by its arguments in brackets, in the results README, as a markdown link (it doesn't skip code spans), and its report doesn't
+  stop a command chain. The rule names now carry spaces, as the committee note's do; from here the commit chain checks
+  for "0 broken links" before it commits.

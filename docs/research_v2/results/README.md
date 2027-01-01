@@ -100,7 +100,7 @@ After each phase, this folder gets:
   10, 11 and 12), read once on Qwen3 8B's test after `f_test_qwen3-8b.json` (`research_v2/frontier_test.py --test`, Dec
   31, 20:50); **exploratory, never a verdict.** Every rule was first reproduced on validation. On the test, none of the 9
   passes §9's point rule against B1 and B3: the worst margins run from −6.3 (own, `sample(6)`) to −3.7 (`split4(4,8,1,1)`,
-  `xsplit4[B1](4,8,1,1)` and `csplit8[B3](4,8,1,1)`); the deliberation rule reaches a_c 94.4 but a_w 61.9 (−5.2).
+  xb1, `xsplit4[B1]` at (4, 8, 1, 1), and cb3, `csplit8[B3]` at (4, 8, 1, 1)); the deliberation rule reaches a_c 94.4 but a_w 61.9 (−5.2).
 - [`f_validation_m3b_olmo.json`](f_validation_m3b_olmo.json): M3b's §9 read on Olmo (B0, B1, B3, the blind runs and M3b;
   `research_v2/f_read.py summary`, Dec 27, 17:31, read once at Ritik's next prompt, as he asked on Dec 26, 17:08; M3b's
   validation runs 5189443, 5189453, 5197814, 5200037, 5202939 and 5205650, 640 of 640). B0's, B1's, B3's and B5's
