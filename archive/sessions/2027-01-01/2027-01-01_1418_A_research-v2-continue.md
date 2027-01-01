@@ -153,3 +153,14 @@
   kept, not loosened; the registration's floor is 5 questions.
 - **Fixed on the way, tests first:** the amendments table took every date as 2026 and would have refused a January one;
   Table 3's heading read H4's "holds" as style outweighing role, which is wrong where role is negative.
+
+## 9. E1's patching: the first job queued (16:53-16:55)
+
+- **Committed and synced first** (c89d8bac), so amendment 8 is dated before any patching job.
+- **5674662,** Qwen3 8B's dry run (1 A100, 1:00, 3 runs with its own check), submitted 16:54:28 through `gate.py` on CSE 598
+  (0.187). Estimated cost of both models: about 6 GPU-hours (STATE, Dec 20).
+- **The place:** 5674001, the base chain's third-deep chunk, cancelled while pending (guarded; it never ran). The feeder adds
+  it again when a place frees. E1 was the third of question 45's chains, and its generation is done.
+- **Olmo's cases file** copied to Sol, sha256 matching.
+- **The test chunks' estimated starts** moved again, to Jan 3, 21:00-21:20.
+- **The watcher restarted** to follow the patching job too.
