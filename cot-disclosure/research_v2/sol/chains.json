@@ -1,0 +1,44 @@
+{
+ "note": "The Sol feeder's chains (research_v2/sol/feeder.py; Ritik, Jan 1): at most 3 at once, in this order, 2-hour chunks chained afterany. chunk_places is 9 because the feeder's own scrontab job holds the tenth place. files: each tasks file and its runs. runs_per_chunk: a 2-hour chunk's runs from Olmo's rates (E1's chunks 9 and 10 saved 314 and 331; a test run is about 10% longer; B4's steered engine makes about 350 tokens/s against 470). M3a's chain is added when its tasks are built from the sealed blind runs.",
+ "max_chains": 3,
+ "chunk_places": 9,
+ "hours": 2,
+ "drain_min": 30,
+ "model": "olmo",
+ "since": "2027-01-01T14:30:00",
+ "chains": [
+  {
+   "name": "v2-gen-ftestbase-olmo",
+   "line": "Btest",
+   "out": "out/ftest",
+   "beside": ["v2-gen-ftesta-olmo", "v2-gen-ftestb-olmo"],
+   "steps": [
+    {
+     "step": "base",
+     "files": {"in/f/ftest-blind_olmo.jsonl.gz": 1280, "in/f/ftest-b0_olmo.jsonl.gz": 1600, "in/f/ftest-b1_olmo.jsonl.gz": 1600, "in/f/ftest-b6_olmo.jsonl.gz": 1280},
+     "runs_per_chunk": 280
+    }
+   ]
+  },
+  {
+   "name": "v2-gen-ftestfixes-olmo",
+   "line": "Btest",
+   "out": "out/ftest",
+   "beside": ["v2-gen-ftestb2a-olmo", "v2-gen-ftestb2b-olmo", "v2-gen-ftestb3a-olmo", "v2-gen-ftestb3b-olmo", "v2-gen-ftestb4a-olmo", "v2-gen-ftestb4b-olmo"],
+   "steps": [
+    {"step": "b3", "files": {"in/f/ftest-b3_olmo.jsonl.gz": 1600}, "export": "GEN_LORA=b3=/scratch/ragarw68/trackA/train/a40/final/adapter", "runs_per_chunk": 280},
+    {"step": "b2", "files": {"in/f/ftest-b2_olmo.jsonl.gz": 1600}, "export": "GEN_LORA=b2=/scratch/ragarw68/trackA/train/lora/final/adapter", "runs_per_chunk": 280},
+    {"step": "b4", "files": {"in/f/ftest-b4_olmo.jsonl.gz": 1600}, "export": "GEN_STEER=in/steer/steer_olmo.npy", "runs_per_chunk": 200}
+   ]
+  },
+  {
+   "name": "v2-gen-e1-olmo",
+   "line": "E1",
+   "out": "out/e1",
+   "beside": ["v2-gen-e1a-olmo", "v2-gen-e1b-olmo"],
+   "steps": [
+    {"step": "e1", "files": {"in/e1/e1_olmo.jsonl.gz": 3000}, "runs_per_chunk": 280}
+   ]
+  }
+ ]
+}

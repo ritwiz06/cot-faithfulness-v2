@@ -8,8 +8,8 @@ T() { perl -e 'alarm shift; exec @ARGV' 60 "$@"; }
 Q='squeue -u $USER -h -t R,PD -O "jobid:12 ,name:40 ,state:10"'
 S=(ssh -o BatchMode=yes -o LogLevel=ERROR -o ConnectTimeout=20 login.sol.rc.asu.edu)
 first=$(T "${S[@]}" "$Q")
-start=$(echo "$first" | awk '$2 ~ /^v2-/ {print $1}' | sort)
-running0=$(echo "$first" | awk '$2 ~ /^v2-/ && $3 == "RUNNING" {print $1}' | sort)
+start=$(echo "$first" | awk '$2 ~ /^v2-/ && $2 != "v2-feeder" {print $1}' | sort)
+running0=$(echo "$first" | awk '$2 ~ /^v2-/ && $2 != "v2-feeder" && $3 == "RUNNING" {print $1}' | sort)
 [ -n "$start" ] || { echo "no v2 jobs read at the start"; exit 3; }
 echo "watching: $(echo $start); running: $(echo $running0)"; date +%H:%M
 fails=0
@@ -18,8 +18,8 @@ while true; do
   now=$(T "${S[@]}" "$Q; echo END" 2>&1)
   if [[ "$now" != *END* ]]; then fails=$((fails+1)); echo "$(date +%H:%M:%S) read failed ($fails)"; [ $fails -ge 3 ] && { echo "Sol not answering x3"; exit 2; }; continue; fi
   fails=0
-  ids=$(echo "$now" | awk '$2 ~ /^v2-/ {print $1}' | sort)
-  running=$(echo "$now" | awk '$2 ~ /^v2-/ && $3 == "RUNNING" {print $1}' | sort)
+  ids=$(echo "$now" | awk '$2 ~ /^v2-/ && $2 != "v2-feeder" {print $1}' | sort)
+  running=$(echo "$now" | awk '$2 ~ /^v2-/ && $2 != "v2-feeder" && $3 == "RUNNING" {print $1}' | sort)
   gone=$(comm -23 <(echo "$start") <(echo "$ids"))
   began=$(comm -13 <(echo "$running0") <(echo "$running"))
   if [ -n "$gone" ] || [ -n "$began" ]; then

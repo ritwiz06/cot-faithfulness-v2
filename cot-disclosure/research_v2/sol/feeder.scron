@@ -1,0 +1,6 @@
+# Research v2's Sol feeder (research_v2/sol/feeder.py; Ritik, Jan 1): one tick every 10 minutes, as v1's ran. The class
+# accounts have the class QoS only, so this job holds one of the 10 places between ticks (chains.json keeps 9 for chunks).
+# Install, only when `scrontab -l` has no other entry: scrontab cot-disclosure/research_v2/sol/feeder.scron
+#SCRON -A class_cse598fall2026 -p public -q class -t 0:10:00 -c 1 --mem=2G -J v2-feeder
+#SCRON -o /scratch/%u/cse598-v2/slurm/v2-feeder-%j.out
+*/10 * * * * /usr/bin/python3 /scratch/$USER/cse598-v2/cot-disclosure/research_v2/sol/feeder.py --once
