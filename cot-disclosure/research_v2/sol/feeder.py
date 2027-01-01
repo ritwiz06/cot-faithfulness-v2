@@ -12,10 +12,13 @@ One tick (--once):
   2. It reads the user's live jobs, fair-share and ended jobs (squeue, sshare, sacct), and each live chunk's files
      from its own sbatch line (scontrol show job). Any of them failing ends the tick with nothing submitted.
   3. chains.json names the chains in order. Each is one line of chunks, every chunk chained afterany on the newest live
-     one and on any live job named in "beside" (a half on the same files: two jobs making the same runs would save them
-     twice). At most max_chains unfinished chains run at once; the next one starts as one finishes.
+     one and on any live job that could make one of its runs (the same files, whole or split another way): a run made by
+     two jobs at once would be saved twice. At most max_chains unfinished chains run at once; the next starts as one
+     finishes. A chain with a "shard" (i/n: Ritik, Jan 1, two halves of each test chain) makes only that share of its
+     files' runs (gen.py's GEN_SHARD), beside the chains with the others.
   4. A chain's steps go in turn. A step needs ceil(its missing runs / runs_per_chunk) chunks, from the best check over
-     its whole files; when the live chunks cover it, the next step's follow in the same chain.
+     its whole files, or for a shard from its own jobs' records; when the live chunks cover it, the next step's follow
+     in the same chain.
   5. The chain with the fewest live chunks gets the next one (ties: the file's order), until v2 holds chunk_places GPU
      jobs (the feeder's own job holds the tenth place), every step is covered, or gate.py refuses.
   6. gate.py's rules decide every submission: course accounts only, never grp_hdavulcu, the active one with the highest
@@ -117,8 +120,18 @@ class Sol:
         return int(out)
 
 
+def split(text):
+    """(i, n) from "i/n", or None for a job that makes all its files' runs."""
+    return tuple(int(x) for x in text.split("/")) if text else None
+
+
+def apart(a, b):
+    """Whether two shares of the same files can have no run in common: two different shards of one split."""
+    return a is not None and b is not None and a[1] == b[1] and a[0] != b[0]
+
+
 def validate(conf):
-    names, owner = [], {}
+    names, owners = [], {}
     for c in conf["chains"]:
         if not c["name"].startswith("v2-gen-"):
             raise ValueError("a chain's name starts with v2-gen-: %r" % c["name"])
@@ -127,15 +140,19 @@ def validate(conf):
         names.append(c["name"])
         if not re.match(r"out/\w+$", c["out"]):
             raise ValueError("%s: out %r isn't a folder in v2's out/" % (c["name"], c["out"]))
+        if c.get("shard") and not (re.match(r"\d+/\d+$", c["shard"]) and split(c["shard"])[0] < split(c["shard"])[1]):
+            raise ValueError("%s: its shard %r isn't i/n with i below n" % (c["name"], c["shard"]))
         for s in c["steps"]:
             if "GEN_SHARD" in s.get("export", ""):
-                raise ValueError("%s: a chain runs its files whole, so no GEN_SHARD" % c["name"])
+                raise ValueError("%s: GEN_SHARD comes from the chain's shard, not a step's export" % c["name"])
             if not s["runs_per_chunk"] > 0:
                 raise ValueError("%s: runs_per_chunk must be over 0" % c["name"])
             for f in s["files"]:
-                if owner.setdefault(f, c["name"]) != c["name"]:
-                    raise ValueError("%s is in two chains (%s, %s): its runs could be saved twice"
-                                     % (f, owner[f], c["name"]))
+                for other, share in owners.setdefault(f, {}).items():
+                    if other != c["name"] and not apart(share, split(c.get("shard"))):
+                        raise ValueError("%s is in two chains (%s, %s) that aren't different shards of one split: its "
+                                         "runs could be saved twice" % (f, other, c["name"]))
+                owners[f][c["name"]] = split(c.get("shard"))
 
 
 # ---------------------------------------------------------------- progress, from counts only
@@ -168,15 +185,30 @@ def missing(step, found):
     return left, wrong
 
 
-def saved_nothing(v2, out, job):
-    """Whether an ended job saved no run though it had some to make (no record: it died before its end)."""
+def records(v2, out, name="job_*_s*.json"):
     recs = []
-    for p in (v2 / out).glob("job_%d_s*.json" % job):
+    for p in (v2 / out).glob(name):
         try:
             recs.append(json.loads(p.read_text()))
         except (ValueError, OSError):
             pass
-    return not any(r.get("finished") or r.get("stopped_by") == "nothing_to_do" for r in recs)
+    return recs
+
+
+def shard_left(step, shard, model, left, recs):
+    """A shard's missing runs: its own less those saved, by its last job on exactly this step's files (the fewest left);
+    with no such job yet, its share of the files' missing runs. Never more than the files'."""
+    end = "_" + model
+    want = {t[:-len(end)] if t.endswith(end) else t for t in map(task_of, step["files"])}
+    mine = [r["mine"] - r["saved_before"] - r["finished"] for r in recs
+            if r.get("shard") == shard and r.get("model") == model and set(r.get("tasks", ())) == want]
+    return min([left] + mine) if mine else int(math.ceil(left / float(split(shard)[1])))
+
+
+def saved_nothing(v2, out, job):
+    """Whether an ended job saved no run though it had some to make (no record: it died before its end)."""
+    return not any(r.get("finished") or r.get("stopped_by") == "nothing_to_do"
+                   for r in records(v2, out, "job_%d_s*.json" % job))
 
 
 def failed_in_a_row(v2, chain, ended):
@@ -200,13 +232,15 @@ def step_of(chain, line):
 
 def look(v2, conf, ended):
     """Each unfinished chain with its steps' missing runs, and why it is halted or None."""
-    found, out = {}, []
+    found, recs, out = {}, {}, []
     for c in conf["chains"]:
         if c["out"] not in found:
-            found[c["out"]] = checks(v2, c["out"])
+            found[c["out"]], recs[c["out"]] = checks(v2, c["out"]), records(v2, c["out"])
         need, halt = [], None
         for s in c["steps"]:
             left, wrong = missing(s, found[c["out"]])
+            if c.get("shard"):
+                left = shard_left(s, c["shard"], conf["model"], left, recs[c["out"]])
             need.append((s, int(math.ceil(left / float(s["runs_per_chunk"])))))
             halt = halt or wrong
         if not any(n for _, n in need):
@@ -218,7 +252,17 @@ def look(v2, conf, ended):
     return out
 
 
-def plan(states, live, lines, max_chains):
+def clashes(chain, step, job, line, chained):
+    """Whether another chain's or an unlisted live job could make one of this step's runs."""
+    if job["name"] == chain["name"] or not job["name"].startswith("v2-gen-"):
+        return False
+    if line is None:                                       # unread: a listed chain was checked by validate
+        return job["name"] not in chained
+    m = re.search(r"GEN_SHARD=(\d+/\d+)", line)
+    return any(f in line.split() for f in step["files"]) and not apart(split(m and m.group(1)), split(chain.get("shard")))
+
+
+def plan(states, live, lines, max_chains, chained=()):
     """(chain, step, [live jobs to wait for]) for the next chunk, or None."""
     best, active = None, 0
     for st in states:
@@ -238,7 +282,7 @@ def plan(states, live, lines, max_chains):
             have[k] = have.get(k, 0) + 1
         step = next((s for s, n in st["need"] if n > have.get(s["step"], 0)), None)
         if step and (best is None or len(mine) < best[0]):
-            wait = [j["id"] for j in live if j["name"] in c.get("beside", ())] + [j["id"] for j in mine][-1:]
+            wait = [j["id"] for j in live if clashes(c, step, j, lines.get(j["id"]), chained)] + [j["id"] for j in mine][-1:]
             best = (len(mine), c, step, wait)
     return best[1:] if best else None
 
@@ -250,7 +294,8 @@ def unrecorded(ended, ledger):
 
 
 def argv_for(conf, acc, chain, step, dep):
-    export = "ALL,GEN_CHECK=1" + ("," + step["export"] if step.get("export") else "")
+    export = ",".join(["ALL", "GEN_CHECK=1"] + (["GEN_SHARD=" + chain["shard"]] if chain.get("shard") else [])
+                      + ([step["export"]] if step.get("export") else []))
     return ["sbatch", "--parsable", "-A", acc["account"], "-p", acc["partition"], "-q", acc["qos"],
             "-t", "%d:00:00" % conf["hours"], "-G", "a100:1", "-c", "8", "--mem=74G", "-J", chain["name"],
             "--comment=line=" + chain["line"], "--dependency=" + dep, "--export=" + export, SBATCH,
@@ -276,14 +321,14 @@ def tick(sol, v2, conf, log, dry=False, now=clock):
         ended = sol.ended("2026-12-31T00:00:00")          # the ledger is complete up to there (Jan 1, 14:25)
         ledger += unrecorded(ended, ledger)
         chained = {c["name"] for c in conf["chains"]}
-        lines = sol.submit_lines([j["id"] for j in live if j["name"] in chained])
+        lines = sol.submit_lines([j["id"] for j in live if j["name"].startswith("v2-gen-")])
         states = look(v2, conf, ended)
         n0 = sum(j["gpus"] > 0 for j in live)
         for st in states:
             if st["halt"]:
                 log("halted: %s: %s" % (st["chain"]["name"], st["halt"]))
         while sum(j["gpus"] > 0 for j in live) < conf["chunk_places"]:
-            nxt = plan(states, live, lines, conf["max_chains"])
+            nxt = plan(states, live, lines, conf["max_chains"], chained)
             if nxt is None:
                 break
             if stop.exists():

@@ -26,15 +26,15 @@ A598, A579 = "class_cse598fall2026", "class_cse579spring2026"
 def conf(**kw):
     c = {"max_chains": 3, "chunk_places": 9, "hours": 2, "drain_min": 30, "model": "olmo", "since": "2027-01-01T14:30:00",
          "chains": [
-             {"name": "v2-gen-base", "line": "Btest", "out": "out/ftest", "beside": ["v2-gen-half-a", "v2-gen-half-b"],
+             {"name": "v2-gen-base", "line": "Btest", "out": "out/ftest",
               "steps": [{"step": "base", "files": {"in/f/blind.jsonl.gz": 1000, "in/f/b0.jsonl.gz": 1000},
                          "runs_per_chunk": 250}]},
-             {"name": "v2-gen-fixes", "line": "Btest", "out": "out/ftest", "beside": [],
+             {"name": "v2-gen-fixes", "line": "Btest", "out": "out/ftest",
               "steps": [{"step": "b3", "files": {"in/f/b3.jsonl.gz": 500}, "export": "GEN_LORA=b3=/x/adapter",
                          "runs_per_chunk": 250},
                         {"step": "b2", "files": {"in/f/b2.jsonl.gz": 500}, "export": "GEN_LORA=b2=/y/adapter",
                          "runs_per_chunk": 250}]},
-             {"name": "v2-gen-e1", "line": "E1", "out": "out/e1", "beside": [],
+             {"name": "v2-gen-e1", "line": "E1", "out": "out/e1",
               "steps": [{"step": "e1", "files": {"in/e1/e1.jsonl.gz": 300}, "runs_per_chunk": 250}]}]}
     c.update(kw)
     return c
@@ -153,12 +153,105 @@ def test_each_chunk_waits_for_its_chains_newest_job_and_carries_gates_flags(v2):
 def test_an_unsharded_chunk_waits_for_every_half_on_the_same_files(v2):
     """Two jobs making the same runs at once would save them twice, which the readers refuse."""
     sol = FakeSol()
-    a, b = sol.add("v2-gen-half-a", state="RUNNING"), sol.add("v2-gen-half-b", state="RUNNING")
+    a = sol.add("v2-gen-old-a", sub="sbatch --export=ALL,GEN_SHARD=0/2 gen.sbatch in/f/b0.jsonl.gz", state="RUNNING")
+    b = sol.add("v2-gen-old-b", sub="sbatch --export=ALL,GEN_SHARD=1/2 gen.sbatch in/f/b0.jsonl.gz", state="RUNNING")
+    sol.add("v2-gen-other", files=["in/f/another.jsonl.gz"], state="RUNNING")
     run(sol, v2)
     first, second = [x for x in sol.submitted if "v2-gen-base" in x][:2]
     assert flag(first, "--dependency") == "afterany:%d:%d,singleton" % (a, b)
     own = next(i for i, j in sol.jobs.items() if j["name"] == "v2-gen-base")
     assert flag(second, "--dependency") == "afterany:%d:%d:%d,singleton" % (a, b, own)
+
+
+def halves(**kw):
+    """The base and fixes chains, each in two halves (Ritik, Jan 1)."""
+    c = conf(max_chains=5, **kw)
+    base, fixes, e1 = c["chains"]
+    c["chains"] = [dict(x, name=x["name"] + "-" + h, shard="%d/2" % i) for x in (base, fixes) for i, h in enumerate("ab")] + [e1]
+    return c
+
+
+def test_two_halves_run_side_by_side_each_on_its_own_shard(v2):
+    sol = FakeSol()
+    run(sol, v2, halves())
+    first = {n: next(a for a in sol.submitted if n in a) for n in names(sol)}
+    assert sorted((n, names(sol).count(n)) for n in first) == [
+        ("v2-gen-base-a", 2), ("v2-gen-base-b", 2), ("v2-gen-e1", 1), ("v2-gen-fixes-a", 2), ("v2-gen-fixes-b", 2)]
+    assert all(flag(a, "--dependency") == "singleton" for a in first.values())       # no half waits for the other
+    assert flag(first["v2-gen-base-a"], "--export") == "ALL,GEN_CHECK=1,GEN_SHARD=0/2"
+    assert flag(first["v2-gen-fixes-b"], "--export") == "ALL,GEN_CHECK=1,GEN_SHARD=1/2,GEN_LORA=b3=/x/adapter"
+    assert "GEN_SHARD" not in flag(first["v2-gen-e1"], "--export")
+
+
+def test_a_half_waits_for_a_whole_chunk_or_the_same_half_or_another_split_of_its_files(v2):
+    for shard, waits in (("", "ab"), (",GEN_SHARD=0/2", "a"), (",GEN_SHARD=1/2", "b"), (",GEN_SHARD=1/3", "ab")):
+        sol = FakeSol()
+        j = sol.add("v2-gen-old", sub="sbatch --export=ALL%s gen.sbatch in/f/b0.jsonl.gz" % shard, state="RUNNING")
+        run(sol, v2, halves())
+        for h in "ab":
+            a = next(x for x in sol.submitted if "v2-gen-base-" + h in x)
+            assert flag(a, "--dependency") == ("afterany:%d,singleton" % j if h in waits else "singleton"), (shard, h)
+    sol = FakeSol()                                                                  # its line can't be read: wait for it
+    j = sol.add("v2-gen-old", state="RUNNING")
+    sol.submit_lines = lambda ids: {}
+    run(sol, v2, halves())
+    assert flag(sol.submitted[0], "--dependency") == "afterany:%d,singleton" % j
+
+
+def test_a_half_doesnt_wait_for_the_other_half_or_the_feeders_own_job_when_their_lines_cant_be_read(v2):
+    sol = FakeSol()
+    sol.add("v2-feeder", gpus=0, hours="10:00", state="RUNNING")
+    sol.add("v2-gen-base-b", state="RUNNING")
+    sol.submit_lines = lambda ids: {}
+    run(sol, v2, halves())
+    assert flag(next(a for a in sol.submitted if "v2-gen-base-a" in a), "--dependency") == "singleton"
+
+
+def test_a_job_record_names_its_tasks_without_the_model(v2):
+    step = {"step": "b3", "files": {"in/f/ftest-b3_olmo.jsonl.gz": 500}, "runs_per_chunk": 250}
+    recs = [{"shard": "0/2", "model": "olmo", "tasks": ["ftest-b3"], "mine": 240, "saved_before": 100, "finished": 30}]
+    assert feeder.shard_left(step, "0/2", "olmo", 400, recs) == 110
+    assert feeder.shard_left(step, "1/2", "olmo", 401, recs) == 201                  # no record of its own: half, rounded up
+    assert feeder.shard_left(step, "0/2", "olmo", 60, recs) == 60                    # never more than the files have left
+
+
+def shard_record(v2, job, shard, tasks, mine, before, finished):
+    (v2 / "out/ftest" / ("job_%d_s0.json" % job)).write_text(json.dumps({
+        "shard": shard, "model": "olmo", "tasks": tasks, "mine": mine, "saved_before": before, "finished": finished,
+        "stopped_by": "drain"}))
+
+
+def test_a_halfs_missing_runs_come_from_its_own_jobs_records(v2):
+    """gen.py's check counts the whole file. A half's own count is in its job records: its runs less those saved."""
+    c = halves(chunk_places=20)
+    c["chains"] = c["chains"][2:4]                                                   # the fixes halves, b3 then b2
+    check(v2, 7, **{"b3": (500, 260)})
+    for ch in c["chains"]:                                                           # 240 left in all: about 120 each
+        ch["steps"] = [dict(ch["steps"][0], runs_per_chunk=50)]
+    sol = FakeSol()
+    run(sol, v2, c)
+    assert names(sol).count("v2-gen-fixes-a") == names(sol).count("v2-gen-fixes-b") == 3
+    shard_record(v2, 5, "0/2", ["b3"], 255, 100, 20)                                 # an older record
+    shard_record(v2, 6, "0/2", ["b3"], 255, 120, 130)                                # half a: 5 left, so half b has most
+    shard_record(v2, 8, "1/2", ["b2"], 255, 255, 0)                                  # another step's
+    shard_record(v2, 9, "0/1", ["b3"], 20, 0, 20)                                    # a whole dry run's
+    sol = FakeSol()
+    run(sol, v2, c)
+    assert names(sol).count("v2-gen-fixes-a") == 1 and names(sol).count("v2-gen-fixes-b") == 3
+    check(v2, 10, **{"b3": (500, 500)})                                              # the whole file is in
+    assert run(FakeSol(), v2, c)[0] == []
+
+
+def test_a_finished_half_leaves_the_other_going(v2):
+    c = halves()
+    c["chains"] = c["chains"][2:4]
+    for ch in c["chains"]:
+        ch["steps"] = ch["steps"][:1]
+    check(v2, 7, **{"b3": (500, 400)})
+    shard_record(v2, 6, "1/2", ["b3"], 245, 200, 45)
+    sol = FakeSol()
+    run(sol, v2, c)
+    assert set(names(sol)) == {"v2-gen-fixes-a"}
 
 
 def test_steps_go_in_turn_once_the_live_chunks_cover_the_step_before(v2):
@@ -173,7 +266,7 @@ def test_steps_go_in_turn_once_the_live_chunks_cover_the_step_before(v2):
 
 def test_a_finished_chain_gets_nothing_and_frees_its_place_for_the_next(v2):
     c = conf()
-    c["chains"].append({"name": "v2-gen-m3a", "line": "M3", "out": "out/ftest", "beside": [],
+    c["chains"].append({"name": "v2-gen-m3a", "line": "M3", "out": "out/ftest",
                         "steps": [{"step": "m3a", "files": {"in/f/m3a.jsonl.gz": 100}, "runs_per_chunk": 250}]})
     sol = FakeSol()
     run(sol, v2, c)
@@ -448,12 +541,16 @@ def test_main_logs_a_failure_and_still_exits_0(v2, monkeypatch, capsys):
 
 
 # ---------------------------------------------------------------- the real chains
-def test_the_tracked_chains_are_ritiks_three_in_order():
+def test_the_tracked_chains_are_ritiks_two_in_halves_then_e1():
+    """Ritik, Jan 1: the base test, B3/B2/B4 in turn, E1; 15:05: "split both chains into halves"."""
     c = json.loads((CODE / "research_v2" / "sol" / "chains.json").read_text())
     feeder.validate(c)
-    assert c["max_chains"] == 3 and c["chunk_places"] == 9 and c["hours"] == 2 and c["model"] == "olmo"
-    assert [x["name"] for x in c["chains"]][:3] == ["v2-gen-ftestbase-olmo", "v2-gen-ftestfixes-olmo", "v2-gen-e1-olmo"]
-    base, fixes, e1 = c["chains"][:3]
+    assert c["max_chains"] == 5 and c["chunk_places"] == 9 and c["hours"] == 2 and c["model"] == "olmo"
+    assert [(x["name"], x.get("shard")) for x in c["chains"]][:5] == [
+        ("v2-gen-ftesta-olmo", "0/2"), ("v2-gen-ftestb-olmo", "1/2"), ("v2-gen-ftestfixa-olmo", "0/2"),
+        ("v2-gen-ftestfixb-olmo", "1/2"), ("v2-gen-e1-olmo", None)]
+    base, base_b, fixes, fixes_b, e1 = c["chains"][:5]
+    assert base["steps"] == base_b["steps"] and fixes["steps"] == fixes_b["steps"]   # the halves differ in the shard only
     assert list(base["steps"][0]["files"]) == ["in/f/ftest-%s_olmo.jsonl.gz" % k for k in ("blind", "b0", "b1", "b6")]
     assert sum(base["steps"][0]["files"].values()) == 5760
     assert [s["step"] for s in fixes["steps"]] == ["b3", "b2", "b4"]
@@ -461,8 +558,6 @@ def test_the_tracked_chains_are_ritiks_three_in_order():
     assert [s["export"].split("=")[0] for s in fixes["steps"]] == ["GEN_LORA", "GEN_LORA", "GEN_STEER"]
     assert fixes["steps"][0]["export"].startswith("GEN_LORA=b3=") and fixes["steps"][1]["export"].startswith("GEN_LORA=b2=")
     assert list(e1["steps"][0]["files"].values()) == [3000] and e1["line"] == "E1"
-    assert set(base["beside"]) == {"v2-gen-ftesta-olmo", "v2-gen-ftestb-olmo"}
-    assert set(fixes["beside"]) == {"v2-gen-ftest%s%s-olmo" % (b, h) for b in ("b2", "b3", "b4") for h in "ab"}
 
 
 @pytest.mark.parametrize("change, match", [
@@ -471,7 +566,11 @@ def test_the_tracked_chains_are_ritiks_three_in_order():
     (lambda c: c["chains"][0].update(out="/scratch/other/out"), "out"),
     (lambda c: c["chains"][0]["steps"][0].update(export="GEN_SHARD=0/2"), "GEN_SHARD"),
     (lambda c: c["chains"][0]["steps"][0].update(runs_per_chunk=0), "runs_per_chunk"),
-    (lambda c: c["chains"][2]["steps"][0].update(files={"in/f/b2.jsonl.gz": 500}), "two chains")])
+    (lambda c: c["chains"][2]["steps"][0].update(files={"in/f/b2.jsonl.gz": 500}), "two chains"),
+    (lambda c: c["chains"][2].update(shard="0/2", steps=c["chains"][1]["steps"]), "two chains"),
+    (lambda c: [c["chains"][k].update(shard="0/2", steps=c["chains"][1]["steps"]) for k in (1, 2)], "two chains"),
+    (lambda c: [c["chains"][k].update(shard="%d/%d" % (k, k + 2), steps=c["chains"][1]["steps"]) for k in (1, 2)], "two chains"),
+    (lambda c: c["chains"][0].update(shard="2/2"), "shard")])
 def test_chains_that_could_harm_are_refused(v2, change, match):
     c = conf()
     change(c)

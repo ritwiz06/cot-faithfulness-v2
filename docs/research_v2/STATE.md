@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 14:52 MST, by Ritik.
+**Last updated:** 2027-01-01 15:14 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -751,6 +751,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         twice); B3 under the fixes chain's name 5670330, 5670332, 5670338; E1's chunk 11 (5670039) kept. 9 submitted.
       - **Jan 1, 14:40: the Sol feeder installed** (scrontab, job 5670512, first tick 14:50; question 45, COMPUTE). The Mac
         no longer submits chunks by hand.
+      - **Jan 1, 15:13: both chains split into halves** (Ritik, read 15:10; question 45): with the feeder stopped, the six
+        pending whole-file chunks (5670329-33, 5670338) cancelled, guarded; the feeder submitted B3's halves 5671384 and
+        5671385 with 5671388 and 5671389 behind them, and the base halves 5671386 (after 5670027) and 5671387 (after
+        5670029), 2:00 each, CSE 598 at 0.211. E1's chunk 11 (5670039) has run since 15:02. 9 submitted, 3 running.
     - **241.73 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 27.82; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
@@ -3148,6 +3152,9 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         Dec 31, 17:00, 3 or more v2 jobs ran at once for 5.4 hours, at most 8 (sacct). So more chains would finish
         sooner: with three, the base test alone is about 19 chunks, 38 hours end to end, and the fixes chain 15 chunks,
         30 hours. `max_chains` and the chains are settings in `chains.json`. Left at 3, as asked.
+        **Answered (Ritik, read 15:10): "split both chains into halves and keep going".** Done 15:13: five chains, the base
+        test's halves, the B3/B2/B4 chain's halves and E1. Each half makes its own share of the runs (`GEN_SHARD`), so the
+        two run side by side; about 10 chunks are left in each base half and 9 in each of the others.
       - "The gap came from the Mac sleeping": it slept from 01:23, but the session had stopped at 21:48, when two notices
         didn't wake it. The feeder covers both.
       - **The 2-hour chunks may wait longer for a place:** after the change, Slurm's estimates for the first ones were 15:55
@@ -3155,6 +3162,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     - **Decided autonomously at 14:40, for Ritik's review:**
       - **9 places for chunks, not 10.** A scrontab job needs a course account, and those have the class QoS only, so the
         feeder's own job holds the tenth place between ticks, as v1's did.
+      - **Each half goes to its next step by itself** (one may start B2 while the other still makes B3): their runs never overlap.
       - **B3, B2 and B4 "in turn"** is read as one after another: B3 until its chunks are covered, then B2, then B4.
       - **A chain halts** after 3 jobs in a row that saved nothing (question 41's 2 retries), or when a check finds a run
         saved twice or not as built.

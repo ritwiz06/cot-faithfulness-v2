@@ -73,4 +73,24 @@
   helper now restores the signal, and the test passes there too.
 - **One test takes many minutes:** `test_demo_pad`'s `test_every_run_traces_to_its_file_and_line` (v1's demo) reads whole
   gzip files from the start for each run it checks. It held two groups up, so it runs by itself, at low priority.
-- **Everything else passed** (4 tests are expected failures, as before). The slow one's result is in §4.
+- **Everything else passed** (4 tests are expected failures, as before). The slow one passed too (14:55, 378 s).
+
+## 4. Both chains split into halves (Ritik, read 15:10; done 15:13)
+
+- **The feeder's first ticks:** 14:52:46 (due 14:50; it waited for a place) and 15:00:58, 9 live and nothing to submit at
+  either. E1's chunk 11 (5670039) started at 15:02:37.
+- **Ritik:** "split both chains into halves and keep going", the answer to question 45's point on jobs at once.
+- **The feeder learnt shards, tests first:** a chain may carry a `shard`; two chains may share files only as different
+  shards of one split; a chunk waits for any live job that could make one of its runs (read from that job's own sbatch
+  line, which replaces the list of names); a half's runs left come from its own job records. 49 tests; 54 of 54 mutants.
+- **Checked on Sol's records:** the halves' runs left add up to the whole files' (B3 1,356, B2 1,334, B4 938, the base
+  test 5,095).
+- **The switch:** the stop file on; 5670329-33 and 5670338 cancelled, pending, guarded; the new code and chains in; a dry
+  run; the stop file off; one tick by hand at 15:13:26. Its six submissions, all on CSE 598 (0.211):
+
+| Chain | Jobs | Waits for |
+|---|---|---|
+| The base test, half a | 5671386 | 5670027, running |
+| The base test, half b | 5671387 | 5670029, running |
+| B3, half a | 5671384, then 5671388 | a place |
+| B3, half b | 5671385, then 5671389 | a place |

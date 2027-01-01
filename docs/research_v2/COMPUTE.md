@@ -269,15 +269,17 @@ partition`, `sinfo`, `scontrol show node`):**
 **The Sol feeder (Ritik, Jan 1; STATE's question 45), installed Jan 1, 14:40.** `research_v2/sol/feeder.py`, run by
 scrontab every 10 minutes (`feeder.scron`: job `v2-feeder`, `class_cse598fall2026`, 1 CPU, no GPU), submits each
 chain's next chunk while the Mac is asleep.
-- **What it submits:** `chains.json`'s chains, at most 3 at once: the base test (blind, B0, B1, B6), the fixes (B3, then
-  B2, then B4) and E1. Each chunk is 1 A100 for 2 hours, `afterany` on its chain's newest job.
+- **What it submits:** `chains.json`'s chains: the base test (blind, B0, B1, B6), the fixes (B3, then B2, then B4) and E1,
+  the first two in halves from 15:13 (Ritik), so 5 at once. Each chunk is 1 A100 for 2 hours, `afterany` on its chain's
+  newest job and on any live job that could make one of its runs, so no run is made twice. A half's runs left come from
+  its own job records.
 - **By `gate.py`'s rules, run on Sol:** v2's own jobs only, the active course account with the highest fair-share, never
   `grp_hdavulcu`, 10 places, the 800 and each line's cap. Ended jobs the synced ledger lacks are counted from sacct.
 - **What it never does:** cancel, seal, or open an output. It reads only the counts in `gen.py`'s check and job records.
 - **Stop it:** `touch /scratch/$USER/cse598-v2/feeder/STOP` (`rm` it to go on); `scrontab -r` removes the entry.
 - **Its log:** `feeder/feeder.log` in v2's folder; `feeder/submitted.tsv` has a row a submission, for the ledger.
 - **While it runs, no chunk of these chains is submitted by hand.** To change the chains, edit `chains.json`, commit, sync.
-- **Tests:** 39, and 36 of 36 mutants caught.
+- **Tests:** 49, and 54 of 54 mutants caught (39 and 36 before the halves).
 
 **The rules for research v2's jobs (Ritik, Dec 13; the cap changed Dec 14):**
 - at most 4 jobs submitted at once, running or pending, of which the QoS runs 2 (Ritik, Dec 14; from Dec 13 it was 2
