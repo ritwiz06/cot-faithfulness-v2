@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 17:10 MST, by Ritik.
+**Last updated:** 2026-12-31 17:13 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1566,7 +1566,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         **5629404** and its next **5629406** (`afterany:5629404,singleton`). Priority 99,119,223, first in `public`
         (was 4.9M to 7.7M). M1's two halves and E11's dry job started at 17:01:48-17:02:30, three at once (the QoS's
         `MaxJobsPU` reads 2(3)). The watcher restarted with the new ids (task b6m7klp29).
-    - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
+      - **Dec 31, 17:05: E11's dry job (5629389) passed its check** (50 of 50 saved once, every run answered in round
+        1, 0 errors, 722.5 tokens/s; fetched, sha256 matching; 0.051 GPU-hours); chunk 1 (5629391) started on its
+        afterok. **M1's next half a, 5629856** (17:12:08, `afterany:5629386,singleton`), went to
+        `class_cse57268549fall2026`, the highest fair-share at submit (0.981385; CSE 579 had fallen to 0.923527 after
+        ten minutes of five jobs). v2 holds 10 places (3 held).
+    - **214.44 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00; E11 0.05).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

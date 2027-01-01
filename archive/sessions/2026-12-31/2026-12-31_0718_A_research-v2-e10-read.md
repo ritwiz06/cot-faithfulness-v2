@@ -287,7 +287,7 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **E7's checkpoints' context length,** left open at 08:28: each pinned revision's `config.json` (SFT, DPO and the final
   model) has 65,536 positions, the same YaRN scaling, vocabulary and architecture. gen.py's 40,960 fits all three.
 
-## 16. Every course account on Ritik's user (after 16:49-17:04)
+## 16. Every course account on Ritik's user (after 16:49-17:13)
 
 - **Ritik's message** (pasted text only, his decisions; STATE question 43): any course account on his Sol user but
   `grp_hdavulcu` may be used, on his basis as a student under these courses; record it once, update `gate.py` and its
@@ -348,6 +348,13 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **Figure 6's test refused the ledger** once E11's first row was in (5605486, cancelled, 0 GPU-hours): no plan line
   claimed line E11. `paper_figs.PLAN_COST` now has E11's and E7's lines (0 planned, not in PLAN §4, as Explore), and
   Figure 6 is redrawn (both at 0.0). The suite passes.
+- **17:05: E11's dry job (5629389) passed its check:** 25 runs thinking on and 25 off, 50 saved once, every run
+  answered in round 1, 0 errors, 722.5 tokens/s, the longest 5,988 tokens (on) and 1,187 (off). Fetched by
+  `fetch_job.py --folder e11` (counts only, sha256 matching); ledger, names and waits rows (0.051 GPU-hours, a
+  0.6-minute wait). Chunk 1 (5629391) started on its afterok.
+- **17:12: M1's next half a, 5629856,** chained `afterany:5629386,singleton` through `gate.py --account auto`, which
+  picked `class_cse57268549fall2026` (0.981385): CSE 579's share fell to 0.923527 after ten minutes of five jobs, so
+  the pick moves on as planned. v2 holds 10 places. 214.44 of 800; Figure 6 redrawn.
 
 ## 17. Errors
 
