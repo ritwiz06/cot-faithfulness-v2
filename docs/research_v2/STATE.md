@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:01 MST, by Ritik.
+**Last updated:** 2026-12-31 20:03 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -657,6 +657,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         **5634819** (`afterany:5631933`) takes the 11; at 20:01 it waited on priority (50.7M, 20 A100 jobs ahead on
         public; Slurm's estimate 21:40), already on the highest fair-share account (CSE 572 0.507, CSE 579 0.376), so
         left as it is: a resubmission would reset its age, and its 1-hour limit keeps a 2x margin for the 11 longest runs.
+      - **Dec 31, 20:03: B4's test chain on Olmo split into halves** (decided autonomously at 20:03, for Ritik's review;
+        question 44). About 1,350 of its 1,600 runs are left after chunk 2, about 12 hour-long chunks one at a time.
+        Its pending chunk 3 (5634821) was cancelled, guarded; **5637812** (`GEN_SHARD=0/2`) and **5637814**
+        (`GEN_SHARD=1/2`), both `afterany:5634686,singleton`, CSE 572 at 0.507, run side by side once chunk 2 ends, as
+        M1's validation halves did (the Dec 30 rule: halves beat chaining ahead). The shards are disjoint and neither
+        runs beside an unsharded chunk, so no run can be saved twice (`f_read.records` refuses that); the engine, the
+        task file, the steering and the seal are unchanged. 9 submitted.
     - **224.16 of 800** (M1 77.56, M3 23.05, E1 32.16, Btest 16.27; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
@@ -3025,6 +3032,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     account, the Mac kept light), asking nothing; anything not covered is decided by the option that best keeps the
     pre-registrations and the read-once rules and recorded here as "decided autonomously at HH:MM, for Ritik's
     review". Session log [1845](../../archive/sessions/2026-12-31/2026-12-31_1845_A_research-v2-overnight.md).
+    - **44.1, decided autonomously at 20:03, for Ritik's review: B4's test chain on Olmo runs as two halves**
+      (`GEN_SHARD=0/2` and `1/2`, 5637812 and 5637814, after chunk 2), as M1's validation halves did, about halving
+      its 12 hours left. Shards are disjoint and never run beside an unsharded chunk, so no run is saved twice; the
+      engine, task file, steering and seal are unchanged (Running, Dec 31, 20:03). The same is planned for Olmo's base
+      test chain (5,760 runs) after its first released chunk.
 
 ## Rules (the brief, Dec 13)
 

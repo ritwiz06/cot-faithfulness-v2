@@ -95,3 +95,17 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   its age. Its 1-hour limit stays too, since the 11 are the longest runs and restart from zero (about 15-25 minutes
   at 11 in flight), so a shorter limit would thin the 2x margin Olmo's rule asks for.
 - **Ledger, names and waits rows;** 224.16 of 800 (M1 77.56; M1 on Olmo 58.07 so far). Watcher restarted 20:00.
+
+## 7. B4's test chain split into halves (20:02-20:03; STATE 44.1, for Ritik's review)
+
+- **Why:** v2 had 2 free places, but a singleton chain runs one chunk at a time, so more pending chunks behind B4 or
+  E1 add nothing. B4 has about 1,350 of 1,600 runs left after chunk 2, about 12 hour-long chunks in a row.
+- **The checks first:** `gen.py`'s `--shard I/N` splits runs by id (`shard_of`), steered runs included
+  (`run_steered`); `fetch_job.py` finds a job's files by its id whatever the shard; `f_read.records` reads every file
+  of the task and refuses any run saved twice. So the halves must be disjoint and must never run beside an unsharded
+  chunk.
+- **Done:** B4's pending chunk 3 (5634821, unsharded) cancelled at 20:03:10, guarded on name and state; **5637812**
+  (`v2-gen-ftestb4a-olmo`, `GEN_SHARD=0/2`) and **5637814** (`v2-gen-ftestb4b-olmo`, `GEN_SHARD=1/2`), both
+  `afterany:5634686,singleton`, 1:00, drain 30, the same task file and steering, CSE 572 at 0.507. 9 submitted.
+- **Recorded as STATE 44.1,** decided autonomously for Ritik's review. The same is planned for Olmo's base test chain
+  after its first released chunk.
