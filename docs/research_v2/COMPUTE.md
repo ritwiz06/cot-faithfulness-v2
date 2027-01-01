@@ -198,6 +198,34 @@ CSE 598's two only and excluded CSE 572's and CSE 579's):**
   while public's top pending job was at 97.6M, its 50th at 50.1M and its 100th at 27.6M (16:52). Usage lowers an
   account's fair-share as v2 runs on it, so the pick moves on to the next account by itself.
 
+**The move, Dec 31, 16:59-17:02 (Ritik's item 2):** Sol refuses an account change on a user's pending job ("Not
+permitted on your jobs: Account", 16:59:10; only hold, release, a shorter time limit or a rename). So, as Ritik
+said, v2's ten pending jobs were cancelled (17:01:23-17:01:41, each guarded to a pending `v2-` job of the user's,
+dependents first) and resubmitted through `gate.py --account auto` in his order (M1's halves, E11, the test jobs with
+the three still held, E1), each with its own command from `sacct`'s `SubmitLine`. The dependencies on ended jobs
+(5478405, 5471701, 5254123, all fulfilled and purged by Slurm) are left out; `singleton` and the chains inside the
+set stay. All went to `class_cse579spring2026` (fair-share 0.991192 at each submit). A resubmitted job starts at age
+0, so E1's age lead went away and submit order keeps Ritik's order.
+
+| Old | New | Name | Line | Dependency now | State at 17:02:50 |
+|---|---|---|---|---|---|
+| 5570883 | **5629386** | v2-gen-fvalm1a-olmo | M1 | singleton | running since 17:01:48 (sg031) |
+| 5570885 | **5629387** | v2-gen-fvalm1b-olmo | M1 | singleton | running since 17:02:27 (sg021) |
+| 5605431 | **5629389** | v2-gen-e11-qwen3-8b (dry) | E11 | singleton | running since 17:02:30 (sg045) |
+| 5605486 | **5629391** | v2-gen-e11-qwen3-8b (chunk 1) | E11 | afterok:5629389,singleton | pending (dependency) |
+| 5579775 | **5629396** | v2-gen-ftestb4-olmo (dry) | Btest | singleton | pending, 99,119,223, estimated 17:28 |
+| 5561997 | **5629397** | v2-gen-ftest-olmo | Btest | singleton | **held** |
+| 5564029 | **5629401** | v2-gen-ftestb3-olmo (dry) | Btest | singleton | **held** |
+| 5564031 | **5629403** | v2-gen-ftestb2-olmo (dry) | Btest | singleton | **held** |
+| 5266851 | **5629404** | v2-gen-e1-olmo | E1 | singleton | pending, 99,119,223, estimated 17:30 |
+| 5276277 | **5629406** | v2-gen-e1-olmo (next) | E1 | afterany:5629404,singleton | pending (dependency) |
+
+**Priorities and estimates:** before, 4.9M to 7.7M on `class_cse59888883fall2026` (fair-share part 4,395,420), with
+Slurm's estimates Jan 1, 14:45 to Jan 3, 23:25 (session log 0718 §16); after, 99,119,223 (fair-share part
+99,119,224, age 0), the top four pending in `public` (the next at 97,568,350). **Three v2 jobs ran at once** although
+the QoS's `MaxJobsPU` is 2: `scontrol show assoc_mgr` read `MaxJobsPU=2(3)` at 17:03. Slurm started them; nothing
+was changed to allow it.
+
 **The QoS `class`'s limits apply per user, across all four course accounts:**
 - 2 running jobs (`MaxJobsPU`), counting any job in the QoS, CPU-only ones included;
 - 10 submitted (`MaxSubmitPU`);

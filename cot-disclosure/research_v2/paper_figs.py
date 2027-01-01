@@ -622,6 +622,10 @@ PLAN_COST = (
     ("The baselines on test", 113, lambda j: j["line"] == "Btest", None),
     # Explore: COMPUTE's line for exploratory readings (cap 10, added Dec 30, 08:22); PLAN §4 planned nothing for it.
     ("Explore (Dec 30; not in PLAN §4)", 0, lambda j: j["line"] == "Explore", None),
+    # E11 and E7: lines of their own with Ritik's caps (COMPUTE: E11 10, Dec 31; E7 25, its pre-registration §6),
+    # added after PLAN §4, which planned nothing for them.
+    ("E11 (Dec 31; not in PLAN §4)", 0, lambda j: j["line"] == "E11", None),
+    ("E7 (Dec 28; not in PLAN §4)", 0, lambda j: j["line"] == "E7", None),
     ("The methods that pass, on test", 200, None, "none yet"),
     ("M5's arm on test", 14, None, "not run (M5 failed validation)"),
     ("v2's E2", 59, None, "cut (E2's amendment 5)"),

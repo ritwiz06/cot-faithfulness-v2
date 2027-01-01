@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 16:58 MST, by Ritik.
+**Last updated:** 2026-12-31 17:10 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1557,6 +1557,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         and the §9 stub now give M1 on Olmo 52.70 GPU-hours to date (51.72 was the ledger at 211.46).
       - **Dec 31, 09:05-09:10: Appendix A drafted** (session log 0718 §11; 101 numbers checked, 0 wrong): every
         section but §7 (all test) now has a draft for Ritik's review in `paper/drafts/`.
+      - **Dec 31, 16:50-17:03: every course account; v2's jobs moved to `class_cse579spring2026`** (Ritik's
+        decisions, question 43; session log 0718 §16). Sol refused the account change, so the ten pending jobs were
+        cancelled, guarded, and resubmitted through `gate.py --account auto` in Ritik's order. **New ids:** M1's
+        halves **5629386** (a) and **5629387** (b); E11's dry **5629389** and chunk 1 **5629391**
+        (`afterok:5629389,singleton`); B4's test dry **5629396**; the held test jobs **5629397** (base chain),
+        **5629401** (B3 dry), **5629403** (B2 dry), still held, to be released when M1's validation is complete; E1
+        **5629404** and its next **5629406** (`afterany:5629404,singleton`). Priority 99,119,223, first in `public`
+        (was 4.9M to 7.7M). M1's two halves and E11's dry job started at 17:01:48-17:02:30, three at once (the QoS's
+        `MaxJobsPU` reads 2(3)). The watcher restarted with the new ids (task b6m7klp29).
     - **214.39 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.09; B4 22.26; Explore 1.00).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
@@ -2940,11 +2949,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
     3. **v2's pending jobs move** by `scontrol update JobId=<id> Account=<account>`, guarded (a pending `v2-` job of
        the user's), in Ritik's order: M1's halves, E11, the held test jobs (still held), E1. If Sol refuses, cancel and
        resubmit through `gate.py` with the same command and dependencies, in that order.
+       **Done 16:59-17:02:** `scontrol update ... Account=` refused ("Not permitted on your jobs: Account"), so the
+       ten were cancelled, guarded, and resubmitted through `gate.py --account auto`, in that order, to
+       `class_cse579spring2026` (COMPUTE.md's old-to-new table; the Running entry above).
     4. **New jobs:** `gate.py --account auto --sshare <file>` at submit time; an account that becomes inactive is
        skipped. The ranking is read at every submit (so at least daily); a day without a submit gets one reading.
     5. **The ledger** records each job's account (sacct's `Account`; a test refuses any other).
     6. **Decided autonomously at 16:57, for Ritik's review:**
-       - **The move keeps Ritik's order by splitting it over the top accounts.** On one account E1's age would rank
+       - ~~**The move keeps Ritik's order by splitting it over the top accounts.**~~ **Withdrawn at 17:00, not
+         needed:** Sol refused the account change, and a resubmitted job starts at age 0, so all ten went to the top
+         account and submit order keeps Ritik's order. The plan was: On one account E1's age would rank
          it first (sprio 16:51: age 3.34M against M1's 1.02M and E11's 0.51M; fair-share weighs 100M). So M1's two
          halves and E11's two jobs go to CSE 579 (0.991); the B4 dry job and the three held test jobs to CSE 572
          (0.981), which puts B4's dry job just below E11's dry job (about 99.15M against 99.63M); E1's two jobs to

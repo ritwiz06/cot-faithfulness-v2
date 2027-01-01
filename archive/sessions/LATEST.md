@@ -287,7 +287,7 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
 - **E7's checkpoints' context length,** left open at 08:28: each pinned revision's `config.json` (SFT, DPO and the final
   model) has 65,536 positions, the same YaRN scaling, vocabulary and architecture. gen.py's 40,960 fits all three.
 
-## 16. Every course account on Ritik's user (after 16:49-16:57)
+## 16. Every course account on Ritik's user (after 16:49-17:04)
 
 - **Ritik's message** (pasted text only, his decisions; STATE question 43): any course account on his Sol user but
   `grp_hdavulcu` may be used, on his basis as a student under these courses; record it once, update `gate.py` and its
@@ -319,6 +319,35 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
   the held test jobs to CSE 572, E1's two jobs to `class_cse598fall2026`, so Ritik's order holds against E1's age.
   The job scripts check their account against `accounts.conf` when they start, so the list is synced before any job
   moves.
+- **Committed f03f8667 and synced (16:58:33);** Sol's `accounts.conf` lists the four.
+- **16:59:10: Sol refused the account change** on 5570883 ("Not permitted on your jobs: Account"; users may only
+  hold, release, shorten or rename). The watcher was stopped (it exits when a v2 job disappears), and Ritik's fallback
+  run: the ten cancelled 17:01:23-17:01:41, guarded, dependents first; each resubmitted through `gate.py --account
+  auto` (sshare read before each; 0.991192 for CSE 579 every time) with its own `sacct` `SubmitLine`, in Ritik's
+  order. Dependencies on ended, purged jobs (5478405, 5471701, 5254123) left out, as fulfilled. The split plan was
+  withdrawn: at age 0, submit order keeps the order on one account.
+- **After (17:02:50):**
+
+| Job (was) | Name | Priority | Estimated start |
+|---|---|---|---|
+| 5629386 (5570883) | v2-gen-fvalm1a-olmo | running since 17:01:48 | |
+| 5629387 (5570885) | v2-gen-fvalm1b-olmo | running since 17:02:27 | |
+| 5629389 (5605431) | v2-gen-e11-qwen3-8b (dry) | running since 17:02:30 | |
+| 5629391 (5605486) | v2-gen-e11-qwen3-8b (chunk 1) | 99,119,223 | after 5629389, `afterok` |
+| 5629396 (5579775) | v2-gen-ftestb4-olmo (dry) | 99,119,223 | Dec 31, 17:28 |
+| 5629397, 5629401, 5629403 (5561997, 5564029, 5564031) | v2-gen-ftest{,b3,b2}-olmo | 0 (held) | N/A |
+| 5629404 (5266851) | v2-gen-e1-olmo | 99,119,223 | Dec 31, 17:30 |
+| 5629406 (5276277) | v2-gen-e1-olmo (next) | 99,119,223 | after 5629404 |
+
+- **v2 now holds the top four places in `public`** (the next at 97,568,350). Three run at once although `MaxJobsPU`
+  is 2 (`assoc_mgr`: 2(3)); Slurm started them. The watcher restarted (task b6m7klp29). Records: ledger and names rows
+  for the ten cancelled jobs (0 GPU-hours), COMPUTE.md's move table, STATE's Running entry and question 43.
+- **17:05: five v2 jobs running** (the watcher's notice): B4's test dry job (5629396) and E1 (5629404) started
+  too, beside M1's halves and E11's dry job. The QoS's `MaxJobsPU` of 2 is not holding them; the running GPU-minutes
+  (360) are within its 960. The watcher restarted (task bsyqlp4uj).
+- **Figure 6's test refused the ledger** once E11's first row was in (5605486, cancelled, 0 GPU-hours): no plan line
+  claimed line E11. `paper_figs.PLAN_COST` now has E11's and E7's lines (0 planned, not in PLAN §4, as Explore), and
+  Figure 6 is redrawn (both at 0.0). The suite passes.
 
 ## 17. Errors
 
