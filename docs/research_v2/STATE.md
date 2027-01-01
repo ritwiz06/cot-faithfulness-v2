@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:58 MST, by Ritik.
+**Last updated:** 2026-12-31 20:59 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -694,7 +694,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         `158f0edf…` as on validation; sealed unread, 32 sealed). **B3's full runs chained as halves** (STATE 44.1's
         reasoning; no unsharded chunk follows the dry job): **5640582** (`GEN_SHARD=0/2`) and **5640586** (`1/2`),
         `afterok:5629401`, 1:00, drain 30, CSE 572 at 0.420. 10 submitted, 6 running.
-      - **Dec 31, 20:56-21:05: M1 on Olmo's verdict written into the paper's drafts and notes** (for Ritik's review,
+      - **Dec 31, 20:56-20:58: M1 on Olmo's verdict written into the paper's drafts and notes** (for Ritik's review,
         as the other drafts): §5's stub and the §5-6 draft (the table rows with intervals, the DPO note beside the
         verdict, the band's dated addition: M1 didn't reach it, a_c 15.6 below modal(7)'s, inside the frontier by 5.3
         points of a_w), dated postscripts to the trained-vs-prompted note (within 3.3 of B3, the one trained fix read
