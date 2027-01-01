@@ -55,3 +55,17 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   before anything was submitted; rerun with the right path.
 - **Ledger, names and waits rows** for both; 221.66 of 800 (M1 75.96, E1 32.16); M1 on Olmo 56.46 so far; Figure 6
   redrawn. Watcher restarted 18:59.
+
+## 4. B4's test chunk 1 ends, sealed; E1's chunk 9 chained (19:25-19:26)
+
+- **The heartbeat (19:16):** 4 v2 jobs running, 3 chained, 3 held; nothing to do.
+- **The watcher (19:25):** 5633659 (B4's test chunk 1 on Olmo, CSE 572) ended at 19:24:22 by its drain, runs left:
+  115 saved, 1,465 not admitted, 0 lost, 0 errors, 433.0 tokens/s. Its `gen.py check` counts only: 135 of 1,600
+  saved once, 0 twice, 0 prompt, token or steering differences. `fetch_job.py --seal`: sha256 matching, sealed
+  unread; `f_test_seal.tsv` gains its row (30 sealed, 0 problems). Chunk 2 (5634686) started on its afterany.
+- **The place, by F_runs' order:** M1 needs none (half a's 5634819 is in line; half b's running job should finish its
+  shard), E11 is done, B4's chain already has chunks 2 and 3, and the test chains behind it are held. So **E1 on Olmo's
+  chunk 9, 5635958** (`afterany:5629406,singleton`, 2:00), CSE 572 at 0.593 (CSE 579 0.412). 10 submitted.
+- **B4's pace:** about 115 runs an hour-long chunk, so about 13 more chunks for its 1,465 left; Olmo's base test chain
+  (5,760 runs) will be longer. Recorded for the release (section 1's plan): nothing changes before then.
+- **Ledger, names and waits rows;** 222.56 of 800 (Btest 16.27). Watcher restarted 19:26.

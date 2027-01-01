@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 19:02 MST, by Ritik.
+**Last updated:** 2026-12-31 19:27 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -643,7 +643,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         sha256 matching; 5629406 (E1's chunk 8) and 5631933 (M1's half a) started on their afterany. The two places
         went by F_runs' order to **M1's next half a, 5634819** (`afterany:5631933`) and **B4's test chunk 3,
         5634821** (`afterany:5634686`), both 18:59 on CSE 572 (0.709). 10 submitted, 4 running.
-    - **221.66 of 800** (M1 75.96, M3 23.05, E1 32.16, Btest 15.37; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 19:24: B4's test chunk 1 (5633659) ended by its drain** (runs left, by its check): 115 saved, 0
+        errors; counts only, 135 of 1,600 saved once. Fetched with `--seal`, sha256 matching, sealed unread (30 sealed,
+        0 problems). Chunk 2 (5634686) started on its afterany. The place went by F_runs' order to **E1 on Olmo's chunk
+        9, 5635958** (19:26, `afterany:5629406,singleton`, CSE 572 at 0.593): M1 needs no new place, and B4's chain
+        already has chunks 2 and 3 in line. 10 submitted.
+    - **222.56 of 800** (M1 75.96, M3 23.05, E1 32.16, Btest 16.27; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
