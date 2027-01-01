@@ -6,14 +6,14 @@
 
 - **The budget:** 800 A100 GPU-hours for the phase, at most 150 a method before its validation verdict (F §9). The plan
   after Ritik's cuts was 690, or about 720 with M5 (PLAN §4).
-- **Used to Dec 31, 19:57: 224.16** (the ledger; Figure 6a, by PLAN §4's line, and COMPUTE's Explore line, 1.00, and E11's, 1.36, which PLAN §4 did not plan). Final: {{PENDING: the ledger at Phase 5's
+- **Used to Dec 31, 20:21: 225.11** (the ledger; Figure 6a, by PLAN §4's line, and COMPUTE's Explore line, 1.00, and E11's, 1.36, which PLAN §4 did not plan). Final: {{PENDING: the ledger at Phase 5's
   end}}.
 - **Cost against outcome** (Figure 6b; split by model and method from the jobs' Slurm names, `paper_figs.py`):
   - **The prompted methods were cheap:** M3a 0.84 (Qwen3 8B) and 4.47 (Olmo) GPU-hours of decision passes; M4's
     features 0.29 and 0.43; M5 2.39 on Qwen3 8B (both arms in one job), and 6.67 (M5u) and 5.36 (M5s) on Olmo, each
     with the shared dry run.
   - **The trained ones cost more:** M1 on Qwen3 8B 19.50, with its confidence runs; M3b on Olmo 17.74; M1 on Olmo
-    58.07 so far (the ledger to Dec 31, 19:57) {{PENDING}}.
+    58.07 so far (the ledger to Dec 31, 20:21) {{PENDING}}.
   - **The only pass so far, M3a on Olmo, is among the cheapest.**
 - **Queue waits aren't in the paper** (Ritik, Dec 27, 18:38): they are operational, not scientific. The appendix's
   compute line gives GPU-hours and hardware only (§12). The waits stay in the repository's records (`waits.tsv`,

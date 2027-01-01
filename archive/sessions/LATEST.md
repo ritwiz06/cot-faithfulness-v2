@@ -109,3 +109,17 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   `afterany:5634686,singleton`, 1:00, drain 30, the same task file and steering, CSE 572 at 0.507. 9 submitted.
 - **Recorded as STATE 44.1,** decided autonomously for Ritik's review. The same is planned for Olmo's base test chain
   after its first released chunk.
+
+## 8. B4's chunk 2 ends, sealed; its halves and M1's last runs start (20:17-20:23)
+
+- **The heartbeat (20:17):** 5634819's estimate had moved to 20:56; nothing to do.
+- **The watcher (20:22):** 5634686 (B4's test chunk 2, CSE 572) ended at 20:21:14 by its drain, runs left: 140
+  saved, 1,325 not admitted, 0 lost, 0 errors, 438.1 tokens/s. Counts only: 275 of 1,600 saved once, 0 twice, 0
+  prompt, token or steering differences. `fetch_job.py --seal`: sha256 matching, sealed unread (31 sealed, 0
+  problems).
+- **Started together at 20:22:44:** B4's halves 5637812 (`GEN_SHARD=0/2`) and 5637814 (`1/2`), and 5634819, M1's
+  last 11 validation runs on Olmo.
+- **Chained, one chunk ahead on each half** (the standing rule): **5638744** (`v2-gen-ftestb4a-olmo`,
+  `afterany:5637812`) and **5638745** (`v2-gen-ftestb4b-olmo`, `afterany:5637814`), CSE 572. 10 submitted, 4
+  running.
+- **Ledger, names and waits rows;** 225.11 of 800 (Btest 17.22). Watcher restarted 20:23.

@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:03 MST, by Ritik.
+**Last updated:** 2026-12-31 20:23 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -664,7 +664,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         M1's validation halves did (the Dec 30 rule: halves beat chaining ahead). The shards are disjoint and neither
         runs beside an unsharded chunk, so no run can be saved twice (`f_read.records` refuses that); the engine, the
         task file, the steering and the seal are unchanged. 9 submitted.
-    - **224.16 of 800** (M1 77.56, M3 23.05, E1 32.16, Btest 16.27; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 20:21: B4's test chunk 2 (5634686) ended by its drain** (runs left): 140 saved, 0 errors; counts
+        only, 275 of 1,600 saved once. Fetched with `--seal`, sha256 matching, sealed unread (31 sealed, 0 problems).
+        At 20:22:44 **the halves 5637812 and 5637814 and M1's last 11 runs (5634819) started** together. Each half's
+        next chunk chained: **5638744** (`afterany:5637812`, `GEN_SHARD=0/2`) and **5638745** (`afterany:5637814`,
+        `GEN_SHARD=1/2`), CSE 572. 10 submitted, 4 running.
+    - **225.11 of 800** (M1 77.56, M3 23.05, E1 32.16, Btest 17.22; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
