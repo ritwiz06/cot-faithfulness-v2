@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 17:21 MST, by Ritik.
+**Last updated:** 2026-12-31 18:00 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2920,6 +2920,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
          limitations and §12 reproducibility, in `paper/drafts/` like the others (for review, placeholders, every
          number's source, checked). §7 stays a stub: it is all test numbers. No pre-registration or test output is
          touched.
+    **18:00: the summary is at the top of session log
+    [0718](../../archive/sessions/2026-12-31/2026-12-31_0718_A_research-v2-e10-read.md)** (written 18:00): what
+    finished, every autonomous decision, E10's verdicts, the budget (214.72 of 800), Sol at 18:00, and 14 points
+    waiting for Ritik, each with a recommendation.
 42. **Ritik's review decisions on the drafts (a message of pasted text only, read at 15:21; his decisions).**
     1. **Overstatements fixed to match the files:** §6 and OUTLINE say "the best families reach −3.47 to −3.88 on
        Qwen3 8B (median over 100 splits); none reaches −2", with every family's full range in Table 6. Olmo gets

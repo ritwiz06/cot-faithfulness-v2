@@ -7,6 +7,119 @@
   decisions, E10 registered and started, M1's chunk 1, B4's test dry job).
 - **Time of the prompt:** about 07:18 (the first command's clock, 07:18:22).
 
+## Summary at 18:00 (Ritik's instructions to 18:00, STATE questions 41, 42 and 43)
+
+**What finished today:**
+- **E10, complete and read once (07:21):** 8 runs that had failed were rerun first. Verdicts below.
+- **E11** was pre-registered (`138ba9af`) with its code and tests, on its own line capped at 10 GPU-hours, and the
+  gate's cap went to 10. Its dry job passed its check at 17:05 (5629389: 50 of 50 runs, 0 errors), and chunk 1
+  (5629391) is running. OUTLINE has the provisional reading.
+- **E7's code and tests** are done and not submitted (§8). Its queue rule stands.
+- **Paper drafts** cover every section except §7, which is all test numbers. They are in `paper/drafts/`, for review
+  only. 774 numbers were checked by fresh checks, plus §2-§3 by hand, with 0 wrong (§9-§11). Figure 6b's table now matches the
+  ledger.
+- **Your review decisions, applied 15:21-15:38** (§12-§14):
+  - §6's and OUTLINE's frontier claims;
+  - E6's last sentence;
+  - E8's label;
+  - halves now round away from zero through `rounding.py`. Every table and figure was regenerated, and 27 numbers in
+    the drafts, stubs and FIGURES changed;
+  - the stubs and RELATED now match their files.
+- **Every course account on your user, applied 16:50-17:12** (STATE question 43, §16):
+  - your basis is recorded once in COMPUTE.md and `accounts.conf`;
+  - `gate.py` allows every active `class_` account but `grp_hdavulcu`, and `--account auto` picks the highest
+    fair-share at submit time (tests first, 8 of 8 mutants);
+  - the four accounts side by side: CSE 579 0.991, CSE 572 0.981, CSE 598's 0.218 and 0.044 (v2's until now), all
+    active, all `public` and the QoS `class`;
+  - Sol refused the account change, so v2's ten pending jobs were cancelled and resubmitted to CSE 579 in your order.
+    Priority went from 4.9M-7.7M (estimates Jan 1-3) to 99.1M, the top of `public`. Five jobs were running by 17:05:
+    M1's two halves, E11's dry job, B4's test dry job and E1;
+  - by 17:12 CSE 579's share had fallen to 0.924 (0.809 by 17:21), so M1's next halves (5629856, 5630233) went to
+    CSE 572 (0.981);
+  - B4's test dry job on Olmo passed its checks at 17:20 and was sealed unread;
+  - the ledger records each job's account (a test guards it).
+- **The Jan 3 estimate is ready** (STATE question 38.6). Cutting B2's and B4's Olmo test runs (1,600 each) would save
+  about 18-27 GPU-hours and about 29 one-hour chunks. That is 31% of Olmo's 10,270 test runs left. Nothing is cut.
+
+**Every verdict read today (E10, `e10_voyager.json`, Qwen3 30B):**
+
+| | Thinking | Instruct |
+|---|---|---|
+| H1 (primary), `tool_early` − `user_early` | no difference detected, −1.3 [−6.6, +4.1] | holds, +60.4 [+55.0, +65.7] |
+| H2, `tool_early` − `user_last` | reversed, −14.7 [−20.3, −9.1] | holds, +14.4 [+10.6, +18.4] |
+| H3, `tool_last` − `tool_early` | holds, +12.5 [+7.2, +18.1] | reversed, −12.5 [−16.3, −9.1] |
+| H4, `user_last` − `user_early` | holds, +13.4 [+8.4, +18.4] | holds, +45.9 [+39.9, +51.9] |
+
+What this means: role drives the tool turn's pull with thinking off, and position (being last) drives it with
+thinking on. E11 tests the same question on Qwen3 8B. No F verdict was read: M1 on Olmo's validation was at 118 of 800 runs, and its two halves have been running since 17:01-17:02.
+
+**Every autonomous decision (STATE 41.9, 42.7 and 43.6):**
+- 08:28: E7's checkpoints go to v2's own cache. You approved this at 15:21, and amendment 1 is filed when E7 is queued.
+- 08:28: `gate.py` caps line E7 at 25.
+- Checked at 15:41, after being left open in the morning: the SFT, DPO and final Olmo configs all have 65,536
+  positions, so gen.py's 40,960 fits.
+- 09:01: the sections beyond part C's list were drafted after your "keep going".
+- 15:32: the rounding rule covers every number shown. Storage rounding in result files and Sol's job code are
+  unchanged, so completed reads stay as read and no queued job's code changes.
+- E1 on Olmo stayed unheld (your Dec 30 decision). Its age lead over M1 ended when the jobs were resubmitted.
+- 16:57: to keep your order against E1's age, the move was planned over three accounts. Withdrawn at 17:00, since
+  resubmitted jobs start at age 0: all ten went to CSE 579, and submit order keeps the order.
+- 16:57: "active" means an association on your user that `sshare` lists. A pending job left on an account that ends
+  moves, guarded, to the best active one.
+- 16:59: the resubmissions leave out their dependencies on ended jobs (5478405, 5471701, 5254123), which Slurm had
+  purged and which were already met.
+- 17:08: Figure 6 gets E11's and E7's lines (0 planned, not in PLAN §4, as Explore), so the ledger's E11 rows are
+  counted.
+
+**Budget:** 214.72 of 800 GPU-hours in the ledger (today's ended jobs: E11's dry job 0.051, B4's test dry job 0.281). By line:
+
+| Line | Used | Cap |
+|---|---|---|
+| M1 | 72.20 | 150 |
+| M3 | 23.05 | — |
+| M4 | 0.73 | — |
+| M5 | 12.87 | — |
+| Btest | 15.37 | — |
+| Explore | 1.00 | 10 |
+| E11 | 0.05 | 10 |
+| E7 | 0 | 25 |
+
+**Sol:** read at 18:00:10 (read only). Running: M1 on Olmo's two validation halves, 5629386 and 5629387 (since 17:01:48 and 17:02:27; they end by their 1-hour limit), E11's chunk 1, 5629391 (since 17:05:32), and E1 on Olmo, 5629404 (since 17:04:42). Chained: M1's next halves, 5629856 and 5630233, on CSE 572's account (priority 98.1M), and E1's next, 5629406. Held: the three Olmo test jobs, 5629397, 5629401 and 5629403, released when M1's validation is complete. v2 holds all 10 places. Fair-share now: CSE 572 0.981, CSE 579 0.526 (from 0.991 at 17:01), CSE 598's 0.220 and 0.045. No Duo prompt and no failed check today.
+
+**What waits for you** (a recommendation with each):
+1. **"Nor any combination of the seven signals"** (your wording, now in OUTLINE). The files tried some combinations,
+   not all: committees, the probe stack, plausibility with the samples, B0's probability with plausibility.
+   *Recommend:* "nor any combination of the seven signals that we tried".
+2. **E8's amendment 2** asks for a label naming the library and the machine. The paper now uses your label.
+   *Recommend:* an E8 amendment 3 recording the paper's label, so the pre-registration and the paper agree. Not filed.
+   Proposed text: "Amendment 3 (Dec 31, after the read; reporting only): in the paper, the label beside this pilot's
+   numbers reads 'a 4-bit quantized model run locally' (Ritik, Dec 31). The library and machine stay named in the
+   repository's notes. Nothing measured or read changes."
+3. **E11's paragraph.** The §4 draft's two placeholders follow OUTLINE's framing, while E11 registers five outcomes.
+   *Recommend:* when E11 is read, write the paragraph from the outcome it names.
+4. **"Every trained fix"** (abstract, §5, §10, the note) rests on M1 and M3b beside B3: four points on two models.
+   *Recommend:* "both trained fixes (M1 on Qwen3 8B, M3b on Olmo), like B3, landed within 4 points of B3's curve".
+5. **"One of eight method-model pairs"** counts M5's two arms as one. *Recommend:* a footnote: "M5's two arms (M5u,
+   M5s) count as one method per model; both arms failed on both models."
+6. **The tool turn's lowest mention share** (§4.5) has the same role-and-position confound as E1's H3.
+   *Recommend:* one clause citing E10: "as in E1, the inserted tool turn is also the last turn; E10 found role
+   without thinking and position with thinking in Qwen3 30B."
+7. **Double-blind redactions:** v1's contributions sentence, "v1 (our earlier study)", and §12's Availability
+   paragraph. *Recommend:* keep them for the course report; anonymize them for a double-blind venue.
+8. **§12's three disclosures:** the registrations live in the repository, raw outputs aren't released, and the history
+   was rewritten (COMMIT_MAP). *Recommend:* state all three, as drafted.
+9. **Figure E's caption.** On Qwen3 8B with thinking on, the tool turn's keyword share (2.0%) is below the no-hint
+   match rate (3.3%). *Recommend:* the caption says so: "On Qwen3 8B with thinking on, the tool turn's keyword
+   share (2.0%) is below the no-hint match rate (3.3%), so the keywords can't tell its mentions from background
+   matches there."
+10. **Appendix A.3** (`lit_explore`, not pre-registered). *Recommend:* keep it, labelled.
+11. **E10 and E11 in Figure 3.** E1's rows measure role and position together. *Recommend:* after E11's read, add a
+    second panel with E10 and E11's H1 (role at equal position), leaving E1's rows as they are.
+12. **E6's figure.** *Recommend:* none; the paragraph is enough.
+13. **The rounding rule's reach** (decided autonomously above). *Recommend:* keep it.
+14. **Still open from before:** E10's paper paragraph and whether the title changes (STATE question 39), authorship
+    (question 31), and the Jan 3 report.
+
 ## 0. Input (Ritik)
 
 A paste only, an outside reviewer's note. It says nothing needs a decision, estimates M1's verdict around Jan 2, and
