@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 18:00 MST, by Ritik.
+**Last updated:** 2026-12-31 18:06 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -1576,7 +1576,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         sealed, 0 problems); 0.281 GPU-hours. B4's chunks (`ftest-b4_olmo`, 1,600 runs) come after M1's and E11's
         steps, by F_runs' order. **M1's next half b, 5630233** (17:21:23, `afterany:5629387,singleton`), on
         `class_cse57268549fall2026` (0.981398; CSE 579 at 0.808647). v2 holds 10 places (3 held).
-    - **214.72 of 800** (M1 72.20, M3 23.05, E1 30.29, Btest 15.37; B4 22.26; Explore 1.00; E11 0.05).
+      - **Dec 31, 18:01: M1 on Olmo's halves 5629386 and 5629387 ended by their own check** (runs left): 104 and
+        123 saved, 0 errors, 25 and 11 lost in flight (redone later); **345 of 800** (455 left). The next halves
+        (5629856, 5630233, CSE 572) started at 18:01. **E11's chunk 1 (5629391)** saved 1,387 (1,536 tokens/s):
+        thinking on 1,412 of 1,600, off 25 of 1,600. Chained at 18:04-18:05 on `class_cse57268549fall2026` (0.973):
+        M1's next halves **5631933** (`afterany:5629856`) and **5631935** (`afterany:5630233`), and **E11's chunk 2,
+        5631937** (eligible at once; likely the last: 188 thinking-on runs and 1,575 short thinking-off runs). v2
+        holds 10 places (3 held). M1 on Olmo's cost so far 54.67 (§9 stub, FIGURES' 6b table, the §9 draft).
+    - **217.63 of 800** (M1 74.17, M3 23.05, E1 30.29, Btest 15.37; B4 22.26; Explore 1.00; E11 0.99).
   - **E2-lite** (Q29: "if the runner can be written within a day"):
     - **The runner,** `research_v2/e2lite.py` (def4281; tests first, 33 tests, 26 mutations caught): E1's role
       contrast on E2's drawn items. The cells are user, tool and none, one run an item, a cell and a setting, on

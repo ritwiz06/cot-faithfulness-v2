@@ -474,7 +474,28 @@ judgment go into the 18:00 summary. The drafts README now has a status section (
   `class_cse57268549fall2026` (0.981398; CSE 579 at 0.808647). B4's chunks wait for a place after M1's and E11's
   steps. 214.72 of 800; Figure 6 redrawn; the watcher restarted (task bjxwg7wkj).
 
-## 17. Errors
+## 17. After the summary: M1's halves and E11's chunk 1 end (18:03-18:06)
+
+- **The watcher's notice (18:03):** 5629386, 5629387 and 5629391 left the queue; M1's next halves 5629856 and 5630233
+  started on CSE 572's account.
+- **M1 on Olmo's halves** (FAILED by their own `GEN_CHECK`, as chunks with runs left must): 104 and 123 saved, 0
+  errors, 25 and 11 lost in flight at the deadline (redone by later chunks), 396.7 and 426.5 tokens/s. **345 of 800**
+  after them (counted from the run files' ids; the check agrees).
+- **E11's chunk 1:** 1,387 saved, 0 errors, all stop, 1,536.1 tokens/s; thinking on 1,412 of 1,600, off 25 of 1,600.
+- **All three fetched** by `fetch_job.py` (sha256 matching; counts only). The first loop ran under zsh, whose
+  `set -- $a` doesn't split, so nothing was fetched; rerun under bash (§18).
+- **Chained through `gate.py --account auto`** (a helper in the scratchpad reads squeue and sshare, gates, submits
+  with the printed flags): M1's next halves **5631933** (`afterany:5629856,singleton`) and **5631935**
+  (`afterany:5630233,singleton`), and **E11's chunk 2, 5631937** (singleton, eligible at once), all on
+  `class_cse57268549fall2026` (0.973343; CSE 579 at 0.506529). v2 holds 10 places.
+- **Records:** ledger, names and waits rows; COMPUTE (217.63 of 800; M1 74.17; E11 0.99); M1 on Olmo's cost 54.67 in
+  the §9 stub, FIGURES' 6b table and the §9 draft (the ledger's 201 rows); Figure 6 redrawn; the watcher restarted
+  (task buwmwvwo5).
+
+## 18. Errors
+
+- **18:04: the first fetch loop ran under zsh,** whose `set -- $a` doesn't split a string (a known trap, in memory),
+  so `fetch_job.py` got no arguments and fetched nothing. Rerun under `bash -c`; all three fetched.
 
 - **08:23: the mutation run's first "22 of 22 caught" was false.** A test of mine failed on float rounding
   (0.2 against 0.20000000000000004), so every mutant "failed". Fixed the test, reran: one mutant survived (right-hint

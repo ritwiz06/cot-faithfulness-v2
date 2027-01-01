@@ -197,3 +197,6 @@ job_id	job_name
 5266851	v2-gen-e1-olmo
 5629389	v2-gen-e11-qwen3-8b
 5629396	v2-gen-ftestb4-olmo
+5629386	v2-gen-fvalm1a-olmo
+5629387	v2-gen-fvalm1b-olmo
+5629391	v2-gen-e11-qwen3-8b
