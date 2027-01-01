@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:51 MST, by Ritik.
+**Last updated:** 2026-12-31 20:54 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -688,7 +688,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         reproduced first; on the test none of the 9 rules passes, worst margins −6.3 to −3.7. §7's stub gains Qwen3
         8B's cells. Olmo's read waits for its test runs (the base chain, B2, B3, B4, and M3a's, built from the sealed
         blind runs once they are all in).
-    - **225.38 of 800** (M1 77.83, M3 23.05, E1 32.16, Btest 17.22; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 20:41-20:53: the released jobs started** (the watcher was off from 20:41 to 20:53 while the reads ran;
+        nothing was lost): the base chain's first chunk 5629397 (20:41:44, sg044), B2's dry job 5629403 (20:42:28,
+        sg032), and **B3's dry job 5629401, passed** (20:41:44-20:51:48: 20 of 20 saved once, 0 errors, its adapter
+        `158f0edf…` as on validation; sealed unread, 32 sealed). **B3's full runs chained as halves** (STATE 44.1's
+        reasoning; no unsharded chunk follows the dry job): **5640582** (`GEN_SHARD=0/2`) and **5640586** (`1/2`),
+        `afterok:5629401`, 1:00, drain 30, CSE 572 at 0.420. 10 submitted, 6 running.
+    - **225.55 of 800** (M1 77.83, M3 23.05, E1 32.16, Btest 17.39; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
@@ -3061,6 +3067,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       its 12 hours left. Shards are disjoint and never run beside an unsharded chunk, so no run is saved twice; the
       engine, task file, steering and seal are unchanged (Running, Dec 31, 20:03). The same is planned for Olmo's base
       test chain (5,760 runs) after its first released chunk.
+      B3's test chain on Olmo ran as halves from its first full chunk (20:53), for the same reason.
 
 ## Rules (the brief, Dec 13)
 

@@ -179,3 +179,17 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
   `xsplit4[B1]` followed by its arguments in brackets, in the results README, as a markdown link (it doesn't skip code spans), and its report doesn't
   stop a command chain. The rule names now carry spaces, as the committee note's do; from here the commit chain checks
   for "0 broken links" before it commits.
+
+## 11. The released jobs start; B3's dry job passes; B3's halves chained (20:53-20:54)
+
+- **The watcher was off from 20:41 to 20:53** (not restarted after its 20:41 notice while the reads ran). The queue at
+  20:53 showed what it missed: the base chain's first chunk 5629397 started 20:41:44 (sg044), B2's dry job 5629403
+  20:42:28 (sg032), B3's dry job 5629401 20:41:44 and completed 20:51:48. Nothing was lost; restarted 20:53.
+- **B3's test dry job on Olmo (5629401, CSE 579):** 20 of 20 saved once, 0 errors, 20 stop, 355.2 tokens/s, adapter
+  `b3` with sha256 `158f0edf…` (v1's A40 adapter, as on validation); the check passed. `fetch_job.py --seal`:
+  sha256 matching, sealed unread (32 sealed, 0 problems).
+- **B3's full runs as halves** (STATE 44.1, extended): the full file `in/f/ftest-b3_olmo.jsonl.gz` (sha256 `7c0c796c…`
+  on Sol and the Mac), **5640582** (`v2-gen-ftestb3a-olmo`, `GEN_SHARD=0/2`) and **5640586** (`v2-gen-ftestb3b-olmo`,
+  `GEN_SHARD=1/2`), `afterok:5629401,singleton`, 1:00, drain 30, CSE 572 at 0.420 (CSE 579 0.299). No unsharded
+  chunk follows the dry job, so the halves never overlap one. 10 submitted, 6 running.
+- **Ledger, names and waits rows** for 5629401 (its wait counted from the release); 225.55 of 800 (Btest 17.39).
