@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 21:42 MST, by Ritik.
+**Last updated:** 2027-01-01 14:24 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -699,7 +699,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         verdict, the band's dated addition: M1 didn't reach it, a_c 15.6 below modal(7)'s, inside the frontier by 5.3
         points of a_w), dated postscripts to the trained-vs-prompted note (within 3.3 of B3, the one trained fix read
         after the line was drawn) and to the frontier note, §6, §9 and its draft, FIGURES, OUTLINE, the abstract,
-        introduction and discussion stubs and drafts ("one of nine pairs"), and the methods draft. 15 source rows.
+        introduction and discussion stubs and drafts ("one of nine pairs"), and the methods draft. 12 source rows (corrected Jan 1; 15 was a miscount).
         Every number from `rounding.fmt`. The cost helper no longer rewrites M1 on Olmo's "so far" lines (final 58.34).
       - **Dec 31, 20:56: E1's chunk 8 (5629406) ended at its deadline** (runs left): 299 saved, 8 lost in flight, 0
         errors; E1 on Olmo 2,149 of 3,000. Fetched, sha256 matching; chunk 9 (5635958) started. The place went by
@@ -721,7 +721,31 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         as first submitted, so it has no check file. **The halves were resubmitted with the blind file first** (STATE
         44.2): 5641090 and 5641256 cancelled at 21:42, guarded; **5642561** and **5642563** (`GEN_SHARD=0/2`, `1/2`,
         blind, B0, B1, B6), singleton, CSE 579 at 0.257 (now above CSE 572's 0.248). 9 submitted, 7 running.
-    - **230.80 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 20.65; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 21:43: E1's chunk 10 (5642621)** chained (`afterany:5635958,singleton`, 2:00, CSE 579 at 0.257). 10 submitted.
+      - **Dec 31, 21:48 to Jan 1, 14:18: nobody was at the controls.** The watcher's notice (21:44) and the heartbeat's
+        (21:48) didn't wake the session, though the Mac was awake; from 01:23 to 14:14 the Mac slept with its lid closed.
+        Ten jobs ended unseen. Most had no next chunk in line, so the test chains stood idle from 23:08 to 14:22 (about
+        15 hours) and E1 from 11:49. Nothing was lost or read.
+      - **Jan 1, 14:20: the ten fetched, sha256 matching; the eight test files sealed unread** (44 sealed, 0 problems),
+        15 to 17 hours after they ended. Each stopped with runs left, as its check says; 0 errors, 0 saved twice, 0
+        prompt, token or steering differences:
+
+        | Job | What | Ended | Saved | Lost in flight (redone later) |
+        |---|---|---|---|---|
+        | 5640582, 5640586 | B3's halves, first chunks | Dec 31, 21:43, 21:50 | 115, 109 | 0 |
+        | 5641852, 5641853 | B2's halves, first chunks | Dec 31, 22:13 | 128, 118 | 0 |
+        | 5638744, 5638745 | B4's halves, second chunks | Dec 31, 22:21 | 83, 82 | 17, 18 |
+        | 5642561, 5642563 | the base chain's halves, blind first | Dec 31, 23:06, 23:08 | 131, 114 | 0 |
+        | 5635958 | E1, chunk 9 | Dec 31, 22:53 | 314 | 0 |
+        | 5642621 | E1, chunk 10 (waited 11.1 hours for its place) | Jan 1, 11:49 | 331 | 0 |
+
+        **Olmo's test, counts only:** B4 662, B3 244 and B2 266 of 1,600 each; the base chain 665 of 5,760 (B0 290, B1
+        50, B6 40, blind 285 of its 1,280). **E1 on Olmo 2,794 of 3,000**; its next chunk should finish it.
+      - **Jan 1, 14:19-14:20: every chain restarted** (Ritik's "Continue", 14:18), all on CSE 598's account
+        (`class_cse598fall2026`, 0.247, the gate's pick): the base halves 5670027 and 5670029 (running from 14:22), B4's
+        5670030 and 5670031, B3's 5670032 and 5670033, B2's 5670037 and 5670038, E1's chunk 11 5670039, and the base
+        half a's next chunk 5670047 (`afterany:5670027`). 10 submitted.
+    - **241.73 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 27.82; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
@@ -3102,6 +3126,8 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       first, M3a's 1,280 runs can run beside the rest of the chain, several hours sooner on Olmo's Phase 5 path. The
       runs, prompts, seeds and ids are unchanged; only the order they are generated in moves. The pending halves were
       cancelled (guarded) and resubmitted (Running, Dec 31, 21:40).
+    - **The window's end:** the session stopped waking at 21:48 on Dec 31, so the last seven hours went unused and the
+      summary due at 04:45 was written on Jan 1, after Ritik's "Continue" (14:18), at the top of log 1845.
 
 ## Rules (the brief, Dec 13)
 

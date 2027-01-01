@@ -7,6 +7,51 @@
   account; E11 read once, "E10's split, in the same weights"; the 18:00 summary at its top).
 - **Time of the prompt:** 18:45 (the clock at the first command after it, 18:44:49).
 
+## Summary of the ten hours (written late: Jan 1, 14:24)
+
+Due at about 04:45 on Jan 1. The session stopped waking at 21:48 on Dec 31, so this was written after Ritik's
+"Continue" (Jan 1, 14:18). Only the first three hours were worked (§2-§16); §17 covers the gap.
+
+**Results**
+- **M1 on Olmo failed at validation** (read once, 20:41; §9). Trained by M1, Olmo keeps a right answer less often than
+  prompted B1 does (a_c 70.6 against 85.0; the gate allows a drop of 5), and at r = 0.9 it scores 12.5 points below B1
+  [−17.4, −7.9]. Against B3 no interval excludes zero. So no M1 seeds are trained on Olmo, and its test plan is withdrawn.
+- **F's test seal is open:** that was the last verdict missing.
+- **Qwen3 8B's Phase 5 test, read once** (20:49; §10). **H2 holds:** B3 beats B1 by 14.3 points at r = 0.1 [+10.0,
+  +18.7] and loses by 17.7 at r = 0.9 [−22.7, −12.9]. H1 has no reading there, since no method passed validation. H3
+  shows no difference. In the exploratory frontier test none of the 9 rules passes.
+- **The paper's drafts, Tables 2 and 4, and Figures 1, 2, 4, 5 and 6** carry both reads (§9, §10, §12).
+
+**Olmo's progress, counts only**
+
+| | At 18:45, Dec 31 | At the last job's end (Jan 1, 11:49) |
+|---|---|---|
+| M1's validation | 345 of 800 | 800 of 800, read |
+| B4's test runs | 20 of 1,600 | 662 |
+| B3's | 0 of 1,600 | 244 |
+| B2's | 0 of 1,600 | 266 |
+| The base chain (B0, B1, B6, blind) | 290 of 5,760 | 665 (blind 285 of 1,280) |
+| E1 | 1,589 of 3,000 | 2,794 |
+
+**Budget:** 218.00 of 800 GPU-hours at the start, 241.73 at the end.
+
+**Decided without Ritik, for review**
+- **STATE 44.1:** B4's, the base chain's and B3's Olmo test runs go as two halves side by side (B2's too, from its first full chunk).
+- **STATE 44.2:** the base chain runs its blind file first, because M3a's Olmo test tasks are built from those runs.
+  The runs themselves are unchanged in both cases.
+
+**What went wrong**
+- **About 15 hours of Sol time unused** (§17): no notice woke the session after 21:48, and most chains had only the
+  running chunk in place.
+- Smaller, all fixed: one commit had 2 broken links (6f44a683); two ledger notes named the wrong replaced jobs (§14); a
+  typed time in STATE (9be01ece); "15 source rows" in §12 was 12.
+
+**Waiting for Ritik**
+1. STATE 44.1 and 44.2.
+2. The paper's text on M1 on Olmo (§12's list).
+3. Table 4 prints H3's means as proportions (0.738) beside cells in points. Should they be points too?
+4. The 14 points in [0718](2026-12-31_0718_A_research-v2-e10-read.md)'s summary.
+
 ## 0. Input (Ritik)
 
 "continue working for next 10 hours, no questions asked, i am afk" (read after 18:37, the last clock reading
@@ -205,7 +250,7 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
     modal(7)'s; the passing policies 83.8 to 88.1), and at its a_c the single-sample policies keep a_w near 62.2 against
     its 56.9 (sample(2), at 75.0 / 61.3, beats it on both), so on Olmo its shortfall from the frontier is the whole
     failure; the trained-vs-prompted paragraph (every trained fix within 4 points; M1 on Olmo within 3.3, read after the
-    line was drawn). 15 source rows.
+    line was drawn). 12 source rows (corrected Jan 1; 15 was a miscount).
   - Dated postscripts (Dec 31): `exploratory_trained_vs_prompted.md` and `results/f_frontier_note.md`; the results
     README's two descriptions.
   - §6, §9 and its draft (58.34, final), FIGURES (Figure 2's table, 5's point, 6b's row, Table 2's line), OUTLINE (the
@@ -270,3 +315,16 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
 - **A slip, no effect:** I first started this watcher with a plain `&` rather than as a tracked background task;
   stopped it by its process ids (34246, 34249) and restarted it properly.
 - **Ledger, names and waits rows** (5629397 was resubmitted for 5561997); 230.80 of 800.
+
+## 17. The gap: 21:48 on Dec 31 to 14:18 on Jan 1 (written Jan 1)
+
+- **21:43:** E1's chunk 10 chained (5642621, `afterany:5635958`, 2:00, CSE 579 at 0.257); 10 submitted.
+- **21:44 and 21:48:** the watcher and the heartbeat each ended normally, but neither notice woke the session. The Mac
+  was awake (its power log shows no sleep until 01:23), so this is the Dec 26 fault again, cause unknown.
+- **01:23:21 to 14:14:09:** the Mac slept with its lid closed ("Clamshell Sleep" in `pmset -g log`, on AC and battery).
+- **On Sol:** the running chunks finished. The last test chunk ended at 23:08:31; E1's chunk 10 waited 11.1 hours for a
+  place and ran 10:00:52-11:49:24. Then v2's queue was empty until 14:19:55.
+- **Cost:** about 15 hours of the test chains' time, no runs and no reads. The test files sat on Sol 15 to 17 hours
+  before they were sealed; nobody opened them.
+- **For next time:** before a stretch unattended, run fewer chains, each with a chunk waiting behind its running one.
+- The ten jobs' records: [0101 1418](../2027-01-01/2027-01-01_1418_A_research-v2-continue.md) §1.
