@@ -39,3 +39,19 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   total and its M1, Btest and E1 cells (each at its own decimals), the §9 stub and draft, FIGURES' 6b line and
   STATE's budget line, and redraws Figure 6. 218.84 of 800; M1 75.00; M1 on Olmo 55.51 so far.
 
+
+## 3. E1's chunk 7 and M1's half a chunk end; two chained (18:58-19:02)
+
+- **The watcher (18:58):** 5629404 (E1 on Olmo, chunk 7, CSE 579) ended at 18:56:38 by its check, runs left: 261
+  saved, 1,150 not admitted, 0 errors, 466.6 tokens/s; E1 at 1,850 of 3,000. 5629856 (M1's half a, second chunk, CSE
+  572) ended at 18:58:32 the same way: 87 saved, 154 not admitted, 0 lost, 0 errors, 385.2 tokens/s; shard a at 252 of
+  406, shard b 323 of 394. Both fetched, sha256 matching. E1's chunk 8 (5629406) and M1's half a (5631933) started on
+  their afterany.
+- **The two places, by F_runs' order:** shard a's 154 left are more than one hour-long chunk saves at Olmo's rate
+  (87-129 a chunk so far), so **M1's next half a, 5634819** (`afterany:5631933,singleton`); then Olmo's test chains
+  before E1: **B4's test chunk 3, 5634821** (`afterany:5634686,singleton`). Both 18:59 through `gate.py --account
+  auto`, CSE 572 at 0.709 (CSE 579 0.440). 10 submitted (the gate's cap), 4 running. E1's chunk 9 waits for a place.
+- **A slip, no effect:** the first chaining call named the helper's path without its scratchpad folder and failed
+  before anything was submitted; rerun with the right path.
+- **Ledger, names and waits rows** for both; 221.66 of 800 (M1 75.96, E1 32.16); M1 on Olmo 56.46 so far; Figure 6
+  redrawn. Watcher restarted 18:59.
