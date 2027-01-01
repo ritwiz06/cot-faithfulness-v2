@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 14:24 MST, by Ritik.
+**Last updated:** 2027-01-01 14:52 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -745,6 +745,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         (`class_cse598fall2026`, 0.247, the gate's pick): the base halves 5670027 and 5670029 (running from 14:22), B4's
         5670030 and 5670031, B3's 5670032 and 5670033, B2's 5670037 and 5670038, E1's chunk 11 5670039, and the base
         half a's next chunk 5670047 (`afterany:5670027`). 10 submitted.
+      - **Jan 1, 14:33: the queue restructured** (question 45): the seven pending halves (5670030-33, 5670037, 5670038,
+        5670047) cancelled, guarded, and **three chains of 2-hour chunks** submitted through the gate on CSE 598
+        (0.239): the base test 5670329, 5670331, 5670333 (the first `afterany` on both running halves, so no run is made
+        twice); B3 under the fixes chain's name 5670330, 5670332, 5670338; E1's chunk 11 (5670039) kept. 9 submitted.
+      - **Jan 1, 14:40: the Sol feeder installed** (scrontab, job 5670512, first tick 14:50; question 45, COMPUTE). The Mac
+        no longer submits chunks by hand.
     - **241.73 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 27.82; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
@@ -3128,6 +3134,32 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       cancelled (guarded) and resubmitted (Running, Dec 31, 21:40).
     - **The window's end:** the session stopped waking at 21:48 on Dec 31, so the last seven hours went unused and the
       summary due at 04:45 was written on Jan 1, after Ritik's "Continue" (14:18), at the top of log 1845.
+
+45. **Ritik, Jan 1 (a message of pasted text only, read at 14:30): restructure the queue and run a feeder on Sol.**
+    1. **The queue:** "at most 3 chains (Olmo's base test, then B3/B2/B4 in turn, then E1), each chained several chunks
+       deep with afterany, 2-hour chunks, so the 10 submitted places hold about 10 hours of work." Done 14:33.
+    2. **The feeder:** "every 10 minutes it runs gate.py on Sol and submits each chain's next chunk when there's room,
+       v2's own jobs only, account by highest fair-share, never grp_hdavulcu, with the same budget caps. It submits
+       only: no reads, no seals, no cancels. Tests first; a stop file that ends it; log what it submits. Fetching and
+       sealing stay on the Mac, done whenever it's awake." Installed 14:40 (`research_v2/sol/feeder.py`, `chains.json`,
+       `feeder.scron`; COMPUTE, "The Sol feeder"). The first hour's submissions are to be reported.
+    - **For Ritik: two of the message's reasons don't match the record.**
+      - "Only 2 jobs run at once": that is the class QoS's listed `MaxJobsPU`, but Slurm hasn't held v2 to it. From
+        Dec 31, 17:00, 3 or more v2 jobs ran at once for 5.4 hours, at most 8 (sacct). So more chains would finish
+        sooner: with three, the base test alone is about 19 chunks, 38 hours end to end, and the fixes chain 15 chunks,
+        30 hours. `max_chains` and the chains are settings in `chains.json`. Left at 3, as asked.
+      - "The gap came from the Mac sleeping": it slept from 01:23, but the session had stopped at 21:48, when two notices
+        didn't wake it. The feeder covers both.
+      - **The 2-hour chunks may wait longer for a place:** after the change, Slurm's estimates for the first ones were 15:55
+        and 16:12, where the 1-hour halves had 15:09 to 15:29.
+    - **Decided autonomously at 14:40, for Ritik's review:**
+      - **9 places for chunks, not 10.** A scrontab job needs a course account, and those have the class QoS only, so the
+        feeder's own job holds the tenth place between ticks, as v1's did.
+      - **B3, B2 and B4 "in turn"** is read as one after another: B3 until its chunks are covered, then B2, then B4.
+      - **A chain halts** after 3 jobs in a row that saved nothing (question 41's 2 retries), or when a check finds a run
+        saved twice or not as built.
+      - **M3a's test chain** is added as the fourth, and starts when E1 is done, once the Mac has built its tasks from
+        the sealed blind runs. The feeder can't do that step: it opens no outputs.
 
 ## Rules (the brief, Dec 13)
 

@@ -33,3 +33,44 @@
   FIGURES and STATE refreshed; Figure 6 redrawn.
 - **The overnight summary** owed since 04:45 is at the top of 1845, marked late. "15 source rows" there and in STATE
   corrected to 12.
+
+## 2. Ritik: three deep chains and a feeder on Sol (14:30-14:40; STATE question 45)
+
+- **Ritik's message (pasted text only, read at 14:30), the two changes:**
+  1. "at most 3 chains (Olmo's base test, then B3/B2/B4 in turn, then E1), each chained several chunks deep with
+     afterany, 2-hour chunks, so the 10 submitted places hold about 10 hours of work";
+  2. "A Sol-side feeder, like v1's scrontab feeder: every 10 minutes it runs gate.py on Sol and submits each chain's next
+     chunk when there's room, v2's own jobs only, account by highest fair-share, never grp_hdavulcu, with the same budget
+     caps. It submits only: no reads, no seals, no cancels. Tests first; a stop file that ends it; log what it submits."
+     And: "Report the feeder's first hour of submissions."
+- **Measured first** (sacct, read only), because the message says only 2 jobs run at once: from Dec 31, 17:00, v2 had 3
+  or more running for 5.4 hours, at most 8. The three chains were made as asked; the numbers are in question 45 for Ritik.
+- **The queue (14:33):** seven pending halves cancelled, guarded on name, state and user. Submitted through the gate
+  (CSE 598, 0.239), each 1 A100, 2:00, drain 30, `GEN_CHECK=1`:
+
+| Chain | Jobs, in order |
+|---|---|
+| The base test (blind, B0, B1, B6) | 5670329 (after both running halves, 5670027 and 5670029), 5670331, 5670333 |
+| The fixes (B3 first) | 5670330, 5670332, 5670338 |
+| E1 | 5670039 (chunk 11, already 2:00) |
+
+- **The feeder:** `research_v2/sol/feeder.py`, its chains in `chains.json`, its scrontab entry in `feeder.scron` (COMPUTE,
+  "The Sol feeder").
+  - **Tests first:** 39 (the first 35 failing for want of the module); 36 of 36 mutants caught, after 4 survivors of the
+    first round got tests of their own.
+  - **On Sol:** a dry run under its Python 3.6.8 (14:38) took 4 seconds and found nothing to add to the nine live jobs.
+  - **Committed** at f539101b, synced, installed at 14:40:00 (the crontab was empty): job 5670512.
+- **The Mac's watcher** now ignores the feeder's own job, which would have woken it every 10 minutes.
+- **The session's own half-hourly check** no longer chains chunks; it fetches, seals and records.
+- **A slip, no effect:** my first install refused itself: `scrontab -l` prints "no crontab for ..." on standard output, and
+  the check took that line for an entry.
+
+## 3. The full test suite (from 14:27)
+
+- Last night's run had no summary line, so the whole suite ran again, in six parallel groups.
+- **One failure, from my runner, not the code:** `test_trackB_b20`'s SIGINT test failed in the background and passed in the
+  foreground. A non-interactive shell starts `&` jobs with SIGINT ignored, and the test's child inherits that. The
+  helper now restores the signal, and the test passes there too.
+- **One test takes many minutes:** `test_demo_pad`'s `test_every_run_traces_to_its_file_and_line` (v1's demo) reads whole
+  gzip files from the start for each run it checks. It held two groups up, so it runs by itself, at low priority.
+- **Everything else passed** (4 tests are expected failures, as before). The slow one's result is in §4.

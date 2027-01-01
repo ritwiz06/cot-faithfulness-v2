@@ -248,7 +248,9 @@ partition`, `sinfo`, `scontrol show node`):**
   No node had a free A100 blocked only by its CPUs or memory, so a smaller request would have fitted no gap.
 
 **So more course accounts add no concurrency.**
-- At most 2 jobs run at once, below the brief's 4.
+- At most 2 jobs run at once, below the brief's 4. **(Corrected Jan 1: this is the QoS's listed `MaxJobsPU`, and Slurm
+  hasn't held v2 to it: up to 8 v2 jobs ran at once on Dec 31, and 3 or more for 5.4 hours from 17:00, by sacct. The
+  submit cap of 10 does hold, for all accounts together.)**
 - The 960 GPU-minutes bound what those jobs may hold: for example, two 1-GPU jobs of 8 hours, or two 4-GPU jobs of
   2 hours.
 - **At 2 GPUs running all day,** the 800-hour budget takes at least 17 days of queue time. Shorter jobs with more
@@ -263,6 +265,19 @@ partition`, `sinfo`, `scontrol show node`):**
   2. `scrontab -r`. The entry was the crontab's only one, so this removed exactly that entry.
 - **After:** `scrontab -l` reads "no crontab for ragarw68", and sacct shows 460080 as `CANCELLED` at 17:43:11.
 - Both of v2's running slots are now free.
+
+**The Sol feeder (Ritik, Jan 1; STATE's question 45), installed Jan 1, 14:40.** `research_v2/sol/feeder.py`, run by
+scrontab every 10 minutes (`feeder.scron`: job `v2-feeder`, `class_cse598fall2026`, 1 CPU, no GPU), submits each
+chain's next chunk while the Mac is asleep.
+- **What it submits:** `chains.json`'s chains, at most 3 at once: the base test (blind, B0, B1, B6), the fixes (B3, then
+  B2, then B4) and E1. Each chunk is 1 A100 for 2 hours, `afterany` on its chain's newest job.
+- **By `gate.py`'s rules, run on Sol:** v2's own jobs only, the active course account with the highest fair-share, never
+  `grp_hdavulcu`, 10 places, the 800 and each line's cap. Ended jobs the synced ledger lacks are counted from sacct.
+- **What it never does:** cancel, seal, or open an output. It reads only the counts in `gen.py`'s check and job records.
+- **Stop it:** `touch /scratch/$USER/cse598-v2/feeder/STOP` (`rm` it to go on); `scrontab -r` removes the entry.
+- **Its log:** `feeder/feeder.log` in v2's folder; `feeder/submitted.tsv` has a row a submission, for the ledger.
+- **While it runs, no chunk of these chains is submitted by hand.** To change the chains, edit `chains.json`, commit, sync.
+- **Tests:** 39, and 36 of 36 mutants caught.
 
 **The rules for research v2's jobs (Ritik, Dec 13; the cap changed Dec 14):**
 - at most 4 jobs submitted at once, running or pending, of which the QoS runs 2 (Ritik, Dec 14; from Dec 13 it was 2
