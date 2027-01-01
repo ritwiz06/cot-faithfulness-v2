@@ -18,6 +18,15 @@
 | [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
 | [`A_exploratory_draft.md`](A_exploratory_draft.md) | Appendix A: E8's pilot, E9, Figure E's analyses (the frontier is §6's) | for review; added autonomously |
 
+## After E1 on Olmo's read (Jan 1, 16:39; for Ritik's review)
+
+- **Filled from [`e1_note.md`](../../results/e1_note.md):** every `E1 on Olmo` placeholder in the five drafts that had one. H3 is
+  reversed in Olmo (−41.5), as in Gemma 4, so the drafts now say that which turn pulls most depends on the family.
+- **Reworded, not only filled:** the abstract's mention-share sentence, §1's "The source can go unmentioned", §4.5 and §8. They
+  said the tool turn was lowest in all five settings; in Olmo the system turn is lower.
+- **Added:** a note in §4.1 that H4 compares signed effects, and a paragraph on Olmo in §4.4.
+- **Left for Ritik:** the lead claim's wording and the title (STATE question 46).
+
 ## After Ritik's review decisions (Dec 31, 15:21-15:37; STATE question 42)
 
 - **Decided by Ritik and applied:** §6's and OUTLINE's frontier claims (Table 6's medians; the single-split +0.5 gone;

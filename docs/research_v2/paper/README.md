@@ -29,8 +29,6 @@ Each placeholder is in double braces, so `grep -rn '{{' docs/research_v2/paper/`
   - It is filled only after every validation verdict is recorded and the reader opens.
   - It is never estimated, and never copied from validation.
 - **`{{PENDING: …}}`:** a result that isn't a test number and isn't read yet, for example:
-  - M1's verdict on Olmo;
-  - E1 on Olmo;
   - E1's patching (H5);
   - E5's kappas;
   - the final GPU-hours.

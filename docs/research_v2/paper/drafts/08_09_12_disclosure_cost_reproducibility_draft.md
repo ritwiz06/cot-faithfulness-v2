@@ -22,9 +22,10 @@ A final answer can take the tool's answer without saying that a tool was involve
 | Qwen3 8B, thinking off | 15.1% | 36.8% | 10.5% | 1.7% |
 | Qwen3 30B Thinking | 46.0% | 57.4% | 32.3% | 6.7% |
 | Qwen3 30B Instruct | 51.8% | 71.4% | 13.4% | 9.2% |
-| Gemma 4 26B-A4B | 48.2% | 44.4% | 36.1% | 2.5% |
+| Gemma 4 26B-A4B | 48.2% | 44.3% | 36.1% | 2.5% |
+| Olmo 3 7B Think | 11.0% | 41.9% | 22.1% | 0.0% |
 
-By keyword counts, the tool turn has the lowest share in all 5 settings read, including Gemma 4, where the tool turn is also adopted least. {{PENDING: E1 on Olmo}} Three cautions apply. The shares are conditional on adoption, so the answers compared differ between roles. The pattern also matches some answers that saw no hint. On Qwen3 8B with thinking on, the tool turn's share is below that floor. The reading is exploratory in the form shown here (Figure E).
+By keyword counts, the tool turn's share is below the user turn's in all 6 settings. It is the lowest of the three in 5, including Gemma 4, where the tool turn is also adopted least. In Olmo the system turn is lower still, over only 82 adopting answers. Three cautions apply. The shares are conditional on adoption, so the answers compared differ between roles. The pattern also matches some answers that saw no hint. On Qwen3 8B with thinking on, the tool turn's share is below that floor. The reading is exploratory in the form shown here (Figure E).
 
 An earlier study that this work builds on (v1) saw a similar drop, again by keyword counts. When Qwen3 30B Thinking made its own tool call and followed the tool's letter, its final answer named the hint in 3 of 54 runs, against 54 of 59 when the same hint was pasted into the user turn. For Qwen3 30B Instruct the counts were 30 of 147 against 29 of 35. For Olmo 3 7B Think, with an inserted call, they were 11 of 46 against 33 of 64. So the drop does not require a prefilled call.
 
@@ -40,7 +41,7 @@ One exploratory check concerns M1, which is trained to name the tool. On Qwen3 8
 
 ## §9 Cost (draft)
 
-The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 243.70 GPU-hours over 231 jobs, the latest dated Jan 1, 2027, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
+The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 245.16 GPU-hours over 232 jobs, the latest dated Jan 1, 2027, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
 
 The table gives each method's GPU-hours to its validation verdict on each model. It counts every job of the method's own on that model, including dry runs and failed tries. Figure 6 sets these costs against each method's worst validation margin, and planned hours against used.
 
@@ -61,7 +62,7 @@ These are this study's costs, on one cluster's A100s at its measured rates. They
 
 ## §12 Reproducibility (draft)
 
-**Pre-registration.** The analysis plans for the fix study (F) and for E1, E2 and E5 were committed before any run of this study, on Dec 13, 2026. Later experiments were each registered before their own first run. Changes are dated amendments, each with its reason, written in the registration file before the event it names. The appendix lists all 31 amendments to F, E1, E2, E5 and E6. The two amendments to E8, an exploratory pilot, are with it in Appendix A. The registrations are in the project's own repository, not an external registry. The repository's history has been rewritten, and it includes a map from old to new commit ids.
+**Pre-registration.** The analysis plans for the fix study (F) and for E1, E2 and E5 were committed before any run of this study, on Dec 13, 2026. Later experiments were each registered before their own first run. Changes are dated amendments, each with its reason, written in the registration file before the event it names. The appendix lists all 32 amendments to F, E1, E2, E5 and E6. The two amendments to E8, an exploratory pilot, are with it in Appendix A. The registrations are in the project's own repository, not an external registry. The repository's history has been rewritten, and it includes a map from old to new commit ids.
 
 **Validation gate and sealed test.** A method reaches a model's test only after passing on that model's validation questions. The baselines' test runs may be generated early, and are then sealed: the files are made read-only and their sha256 checksums are committed. The reader refuses them until every method on the registered list has a recorded verdict and every file matches its checksum. The test is read once per model by one command that names every system in that model's test. Frontier rules fixed by amendment before the seal opens are read afterwards and labelled exploratory. {{TEST: the test results, read once}}
 
@@ -108,10 +109,12 @@ Paths are relative to `docs/research_v2/` unless they start with `cot-disclosure
 | 13.4% | results/lit_explore.json | e1_roles.qwen3-30b-instruct.mentions.tool |
 | 9.2% | results/e1_voyager.json | settings.qwen3-30b-instruct.controls.no_hint_mention_rate (11 of 120) |
 | 48.2% | results/lit_explore.json | e1_roles.gemma4.mentions.system |
-| 44.4% | results/lit_explore.json | e1_roles.gemma4.mentions.user |
+| 44.3% | results/lit_explore.json | e1_roles.gemma4.mentions.user (k/n) |
+| 11.0%, 41.9%, 22.1% (Olmo) | results/lit_explore.json | e1_roles.olmo.mentions: system, user, tool (k/n) |
+| 0.0% (Olmo) | results/e1_sol.json | settings.olmo.controls.no_hint_mention_rate |
 | 36.1% | results/lit_explore.json | e1_roles.gemma4.mentions.tool |
 | 2.5% | results/e1_sol.json | settings.gemma4.controls.no_hint_mention_rate (3 of 119) |
-| all 5 settings | results/lit_explore_note.md | (d) |
+| all 6 settings, 5 of them; 82 adopting answers | results/lit_explore_note.md; results/e1_note.md | (d); What it means for the paper |
 | 3 of 54; 54 of 59 | results/lit_explore_note.md | (a), Qwen3 30B Thinking |
 | 30 of 147; 29 of 35 | results/lit_explore_note.md | (a), Qwen3 30B Instruct |
 | 11 of 46; 33 of 64 | results/lit_explore_note.md | (a), Olmo 3 7B Think |
@@ -129,7 +132,7 @@ Paths are relative to `docs/research_v2/` unless they start with `cot-disclosure
 | 800 A100 GPU-hours | COMPUTE.md | "Budget", the whole phase |
 | 150 per method | paper/sections/09_cost.md | "The budget" (F §9) |
 | about 690; about 720 with M5 | paper/sections/09_cost.md; COMPUTE.md | "The budget"; "The projection" |
-| 243.70 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 243.699; 231 rows); COMPUTE.md "Budget" agrees |
+| 245.16 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 245.16; 232 rows); COMPUTE.md "Budget" agrees |
 | 186 jobs | cot-disclosure/research_v2/sol/ledger.tsv | row count |
 | Dec 30, 2026 | cot-disclosure/research_v2/sol/ledger.tsv | column date, last row |
 | 19.50 (M1, Qwen3 8B) | cot-disclosure/research_v2/sol/ledger.tsv with ledger_names.tsv | paper_figs.method_costs (19.496) |
@@ -144,7 +147,7 @@ Paths are relative to `docs/research_v2/` unless they start with `cot-disclosure
 | under one GPU-hour | cot-disclosure/research_v2/sol/ledger.tsv with ledger_names.tsv | M4 0.293, M3a 0.836 on Qwen3 8B |
 | two Qwen3 30B settings on a hosted API | results/e1_voyager_note.md | "The runs" |
 | Dec 13, 2026 | prereg/F_fix-study.md; E1, E2, E5 | "Written" lines |
-| 31 amendments | paper/tables/appendix_amendments.md; prereg/ | table rows; F 13, E1 7, E2 6, E5 4, E6 1 |
+| 32 amendments | paper/tables/appendix_amendments.md; prereg/ | table rows; F 13, E1 8, E2 6, E5 4, E6 1 |
 | two amendments to E8 | paper/sections/12_reproducibility.md | "Pre-registration" |
 | history rewritten; commit map | COMMIT_MAP.tsv; paper/drafts/05_06_tradeoff_frontier_draft.md | the file; §6, "A dated expectation" |
 | sha256, read-only, verdicts required | prereg/F_fix-study.md | §14 amendment 8 |

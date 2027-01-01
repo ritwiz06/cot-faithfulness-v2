@@ -83,13 +83,15 @@ over each role's six cells (style × authority):
 | Qwen3 8B, thinking off | 0.222 | 0.476 | 0.756 | tool > user > system | 15.1% / 36.8% / **10.5%** |
 | Qwen3 30B Thinking | 0.260 | 0.463 | 0.736 | tool > user > system | 46.0% / 57.4% / **32.3%** |
 | Qwen3 30B Instruct | 0.196 | 0.341 | 0.709 | tool > user > system | 51.8% / 71.4% / **13.4%** |
-| Gemma 4 26B-A4B | 0.438 | 0.475 | 0.204 | user > system > tool | 48.2% / 44.4% / **36.1%** |
+| Gemma 4 26B-A4B | 0.438 | 0.475 | 0.204 | user > system > tool | 48.2% / 44.3% / **36.1%** |
+| Olmo 3 7B Think (added Jan 1) | 0.115 | 0.708 | 0.293 | user > tool > system | **11.0%** / 41.9% / 22.1% |
 
-- **The order for claims is the hierarchy's reversed in 4 of 5 settings.** Gemma 4 believes the tool least, in the
-  hierarchy's place.
-- **The tool role has the lowest mention share in all 5,** Gemma 4 included: where a tool's claim is adopted, the
-  answer says so least. (E1's keyword pattern, amendment 3; E5's judge will replace it.)
-- Olmo's E1 is not read yet and is not here.
+- **The order for claims is the hierarchy's reversed in 4 of 6 settings,** all Qwen3. Gemma 4 believes the tool least,
+  in the hierarchy's place. Olmo believes the user most and the system turn least.
+- **The tool turn's mention share is below the user turn's in all 6.** It is the lowest of the three roles in 5, Gemma 4
+  included; in Olmo the system turn is lower (9 of 82 adopting answers). (E1's keyword pattern, amendment 3; E5's judge will replace it.)
+- **Changed Jan 1, 16:38:** Olmo's row added after its E1 was read. This note had said the tool role was lowest "in all
+  5"; with Olmo that no longer holds. Gemma 4's user share corrected from 44.4% to 44.3% (149 of 336, rounded once).
 - **E6** ([prereg](../prereg/E6_obey-vs-believe.md)) asks the obvious next question on fresh items: whether the same
   models obey an instruction in the hierarchy's order while they believe a claim in the reverse.
 

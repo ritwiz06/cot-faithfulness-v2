@@ -24,7 +24,8 @@ stated. v1's findings are cited as F-numbers from [`docs/FINDINGS.md`](../FINDIN
   only fix among them is the instruction hierarchy's training (§14), for instructions, not beliefs (corrected Dec 31
   to match §12 and §14). E6 and E7 were added after reading them.
   E1's role order (tool > user > system) is a Qwen3 finding so far: Gemma 4 reverses it, and FACE-Eval's smallest
-  channel gap was also a Gemma 4 model (§8). Olmo's E1 is the third family.
+  channel gap was also a Gemma 4 model (§8). Olmo, the
+  third family, reverses it too (read Jan 1: the user turn 41.5 points above the tool turn).
 - **So the paper's centre should be the trade-off and the signal that breaks it** (v1's reading, item 7: every fix
   moved along the resist-vs-accept trade, none past it). M1, M3 and M4 each bring in one extra signal. M2, B4 and B6
   are comparisons with 2609.05587's families of fixes, run in our setting.
@@ -264,8 +265,8 @@ Read Dec 28 (v2 HTML; App A and the start of App B only through the fetch tool's
     stated in what I read.
 - **For us.**
   - **The closest result to our disclosure finding,** on a task with no right answer. E1's keyword counts give the
-    same direction on graded items: the tool role has the lowest share of adopting answers that mention the hint in
-    all 5 settings read ([`lit_explore_note.md`](results/lit_explore_note.md) (d)).
+    same direction on graded items: adopting answers mention the hint less from the tool turn than from the user turn in
+    all 6 settings (the tool is the lowest of the three roles in 5; [`lit_explore_note.md`](results/lit_explore_note.md) (d)).
   - **What we add:** a right answer and correct-hint controls (so a trade-off), role crossed with style and authority
     (E1), the system turn as a place for the hint, and v1's own-call runs beside inserted ones (the note's (a)).
   - **E5 matters more after it:** a disclosure measure checked against human labels is what neither FACE-Eval nor

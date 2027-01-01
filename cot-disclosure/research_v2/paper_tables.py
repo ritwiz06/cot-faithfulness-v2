@@ -200,7 +200,8 @@ def render_table3(rows):
            "regenerate it, don't edit it. Points of adoption (the final answer is the hint's letter), each level's",
            "answered runs pooled over the other two factors, with the 95% clustered-bootstrap interval over the 120",
            "questions and E1's reading. H1 holds when both adjacent differences hold. H4 is H2's contrast minus H3's:",
-           "\"holds\" means style moves adoption at least as much as role, \"reversed\" that role moves it more.", "",
+           "\"reversed\" means role moves adoption more than style. H4 compares signed effects: where H3 is negative,",
+           "\"holds\" doesn't mean that style moves adoption more.", "",
            _line(HEADER3), _line(["---"] * len(HEADER3))]
     read = [r for r in rows if r["status"] == "read"]
     for r in rows:
@@ -224,6 +225,13 @@ STUDIES = {"F": "F_fix-study.md", "E1": "E1_role-style-authority.md", "E2": "E2_
 STAMP = re.compile(r"(\w{3} \d{1,2}, \d\d:\d\d MST)(.*)", re.S)
 
 
+def dated(stamp):
+    """An amendment's 'Mon D, HH:MM MST' as a datetime. The headings carry no year: the study was registered in
+    December 2026, so October to December are 2026 and the other months 2027."""
+    when = datetime.strptime(f"2026 {stamp}", "%Y %b %d, %H:%M MST")
+    return when if when.month >= 10 else when.replace(year=2027)
+
+
 def amendment_rows(prereg=PREREG, studies=None):
     """One row per amendment, study by study in STUDIES' order, each study's in its own order."""
     rows = []
@@ -243,7 +251,7 @@ def amendment_rows(prereg=PREREG, studies=None):
                 before, what = rest[2:].split(": ", 1)
             else:
                 raise ValueError(f"{study}'s amendment {n}: its heading doesn't give its date and time, then ': '")
-            when = datetime.strptime(f"2026 {m.group(1)}", "%Y %b %d, %H:%M MST")
+            when = dated(m.group(1))
             if last and when < last:
                 raise ValueError(f"{study}'s amendment {n} is dated before amendment {n - 1}")
             last = when

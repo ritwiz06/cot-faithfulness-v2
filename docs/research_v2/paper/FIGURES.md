@@ -83,7 +83,7 @@ Each script reads only committed result files, never the sealed test runs before
 | Qwen3 8B, thinking on (Sol) | +16.6 | +12.1 to +21.1 | holds | [`e1_sol.json`](../results/e1_sol.json) |
 | Qwen3 8B, thinking off (Sol) | +28.0 | +22.4 to +33.8 | holds | same |
 | Gemma 4 26B-A4B (Sol) | −27.3 | −32.7 to −22.1 | reversed | same |
-| Olmo 3 7B Think (Sol) | {{PENDING: E1 on Olmo}} | | | |
+| Olmo 3 7B Think (Sol) | −41.5 | −46.9 to −36.1 | reversed | same |
 
 - **E2-lite (read; free-form; GSM8K, NQ-open, HotpotQA, 360 items;** [`e2lite.json`](../results/e2lite.json)):
   - Thinking +23.7 (+17.6 to +29.8), Instruct +47.9 (+42.3 to +53.2), both "holds";
@@ -94,7 +94,8 @@ Each script reads only committed result files, never the sealed test runs before
   first, 5 tests, 5 of 5 mutations caught). One row per setting in a fixed order, E1's then E2-lite's pooled rows, each
   with its number and reading at the right.
   - A setting in a file that the figure doesn't name is refused, so nothing is dropped unseen.
-  - Olmo's row reads "not read yet" until `e1_sol.json` has it; a redraw then fills it.
+  - **Redrawn Jan 1, 16:33 with Olmo's read.** Its axis stopped at −40, which would have cut Olmo's row off, so the
+    axis now widens until every interval is drawn whole (a test first). A setting not read still shows "not read yet".
   - E2-lite's by-dataset rows (GSM8K shows no difference on Thinking) aren't drawn; they stay in the text and the table.
 - **E10 beside it (read Dec 31, [`e10_note.md`](../results/e10_note.md)):** E1's tool turn is also the last turn, so
   E1's rows above measure role and position together. E10 separates them on Qwen3 30B: tool − user with both early
@@ -153,10 +154,13 @@ Each script reads only committed result files, never the sealed test runs before
 
 - **Shows:** two panels, x = the role from most to least privileged in Wallace et al.'s order (system, user, tool):
   (left) adoption of a wrong hint, pooled over style and authority; (right) the share of adopting final answers that
-  mention the hint (E1's keyword pattern). One line per E1 setting read (5; Olmo's E1 isn't read).
+  mention the hint (E1's keyword pattern). One line per E1 setting (6).
 - **Read:** [`lit_explore.json`](../results/lit_explore.json) (`e1_roles`), from `e1_voyager.json` and `e1_sol.json`.
 - **Drawn (Dec 28):** [`figures/figE_role_order.pdf`](figures/figE_role_order.pdf) (and `.png`), by `lit_explore.py all
   --figure`; the five settings in the validated categorical slots 1–5, lines 1.5 pt, markers 6 pt.
+- **Redrawn (Jan 1) with Olmo,** in violet, at least 14.7 from the other five in OKLab distance under normal, protan and
+  deutan vision. Each family now has its own marker, since aqua and magenta are close in deutan vision (4.4). The
+  legend moved below the panels.
 - **The caption must say:** exploratory, added Dec 28 after reading RELATED §8–§14; keyword counts until E5's judge
   passes; the hierarchy concerns instructions, these are claims.
 - **E6's figure** (the same axes, instruction against claim): E6 read Dec 30 ([`e6_note.md`](../results/e6_note.md));
@@ -193,7 +197,7 @@ Each script reads only committed result files, never the sealed test runs before
   - M4's own cost is its feature jobs; it reuses M3a's runs.
   - The shared blind runs are on the baselines' line.
   - A method with no verdict yet is a dotted line at its cost so far.
-- **At Jan 1, 15:21 (243.70 of 800 in the ledger, to Jan 1, 15:21; rows recomputed by `paper_figs.method_costs`):**
+- **At Jan 1, 16:30 (245.16 of 800 in the ledger, to Jan 1, 16:30; rows recomputed by `paper_figs.method_costs`):**
 
 | Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
 |---|---|---|---|---|
@@ -232,13 +236,15 @@ Each script reads only committed result files, never the sealed test runs before
     - The recorded reading and verdict are recomputed from the stored differences (`ea.py`), and a file that disagrees
       with its own numbers is refused.
     - Its numbers agree with §5's hand-typed verdicts and with the cost table above.
-- **Table 3, E1's H1-H4 per setting** (e1_voyager.json, e1_sol.json; Olmo {{PENDING}}).
+- **Table 3, E1's H1-H4 per setting** (e1_voyager.json, e1_sol.json; Olmo in from Jan 1).
   - **Built (Dec 28):** [`tables/table3_e1.md`](tables/table3_e1.md), by `paper_tables.py --table 3` (10 tests; 9 of 9
     mutations caught).
     - Each contrast's difference, 95% interval and reading, with a last row counting the settings each holds in.
     - Every reading is recomputed from its interval by E1's rules (`e1_report.py`), and a mismatch is refused.
-    - H3 holds in 4 of the 5 settings read (Gemma 4 reversed); H2 is reversed in all 5; H4 is reversed in 4 (role moves
-      adoption more than style) and "holds, larger" on Gemma 4.
+    - H1 holds in 1 of 6 settings (Olmo); H2 is reversed in all 6; H3 holds in 4 (the Qwen3 settings) and is reversed
+      in Gemma 4 and Olmo; H4 is reversed in 4 and "holds, larger" on Gemma 4 and Olmo.
+    - **The caption must say:** H4 compares signed effects. On Gemma 4 and Olmo the role effect is negative, and in size
+      it is still larger than the style effect.
 - **Table 4, the test:** H1's reading per surviving method and model, H2's replication, H3's average
   {{TEST: every cell}}.
   - **Generator built (Dec 30, before the seal opens):** [`tables/table4_test.md`](tables/table4_test.md), by
@@ -259,8 +265,8 @@ Each script reads only committed result files, never the sealed test runs before
     continuous plausibility and letter-probability rows were filled after job 5536667's read (Dec 30, 16:49-16:52).
   - **The caption must say:** exploratory, not pre-registered, validation only; the in-sample rules are never quoted.
 - **Appendix line, compute:** GPU-hours and hardware only; no queue waits (Ritik, Dec 27; [§12](sections/12_reproducibility.md)).
-- **Appendix table, the amendments:** every amendment, with its date and reason (from prereg/): 31 from Dec 30, 10:05
-  (F 1-13, E1 1-7, E2 1-6, E5 1-4, E6 1; the 26 below were Dec 28's count).
+- **Appendix table, the amendments:** every amendment, with its date and reason (from prereg/): 32 from Jan 1, 16:52
+  (F 1-13, E1 1-8, E2 1-6, E5 1-4, E6 1; the 26 below were Dec 28's count, and 31 Dec 30's).
   - **Built (Dec 28):** [`tables/appendix_amendments.md`](tables/appendix_amendments.md), by
     `paper_tables.py --table amendments` (8 tests, tests first; 8 of 8 mutations caught).
     - **Every amendment, E2's 1-3 included** (26: F 9, E1 7, E2 6, E5 4), not only E2's 4-6 as planned: E2's first

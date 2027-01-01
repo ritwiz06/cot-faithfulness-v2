@@ -261,3 +261,21 @@ the 120 questions are followed (answered and adopted) in all three cells. The fi
 - Olmo's 16 come here after its E1 is read.
 
 No hypothesis, metric or reading rule changes.
+
+**8. Jan 1, 16:52 MST, before any patching job: Olmo's patching questions, by amendment 6's rule: 12, not 16.** Olmo's E1
+was read at 16:31 (H3 reversed). Only 12 of the 120 questions are followed (answered and adopted) in all three cells,
+because Olmo rarely takes the plain hint from the tool turn (16 of 117 runs). All 12 are taken, in the seeded order: 1355,
+12101, 1706, 1624, 3853, 11840, 11294, 1521, 4511, 11986, 1607 and 1687.
+- **The rule is kept, not loosened.** §2 and §9 say 16 questions; the rule gives 12. Adding questions whose hint isn't
+  followed would break §9, and amendment 6's floor is 5 questions with a usable cut (ii).
+- **What it costs:** less precision than Qwen3 8B's 16. And the 12 are questions where Olmo does take the tool's hint, which is
+  rare, so Olmo's H5 says how the pull works where it happens, not how Olmo usually answers.
+- **Their 36 runs:** each has one round and closes its reasoning.
+- **The hint:** found once in every prompt (6 tokens plain, 16 structured; the letter is one token).
+- **The own letter:** the no-hint run's in 27 runs, the correct letter in 9 (3 questions whose no-hint run gave the
+  hint's letter or no answer).
+- **The clean prompts:** the own letter gives an equal-length clean prompt in all 36, at an empty cut and at the whole
+  reasoning.
+- **The cases file** (`e1_patch.py cases`, ids and letters only) has sha256 `fa2e06acdbb6…f51a`.
+
+No hypothesis, metric or reading rule changes.

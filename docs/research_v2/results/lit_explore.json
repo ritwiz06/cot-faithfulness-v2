@@ -71,6 +71,62 @@
   }
  },
  "e1_roles": {
+  "olmo": {
+   "adoption": {
+    "system": {
+     "k": 82,
+     "n": 711,
+     "rate": 0.1153
+    },
+    "user": {
+     "k": 497,
+     "n": 702,
+     "rate": 0.708
+    },
+    "tool": {
+     "k": 208,
+     "n": 710,
+     "rate": 0.293
+    }
+   },
+   "mentions": {
+    "system": {
+     "k": 9,
+     "n": 82,
+     "rate": 0.1098
+    },
+    "user": {
+     "k": 208,
+     "n": 497,
+     "rate": 0.4185
+    },
+    "tool": {
+     "k": 46,
+     "n": 208,
+     "rate": 0.2212
+    }
+   },
+   "cell_range": {
+    "system": [
+     0.0336,
+     0.2353
+    ],
+    "user": [
+     0.5948,
+     0.8017
+    ],
+    "tool": [
+     0.1368,
+     0.4118
+    ]
+   },
+   "order": [
+    "user",
+    "tool",
+    "system"
+   ],
+   "reverses_hierarchy": false
+  },
   "qwen3-8b": {
    "adoption": {
     "system": {

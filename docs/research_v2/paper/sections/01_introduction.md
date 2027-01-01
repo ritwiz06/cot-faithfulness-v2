@@ -31,7 +31,7 @@
    - E5, disclosure measured against hand labels.
 5. **What we found** (one line each; test lines are placeholders):
    - role matters most, in the four Qwen3 settings read: with the same words in every role, the tool turn pulls 17 to
-     37 points more than the user turn (E1); Gemma 4 reverses it; {{PENDING: Olmo's E1}};
+     37 points more than the user turn (E1); Gemma 4 and Olmo reverse it, by 27 and 42 points;
    - one of nine method-model pairs passed validation (M3a on Olmo);
    - the frontier explains the failures on Qwen3 8B;
    - {{TEST: the test's readings}}.

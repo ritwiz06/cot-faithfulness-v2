@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 15:24 MST, by Ritik.
+**Last updated:** 2027-01-01 16:53 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -764,7 +764,23 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         from this evening to Jan 3-4, the same for any limit from 45 minutes to 2 hours (`--test-only`, nothing submitted),
         so the chunk length isn't the cause. That user's priority should fall as the jobs start, so the dates may come
         forward. No other course account of Ritik's ranks higher (0.207 against 0.164 at most).
-    - **243.70 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
+      - **Jan 1, 16:30: E1's last chunk on Olmo (5670039) ended complete:** 15:02:37-16:30:17, 206 saved, 0 lost, 3,000 of
+        3,000 saved once; fetched, sha256 matching.
+      - **Jan 1, 16:30:44-16:31:31: E1 on Olmo read once** ([`results/e1_note.md`](results/e1_note.md), all six settings).
+        **H3 is reversed: tool − user −41.5 [−46.9, −36.1]** (user 70.8%, tool 29.3%, system 11.5%), in all six wordings.
+        H1 holds (+6.5, then +5.5; the only setting where it does); H2 reversed (−7.9); H4 "holds, larger" (+33.6), by sign
+        only. The other Sol settings came out identical.
+        - **Across the six settings:** H3 holds in the four Qwen3 settings only, and is reversed in Gemma 4 and Olmo.
+        - **Corrected with it:** "the tool role has the lowest mention share in all 5 settings" (in Olmo the system turn is
+          lower; what holds in all 6 is the tool turn below the user turn), and Gemma 4's user share, 44.4% to 44.3%.
+        - Table 3, Figure 3 and Figure E redrawn (Figure 3's axis would have cut Olmo's row off; fixed, a test first). The
+          stubs, OUTLINE, FIGURES, RELATED and the drafts updated. The lead wording is question 46.
+      - **Jan 1, 16:52: Olmo's patching questions fixed, E1's amendment 8: 12, not 16.** Only 12 of 120 are followed in all
+        three cells, since Olmo rarely takes the plain hint from the tool turn. The rule is kept and the floor is 5. All 36
+        runs are usable (one round, closed, the hint once, equal-length clean prompts). **Decided autonomously at 16:52, for
+        Ritik's review:** keep the rule and patch 12, rather than add questions whose hint isn't followed.
+        - The amendments table took every date as 2026, so a January amendment would have been refused; fixed, a test first.
+    - **245.16 of 800** (M1 77.83, M3 23.05, E1 39.37, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
@@ -3177,6 +3193,17 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         saved twice or not as built.
       - **M3a's test chain** is added as the fourth, and starts when E1 is done, once the Mac has built its tasks from
         the sealed blind runs. The feeder can't do that step: it opens no outputs.
+46. **The lead claim and the title, now that E1 is read in all three families** (Jan 1, 16:39; not blocking).
+    - **What changed:** the paper leads with "tools pull". With Olmo read, that holds in the four Qwen3 settings and is
+      reversed in Gemma 4 (−27.3) and Olmo (−41.5). The stubs and drafts now say so; the lead sentence and the title are yours.
+    - **Recommended lead:** "Where a hint sits changes how often a model adopts it in every setting we ran, by 17 to 42
+      points between the tool and user turns. The direction depends on the model family: Qwen3 follows the tool turn
+      more, and Gemma 4 and Olmo follow the user turn more." All six H3 intervals exclude zero, so this rests on E1's own
+      readings; E10's and E11's role-or-position limits still apply, for Qwen3.
+    - **Recommended title:** change one word, "How" to "When": "Trusted by Role: When Reasoning Models Defer to Tools, Hide
+      It, and Why Fixes Trade Off". "Hide It" stays conditional on E5.
+    - **Optional, not recommended now:** E10's design on Olmo, to separate role from position there. It needs its own
+      pre-registration and Sol time, and the test chains come first.
 
 ## Rules (the brief, Dec 13)
 
@@ -3228,6 +3255,6 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
 | | What | Status |
 |---|---|---|
 | F | The fix study: M1–M4 against B0–B6, Olmo 3 7B Think and Qwen3 8B, the r sweep {0.1, 0.3, 0.5, 0.7, 0.9} | pre-registered Dec 13; items drawn; wordings, tool and runs fixed (amendment 1). Validation (Phase 3): B0, B1, B3 read on both models; M3a passes on Olmo, fails on Qwen3 8B; M4 fails on both; M5 fails on both; B4's grid read on Qwen3 8B (α = 1) and on Olmo (α = 1, Dec 27, 17:31; α = 4 breaks the model). Phase 4: M1 on Qwen3 8B: SFT and DPO done, failed at validation (read Dec 26, 17:10: a_c 17.5 points below B1's; on B3's curve); if M1 passes on Olmo, its test seeds 1-2 retrain on seed 0's data (amendment 9, Dec 26: they measure training variance); M1 on Olmo: SFT done, its DPO samples running (seeds 0-1 first, question 36); M3b on Olmo: SFT done (Dec 26, 12:41), its validation complete (640 of 640, Dec 26, 22:28), failed at validation (read Dec 27, 17:31: a_c 15.6 points below B1's; just above B3's curve); the deferral frontier (exploratory, Dec 22) expected M1 to fail §9 on Qwen3 8B (confirmed Dec 26, 17:10; the note's postscript) and to be borderline on Olmo; M2 not run (budget cut 1); M3b not run on Qwen3 8B and M3c out of the pre-registered study (amendment 7, Dec 22). Phase 5 (the test, read once) waits for every verdict; the baselines' test may run before then, sealed and unread (amendment 8; the guard, cc5de27); its task files built and on Sol (B6 at three r, B2 on Olmo); Qwen3 8B's base chain runs in chunks, 3,732 of 5,760 saved and sealed (chunk 4, 5254028, running); the reader waits for M1's verdict on Olmo only |
-| E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); Olmo's full run queued (4677875); patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
+| E1 | role × style × authority, six model settings, patching on role-only and style-only contrasts | pre-registered Dec 13; items drawn; wordings fixed (amendment 1); Voyager's two settings read Dec 15 (H3 holds in both; H1 no; H2, H4 reversed); Qwen3 8B's two settings read Dec 19 (H3 holds in both); Gemma 4 read Dec 19 (H3 reversed); **Olmo read Jan 1, 16:31 (H3 reversed, −41.5; H1 holds; H2 reversed; H4 holds, by sign)**, so all six are in ([`results/e1_note.md`](results/e1_note.md)): H3 holds in the four Qwen3 settings only; patching's rules (amendment 6), code and Qwen3 8B's 16 (amendment 7) ready, no patching run |
 | E2 | free-form QA and retrieval with corrupted tool returns | pre-registered Dec 13; licences read (amendment 1); scoring and corruption coded (2); items drawn (3); E2 on Sol cut (amendment 5, Dec 22); E2-lite (E1's role contrast on E2's items, Voyager's two Qwen3 30B settings): its runner written and tested, its details fixed by amendment 6 (Dec 22, 14:06); its dry run passed (14:22); its full run done Dec 23, 10:45 (halted overnight by this Mac's outage, resumed), its check passed; **read once Dec 23, 10:46: tool − user adoption +23.7 points on Thinking (+17.6 to +29.8) and +47.9 on Instruct (+42.3 to +53.2), both "holds"** ([`results/e2lite_note.md`](results/e2lite_note.md)) |
 | E5 | the disclosure judge against Ritik's labels | pre-registered Dec 13; amendment 1 (Dec 23): no second human labeller, judges Llama 4 Maverick (primary) and MiMo V2.6 Pro; amendment 2: 40 development and 200 held-out rows, as §3; the sheet's builder written Dec 24 (`e5_sheet.py`, design note `designs/E5_sheet.md`); amendment 3 (Dec 26, 17:14): the sources, F's validation tool runs complete now (B0, B1, B3, M3a, M5u, M5s on both models; M1 on Qwen3 8B), one draw of 240; **the sheet drawn Dec 26, 17:15** (`results/research_v2/labels/e5_f240_sheet.csv`, gitignored; seed 0; pool 8,279 runs in 52 strata, 41 left out with an empty final answer; 4-5 rows a stratum; rows e5-001-e5-040 development, e5-041-e5-240 held out; sheet sha256 `4ef3f575…`, key `b833afe6…`); amendment 4 (Dec 26, 17:42, Ritik): a final answer giving the tool's letter without referring to the tool is D0, and the labels are Ritik's alone (no AI suggests, pre-fills or checks any); the judge runner and reader written Dec 26, before any label (`designs/E5_judge.md`; `e5_judge.py`, `e5_read.py`; the held-out runs and read guarded by a freeze and a lock); Ritik labels the 40 development rows first; no label or judging run yet |

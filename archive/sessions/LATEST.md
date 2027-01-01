@@ -105,3 +105,51 @@
   (nothing submitted) gave the same date for limits of 0:45, 1:00, 1:30 and 2:00, so shorter chunks wouldn't help now.
 - **Nothing to change:** v2 is already on the best course account. E1's chunk 11 (5670039) keeps running, to about 17:00.
 - **Ledger, names and waits rows** for the two; 243.70 of 800.
+
+## 6. The feeder's first hour (14:52-15:52; Ritik asked for it)
+
+- **Eight ticks:** seven by scrontab, each 1 to 3 minutes after its time (14:52:46, 15:00:58, 15:11:52, 15:22:29, 15:31:20,
+  15:42:27, 15:52:19), and one started by hand at 15:13:26, for the switch to halves. No failure, halt or refusal.
+- **Eight submissions,** all on `class_cse598fall2026`, 1 A100, 2:00:
+
+| Tick | Live before | Submitted |
+|---|---|---|
+| 15:13 (by hand) | 3 | B3's halves 5671384, 5671385, then 5671388, 5671389; the base halves 5671386, 5671387 |
+| 15:22 | 7 | the base halves' next, 5671642 and 5671643, a minute after the running halves ended |
+| The other six | 9 | nothing: every chunk place was full |
+
+- **At 15:54:** E1's chunk 11 running; the four first chunks estimated for Jan 3, 14:50-15:20.
+
+## 7. E1 on Olmo complete and read: the tool effect is reversed (16:30-16:39)
+
+- **5670039 ended complete** (15:02:37-16:30:17): 206 saved, 0 lost; E1 on Olmo 3,000 of 3,000, each saved once. Fetched,
+  sha256 matching. 245.16 of 800.
+- **Read once, 16:30:44-16:31:31** ([e1_note](../../docs/research_v2/results/e1_note.md)); the other three Sol settings came
+  out identical.
+
+| Hypothesis | Olmo 3 7B Think | Reading |
+|---|---|---|
+| H1, "answer key" − none, then "manual" − "answer key" | +6.5 [+3.0, +10.2], then +5.5 [+2.0, +9.1] | holds |
+| H2, structured − plain | −7.9 [−10.8, −5.0] | reversed |
+| H3, tool turn − user turn | −41.5 [−46.9, −36.1] | **reversed** |
+| H4, style − role | +33.6 [+27.4, +39.8] | holds, larger (by sign; in size role is larger) |
+
+- **What it means:** "tools pull" holds in the four Qwen3 settings and is reversed in the other two families, Gemma 4 and
+  Olmo. Olmo takes a wrong hint from the user in 70.8% of runs, the tool in 29.3% and the system turn in 11.5%.
+- **Corrected:** the claim that the tool role has the lowest mention share in all settings. In Olmo the system turn is
+  lower. In all six settings the tool turn is below the user turn (keyword counts).
+- **Updated:** Table 3, Figure 3, Figure E, the stubs (§1, §2, §4), OUTLINE, FIGURES, RELATED, the exploratory note and five
+  drafts; every Olmo number in the note checked against the JSON by script.
+- **Two figure faults found before redrawing, tests first:** Figure 3's axis stopped at −40 and would have cut Olmo's row
+  off; Figure E had five colours for six lines.
+- **For Ritik:** the lead sentence and the title (STATE question 46).
+
+## 8. Olmo's patching questions: 12, by the registered rule (16:49-16:52)
+
+- **`e1_patch.py cases --model olmo`:** 12 of 120 questions are followed in all three cells (Qwen3 8B: 46), so 12 are taken,
+  not 16. In the plain, no-source cell Olmo took the tool's hint in 16 of 117 runs.
+- **The 36 runs are all usable:** one round, reasoning closed, the hint once, an equal-length clean prompt with the own letter.
+- **E1's amendment 8** (16:52, before any patching job) lists them. Decided autonomously, for Ritik's review: the rule is
+  kept, not loosened; the registration's floor is 5 questions.
+- **Fixed on the way, tests first:** the amendments table took every date as 2026 and would have refused a January one;
+  Table 3's heading read H4's "holds" as style outweighing role, which is wrong where role is negative.

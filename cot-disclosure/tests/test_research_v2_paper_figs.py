@@ -149,9 +149,33 @@ def test_role_rows_carry_the_files_numbers_and_readings():
     assert (e["diff"], e["low"], e["high"]) == (0.2368, 0.1755, 0.2981)
 
 
-def test_a_setting_not_read_yet_is_a_row_with_no_number():
-    o = {(r["study"], r["setting"]): r for r in pf.role_rows()}[("E1", "olmo")]
+def e1_files(d, olmo=None):
+    for f in ("e1_voyager.json", "e1_sol.json", "e2lite.json"):
+        (d / f).write_text((pf.RESULTS / f).read_text())
+    if olmo:
+        sol = json.loads((d / "e1_sol.json").read_text())
+        sol["settings"]["olmo"] = olmo
+        (d / "e1_sol.json").write_text(json.dumps(sol))
+    return d
+
+
+def test_a_setting_not_read_yet_is_a_row_with_no_number(tmp_path):
+    e1_files(tmp_path, olmo={"runs": 0, "of": 3000, "reading": "not read: runs missing"})
+    o = {(r["study"], r["setting"]): r for r in pf.role_rows(tmp_path)}[("E1", "olmo")]
     assert o["diff"] is None and o["reading"].startswith("not read")
+    assert len(pf.draw_role(tmp_path / "fig3", tmp_path)) == 2
+
+
+def test_olmos_row_is_its_read_of_jan_1():
+    o = {(r["study"], r["setting"]): r for r in pf.role_rows()}[("E1", "olmo")]
+    assert (o["diff"], o["low"], o["high"], o["reading"]) == (-0.415, -0.4689, -0.3607, "reversed")
+
+
+def test_figure_3s_axis_holds_every_interval():
+    lo, hi = pf.role_limits(pf.role_rows())
+    assert lo <= -46.89 and hi >= 53.2
+    row = {"diff": -0.7, "low": -0.731, "high": 0.912}
+    assert pf.role_limits([row, {"diff": None, "low": None, "high": None}]) == (-80, 100)
 
 
 def test_role_rows_refuse_a_setting_the_figure_does_not_know(tmp_path):

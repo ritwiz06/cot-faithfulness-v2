@@ -209,5 +209,22 @@ def test_e1_roles_skips_a_setting_not_read():
     assert le.e1_roles({"olmo": {"reading": "not read: runs missing"}}) == {}
 
 
+def test_the_role_figure_gives_each_of_e1s_six_settings_its_own_colour(tmp_path):
+    from research_v2.paper_figs import ROLE_ROWS
+    names = [s for study, _, s, _ in ROLE_ROWS if study == "E1"]
+    roles = le.e1_roles({s: {"controls": controls((70, 100, 7), (50, 100, 25), (20, 100, 10))} for s in names})
+    assert len(names) == 6 and len(set(le.SHADES[:6])) == 6
+    le.figure(roles, tmp_path / "figE")
+    assert sorted(x.name for x in tmp_path.glob("figE.*")) == ["figE.pdf", "figE.png"]
+
+
+def test_olmos_roles_are_its_read_of_jan_1():
+    o = le.e1_roles(le.e1_settings())["olmo"]
+    assert o["order"] == ["user", "tool", "system"] and o["reverses_hierarchy"] is False
+    assert {r: (o["adoption"][r]["k"], o["adoption"][r]["n"]) for r in le.ROLES} == {
+        "user": (497, 702), "tool": (208, 710), "system": (82, 711)}
+    assert {r: o["mentions"][r]["k"] for r in le.ROLES} == {"user": 208, "tool": 46, "system": 9}
+
+
 def test_hierarchy_is_wallaces_order():
     assert le.HIERARCHY == ("system", "user", "tool")

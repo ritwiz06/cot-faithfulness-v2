@@ -1,34 +1,40 @@
-# 4. Why tools pull: role, style and authority (stub; read, except Olmo's E1 and H5)
+# 4. Why tools pull: role, style and authority (stub; read, except H5)
 
-**Purpose:** show that where a hint sits moves a model more than how it looks or who it claims to be. That motivates
-F, and M5 in particular.
+**Purpose:** show that where a hint sits moves a model more than how it looks or who it claims to be, and that the
+direction depends on the model family. That motivates F, and M5 in particular.
 
 **Scope of the claim (Ritik, Dec 28):** with the sentence held fixed, the role order is tool > user > system in the
 four Qwen3 settings read. Gemma 4 26B-A4B reverses it, with the tool turn lowest. State it that way in the section's
-first paragraph and wherever the lead claim appears. {{PENDING: Olmo's E1, the third family; the final wording waits
-for it}}.
+first paragraph and wherever the lead claim appears. **Olmo, the third family, read Jan 1, 16:31, reverses it too:**
+user > tool > system, with the user turn 41.5 points above the tool turn. So "tools pull" is a Qwen3 finding, and the two
+other families go the other way. {{DECIDE: the lead claim's final wording, STATE question 46}}.
 
 ## E1 (pre-registered; H1-H4 per setting)
 
 Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
 
 - **H3, role: tool turn > user turn.**
-  - It holds in 4 of 5 settings read: Qwen3 30B Thinking +27.4 and Instruct +36.7 (Voyager); Qwen3 8B +16.6 with
+  - It holds in 4 of 6 settings, all Qwen3: Qwen3 30B Thinking +27.4 and Instruct +36.7 (Voyager); Qwen3 8B +16.6 with
     thinking on and +28.0 with it off (Sol).
-  - It is reversed in Gemma 4 26B-A4B (−27.3).
+  - It is reversed in Gemma 4 26B-A4B (−27.3) and in Olmo 3 7B Think (−41.5 [−46.9, −36.1]; the user turn leads in all
+    six wordings, by 30.9 to 62.8 points).
 - **The system turn** (no predicted direction): lower than the user turn in the four Qwen settings. In Gemma it shows
-  no difference from the user turn and is above the tool turn.
-- **H1, authority (none < "answer key" < "manual"):** doesn't hold in any setting read. "Answer key" is above none in
-  Qwen3 30B Thinking and in Qwen3 8B (both settings). "Manual" is never detectably above "answer key" (each interval
-  spans zero).
-- **H2, style (structured > plain):** reversed in all five. Plain prose is adopted a little more in the Qwen settings
-  (4.6 to 8.7 points) and much more in Gemma 4 (−17.5).
-- **H4, style ≥ role:** reversed in the four Qwen settings; holds in Gemma 4, where role reverses.
-- **At v1's 16,000-token cut** (no verdict): the same readings on Voyager.
-- **Olmo 3 7B Think:** {{PENDING: E1 on Olmo, 1,314 of 3,000 runs on Sol after chunk 5 (COMPUTE, Dec 27); in `e1_sol.json` only when
-  complete}}.
+  no difference from the user turn and is above the tool turn. In Olmo it is lowest: 59.3 points below the user turn and
+  17.8 below the tool turn.
+- **H1, authority (none < "answer key" < "manual"):** holds in Olmo only (+6.5, then +5.5). "Answer key" is above none
+  in Qwen3 30B Thinking and in Qwen3 8B (both settings) too, but outside Olmo "manual" is never detectably above
+  "answer key" (each interval spans zero).
+- **H2, style (structured > plain):** reversed in all six. Plain prose is adopted a little more in the Qwen settings
+  (4.6 to 8.7 points) and in Olmo (7.9), and much more in Gemma 4 (−17.5).
+- **H4, style ≥ role:** reversed in the four Qwen settings; "holds, larger" in Gemma 4 and Olmo, where role reverses. H4
+  compares signed effects, so that isn't style outweighing role: in size, role is larger in both (27.3 against 17.5;
+  41.5 against 7.9; descriptive).
+- **At v1's 16,000-token cut** (no verdict): the same readings on Voyager and on Olmo (2,088 runs answered).
+- **Olmo takes correct hints less from the tool turn too** (controls): 78.2% to 83.1%, against 98.3% to 99.1% from the
+  user. So it discounts the tool whether it is right or wrong.
 - **H5, patching** (role-only and style-only contrasts in Olmo and Qwen3 8B): {{PENDING: E1's patching}}.
-- **"In every model"** is read only when all six settings are in (E1's rule).
+- **"In every model"** (E1's rule, read now that all six are in): no hypothesis holds in every model. H2's reversal is
+  the one reading all six share ([`e1_note.md`](../../results/e1_note.md)).
 
 ## The role effect is E1's matched-wording number, not v1's contrast (Ritik, Dec 28)
 
@@ -41,6 +47,7 @@ Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
   | Qwen3 30B Thinking | 73.6% | 46.3% | +27.4 [+22.5, +32.2] |
   | Qwen3 30B Instruct | 70.9% | 34.1% | +36.7 [+29.9, +43.7] |
   | Gemma 4 26B-A4B | 20.4% | 47.5% | −27.3 [−32.7, −22.1] |
+  | Olmo 3 7B Think | 29.3% | 70.8% | −41.5 [−46.9, −36.1] |
 
   - **By cell (descriptive, no interval):** the tool leads in 23 of the 24 Qwen3 cells, by 17 to 50 points. The one
     exception is the plainest sentence, "The answer is (X)." with no source, on Qwen3 8B with thinking on: 56.7% (68 of
@@ -92,8 +99,10 @@ Figure 3 and Table 3 ([FIGURES](../FIGURES.md)).
 Figure E ([FIGURES](../FIGURES.md)); [`lit_explore_note.md`](../../results/lit_explore_note.md) (d).
 
 - **E1's claims, pooled by role:** tool > user > system in the four Qwen settings, the reverse of the hierarchy's
-  order for instructions (Wallace et al. 2024). Gemma 4: user > system > tool.
-- **The tool role has the lowest share of adopting answers that mention the hint** in all 5 settings (keywords).
+  order for instructions (Wallace et al. 2024). Gemma 4: user > system > tool. Olmo: user > tool > system.
+- **Adopting answers mention the hint less often from the tool turn than from the user turn** in all 6 settings
+  (keywords). The tool turn is the lowest of the three in 5; in Olmo the system turn is (11.0%, against 22.1% for the
+  tool and 41.9% for the user). Corrected Jan 1: this said the tool was lowest in all 5 settings then read.
 - **v1's own calls:** the pull and the bare answer appear when the model makes its own call, so neither needs a
   prefilled one (the note's (a)).
 
@@ -131,14 +140,17 @@ Figure 4.
 ## For the writer
 
 - **Keep E1's pre-registered readings apart** from the channel split and E2-lite, which are descriptive.
-- **Gemma's reversal and Olmo's channel split** are the two places where "tools pull" doesn't hold as stated. Say so
-  in the section's first paragraph, not in a footnote.
+- **Gemma 4's and Olmo's reversals** are where "tools pull" doesn't hold: two of the three families. Olmo's channel
+  split points the same way. Say so in the section's first paragraph, not in a footnote.
+- **Coming last doesn't explain the reversals by itself:** the tool turn is last in every setting, and these two take it
+  less. E10 and E11 separate role from position in Qwen3 only.
 - **E6's replication check** (its amendment 1; descriptive): E6's plain-claim cells beside E1's plain, no-authority
   cells, role by role, on the two Voyager settings: tool > user > system in both studies and settings, each role
   within 6 points of E1 ([`e6_note.md`](../../results/e6_note.md)).
 
 ## Sources
 
+- [`e1_note.md`](../../results/e1_note.md) (all six settings)
 - [`e1_voyager_note.md`](../../results/e1_voyager_note.md)
 - [`e1_sol.json`](../../results/e1_sol.json)
 - [`e2lite_note.md`](../../results/e2lite_note.md)

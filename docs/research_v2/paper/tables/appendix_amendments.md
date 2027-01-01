@@ -26,6 +26,7 @@ file before what it names, and the full text, with its reasons, follows its head
 | E1 | 5 | Dec 17, 17:37 MST | before any Gemma 4 run | Gemma 4's setting (Ritik, Dec 17, by 17:35; STATE's question 19). |
 | E1 | 6 | Dec 20, 00:24 MST | before any patching code or run, and before Olmo's E1 is read | the patching's details. |
 | E1 | 7 | Dec 20, 00:39 MST | before any patching job | Qwen3 8B's 16 patching questions, by amendment 6's rule. |
+| E1 | 8 | Jan 1, 16:52 MST | before any patching job | Olmo's patching questions, by amendment 6's rule: 12, not 16. |
 | E2 | 1 | Dec 13, 02:44 MST | | the licences read on the Hugging Face cards, before any download. A note; the design is unchanged. |
 | E2 | 2 | Dec 13, 02:55 MST | before any download or draw | scoring, shapes, corruption and the draw are coded. |
 | E2 | 3 | Dec 13, 03:17 MST | before any E2 run | an item with no possible substitute isn't drawn, and the items are drawn. |

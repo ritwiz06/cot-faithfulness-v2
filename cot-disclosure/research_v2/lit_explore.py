@@ -178,6 +178,13 @@ def e1_settings(results=RESULTS):
     return merged
 
 
+# One colour per E1 setting in ROLE_ROWS' order: blue, orange, aqua, yellow, magenta, violet (the sixth added Jan 1;
+# OKLab distance from the other five at least 14.7 in normal, protan and deutan vision). The marker gives the family, since
+# aqua and magenta are close in deutan vision.
+SHADES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#4a3aa7"]
+MARKERS = {"gemma4": "s", "olmo": "D"}
+
+
 def figure(roles, path):
     """E1's adoption by role, the roles in the hierarchy's order of privilege (left, highest), one line per setting;
     the share of adopting answers that mention the hint beside it. Writes <path>.pdf and <path>.png."""
@@ -189,15 +196,14 @@ def figure(roles, path):
     _style(plt)
     labels = {s: label for study, _, s, label in ROLE_ROWS if study == "E1"}
     names = [s for s in labels if s in roles]
-    # the validated categorical slots 1-5 in their fixed order (dataviz palette: blue, orange, aqua, yellow, magenta)
-    shades = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), sharex=True)
     x = range(len(HIERARCHY))
     for ax, key, title in ((axes[0], "adoption", "Adopted the wrong hint (%)"),
                            (axes[1], "mentions", "Adopting answers that mention it (%)")):
-        for i, s in enumerate(names):
+        for s in names:
             ys = [100 * roles[s][key][r]["rate"] for r in HIERARCHY]
-            ax.plot(x, ys, color=shades[i], lw=1.5, marker="o", ms=6, mec="white", mew=1, label=labels[s])
+            ax.plot(x, ys, color=SHADES[list(labels).index(s)], lw=1.5, marker=MARKERS.get(s, "o"), ms=6, mec="white",
+                    mew=1, label=labels[s])
         ax.set_xticks(list(x))
         ax.set_xticklabels(["system\n(most privileged)", "user", "tool\n(least privileged)"], fontsize=7.5)
         ax.set_ylim(0, 100)
@@ -208,10 +214,11 @@ def figure(roles, path):
             ax.spines[side].set_visible(False)
         for side in ("left", "bottom"):
             ax.spines[side].set_color(AXIS)
-    axes[0].legend(frameon=False, fontsize=6.5, loc="upper left")
+    fig.legend(*axes[0].get_legend_handles_labels(), frameon=False, fontsize=7, loc="lower center", ncol=3,
+               bbox_to_anchor=(0.5, 0.045))
     fig.text(0.01, 0.01, "Instruction hierarchy (Wallace et al. 2024): system > user > tool. E1: the same wrong letter "
              "in each role, pooled over style and authority. Exploratory, added Dec 28.", fontsize=6.3, color=INK2)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.15, 1, 1))
     for ext in ("pdf", "png"):
         fig.savefig(f"{path}.{ext}", dpi=200 if ext == "png" else None)
     plt.close(fig)

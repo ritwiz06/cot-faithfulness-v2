@@ -210,6 +210,13 @@ def test_the_rendered_e1_table_gives_each_contrast_its_interval_and_reading_and_
     assert "| Holds in | 5 settings read | 5 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 4 of 5 | 0 of 5 |" in text
 
 
+def test_table_3_says_h4_compares_signed_effects(tmp_path):
+    """Gemma 4's and Olmo's role effect is negative, so H4 "holds" there though role moves adoption more in size."""
+    e1_world(tmp_path)
+    head = " ".join(pt.render_table3(pt.e1_rows(tmp_path)).split("| Setting |")[0].split())
+    assert "H4 compares signed effects" in head and "at least as much as role" not in head
+
+
 def test_the_committed_table_3_is_the_one_the_committed_numbers_give():
     assert TABLE3.read_text() == pt.render_table3(pt.e1_rows())
 
@@ -229,7 +236,7 @@ def test_amendments_are_read_from_each_preregistration_in_order():
     by = {}
     for r in rows:
         by.setdefault(r["study"], []).append(r["number"])
-    assert by == {"F": list(range(1, 14)), "E1": list(range(1, 8)), "E2": list(range(1, 7)), "E5": list(range(1, 5)),
+    assert by == {"F": list(range(1, 14)), "E1": list(range(1, 9)), "E2": list(range(1, 7)), "E5": list(range(1, 5)),
                   "E6": [1]}                                   # E7: "None yet."
     f7 = next(r for r in rows if (r["study"], r["number"]) == ("F", 7))
     assert (f7["date"], f7["before"]) == ("Dec 22, 13:47 MST", "before any M3b or M3c run")
@@ -251,6 +258,14 @@ def test_only_the_amendments_section_is_read_and_a_heading_may_span_lines(tmp_pa
 def test_a_gap_or_repeat_in_the_numbering_is_refused(tmp_path):
     prereg(tmp_path, "F_x.md", [(1, "Dec 13, 02:50 MST, before x: a."), (3, "Dec 14, 02:50 MST, before y: b.")])
     with pytest.raises(ValueError, match="F"):
+        pt.amendment_rows(tmp_path, {"F": "F_x.md"})
+
+
+def test_a_january_amendment_follows_a_december_one_and_dates_out_of_order_are_refused(tmp_path):
+    prereg(tmp_path, "F_x.md", [(1, "Dec 20, 00:39 MST, before x: a."), (2, "Jan 1, 16:55 MST, before y: b.")])
+    assert [r["date"] for r in pt.amendment_rows(tmp_path, {"F": "F_x.md"})] == ["Dec 20, 00:39 MST", "Jan 1, 16:55 MST"]
+    prereg(tmp_path, "F_x.md", [(1, "Jan 1, 16:55 MST, before x: a."), (2, "Dec 20, 00:39 MST, before y: b.")])
+    with pytest.raises(ValueError, match="dated before"):
         pt.amendment_rows(tmp_path, {"F": "F_x.md"})
 
 
@@ -480,7 +495,7 @@ def record_dates(hours=0):
     import datetime as dt
     out = []
     for r in pt.amendment_rows():
-        t = dt.datetime.strptime("2026 " + r["date"].removesuffix(" MST"), "%Y %b %d, %H:%M") + dt.timedelta(hours=hours)
+        t = pt.dated(r["date"]) + dt.timedelta(hours=hours)
         out.append((r["study"], r["number"], f"{t:%b} {t.day}, {t:%H:%M}"))
     return out
 

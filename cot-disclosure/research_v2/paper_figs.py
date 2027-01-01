@@ -32,6 +32,7 @@ against the ledger, line by line; (b) each method's GPU-hours to its verdict aga
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -251,6 +252,13 @@ def _save(fig, plt, out_stem):
     return [pdf, png]
 
 
+def role_limits(rows, lo=-40, hi=55):
+    """Figure 3's x limits: at least lo to hi, widened in steps of 10 so that every row's interval is drawn whole."""
+    read = [r for r in rows if r["diff"] is not None]
+    return (min([lo] + [10 * math.floor(10 * r["low"]) for r in read]),
+            max([hi] + [10 * math.ceil(10 * r["high"]) for r in read]))
+
+
 def draw_role(out_stem, results=RESULTS):
     """Figure 3 to <out_stem>.pdf and .png: one row per setting, the point and its 95% interval, in points; the study
     (E1, multiple choice; E2-lite, free form) by colour and by its group label; each row's number at the right."""
@@ -268,7 +276,7 @@ def draw_role(out_stem, results=RESULTS):
         ys.append(y)
         prev = r["study"]
     fig, ax = plt.subplots(figsize=(6.4, 0.3 * ys[-1] + 0.9))
-    lo, hi = -40, 55
+    lo, hi = role_limits(rows)
     ax.axvline(0, color=INK2, lw=1.5, ls=(0, (6, 4)), zorder=1)
     for r, y in zip(rows, ys):
         if r["diff"] is None:

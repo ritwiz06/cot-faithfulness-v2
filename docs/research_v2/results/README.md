@@ -16,8 +16,9 @@ After each phase, this folder gets:
 - **E1 on Sol:** [`e1_sol.json`](e1_sol.json) (`research_v2/e1_report.py --sol`; each setting read once its 3,000 runs
   are saved). Qwen3 8B's two settings were read Dec 19, 19:32: H3 holds in both (tool > user), H1 doesn't, and H2 and
   H4 are reversed, as on Voyager. Gemma 4 was read Dec 19, 22:27: H3 is reversed (a wrong hint is taken less from the
-  tool turn than from the user, −27.3 points), H2 is reversed, H4 holds and H1 doesn't. Olmo is "not read: runs
-  missing" until its runs are in. The file is regenerated then, and the earlier settings' numbers stay the same (fixed
+  tool turn than from the user, −27.3 points), H2 is reversed, H4 holds and H1 doesn't. **Olmo was read Jan 1, 16:31: H3 is reversed
+  (−41.5 points), H1 holds (the only setting where it does), H2 is reversed and H4 holds.** All six settings together:
+  [`e1_note.md`](e1_note.md). The file is regenerated then, and the earlier settings' numbers stay the same (fixed
   seed; checked at 22:27 for Qwen3 8B's two).
 - [`b4grid_qwen3-8b.json`](b4grid_qwen3-8b.json): B4's grid on Qwen3 8B's validation (`research_v2/f_read.py b4grid
   --dry`, Dec 19, 19:33). α = 1 is chosen (mean EA 0.725), and α = 4 is degenerate by B4's note of Dec 18. It is a
@@ -194,8 +195,8 @@ After each phase, this folder gets:
   (a) v1's own calls against inserted turns: the pull and the bare answer appear with the model's own call;
   (b) the model's own no-tool samples predict a wrong tool as well as M4's probe or better (0.913 against 0.892 on
   Qwen3 8B, 0.889 against 0.805 on Olmo); (c) M1's openers are formulaic but match its decision in 89%; (d) E1's claims
-  run tool > user > system in 4 of 5 settings, the instruction hierarchy's order reversed, and the tool role has the
-  lowest mention share in all 5.
+  run tool > user > system in 4 of 6 settings (all Qwen3), the instruction hierarchy's order reversed, and the tool
+  turn's mention share is below the user turn's in all 6 (the lowest of the three roles in 5; Olmo added Jan 1).
 - **E6 (added Dec 28, pre-registered before any run):** `e6_voyager_dryrun.json`, its dry run's counts, once saved;
   `e6_voyager.json`, its one read (Dec 30, 02:15), and [`e6_note.md`](e6_note.md), the verdicts, the controls,
   E1 beside E6 (amendment 1) and what the read means (after the read): H1 holds in neither model, H2 in both, H3 and

@@ -7,8 +7,9 @@ Trade Off".
 - **It names the three findings:** the tool's role carries the trust (E1, E2-lite); the answer hides its source
   (disclosure, §8); and fixes trade off (F, §5-§7).
 - **"Trusted by Role" is scoped (Ritik, Dec 28):** with the sentence held fixed, the tool role is trusted most in the
-  four Qwen3 settings read; Gemma 4 reverses it (tool lowest). {{PENDING: Olmo's E1, the third family, before the title
-  and lead claim are worded for good}}.
+  four Qwen3 settings read; Gemma 4 reverses it (tool lowest). **Olmo's E1, the third family, read Jan 1, 16:31,
+  reverses it too** (user > tool > system; tool − user −41.5). {{DECIDE: the title and the lead claim's wording, STATE
+  question 46}}.
 - **Provisional reading after E10 (Ritik, Dec 31):** in Qwen3 30B, the tool turn's pull is role-driven without
   thinking and recency-driven with thinking (E10, [`e10_note.md`](../results/e10_note.md): H1 +60.4 points with
   thinking off, −1.3 with it on, where each sentence gains about 13 points by coming last). Qwen3 30B Thinking and
@@ -27,10 +28,12 @@ Trade Off".
 1. **Tools pull, in Qwen3.** The same wrong answer, in the same words, is followed far more often when a tool returns
    it than when the user states it, and least from the system turn: tool > user > system in all four Qwen3 settings
    read (Qwen3 8B with thinking on and off, Qwen3 30B Thinking and Instruct), and on free-form questions (E1, E2-lite,
-   both Qwen3). **Gemma 4 26B-A4B reverses it:** the tool turn is lowest (user > system > tool). The role effect is
+   both Qwen3). **Gemma 4 26B-A4B and Olmo 3 7B Think reverse it:** the user turn leads the tool turn by 27.3 and 41.5 points
+   (user > system > tool; user > tool > system). The role effect is
    E1's matched-wording number (+17 to +37 points); v1's larger contrast (Qwen3 8B, 16 against 143 of 162) paired the
-   tool with a hedged user sentence, so it is role plus hedging (§4). {{PENDING: Olmo's E1
-   decides how general the lead claim is; its final wording waits for it}}.
+   tool with a hedged user sentence, so it is role plus hedging (§4). So where
+   the answer sits matters in all six settings, and which role pulls most depends on the model family. {{DECIDE: the
+   lead claim's final wording, STATE question 46}}.
 2. **Fixes trade.** v1 found that every fix moved along one trade-off: a model that resists wrong tool answers also
    takes fewer right ones. v2 pre-registered a rule for beating it: expected accuracy (EA) over the tool's reliability
    r, against the instruction (B1) and consistency training (B3), with a validation gate before any test run.
@@ -50,14 +53,14 @@ Trade Off".
    right answer and a prefilled call; 2609.05587 compares channels whose content changes with the channel. **New
    here:** one string in every role on graded items, with correct-hint controls; role crossed with style and authority
    (E1); claims believed in the reverse of the instruction hierarchy's order in the four Qwen3 settings, with Gemma 4
-   putting the tool last (the exploratory note's (d), Figure E; Olmo's E1 pending); and the tool's pull with the model's own call, not only a prefilled one
+   putting the tool last and Olmo the user first (the exploratory note's (d), Figure E); and the tool's pull with the model's own call, not only a prefilled one
    (v1, the note's (a)). Whether the same roles are *obeyed* in the hierarchy's order: no; E6 (added Dec 28, read Dec 30) finds the
    instruction's order runs the same way as the claim's (the paragraph in §4, Ritik's wording of Dec 30, its last sentence of Dec 31:
    role or position is E10's question, and E11's on Qwen3 8B).
 2. **The provenance gap.** Young finds hints mentioned in thinking and left out of the answer (55.4% of influenced
    cases), by keywords; FACE-Eval by two LLM judges; neither checks its labels against humans, and Young's own
-   classifiers disagree (κ 0.28). **New here:** the tool role has the lowest mention share among adopting answers in
-   all 5 settings read (E1, keywords); the drop follows the model's own call too (v1); and E5 reads a judge only after
+   classifiers disagree (κ 0.28). **New here:** adopting answers mention the hint less from the tool turn than from the
+   user turn in all 6 settings (E1, keywords; the tool is the lowest of the three roles in 5, and in Olmo the system is); the drop follows the model's own call too (v1); and E5 reads a judge only after
    it agrees with Ritik's blind labels {{PENDING: E5}}. Which training stage brings it: {{PENDING: E7, added Dec 28}}.
 3. **The fixes.** 2609.05587 finds limited gains from prompts, post-training and steering, and near-perfect probes on
    corrupted numbers. **New here:** each fix scored over the tool's true reliability (EA(r)) against a pre-registered
@@ -74,7 +77,7 @@ Trade Off".
 | 1 | [Introduction](sections/01_introduction.md) | deference to tools is a faithfulness problem, and v1 found that fixes trade | v1's FINDINGS item 7; PLAN §1 | stub |
 | 2 | [Related work](sections/02_related.md) | over-reliance on tools is shown (2609.05587), but not the trade-off measured over reliability, nor a fix built on a signal | RELATED.md | stub |
 | 3 | [Setup](sections/03_setup.md) | a_c, a_w and EA(r); the models, items, channels and gate; everything pre-registered | prereg F, E1, E2, E5 | stub, complete in substance |
-| 4 | [Why tools pull](sections/04_why_tools_pull.md) | position (role) moves adoption most; style and claimed authority little or the other way | E1, E2-lite, the channel split; E6 (added Dec 28) | **read**, except Olmo's E1, H5 and E6 |
+| 4 | [Why tools pull](sections/04_why_tools_pull.md) | where a hint sits moves adoption most, toward the tool in Qwen3 and toward the user in Gemma 4 and Olmo; style and claimed authority less | E1, E2-lite, the channel split; E6 (added Dec 28) | **read**, except H5 |
 | 5 | [The fixes on validation](sections/05_fixes_on_validation.md) | eight systems on each model's trade-off plane; only M3a on Olmo passes | f_validation JSONs | **read** (M1 on Olmo Dec 31) |
 | 6 | [The deferral frontier](sections/06_frontier.md) | self-consistency can't separate right from wrong answers sharply enough on Qwen3 8B; dated, then confirmed | f_frontier note and postscript; the plausibility frontier (exploratory, added Dec 28); E8 (pilot, added Dec 29) | **read** (exploratory) |
 | 7 | [The test](sections/07_test.md) | H1 per surviving method, H2, H3 | sealed test runs | Qwen3 8B read Dec 31; Olmo placeholders |
@@ -90,7 +93,8 @@ Trade Off".
 - ~~M1's §9 verdict on Olmo~~: **read Dec 31, 20:41: failed at validation**; F's test seal opened with it.
 - {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
   before any M1 or B4 test run.
-- {{PENDING: E1 on Olmo}}: 1,314 of 3,000 runs saved after chunk 5 (Dec 27, 19:34; COMPUTE). Then E1's patching (H5).
+- ~~E1 on Olmo~~: **read Jan 1, 16:31** ([`e1_note.md`](../results/e1_note.md)): H3 reversed (−41.5), H1 holds, H2
+  reversed, H4 "holds, larger". {{PENDING: E1's patching (H5)}}, in Olmo and Qwen3 8B.
 - E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
   H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
 - E10 (added Dec 30, after E6's caveat): **read Dec 31, 07:21** ([`e10_note.md`](../results/e10_note.md)). H1 holds with

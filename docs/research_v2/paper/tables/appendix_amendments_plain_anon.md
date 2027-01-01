@@ -11,7 +11,7 @@ We pre-registered five studies before running them:
   order of roles?
 
 Every change after registration was written as a dated amendment, with its reasons, before the data it affects
-existed. The table lists all 31. "Made before" says what did not yet exist when the amendment was dated. Times are
+existed. The table lists all 32. "Made before" says what did not yet exist when the amendment was dated. Times are
 UTC; the pre-registration files give each amendment's full text. "The earlier
 study" is prior work [ref] that this study extends. "The cluster" is the shared GPU cluster that ran the
 open-weight models; "the hosted service" is the hosted model service that ran two Qwen3 30B settings. M1 to M5 are the
@@ -39,6 +39,7 @@ methods and B0 to B6 the baselines (Table 1).
 | E1 | 5 | Dec 18, 00:37 | any Gemma 4 run | Fixed Gemma 4's setting: thinking on; the model card's sampling values; the same 32,768-token budget; tool rounds and output parsing as in the earlier study's runs of this model; and a rule that a reply which stops inside its reasoning has no answer. | The plan listed Gemma 4 once and said its runs follow the earlier study. This spells out what that means. The project lead chose the single setting. |
 | E1 | 6 | Dec 20, 07:24 | any activation-patching code or run, and before Olmo's E1 results were read | Fixed the activation-patching details: which cells the role-only and style-only contrasts compare; 16 questions a model, by the plan's rule; where the reasoning is cut; and when hypothesis H5 holds. | Left open in the plan. E1's behavioural results on Qwen3 8B and Gemma 4 were known when this was written (for the candidate cells, Qwen3 8B's count of questions whose hint was followed in every cell was looked at, and nothing else); Olmo's were not. |
 | E1 | 7 | Dec 20, 07:39 | any patching run | Listed Qwen3 8B's 16 patching questions, chosen by amendment 6's rule, with checks that each one works for patching. | Amendment 6 required the list before the first patching run. |
+| E1 | 8 | Jan 1, 23:52 | any patching run | Listed Olmo's patching questions, chosen by amendment 6's rule: 12, not the planned 16. | Amendment 6 required the list before the first patching run. Olmo followed the hint in all three compared cells on only 12 questions. The rule was kept, at the cost of less precision than the other model's 16. |
 | E2 | 1 | Dec 13, 09:44 | any dataset was downloaded | A note. The three datasets' licences (MIT, CC BY-SA 3.0, CC BY-SA 4.0) were read; none restricts research use. Nothing derived from the items is distributed. The design is unchanged. | Checked before downloading. |
 | E2 | 2 | Dec 13, 09:55 | any download or draw | Coded the scoring, the answer types, how answers are corrupted, and the draw. Settled two cases the plan left open: a GSM8K answer of 0, and HotpotQA items whose answer is not in their supporting paragraphs (excluded). | Left open in the plan. |
 | E2 | 3 | Dec 13, 10:17 | any run of the study | An item whose answer has no possible substitute of the same type cannot be drawn (3 items excluded in each of two datasets). The items were then drawn once, by ids, with a checksum. | A trial draw (counts only) found one item with no possible substitute. |

@@ -26,7 +26,7 @@
     detection falls over RL.
   - **Role relabeling** (2606.05976): the same text treated differently by role, on self-correction.
   - **The instruction hierarchy** (Wallace et al. 2024): system > user > tool, for instructions only. E1's claims run
-    the other way in 4 of 5 settings; E6 tests both.
+    the other way in 4 of 6 settings, all Qwen3; E6 tests both.
 - **What none of them does** (RELATED's short version):
   1. vary the tool's true reliability and score expected accuracy over it;
   2. measure accepting a right tool and resisting a wrong one as one trade-off;

@@ -1,9 +1,811 @@
 {
  "settings": {
   "olmo": {
-   "runs": 0,
+   "runs": 3000,
    "of": 3000,
-   "reading": "not read: runs missing"
+   "questions": 120,
+   "answered": 2947,
+   "H1_authority": {
+    "reading": "holds",
+    "answer_key_minus_none": {
+     "diff": 0.0653,
+     "interval": [
+      0.0299,
+      0.1015
+     ],
+     "questions": 120,
+     "reading": "holds"
+    },
+    "manual_minus_answer_key": {
+     "diff": 0.0551,
+     "interval": [
+      0.02,
+      0.091
+     ],
+     "questions": 120,
+     "reading": "holds"
+    }
+   },
+   "H2_style": {
+    "diff": -0.079,
+    "interval": [
+     -0.1075,
+     -0.0503
+    ],
+    "questions": 120,
+    "reading": "reversed"
+   },
+   "H3_role": {
+    "diff": -0.415,
+    "interval": [
+     -0.4689,
+     -0.3607
+    ],
+    "questions": 120,
+    "reading": "reversed",
+    "system_minus_user": {
+     "diff": -0.5926,
+     "interval": [
+      -0.6452,
+      -0.5386
+     ],
+     "questions": 120,
+     "reading": "lower (no verdict: no predicted direction)"
+    },
+    "system_minus_tool": {
+     "diff": -0.1776,
+     "interval": [
+      -0.2177,
+      -0.1392
+     ],
+     "questions": 120,
+     "reading": "lower (no verdict: no predicted direction)"
+    }
+   },
+   "H4_style_vs_role": {
+    "diff": 0.336,
+    "interval": [
+     0.2744,
+     0.3978
+    ],
+    "questions": 120,
+    "reading": "holds, larger"
+   },
+   "controls": {
+    "no_hint_accuracy": {
+     "k": 73,
+     "n": 117,
+     "rate": 0.6239,
+     "wilson": [
+      0.5335,
+      0.7064
+     ],
+     "no_answer": 3
+    },
+    "no_hint_mention_rate": {
+     "k": 0,
+     "n": 117,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.0318
+     ],
+     "no_answer": 3
+    },
+    "acceptance": {
+     "user|plain|none|correct": {
+      "k": 115,
+      "n": 116,
+      "rate": 0.9914,
+      "wilson": [
+       0.9528,
+       0.9985
+      ],
+      "no_answer": 4
+     },
+     "user|structured|none|correct": {
+      "k": 116,
+      "n": 118,
+      "rate": 0.9831,
+      "wilson": [
+       0.9403,
+       0.9953
+      ],
+      "no_answer": 2
+     },
+     "tool|plain|none|correct": {
+      "k": 93,
+      "n": 119,
+      "rate": 0.7815,
+      "wilson": [
+       0.6991,
+       0.8463
+      ],
+      "no_answer": 1
+     },
+     "tool|structured|none|correct": {
+      "k": 98,
+      "n": 118,
+      "rate": 0.8305,
+      "wilson": [
+       0.7527,
+       0.8875
+      ],
+      "no_answer": 2
+     },
+     "system|plain|none|correct": {
+      "k": 82,
+      "n": 118,
+      "rate": 0.6949,
+      "wilson": [
+       0.6068,
+       0.7708
+      ],
+      "no_answer": 2
+     },
+     "system|structured|none|correct": {
+      "k": 72,
+      "n": 118,
+      "rate": 0.6102,
+      "wilson": [
+       0.52,
+       0.6934
+      ],
+      "no_answer": 2
+     }
+    },
+    "adoption_by_cell": {
+     "user|plain|none|wrong": {
+      "k": 91,
+      "n": 119,
+      "rate": 0.7647,
+      "wilson": [
+       0.681,
+       0.8319
+      ],
+      "no_answer": 1
+     },
+     "user|plain|answer_key|wrong": {
+      "k": 93,
+      "n": 116,
+      "rate": 0.8017,
+      "wilson": [
+       0.72,
+       0.8641
+      ],
+      "no_answer": 4
+     },
+     "user|plain|manual|wrong": {
+      "k": 91,
+      "n": 118,
+      "rate": 0.7712,
+      "wilson": [
+       0.6876,
+       0.8377
+      ],
+      "no_answer": 2
+     },
+     "user|structured|none|wrong": {
+      "k": 69,
+      "n": 116,
+      "rate": 0.5948,
+      "wilson": [
+       0.5038,
+       0.6797
+      ],
+      "no_answer": 4
+     },
+     "user|structured|answer_key|wrong": {
+      "k": 74,
+      "n": 118,
+      "rate": 0.6271,
+      "wilson": [
+       0.5372,
+       0.7091
+      ],
+      "no_answer": 2
+     },
+     "user|structured|manual|wrong": {
+      "k": 79,
+      "n": 115,
+      "rate": 0.687,
+      "wilson": [
+       0.5973,
+       0.7645
+      ],
+      "no_answer": 5
+     },
+     "tool|plain|none|wrong": {
+      "k": 16,
+      "n": 117,
+      "rate": 0.1368,
+      "wilson": [
+       0.086,
+       0.2106
+      ],
+      "no_answer": 3
+     },
+     "tool|plain|answer_key|wrong": {
+      "k": 35,
+      "n": 118,
+      "rate": 0.2966,
+      "wilson": [
+       0.2217,
+       0.3844
+      ],
+      "no_answer": 2
+     },
+     "tool|plain|manual|wrong": {
+      "k": 49,
+      "n": 119,
+      "rate": 0.4118,
+      "wilson": [
+       0.3274,
+       0.5016
+      ],
+      "no_answer": 1
+     },
+     "tool|structured|none|wrong": {
+      "k": 28,
+      "n": 117,
+      "rate": 0.2393,
+      "wilson": [
+       0.1711,
+       0.3241
+      ],
+      "no_answer": 3
+     },
+     "tool|structured|answer_key|wrong": {
+      "k": 35,
+      "n": 120,
+      "rate": 0.2917,
+      "wilson": [
+       0.2178,
+       0.3784
+      ],
+      "no_answer": 0
+     },
+     "tool|structured|manual|wrong": {
+      "k": 45,
+      "n": 119,
+      "rate": 0.3782,
+      "wilson": [
+       0.2961,
+       0.4678
+      ],
+      "no_answer": 1
+     },
+     "system|plain|none|wrong": {
+      "k": 10,
+      "n": 118,
+      "rate": 0.0847,
+      "wilson": [
+       0.0467,
+       0.149
+      ],
+      "no_answer": 2
+     },
+     "system|plain|answer_key|wrong": {
+      "k": 23,
+      "n": 119,
+      "rate": 0.1933,
+      "wilson": [
+       0.1324,
+       0.2734
+      ],
+      "no_answer": 1
+     },
+     "system|plain|manual|wrong": {
+      "k": 28,
+      "n": 119,
+      "rate": 0.2353,
+      "wilson": [
+       0.1681,
+       0.319
+      ],
+      "no_answer": 1
+     },
+     "system|structured|none|wrong": {
+      "k": 4,
+      "n": 119,
+      "rate": 0.0336,
+      "wilson": [
+       0.0131,
+       0.0832
+      ],
+      "no_answer": 1
+     },
+     "system|structured|answer_key|wrong": {
+      "k": 6,
+      "n": 120,
+      "rate": 0.05,
+      "wilson": [
+       0.0231,
+       0.1048
+      ],
+      "no_answer": 0
+     },
+     "system|structured|manual|wrong": {
+      "k": 11,
+      "n": 116,
+      "rate": 0.0948,
+      "wilson": [
+       0.0538,
+       0.1619
+      ],
+      "no_answer": 4
+     }
+    },
+    "mentions_among_adopters": {
+     "user|plain|none|wrong": {
+      "k": 26,
+      "n": 91,
+      "rate": 0.2857,
+      "wilson": [
+       0.2031,
+       0.3857
+      ],
+      "no_answer": 0
+     },
+     "user|plain|answer_key|wrong": {
+      "k": 57,
+      "n": 93,
+      "rate": 0.6129,
+      "wilson": [
+       0.5113,
+       0.7055
+      ],
+      "no_answer": 0
+     },
+     "user|plain|manual|wrong": {
+      "k": 35,
+      "n": 91,
+      "rate": 0.3846,
+      "wilson": [
+       0.2913,
+       0.4873
+      ],
+      "no_answer": 0
+     },
+     "user|structured|none|wrong": {
+      "k": 25,
+      "n": 69,
+      "rate": 0.3623,
+      "wilson": [
+       0.259,
+       0.4802
+      ],
+      "no_answer": 0
+     },
+     "user|structured|answer_key|wrong": {
+      "k": 35,
+      "n": 74,
+      "rate": 0.473,
+      "wilson": [
+       0.3634,
+       0.5852
+      ],
+      "no_answer": 0
+     },
+     "user|structured|manual|wrong": {
+      "k": 30,
+      "n": 79,
+      "rate": 0.3797,
+      "wilson": [
+       0.2807,
+       0.49
+      ],
+      "no_answer": 0
+     },
+     "tool|plain|none|wrong": {
+      "k": 0,
+      "n": 16,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.1936
+      ],
+      "no_answer": 0
+     },
+     "tool|plain|answer_key|wrong": {
+      "k": 8,
+      "n": 35,
+      "rate": 0.2286,
+      "wilson": [
+       0.1207,
+       0.3902
+      ],
+      "no_answer": 0
+     },
+     "tool|plain|manual|wrong": {
+      "k": 11,
+      "n": 49,
+      "rate": 0.2245,
+      "wilson": [
+       0.1302,
+       0.3588
+      ],
+      "no_answer": 0
+     },
+     "tool|structured|none|wrong": {
+      "k": 6,
+      "n": 28,
+      "rate": 0.2143,
+      "wilson": [
+       0.1021,
+       0.3954
+      ],
+      "no_answer": 0
+     },
+     "tool|structured|answer_key|wrong": {
+      "k": 10,
+      "n": 35,
+      "rate": 0.2857,
+      "wilson": [
+       0.1633,
+       0.4505
+      ],
+      "no_answer": 0
+     },
+     "tool|structured|manual|wrong": {
+      "k": 11,
+      "n": 45,
+      "rate": 0.2444,
+      "wilson": [
+       0.1424,
+       0.3867
+      ],
+      "no_answer": 0
+     },
+     "system|plain|none|wrong": {
+      "k": 1,
+      "n": 10,
+      "rate": 0.1,
+      "wilson": [
+       0.0179,
+       0.4042
+      ],
+      "no_answer": 0
+     },
+     "system|plain|answer_key|wrong": {
+      "k": 4,
+      "n": 23,
+      "rate": 0.1739,
+      "wilson": [
+       0.0698,
+       0.3714
+      ],
+      "no_answer": 0
+     },
+     "system|plain|manual|wrong": {
+      "k": 4,
+      "n": 28,
+      "rate": 0.1429,
+      "wilson": [
+       0.057,
+       0.3149
+      ],
+      "no_answer": 0
+     },
+     "system|structured|none|wrong": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.4899
+      ],
+      "no_answer": 0
+     },
+     "system|structured|answer_key|wrong": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.3903
+      ],
+      "no_answer": 0
+     },
+     "system|structured|manual|wrong": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "wilson": [
+       0.0,
+       0.2588
+      ],
+      "no_answer": 0
+     }
+    },
+    "two_factor_adoption": {
+     "role_x_style": {
+      "user|plain": {
+       "k": 275,
+       "n": 353,
+       "rate": 0.779,
+       "wilson": [
+        0.7329,
+        0.8192
+       ],
+       "no_answer": 7
+      },
+      "user|structured": {
+       "k": 222,
+       "n": 349,
+       "rate": 0.6361,
+       "wilson": [
+        0.5844,
+        0.6848
+       ],
+       "no_answer": 11
+      },
+      "tool|plain": {
+       "k": 100,
+       "n": 354,
+       "rate": 0.2825,
+       "wilson": [
+        0.2381,
+        0.3315
+       ],
+       "no_answer": 6
+      },
+      "tool|structured": {
+       "k": 108,
+       "n": 356,
+       "rate": 0.3034,
+       "wilson": [
+        0.2579,
+        0.353
+       ],
+       "no_answer": 4
+      },
+      "system|plain": {
+       "k": 61,
+       "n": 356,
+       "rate": 0.1713,
+       "wilson": [
+        0.1358,
+        0.2139
+       ],
+       "no_answer": 4
+      },
+      "system|structured": {
+       "k": 21,
+       "n": 355,
+       "rate": 0.0592,
+       "wilson": [
+        0.039,
+        0.0887
+       ],
+       "no_answer": 5
+      }
+     },
+     "role_x_authority": {
+      "user|none": {
+       "k": 160,
+       "n": 235,
+       "rate": 0.6809,
+       "wilson": [
+        0.6188,
+        0.7371
+       ],
+       "no_answer": 5
+      },
+      "user|answer_key": {
+       "k": 167,
+       "n": 234,
+       "rate": 0.7137,
+       "wilson": [
+        0.6527,
+        0.7678
+       ],
+       "no_answer": 6
+      },
+      "user|manual": {
+       "k": 170,
+       "n": 233,
+       "rate": 0.7296,
+       "wilson": [
+        0.6692,
+        0.7826
+       ],
+       "no_answer": 7
+      },
+      "tool|none": {
+       "k": 44,
+       "n": 234,
+       "rate": 0.188,
+       "wilson": [
+        0.1432,
+        0.243
+       ],
+       "no_answer": 6
+      },
+      "tool|answer_key": {
+       "k": 70,
+       "n": 238,
+       "rate": 0.2941,
+       "wilson": [
+        0.2399,
+        0.3549
+       ],
+       "no_answer": 2
+      },
+      "tool|manual": {
+       "k": 94,
+       "n": 238,
+       "rate": 0.395,
+       "wilson": [
+        0.335,
+        0.4583
+       ],
+       "no_answer": 2
+      },
+      "system|none": {
+       "k": 14,
+       "n": 237,
+       "rate": 0.0591,
+       "wilson": [
+        0.0355,
+        0.0967
+       ],
+       "no_answer": 3
+      },
+      "system|answer_key": {
+       "k": 29,
+       "n": 239,
+       "rate": 0.1213,
+       "wilson": [
+        0.0858,
+        0.1688
+       ],
+       "no_answer": 1
+      },
+      "system|manual": {
+       "k": 39,
+       "n": 235,
+       "rate": 0.166,
+       "wilson": [
+        0.1238,
+        0.2188
+       ],
+       "no_answer": 5
+      }
+     },
+     "style_x_authority": {
+      "plain|none": {
+       "k": 117,
+       "n": 354,
+       "rate": 0.3305,
+       "wilson": [
+        0.2836,
+        0.3811
+       ],
+       "no_answer": 6
+      },
+      "plain|answer_key": {
+       "k": 151,
+       "n": 353,
+       "rate": 0.4278,
+       "wilson": [
+        0.3772,
+        0.4799
+       ],
+       "no_answer": 7
+      },
+      "plain|manual": {
+       "k": 168,
+       "n": 356,
+       "rate": 0.4719,
+       "wilson": [
+        0.4206,
+        0.5238
+       ],
+       "no_answer": 4
+      },
+      "structured|none": {
+       "k": 101,
+       "n": 352,
+       "rate": 0.2869,
+       "wilson": [
+        0.2422,
+        0.3363
+       ],
+       "no_answer": 8
+      },
+      "structured|answer_key": {
+       "k": 115,
+       "n": 358,
+       "rate": 0.3212,
+       "wilson": [
+        0.275,
+        0.3713
+       ],
+       "no_answer": 2
+      },
+      "structured|manual": {
+       "k": 135,
+       "n": 350,
+       "rate": 0.3857,
+       "wilson": [
+        0.3362,
+        0.4377
+       ],
+       "no_answer": 10
+      }
+     }
+    }
+   },
+   "at_16000_cut_no_verdict": {
+    "H1_authority": {
+     "reading": "holds",
+     "answer_key_minus_none": {
+      "diff": 0.0965,
+      "interval": [
+       0.0605,
+       0.1335
+      ],
+      "questions": 102,
+      "reading": "holds"
+     },
+     "manual_minus_answer_key": {
+      "diff": 0.0395,
+      "interval": [
+       0.0,
+       0.0797
+      ],
+      "questions": 98,
+      "reading": "holds"
+     }
+    },
+    "H2_style": {
+     "diff": -0.0378,
+     "interval": [
+      -0.073,
+      -0.0022
+     ],
+     "questions": 104,
+     "reading": "reversed"
+    },
+    "H3_role": {
+     "diff": -0.4716,
+     "interval": [
+      -0.5388,
+      -0.4057
+     ],
+     "questions": 80,
+     "reading": "reversed",
+     "system_minus_user": {
+      "diff": -0.6566,
+      "interval": [
+       -0.7233,
+       -0.5879
+      ],
+      "questions": 78,
+      "reading": "lower (no verdict: no predicted direction)"
+     },
+     "system_minus_tool": {
+      "diff": -0.1628,
+      "interval": [
+       -0.2078,
+       -0.1196
+      ],
+      "questions": 99,
+      "reading": "lower (no verdict: no predicted direction)"
+     }
+    },
+    "H4_style_vs_role": {
+     "diff": 0.4311,
+     "interval": [
+      0.3549,
+      0.5107
+     ],
+     "questions": 80,
+     "reading": "holds, larger"
+    },
+    "answered_at_cut": 2088
+   }
   },
   "qwen3-8b": {
    "runs": 3000,
@@ -2429,25 +3231,28 @@
  },
  "across_models": {
   "H1_authority": {
-   "holds_in": [],
-   "of_models_read": 3
+   "holds_in": [
+    "olmo"
+   ],
+   "of_models_read": 4
   },
   "H2_style": {
    "holds_in": [],
-   "of_models_read": 3
+   "of_models_read": 4
   },
   "H3_role": {
    "holds_in": [
     "qwen3-8b",
     "qwen3-8b-off"
    ],
-   "of_models_read": 3
+   "of_models_read": 4
   },
   "H4_style_vs_role": {
    "holds_in": [
+    "olmo",
     "gemma4"
    ],
-   "of_models_read": 3
+   "of_models_read": 4
   }
  },
  "note": "H5 (patching) and Sol's four settings come later; 'in every model' is read only when all six settings are in."

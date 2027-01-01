@@ -62,7 +62,7 @@ These use results already read: v1 (our earlier study), E1, the probe's committe
 
 The opener trained for unsure cases, which says the answer relies on the tool, never appears.
 
-**Adoption by role against the instruction hierarchy (Figure E).** Section 4.5 gives this reading: in the four Qwen3 settings, claims in E1 were adopted in the reverse of the hierarchy's order for instructions, while Gemma 4 put the tool last. These are claims, not instructions, and E1 confounds role with position. Mention shares are in Section 8 and are keyword counts. {{PENDING: E1 on Olmo}} {{PENDING: E5's judge}}
+**Adoption by role against the instruction hierarchy (Figure E).** Section 4.5 gives this reading: in the four Qwen3 settings, claims in E1 were adopted in the reverse of the hierarchy's order for instructions, while Gemma 4 put the tool last and Olmo put the user first and the system turn last. These are claims, not instructions, and E1 confounds role with position. Mention shares are in Section 8 and are keyword counts. {{PENDING: E5's judge}}
 
 ## Sources of every number
 
