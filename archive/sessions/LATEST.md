@@ -237,3 +237,17 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
 - **A correction:** my ledger and waits notes for 5629401 and 5629403 named the wrong cancelled jobs; they replaced
   5564029 and 5564031 (COMPUTE's move table). Fixed.
 - **Ledger, names and waits rows** for 5629403; 227.84 of 800.
+
+## 15. B4's first halves end, sealed; B2's full halves submitted (21:18-21:23)
+
+- **The heartbeat (21:18):** 6 running, 4 chained; nothing to do.
+- **The watcher (21:22):** 5637812 and 5637814 (B4's halves, CSE 572) ended at 21:21:52 by their deadline: 127 and 128
+  admitted, 107 and 115 saved, 20 and 13 lost in flight (redone later), 0 errors, 356.2 and 372.7 tokens/s. Counts only:
+  B4 at 497 of 1,600 saved once, **0 saved twice**, 0 prompt, token or steering differences: the shards don't overlap.
+  Both sealed unread (35 sealed, 0 problems). Their next chunks 5638744 and 5638745 started.
+- **B2's full halves:** `ftest-b2_olmo.jsonl.gz` (sha256 `e8a09883…` on Sol and the Mac), `GEN_LORA=b2=…`,
+  `GEN_SHARD=0/2` and `1/2`, 1:00, drain 30. Submitted first with `afterok:5629403`: Sol refused both ("Job dependency
+  problem"), since the dry job had left Slurm's memory; nothing was submitted. Resubmitted with singleton only, the dry
+  job's pass having been read at 21:03: **5641852** (`v2-gen-ftestb2a-olmo`) and **5641853** (`v2-gen-ftestb2b-olmo`),
+  CSE 572 at 0.326. 10 submitted.
+- **Ledger, names and waits rows** for both halves; 229.81 of 800.

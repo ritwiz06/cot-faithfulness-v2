@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 21:04 MST, by Ritik.
+**Last updated:** 2026-12-31 21:23 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -710,7 +710,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         unread (33 sealed). The place went to **the base chain's half b, 5641256** (`v2-gen-ftestb-olmo`,
         `GEN_SHARD=1/2`, `afterany:5629397`, CSE 572 at 0.382). B2's full halves take the next two places. 10 submitted.
         (Corrected in the ledger: 5629401 and 5629403 were resubmitted for 5564029 and 5564031.)
-    - **227.84 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 17.69; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 21:21: B4's first halves (5637812, 5637814) ended at their deadline:** 107 and 115 saved, 20 and 13
+        lost in flight, 0 errors; counts only, B4 at 497 of 1,600 saved once, **0 twice** (the halves are disjoint, as
+        planned). Both sealed unread (35 sealed). Their next chunks 5638744 and 5638745 started. The two places went to
+        **B2's full halves, 5641852 and 5641853** (`GEN_SHARD=0/2`, `1/2`, `GEN_LORA=b2=…`, the full file `e8a09883…`
+        on Sol and the Mac), CSE 572 at 0.326, with singleton only: `afterok:5629403` was refused ("Job dependency
+        problem", the dry job already purged from Slurm's memory) and its pass was read at 21:03. 10 submitted.
+    - **229.81 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 19.66; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
