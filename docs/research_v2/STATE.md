@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 18:34 MST, by Ritik.
+**Last updated:** 2026-12-31 18:46 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -2997,6 +2997,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
        - **"Active"** is an association on the user that `sshare` lists; a job refused by Slurm for its account would
          mark that account ended in `accounts.conf` too. A pending job left on an account that ends moves, guarded,
          to the best active one.
+
+44. **Ritik, after 18:37: "continue working for next 10 hours, no questions asked, i am afk".** Work until about
+    04:45 on Jan 1 on the standing rules (questions 41 and 43: F_runs' order, the seal, read once, every course
+    account, the Mac kept light), asking nothing; anything not covered is decided by the option that best keeps the
+    pre-registrations and the read-once rules and recorded here as "decided autonomously at HH:MM, for Ritik's
+    review". Session log [1845](../../archive/sessions/2026-12-31/2026-12-31_1845_A_research-v2-overnight.md).
 
 ## Rules (the brief, Dec 13)
 
