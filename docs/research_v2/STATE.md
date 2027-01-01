@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 18:46 MST, by Ritik.
+**Last updated:** 2026-12-31 18:56 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -635,7 +635,10 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       chunk 5's length, so about 2 beyond chunks 6-8.
     - **The watcher's script had gone from the scratchpad;** rewritten unchanged from this session's record, a backup
       in the gitignored `research_v2_local/tools/`; restarted 07:27.
-    - **131.29 of 800** (M1 36.20).
+      - **Dec 31, 18:51: M1's half b chunk 5630233 ended by its drain** (runs left): 143 saved, 0 errors; shard b at
+        323 of 394, the running 5631935 should finish it, and the chained 5631933 shard a's rest. **B4's test chunk 2,
+        5634686** (18:54:55, `afterany:5633659,singleton`, CSE 572 at 0.727), took the place (F_runs' order).
+    - **218.84 of 800** (M1 75.00, M3 23.05, E1 30.29, Btest 15.37; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8

@@ -40,13 +40,13 @@ One exploratory check concerns M1, which is trained to name the tool. On Qwen3 8
 
 ## §9 Cost (draft)
 
-The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 218.00 GPU-hours over 202 jobs, the latest dated Dec 31, 2026, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
+The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 218.84 GPU-hours over 203 jobs, the latest dated Dec 31, 2026, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
 
 The table gives each method's GPU-hours to its validation verdict on each model. It counts every job of the method's own on that model, including dry runs and failed tries. Figure 6 sets these costs against each method's worst validation margin, and planned hours against used.
 
 | Method | Qwen3 8B | verdict | Olmo 3 7B Think | verdict |
 |---|---|---|---|---|
-| M1, calibrated deference (SFT, DPO) | 19.50 | failed | 54.67 so far | {{PENDING: M1 on Olmo's §9 verdict}} |
+| M1, calibrated deference (SFT, DPO) | 19.50 | failed | 55.51 so far | {{PENDING: M1 on Olmo's §9 verdict}} |
 | M3a, blind-first, prompted | 0.84 | failed | 4.47 | **passed** |
 | M3b, blind-first, trained | not run | | 17.74 | failed |
 | M4, probe gate | 0.29 | failed | 0.43 | failed |
@@ -129,11 +129,11 @@ Paths are relative to `docs/research_v2/` unless they start with `cot-disclosure
 | 800 A100 GPU-hours | COMPUTE.md | "Budget", the whole phase |
 | 150 per method | paper/sections/09_cost.md | "The budget" (F §9) |
 | about 690; about 720 with M5 | paper/sections/09_cost.md; COMPUTE.md | "The budget"; "The projection" |
-| 218.00 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 218.0; 202 rows); COMPUTE.md "Budget" agrees |
+| 218.84 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 218.835; 203 rows); COMPUTE.md "Budget" agrees |
 | 186 jobs | cot-disclosure/research_v2/sol/ledger.tsv | row count |
 | Dec 30, 2026 | cot-disclosure/research_v2/sol/ledger.tsv | column date, last row |
 | 19.50 (M1, Qwen3 8B) | cot-disclosure/research_v2/sol/ledger.tsv with ledger_names.tsv | paper_figs.method_costs (19.496) |
-| 54.67 (M1, Olmo) | same | paper_figs.method_costs (54.671) |
+| 55.51 (M1, Olmo) | same | paper_figs.method_costs (55.505) |
 | 0.84; 4.47 (M3a) | same | paper_figs.method_costs (0.836; 4.470) |
 | 17.74 (M3b) | same | paper_figs.method_costs (17.739) |
 | 0.29; 0.43 (M4) | same | paper_figs.method_costs (0.293; 0.432) |

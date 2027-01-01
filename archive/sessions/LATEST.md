@@ -27,3 +27,15 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
 - **The Mac:** light work only, commit, push and sync after each milestone, and a summary at the top of this log at
   the end.
 
+## 2. M1's half b chunk ends; B4's chunk 2 chained (18:54-18:56)
+
+- **The watcher (18:54):** 5630233 (M1's half b, third chunk) left the queue at 18:51:40, ended by its drain before the
+  hour (FAILED by its own check, runs left, as a chunk must): 143 admitted, 143 saved, 71 not admitted, 0 lost, 0
+  errors, 448.8 tokens/s. Shard b: 323 of 394 saved, so the running 5631935 should finish it. Shard a: 165 of 406
+  before the running 5629856 (ends about 19:01); the chained 5631933 should finish it. Fetched, sha256 matching.
+- **The freed place:** B4's test chunk 2 on Olmo, **5634686** (`afterany:5633659,singleton`; CSE 572 at 0.726627), by
+  F_runs' order: M1 needs no third chain, E11 is done, Olmo's test chains are next.
+- **A helper for the budget lines** (the scratchpad's `refresh_costs.py`): from the ledger it rewrites COMPUTE's
+  total and its M1, Btest and E1 cells (each at its own decimals), the §9 stub and draft, FIGURES' 6b line and
+  STATE's budget line, and redraws Figure 6. 218.84 of 800; M1 75.00; M1 on Olmo 55.51 so far.
+
