@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 19:30 MST, by Ritik.
+**Last updated:** 2026-12-31 20:01 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -652,7 +652,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         394; the whole file 744 of 800, the 56 missing all shard a's (5631933 running, 5634819 in line). Fetched,
         sha256 matching. The freed place is kept for M1's next step (seed 0's test dry job if M1 passes §9 on Olmo;
         otherwise the released test chains'): a pending job behind a singleton chain would add nothing. 9 submitted.
-    - **223.18 of 800** (M1 76.58, M3 23.05, E1 32.16, Btest 16.27; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 19:57: M1's half a chunk 5631933 ended at its deadline** with its shard all admitted: 143 saved, 11
+        lost in flight (redone later), 0 errors; the validation file at 789 of 800. Fetched, sha256 matching.
+        **5634819** (`afterany:5631933`) takes the 11; at 20:01 it waited on priority (50.7M, 20 A100 jobs ahead on
+        public; Slurm's estimate 21:40), already on the highest fair-share account (CSE 572 0.507, CSE 579 0.376), so
+        left as it is: a resubmission would reset its age, and its 1-hour limit keeps a 2x margin for the 11 longest runs.
+    - **224.16 of 800** (M1 77.56, M3 23.05, E1 32.16, Btest 16.27; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8

@@ -82,3 +82,16 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   released test chains'. B4's and E1's chains each already have a chunk in line, and a second pending job behind a
   singleton chain would add nothing. 9 submitted.
 - **Ledger, names and waits rows;** 223.18 of 800 (M1 76.58; M1 on Olmo 57.08 so far). Watcher restarted 19:30.
+
+## 6. M1's validation at 789 of 800; the last 11 wait on priority (19:47-20:01)
+
+- **The heartbeat (19:46):** 3 v2 jobs running; nothing to do.
+- **The watcher (20:00):** 5631933 (M1's half a, CSE 572) ended at 19:57:41 by its deadline, every run of its shard
+  admitted: 154 admitted, 143 saved, 11 lost in flight (215,456 tokens; redone later), 0 errors, 404.5 tokens/s.
+  Shard a 395 of 406; the whole file 789 of 800 saved once, 0 twice. Fetched, sha256 matching.
+- **The last 11 runs:** 5634819 (`afterany:5631933`) takes them. At 20:01 it waited on priority: 50.7M (fair-share
+  factor 0.507), 20 A100 jobs ahead on public, Slurm's estimate 21:40. It is already on the account with the highest
+  fair-share (CSE 572 0.507, CSE 579 0.376, the other two 0.222 and 0.046), so it stays: a resubmission would only reset
+  its age. Its 1-hour limit stays too, since the 11 are the longest runs and restart from zero (about 15-25 minutes
+  at 11 in flight), so a shorter limit would thin the 2x margin Olmo's rule asks for.
+- **Ledger, names and waits rows;** 224.16 of 800 (M1 77.56; M1 on Olmo 58.07 so far). Watcher restarted 20:00.

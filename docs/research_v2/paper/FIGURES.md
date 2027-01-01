@@ -195,7 +195,7 @@ Each script reads only committed result files, never the sealed test runs before
   - M4's own cost is its feature jobs; it reuses M3a's runs.
   - The shared blind runs are on the baselines' line.
   - A method with no verdict yet is a dotted line at its cost so far.
-- **At Dec 31, 19:28 (223.18 of 800 in the ledger, to Dec 31, 19:28; rows recomputed by `paper_figs.method_costs`):**
+- **At Dec 31, 19:57 (224.16 of 800 in the ledger, to Dec 31, 19:57; rows recomputed by `paper_figs.method_costs`):**
 
 | Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ Each script reads only committed result files, never the sealed test runs before
 | M5s, Qwen3 8B | 2.39 | −7.9 | −10.3 | failed |
 | M3b, Olmo | 17.74 | −13.4 | −15.6 | failed |
 | M1, Qwen3 8B | 19.50 (with its confidence runs) | −14.3 | −17.5 | failed |
-| M1, Olmo | 57.08 so far (with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
+| M1, Olmo | 58.07 so far (with its confidence runs) | {{PENDING}} | {{PENDING}} | {{PENDING}} |
 
   - **What the job names changed** against the drafts typed from the ledger's notes (Dec 27): the 3.28 GPU-hours of
     M1's line that no note tagged with a model are four dry runs of the confidence runs on Dec 14: Olmo's 1.77 and
