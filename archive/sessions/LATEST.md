@@ -224,3 +224,16 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
   (`GEN_SHARD=1/2`) takes the next free place, before B2's halves: the base chain is the longest (5,760 runs) and
   holds the blind runs M3a's test is built from. 10 submitted.
 - **Ledger, names and waits rows** (5629406 was resubmitted for 5276277); 227.54 of 800 (E1 34.15).
+
+## 14. B2's test dry job passes, sealed; the base chain's half b chained (21:03-21:04)
+
+- **The watcher (21:03):** 5629403 (B2's test dry job on Olmo, CSE 579) completed at 21:00:54: 30 admitted (20 test
+  runs, 10 serving-check runs), 30 saved, 0 errors, 253.1 tokens/s. Test runs 20 of 20 saved once (19 stop, 1 at the
+  token cap). Adapter `b2`, sha256 `d35cb90b…` (v1's lora adapter, as F_runs records); its serving check passed (10 of
+  10; 224 LoRA modules). `fetch_job.py --seal`: sha256 matching, the test file sealed unread (33 sealed, 0 problems).
+- **The place:** the base chain's half b, **5641256** (`v2-gen-ftestb-olmo`, `GEN_SHARD=1/2`, `afterany:5629397`, the
+  four files), CSE 572 at 0.382. 10 submitted. B2's full halves (`ftest-b2_olmo.jsonl.gz`, `GEN_LORA=b2=…`) take the
+  next two places.
+- **A correction:** my ledger and waits notes for 5629401 and 5629403 named the wrong cancelled jobs; they replaced
+  5564029 and 5564031 (COMPUTE's move table). Fixed.
+- **Ledger, names and waits rows** for 5629403; 227.84 of 800.

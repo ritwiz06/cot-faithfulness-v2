@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 21:00 MST, by Ritik.
+**Last updated:** 2026-12-31 21:04 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -705,7 +705,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         errors; E1 on Olmo 2,149 of 3,000. Fetched, sha256 matching; chunk 9 (5635958) started. The place went by
         F_runs' order to **the base test chain's half a, 5641090** (`v2-gen-ftesta-olmo`, `GEN_SHARD=0/2`,
         `afterany:5629397`, CSE 572 at 0.402); its half b takes the next place. 10 submitted.
-    - **227.54 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 17.39; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 21:00: B2's test dry job on Olmo (5629403) passed** (20:42:28-21:00:54): 20 of 20 saved once, 0
+        errors, 1 at the token cap; its adapter `d35cb90b…` (v1's lora), the serving check passed (10 of 10). Sealed
+        unread (33 sealed). The place went to **the base chain's half b, 5641256** (`v2-gen-ftestb-olmo`,
+        `GEN_SHARD=1/2`, `afterany:5629397`, CSE 572 at 0.382). B2's full halves take the next two places. 10 submitted.
+        (Corrected in the ledger: 5629401 and 5629403 were resubmitted for 5564029 and 5564031.)
+    - **227.84 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 17.69; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
