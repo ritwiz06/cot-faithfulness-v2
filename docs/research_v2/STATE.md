@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 15:14 MST, by Ritik.
+**Last updated:** 2027-01-01 15:24 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -755,7 +755,16 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         pending whole-file chunks (5670329-33, 5670338) cancelled, guarded; the feeder submitted B3's halves 5671384 and
         5671385 with 5671388 and 5671389 behind them, and the base halves 5671386 (after 5670027) and 5671387 (after
         5670029), 2:00 each, CSE 598 at 0.211. E1's chunk 11 (5670039) has run since 15:02. 9 submitted, 3 running.
-    - **241.73 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 27.82; B4 22.26; Explore 1.00; E11 1.36).
+      - **Jan 1, 15:21: the base test's running halves (5670027, 5670029) ended at their deadline:** 94 and 86 saved (all
+        blind runs), 13 and 27 lost in flight (redone later), 0 errors, 0 saved twice; the blind file at 465 of 1,280, the
+        base test at 845 of 5,760. Sealed unread (46 sealed, 0 problems). Their next chunks (5671386, 5671387) and B3's
+        (5671384, 5671385) wait for a place.
+      - **Jan 1, 15:20: Sol's A100 queue filled up.** 4,788 A100 jobs ranked above v2's, about 4,660 of them one user's
+        one-day jobs at priority 23.0M (v2's 20.7M; almost all of it fair-share). Slurm's estimates for v2's next starts went
+        from this evening to Jan 3-4, the same for any limit from 45 minutes to 2 hours (`--test-only`, nothing submitted),
+        so the chunk length isn't the cause. That user's priority should fall as the jobs start, so the dates may come
+        forward. No other course account of Ritik's ranks higher (0.207 against 0.164 at most).
+    - **243.70 of 800** (M1 77.83, M3 23.05, E1 37.91, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8

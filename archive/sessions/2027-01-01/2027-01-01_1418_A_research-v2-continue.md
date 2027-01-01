@@ -94,3 +94,14 @@
 | The base test, half b | 5671387 | 5670029, running |
 | B3, half a | 5671384, then 5671388 | a place |
 | B3, half b | 5671385, then 5671389 | a place |
+
+## 5. The base test's running halves end, sealed; Sol's A100 queue fills up (15:19-15:24)
+
+- **Ritik:** "keep going".
+- **5670027 and 5670029** ended at 15:21:31 by their deadline: 94 and 86 saved, 13 and 27 lost in flight (redone later), 0
+  errors, 0 saved twice. All were blind runs: 465 of 1,280; the base test 845 of 5,760. Sealed unread (46 sealed).
+- **The queue (15:20, read only):** 4,788 A100 jobs ranked above v2's, about 4,660 of them one user's one-day jobs at
+  priority 23.0M against v2's 20.7M. Slurm's estimates for v2's next chunks moved to Jan 3-4. `sbatch --test-only`
+  (nothing submitted) gave the same date for limits of 0:45, 1:00, 1:30 and 2:00, so shorter chunks wouldn't help now.
+- **Nothing to change:** v2 is already on the best course account. E1's chunk 11 (5670039) keeps running, to about 17:00.
+- **Ledger, names and waits rows** for the two; 243.70 of 800.

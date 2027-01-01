@@ -193,7 +193,7 @@ Each script reads only committed result files, never the sealed test runs before
   - M4's own cost is its feature jobs; it reuses M3a's runs.
   - The shared blind runs are on the baselines' line.
   - A method with no verdict yet is a dotted line at its cost so far.
-- **At Jan 1, 11:49 (241.73 of 800 in the ledger, to Jan 1, 11:49; rows recomputed by `paper_figs.method_costs`):**
+- **At Jan 1, 15:21 (243.70 of 800 in the ledger, to Jan 1, 15:21; rows recomputed by `paper_figs.method_costs`):**
 
 | Method, model | GPU-hours to the verdict | Worst §9 margin | a_c − a_c(B1) | Verdict |
 |---|---|---|---|---|
