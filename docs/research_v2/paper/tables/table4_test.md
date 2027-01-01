@@ -11,7 +11,6 @@ stored intervals.
 
 | Method | Model | S1: lowest upper bound against B1 | against B3 | S2: r above 0 against B1 | against B3 | S3: a_c − B1's | §8 reading | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | Qwen3 8B | {{TEST: Qwen3 8B}} | | | | | | |
 | | Olmo 3 7B Think | {{TEST: Olmo 3 7B Think}} | | | | | | |
 
 Across families (§8): {{TEST: across families}}
@@ -22,7 +21,7 @@ H2 holds when the interval at r = 0.1 is above 0 and the one at r = 0.9 below 0.
 
 | Model | at r = 0.1 | at r = 0.9 | H2 |
 | --- | --- | --- | --- |
-| Qwen3 8B | {{TEST: Qwen3 8B}} | | |
+| Qwen3 8B | +14.3 [+10.0, +18.7] | −17.7 [−22.7, −12.9] | holds |
 | Olmo 3 7B Think | {{TEST: Olmo 3 7B Think}} | | |
 
 In both families: {{TEST: both}}
@@ -33,5 +32,5 @@ The mean EA at r = 0.5 of M1, M3a, M3b and M4 (those read) against B1, B2, B4 an
 
 | Model | Mean with | Mean without | Difference |
 | --- | --- | --- | --- |
-| Qwen3 8B | {{TEST: Qwen3 8B}} | | |
+| Qwen3 8B | no method read | 0.738 | |
 | Olmo 3 7B Think | {{TEST: Olmo 3 7B Think}} | | |

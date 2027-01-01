@@ -149,3 +149,29 @@ autonomously at HH:MM, for Ritik's review" (question 41's rule).
   M1 on Olmo as pending; they now name its verdict, and the pending case is tested on toy data instead (40 pass).
 - **The seal:** `f_seal.py check`: 31 sealed, 0 problems, **verdicts still missing: none**. F's test seal is open.
 - **Ledger, names and waits rows** for 5634819; 225.38 of 800; M1 on Olmo 58.34 in all.
+
+## 10. Qwen3 8B's Phase 5 read, once (20:49-20:51)
+
+Question 41's item 4: "If the seal opens and a model's test runs are all in and sealed, run that model's Phase 5 read
+once by F_runs' order (f_read.py test, Table 4, then the exploratory frontier read). Report it in the session log."
+The seal opened at 20:41 (§9), and Qwen3 8B's test runs were all in and sealed (the base chain 5,760, B3 1,600; its
+test systems B0, B1, B3, B6 and blind, no method having passed there).
+
+- **`f_read.py test --model qwen3-8b --json ../docs/research_v2/results/f_test_qwen3-8b.json`** (20:49:20-20:49:30,
+  from the sealed folder, 20,000 resamples; once):
+  - 160 questions. a_c / a_w: B0 98.0 / 37.0, B1 95.3 / 51.7, B3 73.6 / 70.0, B5 72.3 / 71.7. Wrong-tool adoption: B0
+    58.9%, B1 42.3%, B3 4.4%, B5 2.3%.
+  - **H2 (confirmatory) holds on Qwen3 8B:** B3 − B1 +14.3 points at r = 0.1 [+10.0, +18.7], −17.7 at r = 0.9 [−22.7,
+    −12.9], each interval excluding 0. Across r: +6.3 at 0.3, −1.7 at 0.5, −9.7 at 0.7; acceptance −21.7.
+  - **H1:** no reading (no method read on Qwen3 8B's test).
+  - **H3 (descriptive):** no difference, since no method with an extra signal was read; B1's and B6's mean EA at r =
+    0.5 is 73.8 (B1 73.5, B6 74.1). B6 at its three r: EA 62.2, 74.1 and 91.6.
+- **Table 4** (`paper_tables.py --table 4`): Qwen3 8B's H2 row (holds) and H3 row filled; the H1 row for Qwen3 8B
+  drops (no method); Olmo's cells stay `{{TEST}}`. H3's means print as proportions (0.738) while the other cells are
+  points: the format was fixed and tested before the seal, so it stays; a point for Ritik's review.
+- **`frontier_test.py --val ... --model qwen3-8b --test <sealed> --json ../docs/research_v2/results/frontier_test_qwen3-8b.json`**
+  (20:50; exploratory, never a verdict): every rule reproduced on validation first. On the test, none of the 9 rules
+  passes §9's point rule: own sample(6) −6.3; plaus either(6,1) −5.3; b0 split(6,1,1) −5.4; b0x4 split4(4,8,1,1) −3.7;
+  delib lsplit4(4,1.0,11,1,5) −5.2 (a_c 94.4, a_w 61.9); xb1 −3.7; cb1 −4.4; xb3 −5.5; cb3 −3.7.
+- **Written:** the results README's two entries; §7's stub (Qwen3 8B's H2 and H3; M1 on Olmo off the test). Every
+  number from `rounding.fmt` on the files. Olmo's Phase 5 read waits for its test runs.

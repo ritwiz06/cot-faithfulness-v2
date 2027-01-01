@@ -1,9 +1,10 @@
-# 7. The test (stub; every number a placeholder)
+# 7. The test (stub; Qwen3 8B read Dec 31, 20:49; Olmo's numbers placeholders)
 
 **Purpose:** report F's pre-registered readings on the 160 test questions, read once.
 - **Nothing here comes from a test output.** The baselines' test runs are sealed (`research_v2/f_seal.py`), and F's
   amendment 8 keeps the reader closed until every validation verdict is recorded (at Dec 27, only M1 on Olmo is
-  missing).
+  missing). **The seal opened Dec 31, 20:41,** with M1 on Olmo's verdict; Qwen3 8B's test was read once at 20:49
+  ([`f_test_qwen3-8b.json`](../../results/f_test_qwen3-8b.json)). Olmo's waits for its test runs.
 
 ## Who is on the test
 
@@ -14,18 +15,20 @@
   - B6 at r ∈ {0.1, 0.5, 0.9}.
 - **Methods:**
   - M3a on Olmo;
-  - M1 on Olmo if it passes ({{PENDING: M1 on Olmo}}). Its seeds 1-2 retrain on seed 0's data, so they measure
-    training variance (amendment 9).
+  - ~~M1 on Olmo if it passes~~: M1 failed §9 on Olmo (Dec 31, 20:41), so it isn't on the test, and no seeds were
+    trained.
   - No method goes to Qwen3 8B's test: every method read there failed.
 
 ## Readings
 
 - **H2, the replication (baselines):** B3's EA above B1's at r = 0.1, and below it at r = 0.9, each interval excluding 0,
-  per model. Olmo {{TEST: B3 − B1 at r = 0.1 and 0.9, with intervals}}; Qwen3 8B {{TEST: the same}}.
+  per model. Olmo {{TEST: B3 − B1 at r = 0.1 and 0.9, with intervals}}; Qwen3 8B: holds, +14.3 [+10.0, +18.7] at
+  r = 0.1 and −17.7 [−22.7, −12.9] at 0.9 (Dec 31, 20:49).
 - **H1 (§8) for M3a on Olmo:** {{TEST: S1, S2 and S3 against B1 and B3; the reading}}.
-- **H1 for M1 on Olmo:** {{PENDING: whether it reaches the test}} {{TEST: its reading, the seeds pooled}}.
+- **H1 for M1 on Olmo:** none; M1 failed at validation on Olmo (§5).
 - **H3 (secondary):** the average EA at r = 0.5 of the methods with a signal against those without
-  {{TEST: the averages and their difference}}.
+  Olmo {{TEST: the averages and their difference}}; Qwen3 8B: no method with a signal was read, so no difference
+  (B1 and B6's mean, 73.8).
 - **Secondary (F §10):**
   - the channel split on the test {{TEST}};
   - held-out against training wordings for trained methods {{TEST}};

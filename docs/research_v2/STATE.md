@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 20:46 MST, by Ritik.
+**Last updated:** 2026-12-31 20:51 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -680,6 +680,14 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         M1's Olmo test plan withdrawn (no seeds trained); Table 2 regenerated; Figures 1, 2, 4, 5 and 6 redrawn; three
         figure tests that named M1 on Olmo as pending now name its verdict, the pending case kept on toy data.
         **`f_seal.py check`: verdicts still missing: none. F's test seal is open.** M1 on Olmo cost 58.34 GPU-hours.
+      - **Dec 31, 20:49-20:50: Qwen3 8B's Phase 5 read, once, by F_runs' order** (question 41's item 4; its test runs
+        all in and sealed): `f_read.py test --model qwen3-8b` (`results/f_test_qwen3-8b.json`; B0, B1, B3, B6, blind,
+        B5 derived; no method passed there): **H2 holds**, B3 − B1 +14.3 [+10.0, +18.7] at r = 0.1 and −17.7 [−22.7,
+        −12.9] at 0.9; no H1 reading; H3 no difference (the mean without 73.8). **Table 4** regenerated (Qwen3 8B's
+        cells). **`frontier_test.py --test`** (`results/frontier_test_qwen3-8b.json`, exploratory): validation
+        reproduced first; on the test none of the 9 rules passes, worst margins −6.3 to −3.7. §7's stub gains Qwen3
+        8B's cells. Olmo's read waits for its test runs (the base chain, B2, B3, B4, and M3a's, built from the sealed
+        blind runs once they are all in).
     - **225.38 of 800** (M1 77.83, M3 23.05, E1 32.16, Btest 17.22; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built

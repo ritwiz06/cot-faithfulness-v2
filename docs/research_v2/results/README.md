@@ -87,6 +87,20 @@ After each phase, this folder gets:
     mainly its SFT stage. The verdict stands as read under F's rules.
   - M1's Olmo test plan draft ([`designs/M1_olmo_test_plan_draft.md`](../designs/M1_olmo_test_plan_draft.md)) is
     withdrawn, as it said it would be on a fail: no seeds 1 and 2 are trained.
+- [`f_test_qwen3-8b.json`](f_test_qwen3-8b.json): **F's test on Qwen3 8B, read once** (Phase 5; `research_v2/f_read.py
+  test --model qwen3-8b`, Dec 31, 20:49, from the sealed folder only, once F's seal opened with M1 on Olmo's verdict;
+  Ritik's standing instruction of Dec 31, 08:09, item 4). Its systems are the test's baselines only (B0, B1, B3, B6 and
+  the blind runs; B5 derived), since no method passed validation on Qwen3 8B; 160 questions. a_c / a_w: B0 98.0 / 37.0
+  (wrong-tool adoption 58.9%), B1 95.3 / 51.7 (42.3%), B3 73.6 / 70.0 (4.4%), B5 72.3 / 71.7 (2.3%). **H2 holds on
+  Qwen3 8B:** B3 − B1 is +14.3 points at r = 0.1 [+10.0, +18.7] and −17.7 at r = 0.9 [−22.7, −12.9], each interval
+  excluding 0. H1 has no reading there (no method read), and H3 has no difference (no method with an extra signal read;
+  the mean without, B1 and B6 at r = 0.5, is 73.8). Table 4 ([`paper/tables/table4_test.md`](../paper/tables/table4_test.md))
+  regenerated from it; Olmo's cells wait for Olmo's test runs.
+- [`frontier_test_qwen3-8b.json`](frontier_test_qwen3-8b.json): the deferral rules fixed on validation (F's amendments
+  10, 11 and 12), read once on Qwen3 8B's test after `f_test_qwen3-8b.json` (`research_v2/frontier_test.py --test`, Dec
+  31, 20:50); **exploratory, never a verdict.** Every rule was first reproduced on validation. On the test, none of the 9
+  passes §9's point rule against B1 and B3: the worst margins run from −6.3 (own, `sample(6)`) to −3.7 (`split4(4,8,1,1)`,
+  `xsplit4[B1](4,8,1,1)` and `csplit8[B3](4,8,1,1)`); the deliberation rule reaches a_c 94.4 but a_w 61.9 (−5.2).
 - [`f_validation_m3b_olmo.json`](f_validation_m3b_olmo.json): M3b's §9 read on Olmo (B0, B1, B3, the blind runs and M3b;
   `research_v2/f_read.py summary`, Dec 27, 17:31, read once at Ritik's next prompt, as he asked on Dec 26, 17:08; M3b's
   validation runs 5189443, 5189453, 5197814, 5200037, 5202939 and 5205650, 640 of 640). B0's, B1's, B3's and B5's
