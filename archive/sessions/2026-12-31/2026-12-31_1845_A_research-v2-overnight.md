@@ -212,3 +212,15 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
     nine pairs; M1 read; Phase 5's Qwen3 8B read), the abstract, introduction and discussion stubs and the draft ("one of
     nine method-model pairs"; M1 failed on both models), and the methods draft's seeds sentence.
 - **The cost helper** no longer rewrites M1 on Olmo's "so far" lines (its cost is final at 58.34).
+
+## 13. E1's chunk 8 ends; the base test chain's half a chained (20:59-21:00)
+
+- **The watcher (20:59):** 5629406 (E1 on Olmo, chunk 8, CSE 579) ended at 20:56:26 by its deadline: 307 admitted,
+  299 saved, 8 lost in flight (redone later), 0 errors, 462.9 tokens/s; E1 at 2,149 of 3,000. Fetched, sha256 matching.
+  Chunk 9 (5635958) started on its afterany.
+- **The place, by F_runs' order** (test chains before E1): **the base test chain's half a, 5641090**
+  (`v2-gen-ftesta-olmo`, `GEN_SHARD=0/2`, `afterany:5629397,singleton`, 1:00, drain 30, the four files B0, B1,
+  blind and B6), CSE 572 at 0.402. STATE 44.1's plan: halves after the first released chunk. Half b
+  (`GEN_SHARD=1/2`) takes the next free place, before B2's halves: the base chain is the longest (5,760 runs) and
+  holds the blind runs M3a's test is built from. 10 submitted.
+- **Ledger, names and waits rows** (5629406 was resubmitted for 5276277); 227.54 of 800 (E1 34.15).
