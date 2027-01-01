@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2026-12-31 21:23 MST, by Ritik.
+**Last updated:** 2026-12-31 21:42 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -716,7 +716,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         **B2's full halves, 5641852 and 5641853** (`GEN_SHARD=0/2`, `1/2`, `GEN_LORA=b2=…`, the full file `e8a09883…`
         on Sol and the Mac), CSE 572 at 0.326, with singleton only: `afterok:5629403` was refused ("Job dependency
         problem", the dry job already purged from Slurm's memory) and its pass was read at 21:03. 10 submitted.
-    - **229.81 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 19.66; B4 22.26; Explore 1.00; E11 1.36).
+      - **Dec 31, 21:40: the base test chain's first chunk on Olmo (5629397) ended at its deadline:** 130 saved (all
+        B0's, its first file), 7 lost, 0 errors; 420 of 5,760. Sealed unread (36 sealed). It ran without `GEN_CHECK`,
+        as first submitted, so it has no check file. **The halves were resubmitted with the blind file first** (STATE
+        44.2): 5641090 and 5641256 cancelled at 21:42, guarded; **5642561** and **5642563** (`GEN_SHARD=0/2`, `1/2`,
+        blind, B0, B1, B6), singleton, CSE 579 at 0.257 (now above CSE 572's 0.248). 9 submitted, 7 running.
+    - **230.80 of 800** (M1 77.83, M3 23.05, E1 34.15, Btest 20.65; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
       again at 07:35 and matched the Dec 19 files' content, so Sol's copies stand. The place came from DPO chunk 8
@@ -3090,6 +3095,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       engine, task file, steering and seal are unchanged (Running, Dec 31, 20:03). The same is planned for Olmo's base
       test chain (5,760 runs) after its first released chunk.
       B3's test chain on Olmo ran as halves from its first full chunk (20:53), for the same reason.
+    - **44.2, decided autonomously at 21:42, for Ritik's review: the base test chain on Olmo runs its blind file first.**
+      `gen.py` admits runs in the order of its task files (B0, B1, blind, B6 as first submitted), so the blind runs
+      would have come after about 3,200 others, some 15 hours. M3a's Olmo test runs are built from every blind run
+      (F_runs: `f_tasks.py --system M3a --blind <the sealed folder>`), so they'd have waited behind them. With blind
+      first, M3a's 1,280 runs can run beside the rest of the chain, several hours sooner on Olmo's Phase 5 path. The
+      runs, prompts, seeds and ids are unchanged; only the order they are generated in moves. The pending halves were
+      cancelled (guarded) and resubmitted (Running, Dec 31, 21:40).
 
 ## Rules (the brief, Dec 13)
 

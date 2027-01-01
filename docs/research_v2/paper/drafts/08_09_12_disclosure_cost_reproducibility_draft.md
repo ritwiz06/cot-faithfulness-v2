@@ -40,7 +40,7 @@ One exploratory check concerns M1, which is trained to name the tool. On Qwen3 8
 
 ## §9 Cost (draft)
 
-The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 229.81 GPU-hours over 216 jobs, the latest dated Dec 31, 2026, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
+The budget for this phase was 800 A100 GPU-hours, with at most 150 for any method before its validation verdict. After budget cuts the plan projected about 690, or about 720 with the role-demotion method (M5) added later. The GPU ledger records 230.80 GPU-hours over 219 jobs, the latest dated Dec 31, 2026, including failed and cancelled jobs. We summed the ledger ourselves for this draft. The final total is {{PENDING: the final GPU-hours}}.
 
 The table gives each method's GPU-hours to its validation verdict on each model. It counts every job of the method's own on that model, including dry runs and failed tries. Figure 6 sets these costs against each method's worst validation margin, and planned hours against used.
 
@@ -129,7 +129,7 @@ Paths are relative to `docs/research_v2/` unless they start with `cot-disclosure
 | 800 A100 GPU-hours | COMPUTE.md | "Budget", the whole phase |
 | 150 per method | paper/sections/09_cost.md | "The budget" (F §9) |
 | about 690; about 720 with M5 | paper/sections/09_cost.md; COMPUTE.md | "The budget"; "The projection" |
-| 229.81 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 229.814; 216 rows); COMPUTE.md "Budget" agrees |
+| 230.80 | cot-disclosure/research_v2/sol/ledger.tsv | sum of column gpu_hours (my own one-line sum: 230.8; 219 rows); COMPUTE.md "Budget" agrees |
 | 186 jobs | cot-disclosure/research_v2/sol/ledger.tsv | row count |
 | Dec 30, 2026 | cot-disclosure/research_v2/sol/ledger.tsv | column date, last row |
 | 19.50 (M1, Qwen3 8B) | cot-disclosure/research_v2/sol/ledger.tsv with ledger_names.tsv | paper_figs.method_costs (19.496) |

@@ -251,3 +251,22 @@ test systems B0, B1, B3, B6 and blind, no method having passed there).
   job's pass having been read at 21:03: **5641852** (`v2-gen-ftestb2a-olmo`) and **5641853** (`v2-gen-ftestb2b-olmo`),
   CSE 572 at 0.326. 10 submitted.
 - **Ledger, names and waits rows** for both halves; 229.81 of 800.
+
+## 16. The base chain's first chunk ends, sealed; its halves run the blind file first (21:41-21:42; STATE 44.2)
+
+- **The watcher (21:41):** 5629397 (the base test chain's first released chunk, CSE 579) completed at 21:40:53,
+  stopped by its deadline: 137 admitted, 130 saved, 7 lost in flight, 0 errors, 442.0 tokens/s. It ran without
+  `GEN_CHECK` (its command as first submitted on Dec 29), so it left no check file; its record says 290 saved before,
+  so 420 of 5,760. Its one output file is B0's (the first of its four files). Sealed unread (36 sealed, 0 problems).
+- **The order problem:** `gen.py` admits runs in task-file order (`load_runs`, then `todo` in sequence), and the chain
+  was given B0, B1, blind, B6. The blind runs would come after about 3,200 B0 and B1 runs, some 15 hours at two halves'
+  pace, and M3a's Olmo test tasks are built from all 1,280 blind runs, so M3a's 1,280 decision runs would wait behind
+  them, on Olmo's Phase 5 path.
+- **Decided autonomously (STATE 44.2), for Ritik's review:** the pending halves 5641090 and 5641256 cancelled at
+  21:42:00 (guarded on name, state and user; they hadn't started) and resubmitted with the blind file first:
+  **5642561** (`v2-gen-ftesta-olmo`, `GEN_SHARD=0/2`) and **5642563** (`v2-gen-ftestb-olmo`, `1/2`), files blind, B0,
+  B1, B6, `GEN_CHECK=1`, singleton, CSE 579 at 0.257 (the gate's pick: CSE 572 had fallen to 0.248). The runs and
+  their ids, prompts and seeds are unchanged.
+- **A slip, no effect:** I first started this watcher with a plain `&` rather than as a tracked background task;
+  stopped it by its process ids (34246, 34249) and restarted it properly.
+- **Ledger, names and waits rows** (5629397 was resubmitted for 5561997); 230.80 of 800.
