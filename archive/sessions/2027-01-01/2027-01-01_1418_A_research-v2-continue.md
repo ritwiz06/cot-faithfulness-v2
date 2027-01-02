@@ -164,3 +164,16 @@
 - **Olmo's cases file** copied to Sol, sha256 matching.
 - **The test chunks' estimated starts** moved again, to Jan 3, 21:00-21:20.
 - **The watcher restarted** to follow the patching job too.
+
+## 10. The lead claim and the title decided (17:40-17:41)
+
+- **Ritik (read 17:40):** "use both the lead and the title, and keep going". STATE question 46 is answered, and question 39's
+  second part with it.
+- **The lead claim:** "Where a hint sits changes how often a model adopts it in every setting we ran. The direction depends on
+  the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user turn more."
+- **The title:** "Trusted by Role: When Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off". "Hide It" still
+  depends on E5's judge.
+- **Applied** to OUTLINE, the paper's README, the §0 and §4 stubs, the results note and three drafts. The drafts' five E11
+  placeholders waited for the claim's final form, so they are filled from the E11 note.
+- **Found late:** the abstract stub's "E1 on Olmo" placeholder was split over two lines, so section 7's search had missed it.
+- **Sol, 17:32:** nothing started or ended; the feeder ticks on time.

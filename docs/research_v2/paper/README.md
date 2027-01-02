@@ -36,7 +36,8 @@ Each placeholder is in double braces, so `grep -rn '{{' docs/research_v2/paper/`
 
 ## Ritik's decisions on the skeleton (Dec 27, 18:38)
 
-- **Working title:** "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off".
+- **Working title:** "Trusted by Role: When Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off" ("When" for "How": Ritik, Jan 1, with
+  the lead claim; both in [OUTLINE](OUTLINE.md)).
   - "Hide It" stays only if E5's disclosure judge passes. Until then, the disclosure claim rests on keyword counts.
   - If no judge passes, the wording is Ritik's to choose (a DECIDE placeholder in [OUTLINE](OUTLINE.md)).
 - **Queue waits:** not in the paper. The appendix's compute line gives GPU-hours and hardware only, and the waits stay

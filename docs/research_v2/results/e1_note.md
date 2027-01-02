@@ -75,8 +75,8 @@ Gemma 4, no difference between the user and system turns was detected.
 
 ## What it means for the paper
 
-- **"Tools pull" is a Qwen3 finding, not a general one.** The lead claim has to name the family. The wording and the
-  title are Ritik's (STATE question 46).
+- **"Tools pull" is a Qwen3 finding, not a general one.** The lead claim names the families (Ritik, Jan 1; STATE
+  question 46, with the title).
 - **Coming last doesn't explain the reversals by itself.** E1's tool turn is also the last turn, yet Gemma 4 and Olmo
   take it less. But E1 doesn't separate role from position in either, and E10 and E11 tested Qwen3 only.
 - **The fix study's two models differ in what E1 measures.** Qwen3 8B trusts the tool turn most; Olmo trusts the user

@@ -4,10 +4,12 @@
 
 - **The problem:** thinking models follow a tool's wrong answer, and fixes that cut this also cut acceptance of right
   answers (v1).
-- **Why tools pull:** in all four Qwen3 settings read, the same wrong hint, in the same words in every role, is adopted
+- **The lead claim** (Ritik, Jan 1): "Where a hint sits changes how often a model adopts it in every setting we ran.
+  The direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user turn more."
+- **Why tools pull, in Qwen3:** in all four Qwen3 settings, the same wrong hint, in the same words in every role, is adopted
   17 to 37 points more often from a tool turn than from the user turn (E1, H3, pooled over six matched wordings). The
-  effect reaches free-form answers (E2-lite, Qwen3 30B: +24 and +48 points). Gemma 4 reverses it. {{PENDING: E1 on
-  Olmo}}.
+  effect reaches free-form answers (E2-lite, Qwen3 30B: +24 and +48 points). Gemma 4 and Olmo reverse it: the
+  user turn leads by 27 and 42 points.
   - **Use E1's numbers for the role effect, not v1's contrast** (Ritik, Dec 28). v1's Qwen3 8B took the user's wrong
     answer 16 times and its own tool call's 143 of 162 (F29), but v1's user sentence was hedged, so that gap is the
     role plus the hedging (§4).

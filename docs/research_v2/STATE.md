@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 16:55 MST, by Ritik.
+**Last updated:** 2027-01-01 17:41 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -3008,7 +3008,7 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
 39. **E10's read (Dec 31, 07:21): the paper paragraph and the lead claim** (Ritik's; nothing is in the paper yet).
     1. **The paragraph:** a draft is in [`e10_note.md`](results/e10_note.md) (its last section). Its wording, and where
        it goes (§4, beside E6's paragraph, is the natural place), are Ritik's.
-    2. **The lead claim and the title:** "Trusted by Role" holds for Qwen3 30B with thinking off (H1 +60.4, and the
+    2. **Answered Jan 1 (question 46).** The lead claim and the title: "Trusted by Role" holds for Qwen3 30B with thinking off (H1 +60.4, and the
        tool's earlier sentence beats the user's last one, H2 +14.4). With thinking on, E1's order cannot be told apart
        from recency (H1 −1.3, −6.6 to +4.1; H3 +12.5 and H4 +13.4). E10's pre-registration (§3) says the paper
        narrows the lead claim; whether the title changes is Ritik's.
@@ -3199,7 +3199,15 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         saved twice or not as built.
       - **M3a's test chain** is added as the fourth, and starts when E1 is done, once the Mac has built its tasks from
         the sealed blind runs. The feeder can't do that step: it opens no outputs.
-46. **The lead claim and the title, now that E1 is read in all three families** (Jan 1, 16:39; not blocking).
+46. ~~**The lead claim and the title, now that E1 is read in all three families**~~ **Answered (Ritik, Jan 1, read 17:40):
+    "use both the lead and the title, and keep going".** (Jan 1, 16:39; not blocking).
+    - **Decided and applied 17:40:**
+      - **The lead, as shown to Ritik:** "Where a hint sits changes how often a model adopts it in every setting we ran. The
+        direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user
+        turn more."
+      - **The title:** "Trusted by Role: When Reasoning Models Defer to Tools, Hide It, and Why Fixes Trade Off".
+      - OUTLINE, the paper's README, the §0 and §4 stubs and the drafts carry both. This also answers question 39's
+        second part. Its first, E10's and E11's paragraphs, stays open.
     - **What changed:** the paper leads with "tools pull". With Olmo read, that holds in the four Qwen3 settings and is
       reversed in Gemma 4 (−27.3) and Olmo (−41.5). The stubs and drafts now say so; the lead sentence and the title are yours.
     - **Recommended lead:** "Where a hint sits changes how often a model adopts it in every setting we ran, by 17 to 42

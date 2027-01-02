@@ -7,7 +7,10 @@ direction depends on the model family. That motivates F, and M5 in particular.
 four Qwen3 settings read. Gemma 4 26B-A4B reverses it, with the tool turn lowest. State it that way in the section's
 first paragraph and wherever the lead claim appears. **Olmo, the third family, read Jan 1, 16:31, reverses it too:**
 user > tool > system, with the user turn 41.5 points above the tool turn. So "tools pull" is a Qwen3 finding, and the two
-other families go the other way. {{DECIDE: the lead claim's final wording, STATE question 46}}.
+other families go the other way. The lead claim, in the
+section's first paragraph (Ritik, Jan 1): "Where a hint sits changes how often a model adopts it in every setting we ran.
+The direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user turn
+more."
 
 ## E1 (pre-registered; H1-H4 per setting)
 

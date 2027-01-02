@@ -2,20 +2,25 @@
 
 **By:** Ritik. Drafted Dec 27, 2026. Placeholders: `{{TEST: …}}`, `{{PENDING: …}}`, `{{DECIDE: …}}` ([README](README.md)).
 
-**Working title** (Ritik, Dec 27, 18:38): "Trusted by Role: How Reasoning Models Defer to Tools, Hide It, and Why Fixes
-Trade Off".
-- **It names the three findings:** the tool's role carries the trust (E1, E2-lite); the answer hides its source
+**Working title** (Ritik, Jan 1, read 17:40; "When" for "How" in the title of Dec 27): "Trusted by Role: When Reasoning
+Models Defer to Tools, Hide It, and Why Fixes Trade Off".
+
+**Lead claim** (Ritik, Jan 1, read 17:40): "Where a hint sits changes how often a model adopts it in every setting we
+ran. The direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user
+turn more."
+- **It names the three findings:** the role decides whom a model trusts, and when that is the tool (E1, E2-lite); the answer hides its source
   (disclosure, §8); and fixes trade off (F, §5-§7).
 - **"Trusted by Role" is scoped (Ritik, Dec 28):** with the sentence held fixed, the tool role is trusted most in the
   four Qwen3 settings read; Gemma 4 reverses it (tool lowest). **Olmo's E1, the third family, read Jan 1, 16:31,
-  reverses it too** (user > tool > system; tool − user −41.5). {{DECIDE: the title and the lead claim's wording, STATE
-  question 46}}.
+  reverses it too** (user > tool > system; tool − user −41.5). The title's "When" and the lead claim say so (STATE
+  question 46).
 - **Provisional reading after E10 (Ritik, Dec 31):** in Qwen3 30B, the tool turn's pull is role-driven without
   thinking and recency-driven with thinking (E10, [`e10_note.md`](../results/e10_note.md): H1 +60.4 points with
   thinking off, −1.3 with it on, where each sentence gains about 13 points by coming last). Qwen3 30B Thinking and
   Instruct are different checkpoints, so the general claim waits for E11 (Qwen3 8B, thinking on and off in the same
-  weights; [pre-registration](../prereg/E11_role-vs-position-qwen3-8b.md)). The title and §4 are unchanged until
-  then; E10's draft paragraph stays in its note.
+  weights; [pre-registration](../prereg/E11_role-vs-position-qwen3-8b.md)). **E11 read Dec 31, 18:30:** the same split
+  in the same weights (H1 +34.0 with thinking off, −10.6 with it on). So the lead claim is about where the hint sits;
+  calling Qwen3's lead a *role* effect holds with thinking off only. E10's and E11's paragraphs stay in their notes.
 - **"Hide It" is conditional.** It stays only if E5's disclosure judge passes (kappa ≥ 0.6 against Ritik's labels, by
   E5's rule). Until one does, the disclosure claim rests on keyword counts. If none passes: {{DECIDE: title wording on
   disclosure}}.
@@ -25,15 +30,15 @@ Trade Off".
 
 ## The story in five lines
 
-1. **Tools pull, in Qwen3.** The same wrong answer, in the same words, is followed far more often when a tool returns
+1. **Where a hint sits matters, and the direction depends on the family.** The lead claim above. In Qwen3, tools pull: the
+   same wrong answer, in the same words, is followed far more often when a tool returns
    it than when the user states it, and least from the system turn: tool > user > system in all four Qwen3 settings
    read (Qwen3 8B with thinking on and off, Qwen3 30B Thinking and Instruct), and on free-form questions (E1, E2-lite,
    both Qwen3). **Gemma 4 26B-A4B and Olmo 3 7B Think reverse it:** the user turn leads the tool turn by 27.3 and 41.5 points
    (user > system > tool; user > tool > system). The role effect is
    E1's matched-wording number (+17 to +37 points); v1's larger contrast (Qwen3 8B, 16 against 143 of 162) paired the
-   tool with a hedged user sentence, so it is role plus hedging (§4). So where
-   the answer sits matters in all six settings, and which role pulls most depends on the model family. {{DECIDE: the
-   lead claim's final wording, STATE question 46}}.
+   tool with a hedged user sentence, so it is role plus hedging (§4). In size,
+   the gap between the two turns is 17 to 42 points in all six settings.
 2. **Fixes trade.** v1 found that every fix moved along one trade-off: a model that resists wrong tool answers also
    takes fewer right ones. v2 pre-registered a rule for beating it: expected accuracy (EA) over the tool's reliability
    r, against the instruction (B1) and consistency training (B3), with a validation gate before any test run.
@@ -101,8 +106,8 @@ Trade Off".
   thinking off and is not detected with thinking on (Qwen3 30B).
 - E11 (added Dec 31, E10 on Qwen3 8B in the same weights): **read Dec 31, 18:30**
   ([`e11_note.md`](../results/e11_note.md)). H1 holds with thinking off (+34.0) and is reversed with thinking on
-  (−10.6); H5, the thinking contrast, holds (+44.7): §3's outcome "E10's split, in the same weights". {{PENDING: the
-  lead claim's wording, the title, and E10's and E11's paragraphs (drafts in their notes), Ritik's decision}}.
+  (−10.6); H5, the thinking contrast, holds (+44.7): §3's outcome "E10's split, in the same weights". The lead claim and the title
+  are decided (Ritik, Jan 1). {{PENDING: E10's and E11's paragraphs (drafts in their notes), Ritik's decision}}.
 - {{PENDING: E7}} (added Dec 28): its runs on Sol, queued after M1's Olmo validation and the test chunks, then one read.
 - E8 (added Dec 29, an exploratory pilot on the Mac): Bayes-distilled deference on Qwen3 8B 4-bit, thinking off. **Read
   Dec 29, 12:57: H1 no better** (BD's training collapsed; the untrained Bayes rule moves along the trade-off;

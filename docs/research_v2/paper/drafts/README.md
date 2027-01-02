@@ -12,7 +12,7 @@
 | Draft | Sections | Status |
 |---|---|---|
 | [`02_03_related_and_methods_draft.md`](02_03_related_and_methods_draft.md) | §2 related work, §3 methods | for review |
-| [`04_role_draft.md`](04_role_draft.md) | §4 why tools pull (E1, E2-lite, E6, E10) | for review; **provisional until E11** |
+| [`04_role_draft.md`](04_role_draft.md) | §4 why tools pull (E1, E2-lite, E6, E10) | for review; E11 in (Jan 1) |
 | [`05_06_tradeoff_frontier_draft.md`](05_06_tradeoff_frontier_draft.md) | §5 the trade-off on validation, §6 the deferral frontier, the trained-vs-prompted note | for review; M1 on Olmo pending |
 | [`00_01_10_11_abstract_intro_discussion_limitations_draft.md`](00_01_10_11_abstract_intro_discussion_limitations_draft.md) | abstract, §1 introduction, §10 discussion, §11 limitations | for review; added autonomously (Ritik's "keep going") |
 | [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
@@ -25,7 +25,9 @@
 - **Reworded, not only filled:** the abstract's mention-share sentence, §1's "The source can go unmentioned", §4.5 and §8. They
   said the tool turn was lowest in all five settings; in Olmo the system turn is lower.
 - **Added:** a note in §4.1 that H4 compares signed effects, and a paragraph on Olmo in §4.4.
-- **Left for Ritik:** the lead claim's wording and the title (STATE question 46).
+- ~~Left for Ritik: the lead claim's wording and the title~~ **Decided (Ritik, Jan 1, read 17:40; STATE question 46) and applied
+  17:40:** the lead claim is in the abstract, §1 and §4's opening word for word, and the title says "When". The five E11
+  placeholders are filled from [`e11_note.md`](../../results/e11_note.md), since they waited for the claim's final form.
 
 ## After Ritik's review decisions (Dec 31, 15:21-15:37; STATE question 42)
 
