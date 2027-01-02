@@ -189,3 +189,14 @@
   §4), "Olmo's" sixth E1 setting, and M1's extra test seeds (never trained, since M1 failed on both models).
 - **Still Ritik's:** the contributions list and authorship, the venue, whether E6, E10 and E11 get figures, and E10's and
   E11's paragraphs.
+
+## 12. Accounts checked; v2 stays on the course accounts (20:42-21:14)
+
+- **Ritik asked** which accounts v2 uses, then for the lab account's standing, its members and when it was used. All answered
+  from read-only checks; nothing was submitted there, and its members' names are not recorded here.
+- **v2's live jobs** are all on CSE 598 (fair-share 0.192; the others 0.171, 0.170 and 0.061). Resubmitting them elsewhere
+  would lose their place in the queue.
+- **Ritik (read 21:13):** "stay on the course accounts and keep going". STATE question 47.
+- **`htc`** isn't open to the class QoS, so it can't shorten the wait.
+- **Sol, 17:32-21:02:** nothing started or ended; the feeder ticked about every 10 minutes, with no halt or refusal. The estimates
+  for the test chunks moved between Jan 3, 17:10 and Jan 4, 02:45.

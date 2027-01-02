@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 17:43 MST, by Ritik.
+**Last updated:** 2027-01-01 21:14 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -3223,6 +3223,13 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       It, and Why Fixes Trade Off". "Hide It" stays conditional on E5.
     - **Optional, not recommended now:** E10's design on Olmo, to separate role from position there. It needs its own
       pre-registration and Sol time, and the test chains come first.
+47. ~~**The lab account for Olmo's extra test chunks?**~~ **Answered (Ritik, Jan 1, read 21:13): "stay on the course accounts
+    and keep going".** Ritik asked for `grp_hdavulcu` to be checked at 20:43 (read only; nothing submitted there).
+    - **What the check found:** Ritik's fair-share there 0.531, against 0.192 on CSE 598; no cap of 10 submitted jobs; a new
+      2-hour job estimated for Jan 6-8, against Jan 10 on a course account and about Jan 4 for the chunks already waiting.
+      v2 has never used it (no ledger row; no v2 job name in its Slurm history).
+    - **So question 43's rule stands:** the course accounts only, `grp_hdavulcu` never.
+    - **`htc` checked too (21:14):** it takes QoS `public` and `debug` only, so course jobs can't use it (RUNBOOK says the same).
 
 ## Rules (the brief, Dec 13)
 
