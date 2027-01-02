@@ -14,6 +14,7 @@
 | [`02_03_related_and_methods_draft.md`](02_03_related_and_methods_draft.md) | §2 related work, §3 methods | for review |
 | [`04_role_draft.md`](04_role_draft.md) | §4 why tools pull (E1, E2-lite, E6, E10) | for review; E11 in (Jan 1) |
 | [`05_06_tradeoff_frontier_draft.md`](05_06_tradeoff_frontier_draft.md) | §5 the trade-off on validation, §6 the deferral frontier, the trained-vs-prompted note | for review; M1 on Olmo pending |
+| [`07_test_draft.md`](07_test_draft.md) | §7 the test | for review; added Jan 1, 17:43: Qwen3 8B's half (read Dec 31); Olmo's half pending |
 | [`00_01_10_11_abstract_intro_discussion_limitations_draft.md`](00_01_10_11_abstract_intro_discussion_limitations_draft.md) | abstract, §1 introduction, §10 discussion, §11 limitations | for review; added autonomously (Ritik's "keep going") |
 | [`08_09_12_disclosure_cost_reproducibility_draft.md`](08_09_12_disclosure_cost_reproducibility_draft.md) | §8 disclosure (keyword counts until E5's judge), §9 cost, §12 reproducibility | for review; added autonomously |
 | [`A_exploratory_draft.md`](A_exploratory_draft.md) | Appendix A: E8's pilot, E9, Figure E's analyses (the frontier is §6's) | for review; added autonomously |

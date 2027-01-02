@@ -21,5 +21,6 @@
   - M1 failed on both models (Olmo read Dec 31, 20:41), landing on B3's curve each time.
 - **A dated prediction:** a deferral frontier, written before M1 was trained on Qwen3 8B, said no confidence-based
   deferral could pass there. M1's read confirmed it.
-- **The test:** {{TEST: H2, the trade-off's replication on fresh items; H1 for each surviving method}}.
+- **The test:** H2, the trade-off's replication on fresh items, holds on Qwen3 8B (+14.3 at r = 0.1,
+  −17.7 at 0.9); {{TEST: H2 on Olmo; H1 for M3a there}}.
 - **Disclosure:** {{PENDING: E5's judges against one human annotator}}.

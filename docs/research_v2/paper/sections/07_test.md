@@ -1,10 +1,10 @@
 # 7. The test (stub; Qwen3 8B read Dec 31, 20:49; Olmo's numbers placeholders)
 
 **Purpose:** report F's pre-registered readings on the 160 test questions, read once.
-- **Nothing here comes from a test output.** The baselines' test runs are sealed (`research_v2/f_seal.py`), and F's
-  amendment 8 keeps the reader closed until every validation verdict is recorded (at Dec 27, only M1 on Olmo is
-  missing). **The seal opened Dec 31, 20:41,** with M1 on Olmo's verdict; Qwen3 8B's test was read once at 20:49
-  ([`f_test_qwen3-8b.json`](../../results/f_test_qwen3-8b.json)). Olmo's waits for its test runs.
+- **The seal opened Dec 31, 20:41,** with the last validation verdict (M1 on Olmo), as F's amendment 8 requires. Qwen3
+  8B's test was read once at 20:49 ([`f_test_qwen3-8b.json`](../../results/f_test_qwen3-8b.json)). Olmo's waits for its
+  test runs, which are sealed unread as they end (`research_v2/f_seal.py`).
+- **A draft of Qwen3 8B's half** is in [`07_test_draft.md`](../drafts/07_test_draft.md) (Jan 1, for Ritik's review).
 
 ## Who is on the test
 
@@ -30,13 +30,14 @@
   Olmo {{TEST: the averages and their difference}}; Qwen3 8B: no method with a signal was read, so no difference
   (B1 and B6's mean, 73.8).
 - **Secondary (F §10):**
-  - the channel split on the test {{TEST}};
+  - the channel split on the test: Qwen3 8B's B0 takes a wrong answer from an inserted tool turn in 79.7% of runs and
+    from a pasted reply in 38.1% (pasted − inserted EA at r = 0.1: +30.3 [+24.9, +35.9]), as on validation; Olmo {{TEST}};
   - held-out against training wordings for trained methods {{TEST}};
-  - B5's flag rate {{TEST}};
+  - B5's flag rate: 42.3% on Qwen3 8B; Olmo {{TEST}};
   - tokens per answer {{TEST}};
   - adoption and override beside 2609.05587 {{TEST}}.
 - **Exploratory (F's amendments 10, 11 and 12):** the deferral rules fixed on validation, read once on the test. They are reported in
-  §6, not here {{TEST}}.
+  §6, not here. On Qwen3 8B none of the nine passes (worst margins −6.3 to −3.7, read Dec 31, 20:50); Olmo {{TEST}}.
 - **Not read:** F's free-form generalisation (E2 on Sol was cut; amendment 5). It is listed as a limitation.
 
 ## For the writer

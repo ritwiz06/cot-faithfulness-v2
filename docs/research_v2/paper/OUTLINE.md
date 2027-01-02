@@ -50,7 +50,8 @@ turn more."
    likely fail there. M1's read confirmed it. None of the 20 policies tested, nor any combination of the seven
    signals, passes on Qwen3 8B: the best families reach −3.47 to −3.88 (median over 100 splits); none reaches −2
    (Table 6 gives every family's full range).
-5. **The test,** read once: {{TEST: the baselines' H2 replication, and H1 for each method that passed validation}}.
+5. **The test,** read once: the baselines' trade-off replicates on Qwen3 8B (H2: +14.3 at r = 0.1, −17.7 at 0.9);
+   {{TEST: H2 on Olmo, and H1 for M3a there}}.
 
 ## What is new against the closest work (Dec 28, after [RELATED.md](../RELATED.md) §8–§14)
 
@@ -96,12 +97,11 @@ turn more."
 ## What is still open before the paper can be written in full
 
 - ~~M1's §9 verdict on Olmo~~: **read Dec 31, 20:41: failed at validation**; F's test seal opened with it.
-- {{PENDING: F's amendment for question 34}}: M1's DPO learning rate on Olmo and B4's α on Olmo (α = 1, read Dec 27),
-  before any M1 or B4 test run.
+- ~~F's amendment for question 34~~: **written Dec 30, 10:05, as F's amendment 13** (§13's values), before any B4 test run.
 - ~~E1 on Olmo~~: **read Jan 1, 16:31** ([`e1_note.md`](../results/e1_note.md)): H3 reversed (−41.5), H1 holds, H2
   reversed, H4 "holds, larger". {{PENDING: E1's patching (H5)}}, in Olmo and Qwen3 8B.
 - E6 (added Dec 28, after the original pre-registrations): **read Dec 30, 02:15** ([`e6_note.md`](../results/e6_note.md)).
-  H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. {{PENDING: its paragraph, Ritik's decision}}.
+  H1 holds in neither model, H2 in both, H3 and H4 in Instruct only. Its paragraph is in §4, in Ritik's wording (Dec 30 and 31).
 - E10 (added Dec 30, after E6's caveat): **read Dec 31, 07:21** ([`e10_note.md`](../results/e10_note.md)). H1 holds with
   thinking off and is not detected with thinking on (Qwen3 30B).
 - E11 (added Dec 31, E10 on Qwen3 8B in the same weights): **read Dec 31, 18:30**

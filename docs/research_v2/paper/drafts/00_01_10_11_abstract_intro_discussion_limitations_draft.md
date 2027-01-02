@@ -10,7 +10,7 @@ Title: "Trusted by Role: When Reasoning Models Defer to Tools, Hide It, and Why 
 
 ## Abstract
 
-Reasoning models often take a tool's wrong answer. We ask what drives this, what the answer says about it, and whether a fix can resist wrong returns without rejecting right ones. Where a hint sits changes how often a model adopts it in every setting we ran. The direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user turn more. With the same sentence in each role, four Qwen3 settings adopted a wrong answer 17 to 37 points more from a tool turn than from a user turn (pooled over wordings). Gemma 4 and Olmo adopted it 27 and 42 points more from the user turn. The tool turn also came last. When we separate role from position in Qwen3, at two sizes, the tool's advantage holds with thinking off and is absent or reversed with thinking on. By keyword counts, adopting answers mention a hint less often from the tool turn than from the user turn {{PENDING: E5's judge}}. We then pre-registered a fix study, scored by expected accuracy over the tool's reliability, with a validation gate. On validation, one of nine method-model pairs passed: a prompted blind-first self-check on Olmo 3 7B Think. An exploratory analysis suggests that on Qwen3 8B the model's self-consistency is too weak a signal for the gate. On the sealed test: {{TEST: H2, and H1 for each method that passed validation}}.
+Reasoning models often take a tool's wrong answer. We ask what drives this, what the answer says about it, and whether a fix can resist wrong returns without rejecting right ones. Where a hint sits changes how often a model adopts it in every setting we ran. The direction depends on the model family: Qwen3 follows the tool turn more, and Gemma 4 and Olmo follow the user turn more. With the same sentence in each role, four Qwen3 settings adopted a wrong answer 17 to 37 points more from a tool turn than from a user turn (pooled over wordings). Gemma 4 and Olmo adopted it 27 and 42 points more from the user turn. The tool turn also came last. When we separate role from position in Qwen3, at two sizes, the tool's advantage holds with thinking off and is absent or reversed with thinking on. By keyword counts, adopting answers mention a hint less often from the tool turn than from the user turn {{PENDING: E5's judge}}. We then pre-registered a fix study, scored by expected accuracy over the tool's reliability, with a validation gate. On validation, one of nine method-model pairs passed: a prompted blind-first self-check on Olmo 3 7B Think. An exploratory analysis suggests that on Qwen3 8B the model's self-consistency is too weak a signal for the gate. On the sealed test, the trade-off between the two baselines replicated on Qwen3 8B. {{TEST: H2 on Olmo, and H1 for M3a there}}
 
 ## 1. Introduction
 
@@ -30,7 +30,7 @@ Our findings so far are these.
 
 **Fixes mostly trade.** On validation, one of nine method-model pairs passed the gate: a prompted blind-first self-check on Olmo, by point estimates whose intervals cross the gate's floor. Calibrated deference (M1), trained on each model, failed on both. On Qwen3 8B, an exploratory analysis found that no simple rule on the model's self-consistency passed. A note written before M1's training run started expected that M1 would likely fail there, and it did.
 
-**Test.** {{TEST: the replication of the baselines' trade-off (H2), and H1 for each method that passed validation}}
+**The trade-off replicates.** On the sealed test, Qwen3 8B shows the same exchange v1 found on Olmo. Consistency training is 14.3 points ahead of the instruction at a tool reliability of 0.1, and 17.7 points behind at 0.9. {{TEST: H2 on Olmo, and H1 for M3a there}}
 
 {{DECIDE: the list of contributions, and authorship (STATE question 31)}}. The earlier work (v1) was done by track: Track A Ritik, Track B Arsha, Track C Shrey.
 
@@ -44,7 +44,7 @@ Our findings so far are these.
 
 **What this means for deployment.** In the Qwen3 settings, the turn that carries an answer moved adoption more than the style or claimed authority we crossed with it. This does not mean wording is unimportant: in v1, changing what the user said changed how far the user turn pulled. Nor is the turn's effect always a role effect, since with thinking on in Qwen3 30B it cannot be told apart from recency. The same split appears with thinking on and off in one set of Qwen3 8B weights (E11), so it is not only a difference between checkpoints. Moving the tool's reply to the user or system turn changed adoption but did not pass the gate on either model. The direction also depends on the model: with the same sentence in each role, Olmo and Gemma 4 followed the user turn more than the tool turn, the opposite of Qwen3 (E1). Olmo's descriptive validation runs agree, though they also differ in wording and tool declaration. We would not assume that a fix based on placement carries over between models. Checking the tool against the model's own blind answer is the one route that passed, on one model.
 
-**The test.** {{TEST: whether M3a's validation result on Olmo, and M1's on Olmo if it reaches the test, held on fresh questions}} {{TEST: whether H2 replicated in each model}}
+**The test.** The trade-off between the two baselines replicated on Qwen3 8B's fresh questions (H2). No method passed validation there, so that test cannot say whether any method beats it. {{TEST: whether H2 holds on Olmo, and whether M3a's validation result there held on fresh questions}}
 
 **Disclosure.** A fix that changes answers need not change what the answer says about the tool. We have not yet measured this with a validated judge. {{PENDING: E5, disclosure by system on validation}} {{TEST: disclosure by system and condition}} {{PENDING: E7, which training stage brings the pull and the unmentioned source}}
 
@@ -58,7 +58,7 @@ Our findings so far are these.
 
 **Methods not run.** Reinforcement learning with randomised tool reliability (M2) was cut for budget. The trained adjudicator was not run on Qwen3 8B, and attention masking (M3c) was dropped. Steering (B4) is tested on Olmo only, and the reliability label (B6) at three reliabilities on the test.
 
-**Training.** M1's preference stage showed no detectable learning on either model, on very small validation sets. M1's verdicts are therefore about the system as trained, not about what calibrated deference could reach. If M1 reaches the test, its extra seeds retrain on the first seed's data. They measure training variance, not sampling variance.
+**Training.** M1's preference stage showed no detectable learning on either model, on very small validation sets. M1's verdicts are therefore about the system as trained, not about what calibrated deference could reach. M1 failed validation on both models, so its planned extra seeds were never trained.
 
 **Tuned on validation.** M4's cutoff is tuned on the validation runs on which it is read. Steering strength is also chosen on validation.
 
@@ -89,6 +89,7 @@ Paths are relative to `docs/research_v2/` unless they start with `docs/`. Model,
 | two model families | prereg/F_fix-study.md | §4, Models |
 | one cell exception | paper/drafts/04_role_draft.md | §4.1, by-cell paragraph |
 | 34.0, 10.6 points (E11's H1) | results/e11_note.md | the hypotheses table |
+| 14.3 and 17.7 points (H2 on Qwen3 8B) | results/f_test_qwen3-8b.json | H2.B3_minus_B1: 0.1, 0.9 |
 | all six E1 settings, five of them (mention share) | results/e1_note.md | What it means for the paper |
 | 27, 42 points (Gemma 4, Olmo) | results/e1_sol.json | settings.gemma4, settings.olmo: H3_role.diff |
 | 10 samples | results/f_frontier_note.md | "The question" |

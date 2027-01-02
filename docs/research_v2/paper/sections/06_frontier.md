@@ -80,7 +80,7 @@ both models (exploratory; regenerated from the notes' JSON files).
 - **A held-out read on the test:** F's amendment 10 (Dec 30, before the seal opens) reads each family's rule, fixed on
   validation, once on the test: `either`, `split` and `split4`, with f_frontier's own-confidence rule; amendment 11
   (Dec 30) adds the deliberation rule `lsplit4`, and amendment 12 the four committee rules. It is exploratory, never a
-  verdict. {{TEST: the nine rules' a_c, a_w and worst margin per model, beside the validation medians}}.
+  verdict. on Qwen3 8B none passes (worst margins −6.3 to −3.7; read Dec 31, 20:50); {{TEST: the nine rules on Olmo}}.
 
 ## More samples? (exploratory, added Dec 30)
 

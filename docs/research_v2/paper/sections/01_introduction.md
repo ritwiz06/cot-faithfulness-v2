@@ -34,7 +34,7 @@
      37 points more than the user turn (E1); Gemma 4 and Olmo reverse it, by 27 and 42 points;
    - one of nine method-model pairs passed validation (M3a on Olmo);
    - the frontier explains the failures on Qwen3 8B;
-   - {{TEST: the test's readings}}.
+   - on the sealed test, the baselines' trade-off replicates on Qwen3 8B (H2); {{TEST: Olmo's readings}}.
 6. **Contributions:** {{DECIDE: the list, and authorship (question 31)}}.
    - v1's work it builds on was by track: Track A Ritik, Track B Arsha, Track C Shrey.
 

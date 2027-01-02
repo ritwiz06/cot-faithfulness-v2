@@ -97,7 +97,7 @@ One possible reason is that §9's margin is set at its two ends, so a better ave
 
 On Olmo the picture differs. By medians over 100 splits, the samples alone give −0.63, the 4-run count (`split4`) +0.63, deliberation (the count with B0's thinking length) +1.88, and the B1 committee rule +2.75.
 
-**On the test.** Nine rules, fixed on validation, are read once on the test (F's amendments 10-12, written before any test output was read). They are never a verdict: {{TEST: the nine rules' a_c, a_w and worst margin per model, beside the validation medians}}. The amendments record the expectation that every rule fails on Qwen3 8B.
+**On the test.** Nine rules, fixed on validation, are read once on the test (F's amendments 10-12, written before any test output was read). They are never a verdict. The amendments record the expectation that every rule fails on Qwen3 8B, and every rule does: their worst margins run from −6.3 to −3.7 points, where the gate allows −2 (read Dec 31). {{TEST: the nine rules on Olmo}}
 
 ## Note: where trained and untrained fixes landed (exploratory, post hoc)
 
@@ -111,7 +111,7 @@ M3a against M3b on Olmo is the cleanest contrast. The two share the blind runs a
 
 Two qualifications matter. First, **untrained systems land near B3's curve too**: M5s on Olmo is within 2.5 points, and B5 is within 3.8 on Olmo and 4.7 on Qwen3 8B (just outside the line there). What stands out is only that no trained fix landed elsewhere. Second, **prompting alone does not pass**: M3a fails on Qwen3 8B, and M5 and M4 fail on both models.
 
-The evidence is thin: three trained-fix points beside B3 (M1 on each model, M3b on Olmo), on two models, 80 questions and one seed. M1's point on Qwen3 8B also reflects mainly its supervised stage, since its DPO stage added nothing measurable. **A dated addition (Dec 31):** M1 on Olmo, the one trained fix read after the 4-point line was drawn, landed inside it (3.3 points at most from B3) and failed §9; its DPO stage showed no detectable learning there either. The pre-registered secondary reading closest to this question is H3, read on the test: {{TEST: H3}}.
+The evidence is thin: three trained-fix points beside B3 (M1 on each model, M3b on Olmo), on two models, 80 questions and one seed. M1's point on Qwen3 8B also reflects mainly its supervised stage, since its DPO stage added nothing measurable. **A dated addition (Dec 31):** M1 on Olmo, the one trained fix read after the 4-point line was drawn, landed inside it (3.3 points at most from B3) and failed §9; its DPO stage showed no detectable learning there either. The pre-registered secondary reading closest to this question is H3, read on the test. On Qwen3 8B it has nothing to compare, since no method with a signal reached that test. {{TEST: H3 on Olmo}}
 
 ## Sources of every number
 

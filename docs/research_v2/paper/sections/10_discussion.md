@@ -26,7 +26,7 @@ the writer's interpretation apart.
    - position matters most (E1, E2-lite), and wording or claimed authority little in the Qwen settings (Gemma 4's style effect is −17.5);
    - demoting the tool's reply (M5) moved adoption but didn't pass §9;
    - Olmo's channel split runs opposite to Qwen3 8B's, so a fix by position isn't portable.
-5. **The test:** {{TEST: whether M3a's (and M1's) validation result held on fresh items; whether H2 replicated}}.
+5. **The test:** H2 replicated on Qwen3 8B; {{TEST: whether it does on Olmo, and whether M3a's validation result held there}}.
 6. **Disclosure:** {{PENDING: E5}}. Whether fixes that change answers also change what the answer says about the tool.
 
 ## For the writer

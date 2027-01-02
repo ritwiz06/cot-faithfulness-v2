@@ -177,3 +177,15 @@
   placeholders waited for the claim's final form, so they are filled from the E11 note.
 - **Found late:** the abstract stub's "E1 on Olmo" placeholder was split over two lines, so section 7's search had missed it.
 - **Sol, 17:32:** nothing started or ended; the feeder ticks on time.
+
+## 11. §7 drafted for Qwen3 8B; stale placeholders closed (17:43)
+
+- **Why now:** Sol is waiting, and Qwen3 8B's test (read once Dec 31, 20:49) was only in Table 4 and the results index.
+- **[07_test_draft](../../../docs/research_v2/paper/drafts/07_test_draft.md):** H2 (holds, all five reliabilities), the four
+  baselines' levels, the reliability label, the channel split and the nine exploratory rules (none passes, as the amendments
+  expected). Every number traced to the two committed test files by script. Nothing was read from a sealed file.
+- **Filled for Qwen3 8B only** in the §0, §1, §6, §7 and §10 stubs, OUTLINE and two drafts; Olmo's stay `TEST` placeholders.
+- **Stale ones closed:** F's amendment for question 34 (written Dec 30 as amendment 13), E6's paragraph (Ritik's wording is in
+  §4), "Olmo's" sixth E1 setting, and M1's extra test seeds (never trained, since M1 failed on both models).
+- **Still Ritik's:** the contributions list and authorship, the venue, whether E6, E10 and E11 get figures, and E10's and
+  E11's paragraphs.

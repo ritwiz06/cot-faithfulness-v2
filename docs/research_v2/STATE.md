@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-01 17:41 MST, by Ritik.
+**Last updated:** 2027-01-01 17:43 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -786,6 +786,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         adds again when a place frees. **Decided autonomously, for Ritik's review:** question 45's third chain is E1, whose
         generation is done, so its one place goes to E1's patching. The full run follows once the dry run passes; Olmo's
         cases are on Sol (sha256 matching).
+      - **Jan 1, 17:40-17:43: the lead claim and the title decided (question 46), and §7 drafted for Qwen3 8B.** Its test was
+        read Dec 31 but was only in Table 4 and the results index; [`07_test_draft.md`](paper/drafts/07_test_draft.md) now
+        gives it in prose, each number traced by script, Olmo's half as placeholders. The stubs' and drafts' `TEST`
+        placeholders filled for Qwen3 8B only. Stale ones closed: question 34's amendment (F's 13), E6's paragraph, E1's
+        sixth setting, M1's test seeds (never trained: M1 failed on both models). **Decided autonomously, for Ritik's review.**
     - **245.16 of 800** (M1 77.83, M3 23.05, E1 39.37, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
