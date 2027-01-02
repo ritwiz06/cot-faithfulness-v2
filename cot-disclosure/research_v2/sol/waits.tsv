@@ -200,3 +200,4 @@ job_id	gpus	submit	start	wait_min	note
 5670027	1	2027-01-01T14:19:55	2027-01-01T14:22:22	2.45	v2-gen-ftesta-olmo, the base test on Olmo, half 0/2 (b0, b1, b6, blind) (line Btest); submitted by hand 14:19:55 on class_cse598fall2026; eligible at once; started on sg031
 5670029	1	2027-01-01T14:19:56	2027-01-01T14:22:22	2.43	v2-gen-ftestb-olmo, the base test on Olmo, half 1/2 (b0, b1, b6, blind) (line Btest); submitted by hand 14:19:56 on class_cse598fall2026; eligible at once; started on sg239
 5670039	1	2027-01-01T14:20:17	2027-01-01T15:02:37	42.33	v2-gen-e1-olmo, E1 on Olmo (line E1); submitted by hand 14:20:17 on class_cse598fall2026; eligible at once; started on sg013
+5674662	1	2027-01-01T16:54:28	2027-01-02T00:10:29	436.02	v2-e1patch-qwen3-8b, E1's patching on Qwen3 8B, the dry run (line E1); submitted by hand 16:54:28 on class_cse598fall2026; eligible at once; started on sg008

@@ -303,3 +303,5 @@ as written:
 | 2026-12-31 | [DAILY_2026-12-31.md](2026-12-31/DAILY_2026-12-31.md) | The day's record |
 | 2027-01-01 14:18 | [2027-01-01_1418_A_research-v2-continue.md](2027-01-01/2027-01-01_1418_A_research-v2-continue.md) | Research v2: after a 15-hour gap, ten ended jobs fetched and sealed and every Olmo chain restarted |
 | 2027-01-01 | [DAILY_2027-01-01.md](2027-01-01/DAILY_2027-01-01.md) | The day's record |
+| 2027-01-02 00:19 | [2027-01-02_0019_A_research-v2-patching.md](2027-01-02/2027-01-02_0019_A_research-v2-patching.md) | Research v2: E1's patching on Qwen3 8B (the dry run passed, the full run submitted); Olmo's test waiting on Sol |
+| 2027-01-02 | [DAILY_2027-01-02.md](2027-01-02/DAILY_2027-01-02.md) | The day's record |
