@@ -18,7 +18,16 @@ No new message. The work goes on under "stay on the course accounts and keep goi
   0.0; 13.1 s a run. H5 was not read: the job prints only times, cut counts and takeover points.
 - **5684535,** the full run, submitted 00:20:27 through `gate.py` on CSE 598 (0.194): 1 A100, 1:00, 45 runs left, with the
   check over all 48. It took the place the dry run left, before the feeder's 00:20 tick.
-- **Next, when it ends:** copy the 48 files, check them on the Mac, read H5 once (`e1_patch.py report`), then Olmo's dry run.
+- **Next, when it ends:** copy the 48 files, check them on the Mac, read H5 once (`e1_patch.py report`).
 - **The test chunks:** 8 pending; the four first ones estimated for Jan 4, 00:15-00:25 at 00:20.
 - **Ledger, names and waits rows** for 5674662; 245.28 of 800; COMPUTE, section 9 and FIGURES refreshed; Figure 6 redrawn.
 - **A slip, no effect:** the watcher's first restart ran in the wrong folder and stopped at once; restarted from the root.
+
+## 2. Olmo's patching trial queued beside it (00:22)
+
+- **5684628,** Olmo's dry run (3 runs with their own check, 1:00), submitted 00:22:54 through `gate.py` on CSE 598 (0.194). Its
+  rules and its 12 questions are fixed, so it doesn't wait for Qwen3 8B's result. The cases file's sha256 matches on Sol.
+- **The place:** 5671643, the base test's half b, second chunk, cancelled while pending (guarded; it never ran). It waited on a
+  chunk estimated for Jan 4, 00:40, so nothing is delayed if the feeder adds it again before then.
+- **Slurm's estimate** for Qwen3 8B's full run: 02:43 on Jan 2.
+- **The watcher restarted** to follow both.

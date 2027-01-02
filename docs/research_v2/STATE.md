@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-02 00:22 MST, by Ritik.
+**Last updated:** 2027-01-02 00:23 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -794,7 +794,12 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
       - **Jan 2, 00:17: E1's patching dry run on Qwen3 8B passed** (5674662, 00:10:29-00:17:56 on sg008, 0.124 GPU-hours,
         after 7.3 hours in the queue): 3 of 3 runs saved, 3 cuts, 0 left out, 13.1 s a run; the sanity checks pass and the 6
         probe checks agree exactly. Nothing of H5 was read. **The full run, 5684535, submitted 00:20:27** through the gate
-        (CSE 598 at 0.194, 1:00, `PATCH_CHECK=1` over all 48 runs), in the place the dry run left. Olmo's dry run follows.
+        (CSE 598 at 0.194, 1:00, `PATCH_CHECK=1` over all 48 runs), in the place the dry run left.
+      - **Jan 2, 00:22:54: Olmo's patching dry run submitted too** (5684628, `v2-e1patch-olmo`, 1:00, 3 runs, `PATCH_CHECK=1`; CSE
+        598 at 0.194). Its rules and questions are fixed (amendments 6 and 8), so nothing in it waits for Qwen3 8B's result.
+        Its place came from 5671643, the base chain's half b, second chunk, which waited on 5671387 (estimated Jan 4, 00:40);
+        cancelled while pending, guarded, never ran. The feeder adds it again when a place frees. **Decided autonomously, for
+        Ritik's review.** Olmo's full run is sized from this trial, since its reasoning is long, so it isn't chained yet.
     - **245.28 of 800** (M1 77.83, M3 23.05, E1 39.49, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
