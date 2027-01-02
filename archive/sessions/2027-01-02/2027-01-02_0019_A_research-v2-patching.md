@@ -31,3 +31,11 @@ No new message. The work goes on under "stay on the course accounts and keep goi
   chunk estimated for Jan 4, 00:40, so nothing is delayed if the feeder adds it again before then.
 - **Slurm's estimate** for Qwen3 8B's full run: 02:43 on Jan 2.
 - **The watcher restarted** to follow both.
+
+## 3. The lid closed and the VPN dropped (00:32-00:33)
+
+- **The scheduled check at 00:33** couldn't resolve Sol's name. The Mac's sleep log shows the lid closed at 00:32:19 (on AC);
+  the internet still works, so it is the VPN, not Sol.
+- **By the standing rule** (STATE question 41) every call to Sol stopped, the watcher too. No Duo prompt was met.
+- **Nothing is lost:** the feeder and the two patching jobs don't need the Mac. Nothing had started or ended by 00:23.
+- **After the VPN is back:** sync, fetch and check what ended, restart the watcher.

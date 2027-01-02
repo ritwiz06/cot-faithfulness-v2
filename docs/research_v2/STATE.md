@@ -1,6 +1,6 @@
 # Research v2: state
 
-**Last updated:** 2027-01-02 00:23 MST, by Ritik.
+**Last updated:** 2027-01-02 00:33 MST, by Ritik.
 **Branch:** `research-v2`, from `main` at `db1526d` (v1.0.0's records commit; `9fdaec5` in the new history). It
 tracks `origin/research-v2`, never `main`.
 
@@ -800,6 +800,11 @@ Sol's v2 queue stood empty from 22:28 to 17:30 (19.0 hours). 208.68 of 800 at De
         Its place came from 5671643, the base chain's half b, second chunk, which waited on 5671387 (estimated Jan 4, 00:40);
         cancelled while pending, guarded, never ran. The feeder adds it again when a place frees. **Decided autonomously, for
         Ritik's review.** Olmo's full run is sized from this trial, since its reasoning is long, so it isn't chained yet.
+      - **Jan 2, 00:32:19: the Mac's lid closed and the VPN dropped** (`pmset -g log`: Clamshell Sleep, on AC; Sol's name no
+        longer resolves, other names do). Found at the 00:33 check. By question 41's rule every call to Sol stopped, the
+        watcher too (00:33). Sol itself goes on without the Mac: the feeder submits, and both patching jobs run when their turn
+        comes. Last seen at 00:22-00:23: all v2 jobs pending, the feeder due at 00:30. **When Ritik reconnects the VPN:** sync
+        Sol's copy (it is at daa5d6d6), fetch and check what ended, restart the watcher.
     - **245.28 of 800** (M1 77.83, M3 23.05, E1 39.49, Btest 29.79; B4 22.26; Explore 1.00; E11 1.36).
     - **07:37: M3b's dry run on Olmo submitted** (5006428, line `M3`, 1:00, drain 5, `M1_CHECK`). M3b on Olmo is
       Phase 4's (its verdict is needed before Phase 5) and had waited since Dec 19 for a place. Its tasks were built
